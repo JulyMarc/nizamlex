@@ -382,6 +382,7 @@ def head(title: str, lang: str, path: str, description: str = "") -> str:
         f'<meta name="description" content="{desc}">\n'
         f'<link rel="canonical" href="{canonical}">\n'
         f"{hreflangs}\n"
+        f'<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">\n'
         f'<link rel="stylesheet" href="/static/style.css?v={CSS_V}">\n'
         f'<script src="/static/theme.js?v={THEME_V}"></script>\n'
         f'<script src="/static/app.js?v={JS_V}" defer></script>\n'
@@ -941,6 +942,9 @@ def render_about(lang: str) -> str:
 <p><strong>GSTC decisions.</strong> We publish short summaries and keywords only; the full decision text remains in the ZATCA/GSTC official compendium. Each summary links to the original compendium.</p>
 <p><strong>Updates.</strong> Official source URLs are checked quarterly for amendments; changes are logged on the <a href="/en/updates/">Updates</a> page.</p>
 
+<h2 id="versioning">Versioning</h2>
+<p>Each page carries a "<em>Consolidated as of</em>" date. That date is the last point at which the article's text was last checked against the official ZATCA source — not an edition number. If an amendment is published after that date, the page is updated on a best-effort basis with no guaranteed timeframe, and the <a href="/en/updates/">Updates</a> log records what changed, from which source, and on which date. The site does not reconstruct historical versions of superseded text; for that, consult the ZATCA archive or Umm Al-Qura Gazette directly.</p>
+
 <h2>Disclaimers</h2>
 <p><strong>Not legal or tax advice.</strong> Information here is for reference only. Always consult a KSA-licensed tax advisor or ZATCA directly for specific situations.</p>
 <p><strong>Not current law.</strong> Although we track amendments, the official text at ZATCA or the Bureau of Experts is always authoritative.</p>
@@ -958,6 +962,8 @@ def render_about(lang: str) -> str:
 <p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
 <p><strong>قرارات GSTC.</strong> ننشر ملخصات قصيرة وكلمات مفتاحية فقط؛ النص الكامل للقرار يبقى في المجموعة الرسمية لـ ZATCA/GSTC.</p>
 <p><strong>التحديثات.</strong> يتم التحقق من عناوين URL للمصادر الرسمية ربع سنويًا.</p>
+<h2 id="versioning">إصدارات النص</h2>
+<p>تحمل كل صفحة تاريخ "<em>محدَّث حتى</em>". هذا التاريخ هو آخر نقطة جرى فيها التحقق من نص المادة مقابل المصدر الرسمي لـ ZATCA — وليس رقم إصدار. إذا صدر تعديل بعد هذا التاريخ، يتم تحديث الصفحة قدر الإمكان دون التزام بإطار زمني محدد، ويسجل سجل <a href="/ar/updates/">التحديثات</a> ما تغير ومن أي مصدر وفي أي تاريخ. لا يعيد الموقع بناء النسخ التاريخية للنصوص الملغاة؛ للرجوع إليها، انظر أرشيف ZATCA أو جريدة أم القرى مباشرة.</p>
 <h2>إخلاءات المسؤولية</h2>
 <p><strong>ليس نصيحة قانونية أو ضريبية.</strong> المعلومات هنا للمرجعية فقط. استشر دائمًا مستشارًا ضريبيًا مرخصًا في المملكة العربية السعودية أو ZATCA مباشرة.</p>
 <p><strong>ليس النص الحالي للقانون.</strong> على الرغم من تتبعنا للتعديلات، النص الرسمي في ZATCA أو هيئة الخبراء هو المرجع المعتمد دائمًا.</p>
@@ -1078,6 +1084,18 @@ def main() -> None:
     write(SITE / "static" / "style.css", STYLE_CSS)
     write(SITE / "static" / "theme.js", THEME_JS)
     write(SITE / "static" / "app.js", APP_JS)
+    # Favicon — inline SVG, scales to any resolution, dark/light aware via currentColor.
+    # Mark: Georgia-serif "N" (matches body type on article pages) + accent-color dot.
+    # Deliberate: no glyph that could read as governmental (no scales, no crown, no shield).
+    favicon_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<rect width="64" height="64" rx="10" fill="#0f1419"/>'
+        '<text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" '
+        'font-size="42" font-weight="700" fill="#e6e8eb">N</text>'
+        '<circle cx="48" cy="45" r="3.5" fill="#6aa9ff"/>'
+        "</svg>"
+    )
+    write(SITE / "static" / "favicon.svg", favicon_svg)
 
     for lang in ("en", "ar"):
         write(SITE / lang / "index.html", render_home(lang))
@@ -1138,10 +1156,70 @@ def main() -> None:
     )
     write(SITE / "sitemap.xml", sitemap)
 
-    write(
-        SITE / "robots.txt",
-        f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
-    )
+    # Explicit allow-list for AI crawlers. CF has an "AI bots block" default on
+    # some accounts; we document intent + fall-back to robots.txt in case the CF
+    # setting is toggled later. Keeps provenance honest with these crawlers.
+    ai_bots = [
+        "GPTBot", "ChatGPT-User", "OAI-SearchBot",
+        "ClaudeBot", "Claude-Web", "anthropic-ai",
+        "PerplexityBot", "Perplexity-User",
+        "Google-Extended", "Googlebot", "Googlebot-Image",
+        "Bingbot", "BingPreview",
+        "Applebot", "Applebot-Extended",
+        "DuckAssistBot", "DuckDuckBot",
+        "YouBot", "cohere-ai", "Meta-ExternalAgent", "Meta-ExternalFetcher",
+    ]
+    robots_lines = []
+    for bot in ai_bots:
+        robots_lines.append(f"User-agent: {bot}\nAllow: /\n")
+    robots_lines.append("User-agent: *\nAllow: /\n")
+    robots_lines.append(f"Sitemap: {BASE_URL}/sitemap.xml\n")
+    write(SITE / "robots.txt", "\n".join(robots_lines))
+
+    llms_lines = [
+        "# NizamLex — independent Saudi tax reference",
+        "",
+        "Article-by-article Arabic text of Saudi tax statutes with English translations,",
+        "cross-referenced to decisions of the General Secretariat of Tax Committees (GSTC).",
+        "Independent reader; not affiliated with ZATCA, GSTC, or the Bureau of Experts.",
+        "",
+        "## Provenance",
+        "",
+        "- Arabic texts extracted from ZATCA PDF publications via Claude vision models,",
+        "  cross-checked by two independent AI models (Claude and Gemini) before publication;",
+        "  no human legal review. Text-layer validation uses pdftotext numeric-diff where available.",
+        "- English translations are AI-assisted and not reviewed by a Saudi-licensed lawyer.",
+        "  The Arabic version always prevails on any discrepancy.",
+        "- GSTC decision pages publish short summaries and keywords only; full decision text",
+        "  remains in the official ZATCA/GSTC compendium.",
+        "",
+        "## How to cite",
+        "",
+        "Each article has a permalink (e.g. https://nizamlex.com/en/sa/vat/law/article-1/).",
+        "Full-law single-page view with anchors is at /{lang}/sa/vat/law/.",
+        "schema.org/Legislation markup is embedded in each page.",
+        "",
+        "## Pages (phase 1 — VAT Law M/113)",
+        "",
+        f"- {BASE_URL}/en/",
+        f"- {BASE_URL}/en/about/",
+        f"- {BASE_URL}/en/sa/vat/",
+        f"- {BASE_URL}/en/sa/vat/law/",
+    ]
+    for art in articles:
+        llms_lines.append(f"- {BASE_URL}/en/sa/vat/law/article-{art['article_number']}/")
+    llms_lines.append(f"- {BASE_URL}/en/sa/vat/decisions/")
+    llms_lines.append("")
+    llms_lines.append("## Arabic")
+    llms_lines.append("")
+    llms_lines.append(f"- {BASE_URL}/ar/sa/vat/law/")
+    for art in articles:
+        llms_lines.append(f"- {BASE_URL}/ar/sa/vat/law/article-{art['article_number']}/")
+    llms_lines.append("")
+    llms_lines.append("## Updates")
+    llms_lines.append("")
+    llms_lines.append(f"- {BASE_URL}/en/updates/")
+    write(SITE / "llms.txt", "\n".join(llms_lines) + "\n")
     write(
         SITE / "index.html",
         '<!doctype html><meta charset="utf-8">'
