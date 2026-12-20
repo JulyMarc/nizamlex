@@ -346,6 +346,16 @@ THEME_JS = """// NizamLex pre-paint theme; must load synchronously in <head>.
 """
 
 
+def _asset_hash(content: str) -> str:
+    import hashlib
+    return hashlib.sha256(content.encode()).hexdigest()[:8]
+
+
+CSS_V = _asset_hash(STYLE_CSS)
+JS_V = _asset_hash(APP_JS)
+THEME_V = _asset_hash(THEME_JS)
+
+
 def head(title: str, lang: str, path: str, description: str = "") -> str:
     desc = esc(description or TAG)
     canonical = f"{BASE_URL}{path}"
@@ -372,9 +382,9 @@ def head(title: str, lang: str, path: str, description: str = "") -> str:
         f'<meta name="description" content="{desc}">\n'
         f'<link rel="canonical" href="{canonical}">\n'
         f"{hreflangs}\n"
-        f'<link rel="stylesheet" href="/static/style.css">\n'
-        f'<script src="/static/theme.js"></script>\n'
-        f'<script src="/static/app.js" defer></script>\n'
+        f'<link rel="stylesheet" href="/static/style.css?v={CSS_V}">\n'
+        f'<script src="/static/theme.js?v={THEME_V}"></script>\n'
+        f'<script src="/static/app.js?v={JS_V}" defer></script>\n'
     )
 
 
