@@ -254,11 +254,13 @@ html[lang="ar"] .article-inline .body, .article-inline .body-ar {
 .hero { padding: 36px 0 20px; max-width: var(--measure); }
 .hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; font-weight: 600; }
 .hero p { color: var(--muted); font-size: 16px; margin: 0; }
-.act-list { list-style: none; margin: 20px 0 0; padding: 0; max-width: var(--measure); }
-.act-list li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
-.act-list li.disabled { opacity: 0.4; }
-.act-list .name { font-size: 16px; color: var(--text); font-weight: 500; }
-.act-list .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.act-list { list-style: none; margin: 28px 0 0; padding: 0; max-width: var(--measure); }
+.act-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.act-list li.disabled { opacity: 0.45; }
+.act-list .name { display: block; font-size: 17px; font-weight: 500; line-height: 1.3; }
+.act-list .name a { color: var(--text); }
+.act-list .name a:hover { color: var(--accent); text-decoration: none; }
+.act-list .count { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 20px 22px; text-align: center; font-size: 13px; color: var(--muted); }
 footer a { color: var(--muted); }
