@@ -1,0 +1,30 @@
+# nizamlex.com — Caddy block (append to /etc/caddy/Caddyfile)
+# Added 2026-12-20. Pattern follows existing vat.qa / oplomo.com blocks.
+
+nizamlex.com, www.nizamlex.com {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+	root * /var/www/nizamlex.com
+	encode zstd gzip
+
+	@www host www.nizamlex.com
+	redir @www https://nizamlex.com{uri} 308
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Content-Type-Options "nosniff"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	try_files {path} {path}/index.html {path}.html
+	file_server
+	log {
+		output file /var/log/caddy/nizamlex.com.access.log
+	}
+}

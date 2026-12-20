@@ -1,0 +1,22 @@
+# Generated / derived artifacts
+site/
+data/raw/
+data/extracted/
+data/validated/
+
+# Local toolchain
+.venv/
+__pycache__/
+*.pyc
+
+# Personal / machine state
+.claude/settings.local.json
+.claude/last-session.md
+.claude/.last-checkpoint
+.DS_Store
+
+# Secrets — must never be committed
+.env
+*.env.local
+*.token
+*-token.txt
