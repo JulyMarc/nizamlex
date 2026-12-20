@@ -9,8 +9,10 @@ Last synced to reality 2026-12-20 after Phase 1 shipped and Fable backlog review
 |---|---|---|---|---|---|
 | NZML-017 | Art 53 extraction: strip page-footnote contamination from body (AR + EN) | critical | todo | tiny | true |
 | NZML-025 | Migrate from karab-Caddy to Cloudflare Pages (owner decided 2026-12-20) | critical | todo | medium | partial |
-| NZML-007 | GSC: register nizamlex.com property, grant vatqa-gsc-reader@gtrendsapi-509219 | high | todo | tiny | false |
-| NZML-008 | Submit sitemap.xml to GSC (depends on 007) | high | blocked | tiny | false |
+| NZML-007 | ✅ DONE 2026-12-20 — Owner registered `sc-domain:nizamlex.com` + verified via TXT + granted `vatqa-gsc-reader@gtrendsapi-509219` Restricted role. | — | done | — | — |
+| NZML-008 | ✅ DONE 2026-12-20 — Sitemap submitted (270 URLs, 0 warnings, 0 errors); indexed count 0 as expected on day of verification. | — | done | — | — |
+| NZML-033 | `scripts/gsc_query.py` — ad-hoc GSC query (queries / pages / countries / coverage). No cron, called when needed. Added 2026-12-20. | — | done | — | — |
+| NZML-034 | Request Google indexing for the ~5 priority URLs (home, law landing, 2-3 top articles) via GSC UI "URL inspection → Request indexing" — rate-limited to ~10/day. Owner action. | medium | todo | tiny | false |
 | NZML-021 | Add `llms.txt` at `/` with content provenance + AI-cite guidance | high | todo | tiny | true |
 | NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` | high | todo | small | partial |
 | NZML-023 | `scripts/release.py` wrapper: build → deploy → cache-bust → smoke → TG notify. Absorbs NZML-005. | high | todo | small | true |
