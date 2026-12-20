@@ -337,6 +337,12 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
   }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
 
   articles.forEach(function (a) { io.observe(a); });
+
+  // Open the AR excerpt <details> if the page loaded with #ar in the URL.
+  if (location.hash === '#ar') {
+    var d = document.getElementById('ar');
+    if (d) d.open = true;
+  }
 })();
 """
 
@@ -386,6 +392,8 @@ def head(title: str, lang: str, path: str, description: str = "") -> str:
         f'<link rel="stylesheet" href="/static/style.css?v={CSS_V}">\n'
         f'<script src="/static/theme.js?v={THEME_V}"></script>\n'
         f'<script src="/static/app.js?v={JS_V}" defer></script>\n'
+        f'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+        f'data-cf-beacon=\'{{"token": "53d750ba97a44411b53c78697f8afdab"}}\'></script>\n'
     )
 
 
@@ -634,7 +642,6 @@ def render_article_page(
         + prev_next(lang, n, total)
         + "</article></div>"
         + footer_html(lang)
-        + '<script>(function(){if(location.hash==="#ar"){var d=document.getElementById("ar");if(d)d.open=true;}})();</script>'
         + "</body></html>\n"
     )
 
