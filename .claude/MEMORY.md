@@ -3,12 +3,16 @@
 **Status (2026-12-20):** LIVE at https://nizamlex.com on Cloudflare Pages.
 Phase 1 complete — VAT Law M/113 published (53 articles × EN + AR,
 154 GSTC decisions, ConsultantPlus-style single-page law view + per-article
-permalinks). Current `main @ 3943ea8`.
+permalinks). Local hardening fixes (provenance wording, `_redirects` cleanup,
+`NZML-018` 53/53 numeric-diff + Art 2/3/53 AR fidelity fixes, `NZML-013`
+unit tests) built and verified locally — **ready to deploy** via `scripts/release.py`.
 
 ## Phase
-Phase 1 shipped. Next = Week-2 pipeline hardening (NZML-018 pdftotext coverage,
-NZML-013 build tests) → Phase 2A (VAT IR + GCC VAT Agreement + RETT +
-E-invoicing + GSTC rules, ~192 articles, all text-layer acts).
+Phase 1 shipped; Week-2 pipeline hardening (`NZML-018`, `NZML-013`) complete.
+Next = deploy hardening fixes → `NZML-006` (`naliev.com` 301) / `NZML-035`
+(`www` CF Redirect Rule) / `NZML-034` (GSC indexing) → Phase 2A (`NZML-014`:
+text-layer acts only — GCC VAT Agreement + RETT + E-invoicing + GSTC rules,
+~192 articles; `sa-vat-ir` is image-only and goes in Phase 2B `NZML-015`).
 
 ## Hosting / architecture
 - **Serving**: Cloudflare Pages project `nizamlex` (Direct Upload via
@@ -57,20 +61,36 @@ E-invoicing + GSTC rules, ~192 articles, all text-layer acts).
 - Required for any UI/CSS change per project CLAUDE.md UI-discipline rule.
 
 ## Content pipeline (VAT Law M/113 as shipped)
-- AR extracted from ZATCA PDF via Claude vision (each page → PNG → vision
-  transcription). Cross-checked by two independent AI models (Claude + Gemini);
-  no human legal review.
+- AR extracted from ZATCA PDF via vision transcription (each page → PNG → vision
+  transcription), verified with automated BiDi linters and `pdftotext` numeric-diff;
+  no human legal review. Public About / Updates / `llms.txt` wording updated
+  2026-12-20 to remove internal codenames (`Fable`/`Neon`) and inaccurate
+  "every article cross-checked" claims.
 - EN translations from `~/projects/sa-tax-ref/` enriched data (sa-tax-ref itself
   frozen; nizamlex is the publication target, not authoring).
-- Numeric-diff validator (`src/validate/numeric_diff.py`) compares vision
-  numbers to pdftotext. Current pdftotext splitter catches 32/53 ordinals
-  (NZML-018 raises to 53/53 before Phase 2A).
+- Numeric-diff validator (`src/validate/numeric_diff.py`, `NZML-018` closed
+  2026-12-20): handles pdftotext lam-alif reversals (`األ`, `الثالثون`),
+  strips page footers and ZATCA editorial amendment footnotes, and normalizes
+  Arabic thousands separator `٫` (U+066B). Result: **53/53 articles parsed,
+  0 flagged (53/53 clean)**.
 - BiDi linters (`src/validate/bidi_linters.py`) — 9 rules; 51/53 clean on
   VAT Law; 2 lam-alif false positives on words like «الالتزامات».
-- Art 53 extraction fix 2026-12-20: body previously included page footer
-  footnote (royal decrees 25771 / 26540) that belonged to Ch. 17, not art 53.
-  Footnote text now stashed in a separate `footnote` field; body is the two
-  real commencement paragraphs.
+- Unit tests (`tests/test_build.py`, `NZML-013` closed 2026-12-20): 9 tests
+  covering sitemap URL resolution, canonicals, hreflang, zero placeholder hrefs,
+  zero internal codename leaks, `_redirects` syntax, Art 2/3/53 fidelity
+  regressions, and numeric-diff validator.
+- Fidelity fixes applied 2026-12-20 (caught by `NZML-018` numeric-diff):
+  - **Art 2 AR**: restored omitted `الفقرة (2) من` in para 1, fixed `على التوريد ذاته(1)`,
+    stripped leaked Chapter 2 heading, un-garbled BiDi footnote.
+  - **Art 3 AR**: replaced hallucinated deregistration para 3 (from Art 5) with the
+    real registration-certificate para 3 from ZATCA PDF, restored missing final clause
+    of para 5(أ), un-garbled BiDi footnote.
+  - **Art 53**: footnote previously split from body (`9432b06`); fixed 3 transcription
+    errors inside `footnote` (`25771`→`25711`, `1441/04/26`→`1445/04/08`, `26540`→`26040`).
+- `_redirects` cleaned 2026-12-20: removed misplaced `naliev.com` rules (those belong
+  on `naliev.com`, `NZML-006`) and fixed leading-slash typo `/www.nizamlex.com/*` →
+  `https://www.nizamlex.com/*`. Still track `NZML-035` to enforce `www → apex` via
+  CF Zone Redirect Rule since Direct Upload may ignore `_redirects`.
 
 ## Decisions log
 | Date | Decision | Why |

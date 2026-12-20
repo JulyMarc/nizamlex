@@ -1,33 +1,34 @@
 # BACKLOG — nizamlex.com
 
-Last synced to reality 2026-12-20 after Phase 1 shipped and Fable backlog review
-(`~/reports/nizamlex-backlog-review-2026-12-20/verdicts.md`).
+Last synced to reality 2026-12-20 after Phase 1 shipped, Week-1 closeout, and
+pipeline-hardening pass (NZML-018 + NZML-013 + provenance/fidelity fixes).
 
 ## Week 1 (ship first)
 
 | ID | Task | Priority | Status | Effort | Auto |
 |---|---|---|---|---|---|
-| NZML-017 | Art 53 extraction: strip page-footnote contamination from body (AR + EN) | critical | todo | tiny | true |
-| NZML-025 | Migrate from karab-Caddy to Cloudflare Pages (owner decided 2026-12-20) | critical | todo | medium | partial |
+| NZML-017 | ✅ DONE 2026-12-20 (`9432b06`) — Art 53 extraction: footnote stripped from body; royal order numbers corrected (`25711` / `1445/04/08` / `26040`). | — | done | — | — |
+| NZML-025 | ✅ DONE 2026-12-20 (`9432b06`) — Migrated from karab-Caddy to Cloudflare Pages (`scripts/deploy_pages.py`). | — | done | — | — |
 | NZML-007 | ✅ DONE 2026-12-20 — Owner registered `sc-domain:nizamlex.com` + verified via TXT + granted `vatqa-gsc-reader@gtrendsapi-509219` Restricted role. | — | done | — | — |
 | NZML-008 | ✅ DONE 2026-12-20 — Sitemap submitted (270 URLs, 0 warnings, 0 errors); indexed count 0 as expected on day of verification. | — | done | — | — |
-| NZML-033 | `scripts/gsc_query.py` — ad-hoc GSC query (queries / pages / countries / coverage). No cron, called when needed. Added 2026-12-20. | — | done | — | — |
+| NZML-033 | ✅ DONE 2026-12-20 (`3943ea8`) — `scripts/gsc_query.py` ad-hoc GSC query (queries / pages / countries / coverage). | — | done | — | — |
 | NZML-034 | Request Google indexing for the ~5 priority URLs (home, law landing, 2-3 top articles) via GSC UI "URL inspection → Request indexing" — rate-limited to ~10/day. Owner action. | medium | todo | tiny | false |
-| NZML-021 | Add `llms.txt` at `/` with content provenance + AI-cite guidance | high | todo | tiny | true |
-| NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` | high | todo | small | partial |
-| NZML-023 | `scripts/release.py` wrapper: build → deploy → cache-bust → smoke → TG notify. Absorbs NZML-005. | high | todo | small | true |
-| NZML-012 | `docs/naming-and-reserved-words.md` — KSA MCI policy audit (CLAUDE.md references this file but it doesn't exist) | medium | todo | small | true |
-| NZML-030 | About page: add "versioning policy" paragraph (what "consolidated as of" means, how amendments get recorded) | low | todo | tiny | true |
-| NZML-031 | ✅ DONE 2026-12-20 — Owner expanded cf-write with `Zone:Transform Rules:Edit`. Created ruleset `d8926d803448483a86303adeb6071483` on nizamlex.com zone in phase `http_response_headers_transform` that sets CSP + Permissions-Policy. All 5 security headers now live (HSTS, nosniff, referrer-policy, CSP, Permissions-Policy). | — | done | — | — |
+| NZML-021 | ✅ DONE 2026-12-20 (`3dff856`, provenance corrected) — `llms.txt` at `/` with honest extraction/validation provenance + AI-cite guidance. | — | done | — | — |
+| NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` (**must be configured on `naliev.com` / `julymarc.github.io`**, not in `nizamlex/site/_redirects`). | high | todo | small | partial |
+| NZML-035 | Configure CF Zone Redirect Rules on `nizamlex.com` for `www.nizamlex.com/*` → `https://nizamlex.com/$1` (301) and optionally `/` → `/en/` (302) so we do not rely on `_redirects` or `meta refresh`. | medium | todo | tiny | true |
+| NZML-023 | ✅ DONE 2026-12-20 (`3dff856`) — `scripts/release.py` wrapper: build → deploy → smoke → TG notify. Absorbs NZML-005. | — | done | — | — |
+| NZML-012 | ✅ DONE 2026-12-20 (`3dff856`) — `docs/naming-and-reserved-words.md` KSA MCI policy audit added. | — | done | — | — |
+| NZML-030 | ✅ DONE 2026-12-20 (`3dff856`) — About page versioning policy paragraph added (EN + AR). | — | done | — | — |
+| NZML-031 | ✅ DONE 2026-12-20 (`ffd7d45`) — Owner expanded cf-write with `Zone:Transform Rules:Edit`. Created ruleset `d8926d803448483a86303adeb6071483` on nizamlex.com zone in phase `http_response_headers_transform` that sets CSP + Permissions-Policy. All 5 security headers now live. | — | done | — | — |
 | NZML-032 | Decommission `nizamlex.com` block in `/etc/caddy/Caddyfile` + delete `/var/www/nizamlex.com/` once CF Pages is proven stable (1 week). Blocked on owner root session. | low | blocked | tiny | false |
 
 ## Week 2 (pipeline hardening + Phase 2A start)
 
 | ID | Task | Priority | Status | Effort | Auto |
 |---|---|---|---|---|---|
-| NZML-018 | pdftotext ARTICLE_RE: catch all 53 VAT-law article headers (currently 32/53) for real numeric-diff coverage | high | todo | small | true |
-| NZML-013 | Build-pipeline tests: canonical, hreflang, sitemap URL count, `href="#"` placeholders | high | todo | small | true |
-| NZML-014 | Phase 2A — text-layer VAT family acts: VAT IR + GCC VAT Agreement + RETT + E-invoicing Resolution + GSTC committee rules + GSTC general rules (~192 articles, ~382 decision-links) | high | todo | large | true |
+| NZML-018 | ✅ DONE 2026-12-20 — Fixed lam-alif ordinal reversals, page-number/footnote stripping, and U+066B thousands sep in `src/validate/numeric_diff.py` (53/53 parsed, 0 flagged). Audit caught & fixed real AR fidelity defects in Art 2 (missing `الفقرة (2) من` + leaked Ch. 2 heading), Art 3(3) (wrong deregistration paragraph + truncated 5(أ)), and Art 53 footnote royal order numbers. | — | done | — | — |
+| NZML-013 | ✅ DONE 2026-12-20 — Added `tests/test_build.py` (9 tests: sitemap resolution/count, canonical, hreflang, zero `href="#"` placeholders, zero internal codename leaks, `_redirects` syntax, Art 2/3/53 fidelity regressions, numeric-diff validator). | — | done | — | — |
+| NZML-014 | Phase 2A — **text-layer** acts only (0 OCR pages): GCC VAT Agreement (79) + RETT Law/IR (35) + E-invoicing Reg/Res (18) + GSTC committee rules (51) + GSTC general rules (9) = ~192 articles, ~382 decision-links. (`sa-vat-ir` is image-only and belongs in NZML-015.) | high | todo | large | true |
 
 ## Later
 
@@ -56,7 +57,7 @@ Last synced to reality 2026-12-20 after Phase 1 shipped and Fable backlog review
 
 ## Priority stack (Fable, 2026-12-20)
 
-- Fix known defects before adding content (NZML-017 before Phase 2A).
-- Harden validator before 3× content scale-up (NZML-018, NZML-013 before NZML-014).
-- Trust-layer first (About methodology + llms.txt + schema.org/Legislation + translation badge).
-  Three of four already shipped; NZML-021 llms.txt is the gap.
+- Fix known defects before adding content (NZML-017 + Art 2/3/53 fidelity fixes — done, pending deploy).
+- Harden validator before 3× content scale-up (NZML-018 + NZML-013 — done).
+- Trust-layer complete (About methodology corrected + llms.txt + schema.org/Legislation + translation badge).
+- Next: deploy current fixes → NZML-006 (`naliev.com` 301) + NZML-034 (GSC request indexing) + NZML-035 (`www` Redirect Rule) → NZML-014 (Phase 2A text-layer acts).

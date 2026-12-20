@@ -28,12 +28,15 @@ OUT = ROOT / "data" / "validated" / "vat-law-m113.numeric-diff.json"
 # Normalize Arabic-Indic digits to Western for comparison
 AR_TO_WESTERN = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
-# Match decimals, percentages, integers (allow commas as thousands sep)
-NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
+# Match decimals, percentages, integers (allow Western/Arabic commas and U+066B as thousands sep)
+NUM_RE = re.compile(r"\d+(?:[.,،٫]\d+)*")
+
 
 # Normalize minor variations
 def normalize_number(s: str) -> str:
-    s = s.replace(",", "").rstrip(".")
+    # Treat commas / Arabic thousands sep (U+060C, U+066B followed by 3 digits) as thousands sep
+    s = re.sub(r"[,،٫](?=\d{3}(?:\D|$))", "", s)
+    s = s.replace(",", "").replace("،", "").replace("٫", ".").rstrip(".")
     # Trailing zeros after decimal: "15.00" == "15"
     if "." in s:
         head, _, tail = s.partition(".")
@@ -84,12 +87,44 @@ ARTICLE_RE = re.compile(r"المادة\s+(" + "|".join(re.escape(k) for k in ORD
 
 def strip_bidi(text: str) -> str:
     """Strip BiDi control chars that pdftotext inserts around RTL spans."""
-    return re.sub(r"[‎‏؜‪-‮⁦-⁩]", "", text)
+    return re.sub(r"[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]", "", text)
+
+
+def normalize_pdf_headers(text: str) -> str:
+    """Fix pdftotext lam-alif reversals in Arabic ordinals and strip page-number footers."""
+    pages = text.split("\x0c")
+    cleaned_pages = []
+    for page in pages:
+        lines = page.splitlines()
+        # Strip trailing empty lines and standalone page number footer
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if lines and re.fullmatch(r"\s*[\d٠-٩]+\s*", lines[-1]):
+            lines.pop()
+        # Strip ZATCA editorial amendment footnotes at bottom of pages (stored separately from article body)
+        cut = None
+        for idx, ln in enumerate(lines):
+            if re.search(r"عدلت هذه المادة بموجب", ln):
+                cut = idx
+                break
+        if cut is not None:
+            lines = lines[:cut]
+        cleaned_pages.append("\n".join(lines))
+    joined = "\n".join(cleaned_pages)
+    # Fix common pdftotext lam-alif reversals affecting Arabic ordinals (1, 30-49)
+    for bad, good in (
+        ("األ", "الأ"),
+        ("اإل", "الإ"),
+        ("اآل", "الآ"),
+        ("الثالثون", "الثلاثون"),
+    ):
+        joined = joined.replace(bad, good)
+    return joined
 
 
 def split_pdftotext_by_article(pdftotext_out: str) -> dict[int, str]:
     """Return {article_number: raw text body} by slicing pdftotext output at article headers."""
-    clean = strip_bidi(pdftotext_out)
+    clean = normalize_pdf_headers(strip_bidi(pdftotext_out))
     matches = list(ARTICLE_RE.finditer(clean))
     bodies: dict[int, str] = {}
     for i, m in enumerate(matches):

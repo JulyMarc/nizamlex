@@ -8,30 +8,33 @@ SEO + AI-cite (vat.qa model).
 Semantic: **Nizam** (نظام) = statute/regulation, **Lex** = law (universal). Brand-name not a government term
 in isolation; see `docs/naming-and-reserved-words.md` for KSA reserved-word policy.
 
-## Architecture (follows vat.qa pattern)
-- Static site rendered to `site/`; served by Caddy from `/var/www/nizamlex.com`.
-- Cloudflare proxy (orange cloud) in front, TLS terminated by Caddy (origin cert via ACME).
-- Content origin: migrated from `~/projects/sa-tax-ref/` (16 acts + 726 article pages + 848 GSTC decisions +
-  1 700 decision→article links). sa-tax-ref remains the authoring repo; nizamlex is the publication target.
-- No backend; public pages only. Newsletter / form integration — out of scope v1.
+## Architecture
+- Static site rendered to `site/` by `src/render/build.py`; hosted on **Cloudflare Pages** (project `nizamlex`,
+  Direct Upload via `scripts/deploy_pages.py` using `cf-write` token, wrangler-free).
+- Cloudflare proxy (orange cloud) + Universal SSL + zone-level HSTS; CSP and Permissions-Policy enforced via
+  CF Zone Transform Rules (CF Pages Direct Upload serves `_headers` as a static file rather than config).
+- Content origin: migrated incrementally from `~/projects/sa-tax-ref/` (frozen authoring repo; nizamlex is the
+  publication target). Phase 1 ships VAT Law M/113 (53 articles EN + AR, 154 GSTC decision summaries).
+- No backend; public read-only pages only.
 
 ## Data flow
 ```
-sa-tax-ref (authoring)  →  build.py (rewrites URLs)  →  nizamlex/site/  →  deploy.sh  →  /var/www/nizamlex.com
+data/extracted/*.json  →  src/render/build.py  →  site/  →  scripts/release.py (deploy_pages + smoke)  →  CF Pages
 ```
 
 ## Commands
-- Render from sa-tax-ref: `python3 scripts/build.py --source ~/projects/sa-tax-ref/site`
-- Deploy to prod: `sudo scripts/deploy.sh` (needs sudo for rsync into /var/www; owner-run until karab sudo works for rumen)
+- Build static site: `python3 src/render/build.py`
+- Full release (build → CF Pages deploy → Playwright smoke → TG notify): `python3 scripts/release.py`
+- Dry-run release (no prod deploy): `python3 scripts/release.py --dry-run --no-tg`
 - Local preview: `python3 -m http.server 8787 --directory site --bind 127.0.0.1`
-- Daily tripwire (ZATCA + GSTC change watch): `scripts/tripwire.py`
-- Weekly Cloudflare analytics: `scripts/weekly_cf_report.py` (needs `~/.config/cloudflare/nizamlex.env`)
-- Tests: `python3 -m unittest discover tests -q`
+- Visual smoke test (local): `/home/rumen/research/job-search/.venv/bin/python3 scripts/smoke.py --local`
+- Validators: `python3 src/validate/numeric_diff.py` and `python3 src/validate/bidi_linters.py`
+- Ad-hoc GSC query: `python3 scripts/gsc_query.py` (reads `~/.config/vatqa/gsc-key.json`)
+- Unit tests: `python3 -m unittest discover tests -v`
 
 ## Secrets (per-domain, never committed)
-- `~/.config/cloudflare/nizamlex.env` — `CF_API_TOKEN` + `CF_ZONE_ID` (read-only Analytics + Cache purge + DNS)
-- `~/.config/vatqa/gsc-key.json` — reusable GSC service account; add nizamlex property in Search Console UI
-  after launch, grant `vatqa-gsc-reader@gtrendsapi-509219` Restricted user.
+- `~/.config/cloudflare/` — `cf-readonly` and `cf-write` tokens (IPv4-bound; DNS, Pages, Transform Rules)
+- `~/.config/vatqa/gsc-key.json` — reusable GSC service account (`vatqa-gsc-reader@gtrendsapi-509219`, Restricted role on `sc-domain:nizamlex.com`).
 
 ## Hard rules
 - **No automated republishing of ZATCA/GSTC artifact text beyond article-level citation** — every page links
@@ -61,16 +64,16 @@ sa-tax-ref (authoring)  →  build.py (rewrites URLs)  →  nizamlex/site/  → 
 - Cron does: data refresh (daily), change detection (tripwire), weekly analytics. Not deploy.
 
 ## Monitoring
-- Daily tripwire (ZATCA Gazette + GSTC compendium checksum) — TG alert on content change only.
-- Weekly Cloudflare analytics summary (traffic + top queries) — Monday via `nizamlex.env` token.
-- Site uptime — Caddy + CF default; add explicit uptime monitor if GSC shows crawl errors.
+- **Cloudflare Web Analytics** (RUM beacon in `<head>`).
+- **Google Search Console** (`sc-domain:nizamlex.com`), queried ad-hoc via `scripts/gsc_query.py` (weekly CF analytics cron dropped per `NZML-010`).
+- Daily tripwire (`NZML-009`) deferred 2–4 weeks; VAT law changes are rare.
 
 ## Brand constraints
 - Domain is **neutral brand**, not gov-adjacent. Must never claim affiliation with ZATCA / GSTC / government.
 - Paid legal advice tier is OUT until a KSA-licensed partner is onboarded and AML-registered (owner decision).
 
 ## Project context references
-- Original authoring project: `~/projects/sa-tax-ref/`
-- Content migration log: `.claude/MEMORY.md` section "migration-naliev-to-nizamlex"
+- Original authoring project: `~/projects/sa-tax-ref/` (frozen)
+- Current state & decisions: `.claude/MEMORY.md` and `.claude/BACKLOG.md`
 - Domain-setup trail: `docs/dns-and-cf-setup.md`
-- Caddy block: `ops/caddy-nizamlex.conf.snippet` (owner installs with root)
+- Reserved-words audit: `docs/naming-and-reserved-words.md`

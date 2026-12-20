@@ -944,7 +944,7 @@ def render_about(lang: str) -> str:
 
 <h2 id="methodology">Methodology</h2>
 <p><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Each article page and the full-law page link to the original source document on zatca.gov.sa.</p>
-<p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers (which commonly reorder RTL content), we render each page as an image and use Claude vision models to transcribe it. Two independent reviewers (Claude Fable and Gemini Neon) cross-check every article for artifacts before publication.</p>
+<p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers directly (which commonly reorder RTL content), we render each page as an image and transcribe it with vision models. Extracted articles are checked with automated BiDi linters and a numeric-diff validator against the PDF text layer where available; there is no human legal review.</p>
 <p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
 <p><strong>GSTC decisions.</strong> We publish short summaries and keywords only; the full decision text remains in the ZATCA/GSTC official compendium. Each summary links to the original compendium.</p>
 <p><strong>Updates.</strong> Official source URLs are checked quarterly for amendments; changes are logged on the <a href="/en/updates/">Updates</a> page.</p>
@@ -965,7 +965,7 @@ def render_about(lang: str) -> str:
 <p>لا نرتبط بـ ZATCA أو GSTC أو هيئة الخبراء أو أي جهة حكومية سعودية. محتوانا مرجعي؛ لا شيء في هذا الموقع يشكل نصيحة قانونية أو ضريبية.</p>
 <h2 id="methodology">المنهجية</h2>
 <p><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. كل صفحة مادة والصفحة الكاملة للنظام تربط بوثيقة المصدر الأصلية على zatca.gov.sa.</p>
-<p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونستخدم نماذج Claude vision لتحويلها إلى نص. مراجعان مستقلان (Claude Fable و Gemini Neon) يفحصان كل مادة بحثًا عن تشوهات قبل النشر.</p>
+<p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF مباشرة (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونحولها إلى نص باستخدام نماذج الرؤية. تُفحص المواد المستخرجة بمدققات BiDi آلية ومطابقة رقمية مقابل طبقة النص في PDF حيثما توفرت، دون مراجعة قانونية بشرية.</p>
 <p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
 <p><strong>قرارات GSTC.</strong> ننشر ملخصات قصيرة وكلمات مفتاحية فقط؛ النص الكامل للقرار يبقى في المجموعة الرسمية لـ ZATCA/GSTC.</p>
 <p><strong>التحديثات.</strong> يتم التحقق من عناوين URL للمصادر الرسمية ربع سنويًا.</p>
@@ -1000,7 +1000,7 @@ def render_updates(lang: str) -> str:
     entry_date = "2026-12-20"
     entry_body = t(
         lang,
-        "<strong>Launch.</strong> VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC decision references. Arabic extracted from ZATCA official PDF via Claude vision; validated by Fable + Neon cross-check.",
+        "<strong>Launch.</strong> VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC decision references. Arabic extracted from ZATCA official PDF via vision transcription; checked with automated BiDi linters and pdftotext numeric-diff.",
         "<strong>الإطلاق.</strong> تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC ذات الصلة.",
     )
     return (
@@ -1192,9 +1192,9 @@ def main() -> None:
         "",
         "## Provenance",
         "",
-        "- Arabic texts extracted from ZATCA PDF publications via Claude vision models,",
-        "  cross-checked by two independent AI models (Claude and Gemini) before publication;",
-        "  no human legal review. Text-layer validation uses pdftotext numeric-diff where available.",
+        "- Arabic texts extracted from ZATCA PDF publications via vision models and checked",
+        "  with automated BiDi linters and pdftotext numeric-diff where available;",
+        "  no human legal review.",
         "- English translations are AI-assisted and not reviewed by a Saudi-licensed lawyer.",
         "  The Arabic version always prevails on any discrepancy.",
         "- GSTC decision pages publish short summaries and keywords only; full decision text",
@@ -1229,31 +1229,30 @@ def main() -> None:
     write(SITE / "llms.txt", "\n".join(llms_lines) + "\n")
     write(
         SITE / "index.html",
-        '<!doctype html><meta charset="utf-8">'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0; url=/en/">'
-        "<title>NizamLex</title>"
-        '<link rel="canonical" href="https://nizamlex.com/en/">',
+        "<title>NizamLex — Saudi Tax Law Reference</title>"
+        '<link rel="canonical" href="https://nizamlex.com/en/">'
+        '<link rel="alternate" hreflang="en" href="https://nizamlex.com/en/">'
+        '<link rel="alternate" hreflang="ar" href="https://nizamlex.com/ar/">'
+        '</head><body><p>NizamLex: <a href="/en/">English</a> · '
+        '<a href="/ar/" lang="ar" dir="rtl">العربية</a></p></body></html>\n',
     )
 
-    redirects: list[str] = []
-    for art in articles:
-        n = art["article_number"]
-        redirects.append(
-            f"https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/art-{n}/* "
-            f"https://nizamlex.com/en/sa/vat/law/article-{n}/:splat 301"
-        )
-    redirects.append(
-        "https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/* "
-        "https://nizamlex.com/en/sa/vat/law/ 301"
-    )
-    # Internal legacy aliases (if any backlinks exist with hyphenated slugs)
-    redirects.append("/www.nizamlex.com/* https://nizamlex.com/:splat 301!")
+    # Note: cross-domain 301s from naliev.com/studies/sa-tax/* belong on naliev.com
+    # (NZML-006), not in this project. CF Pages Direct Upload does not always apply
+    # _redirects (same caveat as _headers), so enforce www -> apex via a CF Zone
+    # Redirect Rule as well.
+    redirects = [
+        "https://www.nizamlex.com/* https://nizamlex.com/:splat 301",
+    ]
     write(SITE / "_redirects", "\n".join(redirects) + "\n")
 
-    # CF Pages _headers — restore security headers that Caddy used to set.
+    # Reference copy of security headers. Authoritative policy on CF Pages Direct
+    # Upload is enforced via Cloudflare Zone Transform Rules (see .claude/MEMORY.md).
     headers_block = """/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=()
