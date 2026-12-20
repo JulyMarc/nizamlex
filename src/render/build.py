@@ -1,27 +1,26 @@
 """Build nizamlex Phase 1 static site from enriched data.
 
 Generates:
-  site/en/sa/vat/law/article-N/index.html (53 pages)
-  site/ar/sa/vat/law/article-N/index.html (53 pages, RTL)
-  site/en/sa/vat/law/index.html (act landing — ToC)
-  site/en/sa/vat/decisions/<slug>/index.html (154 decision cards)
-  site/en/index.html (home with 7 group cards)
-  site/en/about/index.html
-  site/en/updates/index.html
-  site/en/sa/vat/index.html (group landing)
-  site/static/style.css
-  site/sitemap.xml
-  site/robots.txt
-  site/_redirects (CF Pages redirects from legacy naliev)
+  site/en/sa/vat/law/index.html          — full law on one page (ConsultantPlus-style)
+  site/en/sa/vat/law/article-N/index.html — permalink view per article (53 pages)
+  site/ar/… mirror
+  site/en/sa/vat/decisions/<slug>/       — 154 decision cards
+  site/en/ (home, about, updates, group landing)
+  site/static/{style.css, app.js}
+  site/sitemap.xml  site/robots.txt  site/_redirects
 
-CP-style: left article + right panel with ToC + related GSTC decisions + editions + source link.
+Design rules:
+  - no card-box overuse; borders only where they aid reading
+  - one accent color; no gradients
+  - EN pages carry a translation-status badge (AR authoritative)
+  - full-law page has a sticky left ToC (chapters → articles) + scrollspy
+  - each article heading inside the long page is a link to its permalink
+  - permalink pages have prev/next, cite block, slim source line
 """
 import html
 import json
 import re
-import sys
 from pathlib import Path
-from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 ENRICHED = ROOT / "data" / "extracted" / "vat-law-m113.enriched.json"
@@ -31,7 +30,27 @@ SITE = ROOT / "site"
 BRAND = "NizamLex"
 TAG = "Independent Saudi tax reference"
 BASE_URL = "https://nizamlex.com"
-EMAIL = ""  # no email per owner
+
+CHAPTERS_EN: dict[str, tuple[str, str]] = {
+    "الأول": ("I", "Preliminary provisions"),
+    "الثاني": ("II", "Tax registration"),
+    "الثالث": ("III", "Supplies of goods and services"),
+    "الرابع": ("IV", "Place of supply"),
+    "الخامس": ("V", "Taxable value"),
+    "السادس": ("VI", "Importation"),
+    "السابع": ("VII", "Tax calculation"),
+    "الثامن": ("VIII", "Tax deduction"),
+    "التاسع": ("IX", "Tax invoices"),
+    "العاشر": ("X", "Tax return"),
+    "الحادي عشر": ("XI", "Tax payment"),
+    "الثاني عشر": ("XII", "Tax refund"),
+    "الثالث عشر": ("XIII", "Confidentiality and exchange of information"),
+    "الرابع عشر": ("XIV", "Record keeping and joint liability"),
+    "الخامس عشر": ("XV", "Inspection and seizure"),
+    "السادس عشر": ("XVI", "Tax evasion and penalties"),
+    "السابع عشر": ("XVII", "Imposition of penalties and review of violations"),
+    "الثامن عشر": ("XVIII", "Final provisions"),
+}
 
 
 def esc(s: str | None) -> str:
@@ -39,268 +58,516 @@ def esc(s: str | None) -> str:
 
 
 def bidi_safe(s: str) -> str:
-    """Strip BiDi control chars that pdftotext inserts; keep real punctuation."""
     return re.sub(r"[‪-‮⁦-⁩‎‏؜]", "", s or "")
 
 
+def t(lang: str, en: str, ar: str) -> str:
+    return ar if lang == "ar" else en
+
+
 STYLE_CSS = """
-/* NizamLex — dark-first, bilingual EN/AR legal reference */
+/* NizamLex — dark-first, bilingual EN/AR legal reference.
+   Design target: EUR-Lex / Cornell LII density, one accent, zero decorative panels. */
 :root {
   --bg: #0f1419;
   --surface: #171b22;
-  --surface-2: #1f242e;
+  --surface-2: #1b202a;
   --line: #2a303b;
   --text: #e6e8eb;
   --muted: #9aa0ab;
   --accent: #6aa9ff;
-  --accent-soft: #3a5878;
   --warn: #f4b840;
-  --hit: #9fe3a5;
-  --font-en: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-en: Georgia, "Times New Roman", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-ar: "SST Arabic", "Segoe UI", "Tahoma", "Geeza Pro", sans-serif;
+  --measure: 72ch;
 }
 [data-theme="light"] {
   --bg: #fdfcfa;
-  --surface: #ffffff;
-  --surface-2: #f3f1ec;
-  --line: #e5e1d8;
+  --surface: #f5f3ee;
+  --surface-2: #ecebe4;
+  --line: #d5d1c7;
   --text: #1a1a1a;
   --muted: #6b6b6b;
   --accent: #1e5fbf;
-  --accent-soft: #c5d6ee;
 }
 * { box-sizing: border-box; }
-html { color-scheme: dark light; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-en); line-height: 1.55; font-size: 16px; }
+html { color-scheme: dark light; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-ui); line-height: 1.55; font-size: 16px;
+}
 html[lang="ar"] body { font-family: var(--font-ar); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
-.masthead .in { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 18px; }
-.brand { font-weight: 700; font-size: 18px; color: var(--text); }
+
+.masthead { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.masthead .in { max-width: 1240px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; gap: 18px; }
+.brand { font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -0.01em; }
 .brand .dot { color: var(--accent); }
 .nav { display: flex; gap: 16px; }
 .nav a { color: var(--muted); font-size: 14px; }
-.nav a:hover, .nav a.active { color: var(--text); }
+.nav a:hover { color: var(--text); }
 .spacer { flex: 1; }
-.theme-btn { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 14px; }
+.lang-switch { color: var(--muted); font-size: 14px; }
+.lang-switch:hover { color: var(--text); }
+.theme-btn {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  border-radius: 3px; padding: 3px 9px; cursor: pointer; font-size: 13px;
+}
 .theme-btn:hover { color: var(--text); border-color: var(--accent); }
+
 .container { max-width: 1240px; margin: 0 auto; padding: 24px 22px; }
-.disclaimer { background: var(--surface-2); border-left: 3px solid var(--warn); padding: 10px 16px; font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+.disclaimer {
+  font-size: 13px; color: var(--muted); border-left: 2px solid var(--line);
+  padding: 2px 14px; margin: 0 0 18px;
+}
 .disclaimer b { color: var(--text); }
-.crumb { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+.disclaimer a { color: var(--muted); text-decoration: underline; }
+.translation-badge {
+  font-size: 12px; color: var(--muted);
+  padding: 4px 0; margin: -10px 0 18px;
+  letter-spacing: 0.01em;
+}
+.translation-badge::before { content: "●"; color: var(--warn); margin-right: 6px; }
+
+.crumb { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
 .crumb a { color: var(--muted); }
 .crumb a:hover { color: var(--accent); }
 .crumb .sep { padding: 0 6px; color: var(--line); }
-.layout { display: grid; grid-template-columns: 1fr 320px; gap: 36px; align-items: start; }
-.main { min-width: 0; }
-.main .art-id { font-size: 13px; color: var(--muted); margin: 0 0 4px; letter-spacing: 0.02em; text-transform: uppercase; }
-.main h1 { font-size: 28px; line-height: 1.25; margin: 0 0 14px; font-weight: 600; }
-.verified { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; margin: 0 0 18px; }
-.verified .label { color: var(--text); }
-.verified .ar-link { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--line); }
-html[lang="ar"] .verified .ar-link { margin-left: 0; margin-right: 14px; padding-left: 0; padding-right: 14px; border-left: none; border-right: 1px solid var(--line); }
-.body { font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
-.body-ar { font-family: var(--font-ar); font-size: 18px; line-height: 1.85; text-align: right; }
-.ar-excerpt { margin-top: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
-.ar-excerpt summary { padding: 10px 14px; cursor: pointer; font-size: 14px; color: var(--muted); user-select: none; }
+
+/* -------- Permalink article page -------- */
+.article-page {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+.article-page .meta-line {
+  font-size: 13px; color: var(--muted); margin: 0 0 24px;
+  display: flex; flex-wrap: wrap; gap: 14px;
+}
+.article-page .meta-line span { white-space: nowrap; }
+.article-page .meta-line .dot { color: var(--line); }
+.article-page .title-sup {
+  font-size: 13px; color: var(--muted); margin: 0 0 4px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.article-page h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; font-weight: 600; }
+.article-page .chapter-line { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
+.article-page .body {
+  font-family: var(--font-en); font-size: 17px; line-height: 1.7;
+  white-space: pre-wrap;
+}
+html[lang="ar"] .article-page .body, .body-ar {
+  font-family: var(--font-ar); font-size: 18px; line-height: 1.85;
+  text-align: right; white-space: pre-wrap;
+}
+.ar-excerpt {
+  margin-top: 32px; border-top: 1px solid var(--line); padding-top: 20px;
+}
+.ar-excerpt summary { cursor: pointer; font-size: 14px; color: var(--muted); user-select: none; padding: 4px 0; }
 .ar-excerpt summary:hover { color: var(--text); }
-.ar-excerpt[open] summary { border-bottom: 1px solid var(--line); }
-.ar-excerpt .body-ar { padding: 16px 20px; margin: 0; }
-.ar-excerpt .source-note { font-size: 12px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
-.side { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0; position: sticky; top: 16px; }
-.side section { padding: 16px 18px; border-bottom: 1px solid var(--line); }
-.side section:last-child { border-bottom: none; }
-.side h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px; }
-.side ol, .side ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.side li { padding: 3px 0; }
-.side li a { color: var(--text); display: block; padding: 3px 0; line-height: 1.4; }
-.side li.current a { color: var(--accent); font-weight: 600; cursor: default; pointer-events: none; }
-.side li.current { color: var(--accent); }
-.side .toc { max-height: 420px; overflow-y: auto; }
-.side .decision-card { padding: 10px 0; border-bottom: 1px solid var(--line); }
-.side .decision-card:last-child { border-bottom: none; padding-bottom: 0; }
-.side .decision-card .id-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
-.side .decision-card .date { color: var(--muted); font-size: 12px; }
-.side .decision-card .kw { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-.side .edition { font-size: 13px; padding: 4px 0; display: flex; justify-content: space-between; }
-.side .edition.current { color: var(--accent); font-weight: 600; }
-.side .source-link { font-size: 13px; }
-footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 20px 22px; text-align: center; font-size: 13px; color: var(--muted); }
-/* Landing / group cards */
-.hero { text-align: center; padding: 48px 0 24px; }
-.hero h1 { font-size: 36px; margin: 0 0 8px; letter-spacing: -0.02em; }
-.hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin: 0 auto; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 24px 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
-.card.disabled { opacity: 0.4; cursor: not-allowed; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card p { margin: 0; color: var(--muted); font-size: 13px; }
-.card a { color: var(--text); }
-.coming { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px; display: block; }
-/* Yellow banner for pending editions */
-.banner-pending { background: rgba(244, 184, 64, 0.08); border: 1px solid var(--warn); border-radius: 4px; padding: 10px 14px; margin: 0 0 18px; font-size: 13px; }
-.banner-pending::before { content: "⚠ "; color: var(--warn); }
+.ar-excerpt[open] summary { margin-bottom: 14px; }
+.ar-excerpt .body-ar { margin: 0; }
+.ar-excerpt .source-note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+
+.prev-next {
+  display: flex; justify-content: space-between; gap: 20px;
+  margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.prev-next a { color: var(--text); }
+.prev-next a:hover { color: var(--accent); text-decoration: none; }
+.prev-next .pn-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+.prev-next .pn-next { text-align: right; margin-left: auto; }
+html[lang="ar"] .prev-next .pn-next { text-align: left; margin-left: 0; margin-right: auto; }
+
+.cite-block {
+  margin: 32px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line);
+  font-size: 13px; color: var(--muted);
+}
+.cite-block h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 6px; color: var(--muted); }
+.cite-block .cite-text { color: var(--text); font-size: 14px; line-height: 1.5; }
+
+.related-decisions-inline {
+  margin: 32px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line);
+}
+.related-decisions-inline h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px; }
+.related-decisions-inline ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.related-decisions-inline li { padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+.related-decisions-inline li .date { color: var(--muted); font-size: 13px; }
+
+/* -------- Long full-law page (ConsultantPlus pattern) -------- */
+.law-layout { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+.law-nav {
+  position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow-y: auto;
+  font-size: 14px; line-height: 1.4; padding-right: 10px;
+}
+html[lang="ar"] .law-nav { padding-right: 0; padding-left: 10px; }
+.law-nav h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 10px; }
+.law-nav details { margin: 0 0 6px; }
+.law-nav summary { cursor: pointer; padding: 3px 0; color: var(--text); font-weight: 500; list-style: none; }
+.law-nav summary::-webkit-details-marker { display: none; }
+.law-nav summary::before { content: "▸"; color: var(--muted); margin-right: 6px; font-size: 10px; display: inline-block; width: 10px; }
+.law-nav details[open] summary::before { content: "▾"; }
+html[lang="ar"] .law-nav summary::before { margin-right: 0; margin-left: 6px; }
+.law-nav ul { list-style: none; margin: 2px 0 8px 16px; padding: 0; }
+html[lang="ar"] .law-nav ul { margin-left: 0; margin-right: 16px; }
+.law-nav ul li a { display: block; padding: 2px 6px; color: var(--muted); border-left: 2px solid transparent; }
+html[lang="ar"] .law-nav ul li a { border-left: none; border-right: 2px solid transparent; }
+.law-nav ul li a:hover { color: var(--text); text-decoration: none; }
+.law-nav ul li a.active { color: var(--accent); border-left-color: var(--accent); }
+html[lang="ar"] .law-nav ul li a.active { border-right-color: var(--accent); border-left-color: transparent; }
+
+.law-body { min-width: 0; max-width: var(--measure); }
+.law-body > h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; font-weight: 600; }
+.law-body > .meta-line { font-size: 13px; color: var(--muted); margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+.law-body > .meta-line .dot { color: var(--line); }
+
+.chapter-section { margin: 48px 0 0; }
+.chapter-section:first-of-type { margin-top: 20px; }
+.chapter-section > h2 {
+  font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.chapter-section > .chapter-ar { font-size: 15px; color: var(--muted); margin: 0 0 20px; }
+html[lang="ar"] .chapter-section > .chapter-ar { font-size: 17px; color: var(--text); }
+
+.article-inline { margin: 36px 0 0; scroll-margin-top: 72px; }
+.article-inline:first-of-type { margin-top: 24px; }
+.article-inline h3 {
+  font-size: 18px; margin: 0 0 10px; font-weight: 600;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.article-inline h3 a { color: var(--text); }
+.article-inline h3 a:hover { color: var(--accent); text-decoration: none; }
+.article-inline h3 .anchor {
+  font-size: 13px; color: var(--muted); opacity: 0; transition: opacity 0.15s;
+}
+.article-inline:hover h3 .anchor { opacity: 1; }
+.article-inline .body { font-family: var(--font-en); font-size: 16px; line-height: 1.7; white-space: pre-wrap; }
+html[lang="ar"] .article-inline .body, .article-inline .body-ar {
+  font-family: var(--font-ar); font-size: 17px; line-height: 1.85;
+  text-align: right; white-space: pre-wrap;
+}
+
+/* -------- Home / group landings -------- */
+.hero { padding: 36px 0 20px; max-width: var(--measure); }
+.hero h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; font-weight: 600; }
+.hero p { color: var(--muted); font-size: 16px; margin: 0; }
+.act-list { list-style: none; margin: 20px 0 0; padding: 0; max-width: var(--measure); }
+.act-list li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+.act-list li.disabled { opacity: 0.4; }
+.act-list .name { font-size: 16px; color: var(--text); font-weight: 500; }
+.act-list .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+footer { border-top: 1px solid var(--line); margin-top: 80px; padding: 20px 22px; text-align: center; font-size: 13px; color: var(--muted); }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); }
+
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  .side { position: static; order: 2; }
-  .side .toc { max-height: none; }
+  .law-layout { grid-template-columns: 1fr; }
+  .law-nav { position: static; max-height: none; order: 2; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
   .nav { display: none; }
 }
+
+@media print {
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f5;
+    --line: #cccccc; --text: #000000; --muted: #444444; --accent: #0a4fb3;
+  }
+  html { scroll-behavior: auto; }
+  body { font-size: 11pt; }
+  .masthead, .nav, .theme-btn, .lang-switch, .law-nav, .prev-next, .cite-block, footer, .ar-excerpt summary { display: none !important; }
+  .article-page, .law-body { max-width: 100%; }
+  a { color: inherit !important; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
+  .ar-excerpt { break-inside: avoid; }
+  .ar-excerpt[open] summary { display: block !important; }
+  .article-inline { break-inside: avoid; }
+}
+"""
+
+APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
+(function () {
+  // Theme toggle
+  var btn = document.querySelector('.theme-btn');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var current = root.getAttribute('data-theme');
+      var next = current === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nizamlex-theme', next); } catch (e) {}
+    });
+  }
+
+  // Scrollspy for the full-law page nav
+  var nav = document.querySelector('.law-nav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = {};
+  nav.querySelectorAll('a[href^="#article-"]').forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    links[id] = a;
+  });
+  var articles = document.querySelectorAll('.article-inline[id]');
+  if (!articles.length) return;
+
+  var active = null;
+  function setActive(id) {
+    if (active === id) return;
+    if (active && links[active]) links[active].classList.remove('active');
+    active = id;
+    if (links[id]) {
+      links[id].classList.add('active');
+      // keep the active link in view inside the sticky nav
+      var r = links[id].getBoundingClientRect();
+      var nr = nav.getBoundingClientRect();
+      if (r.top < nr.top || r.bottom > nr.bottom) {
+        links[id].scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) setActive(e.target.id);
+    });
+  }, { rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+  articles.forEach(function (a) { io.observe(a); });
+})();
+"""
+
+# Pre-paint script — external (sync) so we avoid inline-script CSP constraints.
+THEME_JS = """// NizamLex pre-paint theme; must load synchronously in <head>.
+(function(){try{var t=localStorage.getItem('nizamlex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 """
 
 
 def head(title: str, lang: str, path: str, description: str = "") -> str:
     desc = esc(description or TAG)
     canonical = f"{BASE_URL}{path}"
-    # mirror lang
     if lang == "en":
-        alt_ar = path.replace("/en/", "/ar/", 1)
-        hreflang_tags = f"""
-<link rel="alternate" hreflang="en" href="{BASE_URL}{path}">
-<link rel="alternate" hreflang="ar" href="{BASE_URL}{alt_ar}">
-<link rel="alternate" hreflang="x-default" href="{BASE_URL}{path}">"""
+        alt = path.replace("/en/", "/ar/", 1)
+        hreflangs = (
+            f'<link rel="alternate" hreflang="en" href="{BASE_URL}{path}">'
+            f'<link rel="alternate" hreflang="ar" href="{BASE_URL}{alt}">'
+            f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}{path}">'
+        )
     else:
-        alt_en = path.replace("/ar/", "/en/", 1)
-        hreflang_tags = f"""
-<link rel="alternate" hreflang="en" href="{BASE_URL}{alt_en}">
-<link rel="alternate" hreflang="ar" href="{BASE_URL}{path}">
-<link rel="alternate" hreflang="x-default" href="{BASE_URL}{alt_en}">"""
+        alt = path.replace("/ar/", "/en/", 1)
+        hreflangs = (
+            f'<link rel="alternate" hreflang="en" href="{BASE_URL}{alt}">'
+            f'<link rel="alternate" hreflang="ar" href="{BASE_URL}{path}">'
+            f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}{alt}">'
+        )
     dir_attr = "rtl" if lang == "ar" else "ltr"
-    return f"""<!doctype html>
-<html lang="{lang}" dir="{dir_attr}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} · {BRAND}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">{hreflang_tags}
-<link rel="stylesheet" href="/static/style.css">
-<script>(function(){{try{{var t=localStorage.getItem('nizamlex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
-"""
+    return (
+        f'<!doctype html>\n<html lang="{lang}" dir="{dir_attr}">\n<head>\n'
+        f'<meta charset="utf-8">\n'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        f"<title>{esc(title)} · {BRAND}</title>\n"
+        f'<meta name="description" content="{desc}">\n'
+        f'<link rel="canonical" href="{canonical}">\n'
+        f"{hreflangs}\n"
+        f'<link rel="stylesheet" href="/static/style.css">\n'
+        f'<script src="/static/theme.js"></script>\n'
+        f'<script src="/static/app.js" defer></script>\n'
+    )
 
 
-MASTHEAD = lambda lang, ar_path: f"""<header class="masthead">
-  <div class="in">
-    <a class="brand" href="/{lang}/">{BRAND}<span class="dot">.</span></a>
-    <nav class="nav">
-      <a href="/{lang}/">{"الرئيسية" if lang == "ar" else "Home"}</a>
-      <a href="/{lang}/about/">{"حول" if lang == "ar" else "About"}</a>
-      <a href="/{lang}/updates/">{"التحديثات" if lang == "ar" else "Updates"}</a>
-    </nav>
-    <span class="spacer"></span>
-    <a href="{ar_path}" lang="{"en" if lang == "ar" else "ar"}" dir="{"ltr" if lang == "ar" else "rtl"}" class="lang-switch">{"English" if lang == "ar" else "العربية"}</a>
-    <button class="theme-btn" onclick="(function(){{var r=document.documentElement;var c=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',c);localStorage.setItem('nizamlex-theme',c);}})()">◐</button>
-  </div>
-</header>"""
+def masthead(lang: str, other_path: str) -> str:
+    return (
+        '<header class="masthead"><div class="in">'
+        f'<a class="brand" href="/{lang}/">{BRAND}<span class="dot">.</span></a>'
+        f'<nav class="nav">'
+        f'<a href="/{lang}/">{t(lang, "Home", "الرئيسية")}</a>'
+        f'<a href="/{lang}/about/">{t(lang, "About", "حول")}</a>'
+        f'<a href="/{lang}/updates/">{t(lang, "Updates", "التحديثات")}</a>'
+        "</nav>"
+        '<span class="spacer"></span>'
+        f'<a href="{other_path}" class="lang-switch" '
+        f'lang="{"en" if lang == "ar" else "ar"}" '
+        f'dir="{"ltr" if lang == "ar" else "rtl"}">'
+        f'{t(lang, "العربية", "English")}</a>'
+        '<button class="theme-btn" aria-label="Toggle theme">◐</button>'
+        "</div></header>"
+    )
 
 
-DISCLAIMER = lambda lang: f"""<p class="disclaimer">
-  {"<b>مرجع مستقل.</b> غير مرتبط بـ ZATCA أو GSTC أو هيئة الخبراء أو أي جهة حكومية. الترجمات بمساعدة الذكاء الاصطناعي؛ ليست نصيحة قانونية." if lang == "ar" else "<b>Independent reference.</b> Not affiliated with ZATCA, GSTC, Bureau of Experts, or any KSA authority. AR text extracted from official ZATCA PDF via AI vision. EN translations AI-assisted, not reviewed by a lawyer. Not legal advice."}
-  <a href="/{lang}/about/#methodology">{"المنهجية" if lang == "ar" else "Methodology"}</a>
-</p>"""
+def disclaimer(lang: str) -> str:
+    msg = t(
+        lang,
+        "<b>Independent reference.</b> Not affiliated with ZATCA, GSTC, Bureau of Experts, or any Saudi authority. Reference only — not legal or tax advice.",
+        "<b>مرجع مستقل.</b> غير مرتبط بـ ZATCA أو GSTC أو هيئة الخبراء أو أي جهة سعودية. للمرجعية فقط — ليست نصيحة قانونية أو ضريبية.",
+    )
+    link = t(lang, "Methodology", "المنهجية")
+    return (
+        f'<p class="disclaimer">{msg} '
+        f'<a href="/{lang}/about/#methodology">{link}</a></p>'
+    )
 
 
-FOOTER = lambda lang: f"""<footer>© 2026 {BRAND} · {"مرجع ضريبي سعودي مستقل" if lang == "ar" else TAG} · <a href="/{lang}/about/">{"حول" if lang == "ar" else "About"}</a> · <a href="https://github.com/JulyMarc/nizamlex">GitHub</a></footer>"""
+def translation_badge(lang: str) -> str:
+    if lang != "en":
+        return ""
+    return (
+        '<p class="translation-badge">'
+        "English rendering below is an unofficial translation prepared by this site. "
+        'The <a href="#ar">official Arabic text</a> prevails on any discrepancy.</p>'
+    )
 
 
-def article_toc_html(current: int, articles: list[dict], lang: str) -> str:
-    items = []
+def footer_html(lang: str) -> str:
+    about = t(lang, "About", "حول")
+    sub = t(lang, TAG, "مرجع ضريبي سعودي مستقل")
+    return (
+        f'<footer>© 2026 {BRAND} · {sub} · '
+        f'<a href="/{lang}/about/">{about}</a></footer>'
+    )
+
+
+def group_by_chapter(articles: list[dict]) -> list[dict]:
+    """Return list of {ordinal_ar, title_ar, roman, title_en, articles:[...]}"""
+    out: list[dict] = []
+    seen: dict[str, dict] = {}
     for a in articles:
-        n = a["article_number"]
-        href = f"/{lang}/sa/vat/law/article-{n}/"
-        label = f"{'المادة' if lang == 'ar' else 'Article'} {n}"
-        klass = ' class="current"' if n == current else ""
-        if n == current:
-            items.append(f'<li class="current"><span>{label}</span></li>')
-        else:
-            items.append(f'<li><a href="{href}">{label}</a></li>')
-    return "<ol>" + "".join(items) + "</ol>"
+        key = a["chapter_ordinal_ar"]
+        if key not in seen:
+            roman, title_en = CHAPTERS_EN.get(key, (key, a["chapter_title_ar"]))
+            seen[key] = {
+                "ordinal_ar": key,
+                "title_ar": a["chapter_title_ar"],
+                "roman": roman,
+                "title_en": title_en,
+                "articles": [],
+            }
+            out.append(seen[key])
+        seen[key]["articles"].append(a)
+    return out
 
 
-def related_decisions_html(decisions_ids: list[dict], all_decisions: dict, lang: str) -> str:
+def source_meta_line(lang: str, act_meta: dict, effective: str) -> str:
+    official = esc(act_meta.get("official_source") or "https://zatca.gov.sa/")
+    date_label = t(lang, "Consolidated", "آخر تحديث")
+    source_label = t(lang, "Source", "المصدر")
+    return (
+        f'<p class="meta-line">'
+        f"<span>{source_label}: "
+        f'<a href="{official}" rel="noopener">ZATCA</a></span>'
+        f'<span class="dot">·</span>'
+        f"<span>Royal Decree M/113</span>"
+        f'<span class="dot">·</span>'
+        f"<span>{date_label}: {esc(effective)}</span>"
+        "</p>"
+    )
+
+
+def cite_block(lang: str, n: int, act_meta: dict) -> str:
+    if lang == "ar":
+        ar_cite = f'المادة ({n}) من نظام ضريبة القيمة المضافة الصادر بالمرسوم الملكي رقم م/113 بتاريخ 2 صفر 1438هـ'
+        return (
+            f'<div class="cite-block"><h3>الاستشهاد</h3>'
+            f'<div class="cite-text">{ar_cite}.</div></div>'
+        )
+    url = f"{BASE_URL}/en/sa/vat/law/article-{n}/"
+    cite = (
+        f"Value Added Tax Law (Royal Decree M/113), art. {n}, "
+        f"Kingdom of Saudi Arabia (consolidated as of {act_meta.get('version_date', '2020-07-01')}). "
+        f'NizamLex, {url}'
+    )
+    return (
+        f'<div class="cite-block"><h3>Cite this article</h3>'
+        f'<div class="cite-text">{cite}</div></div>'
+    )
+
+
+def prev_next(lang: str, n: int, total: int) -> str:
+    base = f"/{lang}/sa/vat/law"
+    parts: list[str] = []
+    if n > 1:
+        parts.append(
+            f'<a href="{base}/article-{n-1}/">'
+            f'<span class="pn-label">{t(lang, "Previous", "السابقة")}</span>'
+            f'{t(lang, "Article", "المادة")} {n-1}</a>'
+        )
+    else:
+        parts.append("<span></span>")
+    if n < total:
+        parts.append(
+            f'<a class="pn-next" href="{base}/article-{n+1}/">'
+            f'<span class="pn-label">{t(lang, "Next", "التالية")}</span>'
+            f'{t(lang, "Article", "المادة")} {n+1}</a>'
+        )
+    else:
+        parts.append('<span class="pn-next"></span>')
+    return f'<nav class="prev-next">{"".join(parts)}</nav>'
+
+
+def related_decisions_inline(decisions_ids: list[dict], all_decisions: dict, lang: str) -> str:
     if not decisions_ids:
         return ""
-    cards = []
+    lines = []
     for d in decisions_ids:
         did = d["id"]
         meta = all_decisions.get(did, {})
         date = esc(meta.get("date") or d.get("date") or "")
-        kw = esc((meta.get("keywords") or d.get("keywords") or "")[:160])
-        slug = did.lower()
-        href = f"/{lang}/sa/vat/decisions/{slug}/"
-        cards.append(f"""<div class="decision-card">
-  <div class="id-row"><a href="{href}">{esc(did)}</a><span class="date">{date}</span></div>
-  {f'<div class="kw">{kw}</div>' if kw else ''}
-</div>""")
-    heading = "قرارات اللجان ذات الصلة" if lang == "ar" else "Related GSTC decisions"
-    count = f"({len(decisions_ids)})"
-    return f'<section class="related-decisions"><h2>{heading} {count}</h2>{"".join(cards)}</section>'
-
-
-def editions_html(edition_history: list[dict], lang: str) -> str:
-    if not edition_history:
-        return ""
-    items = []
-    for i, ed in enumerate(edition_history):
-        n = ed.get("n")
-        from_date = esc(ed.get("effective_from") or "")
-        label = f"Edition #{n}" if lang == "en" else f"الإصدار #{n}"
-        klass = ' class="edition current"' if i == 0 else ' class="edition"'
-        items.append(f'<li{klass}><span>{label}</span><span>{from_date}</span></li>')
-    heading = "الإصدارات" if lang == "ar" else "Editions"
-    return f'<section class="editions"><h2>{heading}</h2><ul>{"".join(items)}</ul></section>'
-
-
-def source_link_html(official_url: str, lang: str) -> str:
-    if not official_url:
-        return ""
-    label = "المصدر الرسمي" if lang == "ar" else "Official source"
-    return f'<section><h2>{label}</h2><p class="source-link"><a href="{esc(official_url)}" rel="noopener">zatca.gov.sa</a></p></section>'
-
-
-def render_article(art: dict, lang: str, all_articles: list[dict], all_decisions: dict, act_meta: dict) -> str:
-    n = art["article_number"]
-    path = f"/{lang}/sa/vat/law/article-{n}/"
-    other_lang = "ar" if lang == "en" else "en"
-    other_path = f"/{other_lang}/sa/vat/law/article-{n}/"
-
-    body = art["body_en"] if lang == "en" else art["body_ar"]
-    body = bidi_safe(body)
-    title = f"Article {n}" if lang == "en" else art["title_ar_official"]
-    chapter_label = (
-        f'{art.get("chapter_title_ar", "")}'
-        if lang == "ar"
-        else f'{art.get("chapter_ar_en", "")}'
+        href = f"/{lang}/sa/vat/decisions/{did.lower()}/"
+        lines.append(
+            f'<li><a href="{href}">{esc(did)}</a>'
+            f'<span class="date">{date}</span></li>'
+        )
+    heading = t(lang, "Related GSTC decisions", "قرارات اللجان ذات الصلة")
+    return (
+        f'<div class="related-decisions-inline">'
+        f"<h3>{heading} ({len(decisions_ids)})</h3>"
+        f'<ul>{"".join(lines)}</ul></div>'
     )
+
+
+# ============================================================
+# Article permalink page (one article, clean focused view)
+# ============================================================
+
+def render_article_page(
+    art: dict,
+    lang: str,
+    total: int,
+    all_decisions: dict,
+    act_meta: dict,
+) -> str:
+    n = int(art["article_number"])
+    path = f"/{lang}/sa/vat/law/article-{n}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/vat/law/article-{n}/'
+    body = bidi_safe(art["body_en"] if lang == "en" else art["body_ar"])
+    title_short = f"Article {n}" if lang == "en" else f"المادة {n}"
+    chapter_roman, chapter_en = CHAPTERS_EN.get(
+        art["chapter_ordinal_ar"], ("", art["chapter_title_ar"])
+    )
+    chapter_line_en = f"Chapter {chapter_roman} — {chapter_en}"
+    chapter_line_ar = f'الفصل {art["chapter_ordinal_ar"]}: {art["chapter_title_ar"]}'
+    chapter_line = t(lang, chapter_line_en, chapter_line_ar)
     desc = body[:160].replace("\n", " ")
+    act_crumb = t(lang, "VAT Law (M/113)", "نظام ضريبة القيمة المضافة (م/113)")
+    tax_crumb = t(lang, "VAT", "ضريبة القيمة المضافة")
+    home_crumb = t(lang, "Home", "الرئيسية")
 
-    act_crumb = "قانون ضريبة القيمة المضافة" if lang == "ar" else "VAT Law (M/113)"
-    tax_crumb = "ضريبة القيمة المضافة" if lang == "ar" else "VAT"
-    home_crumb = "الرئيسية" if lang == "ar" else "Home"
-
-    # Side panel
-    toc = article_toc_html(n, all_articles, lang)
-    related = related_decisions_html(art.get("related_decisions", []), all_decisions, lang)
-    editions = editions_html(art.get("edition_history", []), lang)
-    source = source_link_html(act_meta.get("official_source"), lang)
-
-    toc_heading = "مواد النظام" if lang == "ar" else "VAT Law — Articles"
-
-    # AR excerpt for EN page (not AR page)
     ar_excerpt = ""
     if lang == "en" and art.get("body_ar"):
         ar_body = esc(bidi_safe(art["body_ar"]))
-        ar_excerpt = f"""
-<details class="ar-excerpt" id="ar">
-  <summary><span lang="ar" dir="rtl">النص العربي الرسمي</span> (Official Arabic text)</summary>
-  <div class="body body-ar" lang="ar" dir="rtl" translate="no">{ar_body}</div>
-  <p class="source-note">Source: ZATCA PDF via vision extraction (programmatic validation only). Full AR version: <a href="{other_path}">here</a>.</p>
-</details>"""
+        ar_full = other_path
+        ar_excerpt = (
+            '<details class="ar-excerpt" id="ar">'
+            '<summary><span lang="ar" dir="rtl">النص العربي الرسمي</span> '
+            "(Official Arabic text)</summary>"
+            f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{ar_body}</div>'
+            f'<p class="source-note">Source: ZATCA PDF via vision extraction. '
+            f'Full AR page: <a href="{ar_full}">here</a>.</p>'
+            "</details>"
+        )
 
-    verified_label = "آخر تحديث" if lang == "ar" else "Consolidated as of"
-    verified_date = esc(art.get("effective_date") or "")
-    ar_link_label = "النص العربي الرسمي" if lang == "ar" else "Official Arabic"
+    translate_attr = ' translate="no"' if lang == "ar" else ""
+    dir_attr = "rtl" if lang == "ar" else "ltr"
 
     schema = {
         "@context": "https://schema.org",
@@ -317,7 +584,10 @@ def render_article(art: dict, lang: str, all_articles: list[dict], all_decisions
             "name": "Value Added Tax Law (Royal Decree M/113)",
             "identifier": "sa-vat-law-m113",
         },
-        "legislationPassedBy": {"@type": "GovernmentOrganization", "name": "Kingdom of Saudi Arabia"},
+        "legislationPassedBy": {
+            "@type": "GovernmentOrganization",
+            "name": "Kingdom of Saudi Arabia",
+        },
         "legislationResponsible": {
             "@type": "GovernmentOrganization",
             "name": "Zakat, Tax and Customs Authority (ZATCA)",
@@ -326,88 +596,217 @@ def render_article(art: dict, lang: str, all_articles: list[dict], all_decisions
     }
 
     return (
-        head(f"{title}", lang, path, desc)
+        head(title_short, lang, path, desc)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <p class="crumb">
-    <a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span>
-    <a href="/{lang}/sa/vat/">{tax_crumb}</a> <span class="sep">›</span>
-    <a href="/{lang}/sa/vat/law/">{act_crumb}</a> <span class="sep">›</span>
-    <span>{esc(title)}</span>
-  </p>
-  <div class="layout">
-    <article class="main">
-      <p class="art-id">{esc(act_crumb)}</p>
-      <h1>{esc(title)}</h1>
-      <p class="verified">
-        <span class="label">{verified_label}:</span> {verified_date}
-        {f'<span class="ar-link"><a href="{other_path}#ar">{ar_link_label}</a></span>' if lang == "en" else ''}
-      </p>
-      <div class="body{' body-ar' if lang == 'ar' else ''}" lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}"{' translate="no"' if lang == "ar" else ''}>{esc(body)}</div>
-      {ar_excerpt}
-    </article>
-    <aside class="side">
-      <section class="toc"><h2>{toc_heading}</h2>{toc}</section>
-      {related}
-      {editions}
-      {source}
-    </aside>
-  </div>
-</div>
-{FOOTER(lang)}
-<script>(function(){{if(location.hash==='#ar'){{var d=document.getElementById('ar');if(d)d.open=true;}}}})();</script>
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/">{tax_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/law/">{act_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title_short)}</span>"
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">{esc(act_crumb)}</p>'
+        + f"<h1>{esc(title_short)}</h1>"
+        + f'<p class="chapter-line">{esc(chapter_line)}</p>'
+        + source_meta_line(lang, act_meta, art.get("effective_date", ""))
+        + translation_badge(lang)
+        + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+        + ar_excerpt
+        + related_decisions_inline(art.get("related_decisions", []), all_decisions, lang)
+        + cite_block(lang, n, act_meta)
+        + prev_next(lang, n, total)
+        + "</article></div>"
+        + footer_html(lang)
+        + '<script>(function(){if(location.hash==="#ar"){var d=document.getElementById("ar");if(d)d.open=true;}})();</script>'
+        + "</body></html>\n"
     )
 
 
-def render_act_landing(articles: list[dict], lang: str, act_meta: dict) -> str:
+# ============================================================
+# Full-law single-page view (ConsultantPlus pattern)
+# ============================================================
+
+def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisions: dict) -> str:
     path = f"/{lang}/sa/vat/law/"
-    other_path = f"/{'ar' if lang == 'en' else 'en'}/sa/vat/law/"
-    title = "قانون ضريبة القيمة المضافة (م/113)" if lang == "ar" else "VAT Law (Royal Decree M/113)"
-    desc = (
-        "المرجع الكامل لنظام ضريبة القيمة المضافة في المملكة العربية السعودية — 53 مادة مع الترجمة الإنجليزية وقرارات اللجان ذات الصلة."
-        if lang == "ar"
-        else "Complete reference for Saudi VAT Law (Royal Decree M/113) — 53 articles with English translations and related GSTC decisions."
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/vat/law/'
+    title = t(
+        lang, "VAT Law (Royal Decree M/113)", "نظام ضريبة القيمة المضافة (م/113)"
     )
-    tax_crumb = "ضريبة القيمة المضافة" if lang == "ar" else "VAT"
-    home_crumb = "الرئيسية" if lang == "ar" else "Home"
-    toc_heading = "المواد" if lang == "ar" else "Articles"
-    items = "".join(
-        f'<li><a href="/{lang}/sa/vat/law/article-{a["article_number"]}/">'
-        f'{"المادة" if lang == "ar" else "Article"} {a["article_number"]}'
-        f"</a></li>"
-        for a in articles
+    desc = t(
+        lang,
+        "Saudi VAT Law (Royal Decree M/113) — full text, 53 articles grouped by chapter, with English translations and related GSTC decisions.",
+        "نظام ضريبة القيمة المضافة السعودي (م/113) — النص الكامل، 53 مادة مجمعة حسب الفصول، مع الترجمة الإنجليزية وقرارات اللجان ذات الصلة.",
     )
+    tax_crumb = t(lang, "VAT", "ضريبة القيمة المضافة")
+    home_crumb = t(lang, "Home", "الرئيسية")
+    chapters = group_by_chapter(articles)
+
+    # Sticky nav (chapters → articles)
+    nav_items: list[str] = []
+    for ch in chapters:
+        ch_label_en = f"Ch. {ch['roman']} — {ch['title_en']}"
+        ch_label_ar = f'الفصل {ch["ordinal_ar"]}: {ch["title_ar"]}'
+        ch_label = t(lang, ch_label_en, ch_label_ar)
+        articles_items = "".join(
+            f'<li><a href="#article-{a["article_number"]}">'
+            f'{t(lang, "Art.", "م.")} {a["article_number"]}</a></li>'
+            for a in ch["articles"]
+        )
+        nav_items.append(
+            f"<details open><summary>{esc(ch_label)}</summary>"
+            f"<ul>{articles_items}</ul></details>"
+        )
+    nav_heading = t(lang, "Contents", "المحتويات")
+    nav_html = (
+        f'<nav class="law-nav" aria-label="{nav_heading}">'
+        f"<h2>{nav_heading}</h2>"
+        f'{"".join(nav_items)}</nav>'
+    )
+
+    # Body: chapters → articles inline
+    body_sections: list[str] = []
+    for ch in chapters:
+        ch_h_en = f"Chapter {ch['roman']} — {ch['title_en']}"
+        ch_h_ar = f'الفصل {ch["ordinal_ar"]}: {ch["title_ar"]}'
+        ar_chapter_label = f'الفصل {ch["ordinal_ar"]}: {ch["title_ar"]}'
+        if lang == "en":
+            ch_header = (
+                f'<section class="chapter-section">'
+                f"<h2>{esc(ch_h_en)}</h2>"
+                f'<p class="chapter-ar" lang="ar" dir="rtl">{esc(ar_chapter_label)}</p>'
+            )
+        else:
+            ch_header = (
+                f'<section class="chapter-section">'
+                f"<h2>{esc(ch_h_ar)}</h2>"
+            )
+        art_blocks: list[str] = []
+        translate_attr = ' translate="no"' if lang == "ar" else ""
+        dir_attr = "rtl" if lang == "ar" else "ltr"
+        for a in ch["articles"]:
+            n = int(a["article_number"])
+            body = bidi_safe(a["body_en"] if lang == "en" else a["body_ar"])
+            permalink = f"/{lang}/sa/vat/law/article-{n}/"
+            title_short = t(lang, f"Article {n}", f"المادة {n}")
+            art_blocks.append(
+                f'<article class="article-inline" id="article-{n}">'
+                f"<h3>"
+                f'<a href="{permalink}">{title_short}</a> '
+                f'<span class="anchor">#</span>'
+                f"</h3>"
+                f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+                "</article>"
+            )
+        body_sections.append(ch_header + "".join(art_blocks) + "</section>")
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Legislation",
+        "legislationIdentifier": "sa-vat-law-m113",
+        "name": "Value Added Tax Law (Royal Decree M/113)",
+        "inLanguage": lang,
+        "legislationJurisdiction": "SA",
+        "url": f"{BASE_URL}{path}",
+        "legislationType": "Statute",
+        "legislationDateVersion": act_meta.get("version_date", "2020-07-01"),
+        "legislationPassedBy": {
+            "@type": "GovernmentOrganization",
+            "name": "Kingdom of Saudi Arabia",
+        },
+        "legislationResponsible": {
+            "@type": "GovernmentOrganization",
+            "name": "Zakat, Tax and Customs Authority (ZATCA)",
+        },
+        "hasPart": [
+            {
+                "@type": "Legislation",
+                "legislationIdentifier": f"sa-vat-law-m113:{a['article_number']}",
+                "name": f"Article {a['article_number']}",
+                "url": f"{BASE_URL}/{lang}/sa/vat/law/article-{a['article_number']}/",
+            }
+            for a in articles
+        ],
+    }
+
     return (
         head(title, lang, path, desc)
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <p class="crumb">
-    <a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span>
-    <a href="/{lang}/sa/vat/">{tax_crumb}</a> <span class="sep">›</span>
-    <span>{title}</span>
-  </p>
-  <article>
-    <h1>{title}</h1>
-    <p class="verified">
-      <span class="label">{"آخر تحديث" if lang == "ar" else "Consolidated as of"}:</span> 2020-07-01
-      <span class="ar-link"><a href="{act_meta.get('official_source','')}" rel="noopener">{"المصدر الرسمي" if lang == "ar" else "Official source (ZATCA)"}</a></span>
-    </p>
-    <h2>{toc_heading}</h2>
-    <ol>{items}</ol>
-  </article>
-</div>
-{FOOTER(lang)}
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/">{tax_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title)}</span>"
+        + "</p>"
+        + '<div class="law-layout">'
+        + nav_html
+        + '<div class="law-body">'
+        + f"<h1>{esc(title)}</h1>"
+        + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"))
+        + translation_badge(lang)
+        + "".join(body_sections)
+        + "</div></div></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+# ============================================================
+# Decisions, home, about, updates, group landing
+# ============================================================
+
+def render_decisions_landing(decisions: dict, lang: str = "en") -> str:
+    path = f"/{lang}/sa/vat/decisions/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/vat/decisions/'
+    hero_h = t(lang, "GSTC decisions (VAT)", "قرارات GSTC (ضريبة القيمة المضافة)")
+    p = t(
+        lang,
+        f"{len(decisions)} decisions by the General Secretariat of Tax Committees that cite the VAT Law. Short summaries + keywords; full text is in the official ZATCA/GSTC compendium.",
+        f"{len(decisions)} قرارًا صادرًا عن الأمانة العامة للجان الضريبية تستشهد بنظام ضريبة القيمة المضافة. ملخصات وكلمات مفتاحية؛ النص الكامل في المجموعة الرسمية لـ ZATCA/GSTC.",
+    )
+    tax_crumb = t(lang, "VAT", "ضريبة القيمة المضافة")
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    def sort_key(item):
+        did, meta = item
+        return (meta.get("date") or "", did)
+
+    rows = []
+    for did, meta in sorted(decisions.items(), key=sort_key, reverse=True):
+        slug = did.lower()
+        date = esc(meta.get("date") or "")
+        kw = esc((meta.get("keywords") or "")[:140])
+        kw_html = f' — <span style="color:var(--muted)">{kw}</span>' if kw else ""
+        rows.append(
+            f'<li><span class="name">'
+            f'<a href="/{lang}/sa/vat/decisions/{slug}/">{esc(did)}</a>{kw_html}'
+            f'</span><span class="count">{date}</span></li>'
+        )
+    return (
+        head(hero_h, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/">{tax_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(rows)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
     )
 
 
@@ -422,118 +821,119 @@ def render_decision(did: str, meta: dict, lang: str = "en") -> str:
     return (
         head(title, lang, path, keywords[:160])
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, path.replace("/en/", "/ar/", 1))
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <p class="crumb">
-    <a href="/{lang}/">Home</a> <span class="sep">›</span>
-    <a href="/{lang}/sa/vat/">VAT</a> <span class="sep">›</span>
-    <a href="/{lang}/sa/vat/decisions/">GSTC decisions</a> <span class="sep">›</span>
-    <span>{esc(did)}</span>
-  </p>
-  <article>
-    <p class="art-id">GSTC decision</p>
-    <h1>{esc(did)}</h1>
-    <p class="verified">
-      <span class="label">Date:</span> {date}
-      {f'<span class="ar-link"><a href="{esc(official)}" rel="noopener">Official compendium</a></span>' if official else ''}
-    </p>
-    {f'<p><strong>Keywords:</strong> {keywords}</p>' if keywords else ''}
-    {f'<p>{summary}</p>' if summary else '<p><em>Summary not available.</em></p>'}
-    <p style="color:var(--muted);font-size:13px;margin-top:40px">Note: Nizamlex publishes short summaries and keywords only; full decision text is available in the ZATCA/GSTC official compendium.</p>
-  </article>
-</div>
-{FOOTER("en")}
-</body></html>
-"""
+        + masthead(lang, path.replace("/en/", "/ar/", 1))
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">Home</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/">VAT</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/vat/decisions/">GSTC decisions</a> <span class="sep">›</span> '
+        + f"<span>{esc(did)}</span>"
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">GSTC decision</p>'
+        + f"<h1>{esc(did)}</h1>"
+        + f'<p class="meta-line">'
+        + f"<span>Date: {date}</span>"
+        + (
+            f'<span class="dot">·</span>'
+            f'<span>Official: <a href="{esc(official)}" rel="noopener">compendium</a></span>'
+            if official
+            else ""
+        )
+        + "</p>"
+        + translation_badge(lang)
+        + (f"<p><strong>Keywords:</strong> {keywords}</p>" if keywords else "")
+        + (f"<p>{summary}</p>" if summary else "<p><em>Summary not available.</em></p>")
+        + '<p style="color:var(--muted);font-size:13px;margin-top:40px">'
+        "NizamLex publishes short summaries and keywords only; the full decision text "
+        "is available in the ZATCA/GSTC official compendium."
+        "</p>"
+        + "</article></div>"
+        + footer_html("en")
+        + "</body></html>\n"
     )
 
 
 def render_home(lang: str) -> str:
     path = f"/{lang}/"
-    other_path = f"/{'ar' if lang == 'en' else 'en'}/"
-    if lang == "en":
-        title = "Independent Saudi tax reference"
-        hero_h = "Saudi Tax Reference"
-        hero_p = "Laws, regulations, and GSTC decisions — Arabic originals with English translations, article-by-article, cross-referenced."
-        groups = [
-            ("VAT", "Value Added Tax", "/en/sa/vat/", True),
-            ("E-invoicing", "Electronic invoicing", "#", False),
-            ("Income tax", "Corporate income tax + TP", "#", False),
-            ("Zakat", "Zakat regulations", "#", False),
-            ("Excise", "Excise tax", "#", False),
-            ("RETT", "Real estate transaction tax", "#", False),
-            ("Disputes", "GSTC rules", "#", False),
-        ]
-        coming = "Coming soon"
-    else:
-        title = "مرجع ضريبي سعودي مستقل"
-        hero_h = "المرجع الضريبي السعودي"
-        hero_p = "القوانين واللوائح وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة، مع إحالات متبادلة."
-        groups = [
-            ("ضريبة القيمة المضافة", "VAT", "/ar/sa/vat/", True),
-            ("الفوترة الإلكترونية", "E-invoicing", "#", False),
-            ("ضريبة الدخل", "Income tax", "#", False),
-            ("الزكاة", "Zakat", "#", False),
-            ("الضريبة الانتقائية", "Excise", "#", False),
-            ("ضريبة التصرفات العقارية", "RETT", "#", False),
-            ("النزاعات", "Disputes", "#", False),
-        ]
-        coming = "قريبًا"
-    cards = []
-    for name, sub, href, active in groups:
-        disabled = "" if active else " disabled"
+    other_path = f'/{"ar" if lang == "en" else "en"}/'
+    hero_h = t(lang, "Saudi Tax Reference", "المرجع الضريبي السعودي")
+    hero_p = t(
+        lang,
+        "Laws, regulations, and GSTC decisions — Arabic originals with English translations, article-by-article.",
+        "القوانين واللوائح وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة.",
+    )
+    groups_en = [
+        ("VAT", "/en/sa/vat/", True, "Value Added Tax — 53 articles, 154 decisions"),
+        ("E-invoicing", "#", False, "Coming soon"),
+        ("Income tax", "#", False, "Coming soon"),
+        ("Zakat", "#", False, "Coming soon"),
+        ("Excise", "#", False, "Coming soon"),
+        ("RETT", "#", False, "Coming soon"),
+    ]
+    groups_ar = [
+        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "53 مادة، 154 قرارًا"),
+        ("الفوترة الإلكترونية", "#", False, "قريبًا"),
+        ("ضريبة الدخل", "#", False, "قريبًا"),
+        ("الزكاة", "#", False, "قريبًا"),
+        ("الضريبة الانتقائية", "#", False, "قريبًا"),
+        ("ضريبة التصرفات العقارية", "#", False, "قريبًا"),
+    ]
+    groups = groups_en if lang == "en" else groups_ar
+    items = []
+    for name, href, active, note in groups:
         if active:
-            cards.append(
-                f'<div class="card"><a href="{href}"><h3>{esc(name)}</h3><p>{esc(sub)}</p></a></div>'
+            items.append(
+                f"<li>"
+                f'<span class="name"><a href="{href}">{esc(name)}</a></span>'
+                f'<span class="count">{esc(note)}</span>'
+                "</li>"
             )
         else:
-            cards.append(
-                f'<div class="card disabled"><h3>{esc(name)}</h3><p>{esc(sub)}</p><span class="coming">{coming}</span></div>'
+            items.append(
+                f'<li class="disabled">'
+                f'<span class="name">{esc(name)}</span>'
+                f'<span class="count">{esc(note)}</span>'
+                "</li>"
             )
     return (
-        head(title, lang, path)
+        head(hero_h, lang, path)
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <section class="hero">
-    <h1>{hero_h}</h1>
-    <p>{hero_p}</p>
-  </section>
-  <div class="cards">
-    {"".join(cards)}
-  </div>
-</div>
-{FOOTER(lang)}
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(hero_p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
     )
 
 
 def render_about(lang: str) -> str:
     path = f"/{lang}/about/"
-    other_path = f"/{'ar' if lang == 'en' else 'en'}/about/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/about/'
     if lang == "en":
         title = "About NizamLex"
         body = """
 <h1>About NizamLex</h1>
-<p><strong>NizamLex</strong> is an independent reference to Saudi tax law — laws, regulations, and decisions from the General Secretariat of Tax Committees (GSTC) — presented article-by-article in Arabic with English translations, cross-referenced to related committee decisions.</p>
-<p>We are not affiliated with ZATCA, GSTC, the Bureau of Experts, or any Saudi government authority. Our content is a reference work; nothing on this site is legal or tax advice.</p>
+<p><strong>NizamLex</strong> is an independent reference to Saudi tax law — laws, regulations, and decisions from the General Secretariat of Tax Committees (GSTC) — presented article-by-article in Arabic with English translations and cross-references to related committee decisions.</p>
+<p>We are not affiliated with ZATCA, GSTC, the Bureau of Experts, or any Saudi government authority. This site is a reference work; nothing here is legal or tax advice.</p>
+
 <h2 id="methodology">Methodology</h2>
-<ul>
-  <li><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Where available, we link to the original source document on <a href="https://zatca.gov.sa/">zatca.gov.sa</a>.</li>
-  <li><strong>Arabic extraction.</strong> AR texts are extracted using Claude vision models reading rendered PDF pages. This approach avoids BiDi-reordering artifacts common to text-layer extraction. Each extracted article passes an automated validation by two independent AI reviewers (Claude Fable + Gemini Neon) — both must flag the text as artifact-free before publication. No human Arabic lawyer review.</li>
-  <li><strong>English translations.</strong> AI-assisted. Not reviewed by a lawyer. The official Arabic version always prevails in case of discrepancy.</li>
-  <li><strong>Updates.</strong> We check official source URLs quarterly for amendments. All changes are logged in the <a href="/en/updates/">Updates</a> page.</li>
-  <li><strong>Open source.</strong> Our build pipeline is public at <a href="https://github.com/JulyMarc/nizamlex">github.com/JulyMarc/nizamlex</a> for full transparency about how content is produced.</li>
-  <li><strong>GSTC decisions.</strong> We publish short summaries and keywords only; full decision text remains in the ZATCA/GSTC official compendium. We link to the original compendium PDF for each summarized decision.</li>
-</ul>
+<p><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Each article page and the full-law page link to the original source document on zatca.gov.sa.</p>
+<p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers (which commonly reorder RTL content), we render each page as an image and use Claude vision models to transcribe it. Two independent reviewers (Claude Fable and Gemini Neon) cross-check every article for artifacts before publication.</p>
+<p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
+<p><strong>GSTC decisions.</strong> We publish short summaries and keywords only; the full decision text remains in the ZATCA/GSTC official compendium. Each summary links to the original compendium.</p>
+<p><strong>Updates.</strong> Official source URLs are checked quarterly for amendments; changes are logged on the <a href="/en/updates/">Updates</a> page.</p>
+
 <h2>Disclaimers</h2>
 <p><strong>Not legal or tax advice.</strong> Information here is for reference only. Always consult a KSA-licensed tax advisor or ZATCA directly for specific situations.</p>
-<p><strong>Not current law.</strong> Although we track amendments, the official text at ZATCA / Bureau of Experts is always authoritative.</p>
+<p><strong>Not current law.</strong> Although we track amendments, the official text at ZATCA or the Bureau of Experts is always authoritative.</p>
 <p><strong>No affiliation.</strong> NizamLex has no affiliation with any government body, Big-4 firm, or law firm.</p>
 """
     else:
@@ -543,161 +943,155 @@ def render_about(lang: str) -> str:
 <p><strong>NizamLex</strong> هو مرجع مستقل للقانون الضريبي السعودي — الأنظمة واللوائح وقرارات الأمانة العامة للجان الضريبية (GSTC) — معروضة مادة بمادة بالعربية مع ترجمات إنجليزية، مع إحالات إلى قرارات اللجان ذات الصلة.</p>
 <p>لا نرتبط بـ ZATCA أو GSTC أو هيئة الخبراء أو أي جهة حكومية سعودية. محتوانا مرجعي؛ لا شيء في هذا الموقع يشكل نصيحة قانونية أو ضريبية.</p>
 <h2 id="methodology">المنهجية</h2>
-<ul>
-  <li><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. حيثما توفر، نربط بوثيقة المصدر الأصلية على <a href="https://zatca.gov.sa/">zatca.gov.sa</a>.</li>
-  <li><strong>الاستخراج العربي.</strong> يتم استخراج النصوص العربية باستخدام نماذج رؤية Claude التي تقرأ صفحات PDF المعروضة. هذا النهج يتجنب تشوهات ترتيب BiDi الشائعة في استخراج طبقة النص. كل مادة مستخرجة تمر بالتحقق الآلي من قبل مراجعَين مستقلَين (Claude Fable + Gemini Neon) — يجب أن يحدد كلاهما النص بوصفه خاليًا من التحف قبل النشر. لا توجد مراجعة محامٍ عربي بشري.</li>
-  <li><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي. غير مراجعة من قبل محامٍ. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</li>
-  <li><strong>التحديثات.</strong> نتحقق من عناوين URL للمصادر الرسمية ربع سنويًا للتعديلات.</li>
-  <li><strong>مفتوح المصدر.</strong> خط الإنتاج لدينا عام على <a href="https://github.com/JulyMarc/nizamlex">github.com/JulyMarc/nizamlex</a> للشفافية الكاملة.</li>
-</ul>
+<p><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. كل صفحة مادة والصفحة الكاملة للنظام تربط بوثيقة المصدر الأصلية على zatca.gov.sa.</p>
+<p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونستخدم نماذج Claude vision لتحويلها إلى نص. مراجعان مستقلان (Claude Fable و Gemini Neon) يفحصان كل مادة بحثًا عن تشوهات قبل النشر.</p>
+<p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
+<p><strong>قرارات GSTC.</strong> ننشر ملخصات قصيرة وكلمات مفتاحية فقط؛ النص الكامل للقرار يبقى في المجموعة الرسمية لـ ZATCA/GSTC.</p>
+<p><strong>التحديثات.</strong> يتم التحقق من عناوين URL للمصادر الرسمية ربع سنويًا.</p>
 <h2>إخلاءات المسؤولية</h2>
 <p><strong>ليس نصيحة قانونية أو ضريبية.</strong> المعلومات هنا للمرجعية فقط. استشر دائمًا مستشارًا ضريبيًا مرخصًا في المملكة العربية السعودية أو ZATCA مباشرة.</p>
-<p><strong>ليس النص الحالي للقانون.</strong> على الرغم من تتبعنا للتعديلات، النص الرسمي في ZATCA / هيئة الخبراء هو المرجع المعتمد دائمًا.</p>
+<p><strong>ليس النص الحالي للقانون.</strong> على الرغم من تتبعنا للتعديلات، النص الرسمي في ZATCA أو هيئة الخبراء هو المرجع المعتمد دائمًا.</p>
 """
     return (
         head(title, lang, path)
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <article>
-    {body}
-  </article>
-</div>
-{FOOTER(lang)}
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + f'<article class="article-page">{body}</article>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
     )
 
 
 def render_updates(lang: str) -> str:
     path = f"/{lang}/updates/"
-    other_path = f"/{'ar' if lang == 'en' else 'en'}/updates/"
-    title = "Updates" if lang == "en" else "التحديثات"
-    header_h = "Updates" if lang == "en" else "التحديثات"
-    header_p = (
-        "Public changelog of content updates — new articles, editions, decisions, corrections."
-        if lang == "en"
-        else "سجل التغييرات العام لتحديثات المحتوى — مواد جديدة، إصدارات، قرارات، تصحيحات."
+    other_path = f'/{"ar" if lang == "en" else "en"}/updates/'
+    title = t(lang, "Updates", "التحديثات")
+    header_p = t(
+        lang,
+        "Public changelog of content updates — new articles, editions, decisions, corrections.",
+        "سجل التغييرات العام لتحديثات المحتوى — مواد جديدة، إصدارات، قرارات، تصحيحات.",
     )
     entry_date = "2026-12-20"
-    entry_body = (
-        "<strong>Launch.</strong> VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC decision references. Arabic extracted from ZATCA official PDF via Claude vision; validated by Fable + Neon cross-check."
-        if lang == "en"
-        else "<strong>الإطلاق.</strong> تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC ذات الصلة. استخرج النص العربي من PDF الرسمي لـ ZATCA عبر Claude vision؛ تحقق بمراجعة متقاطعة بين Fable و Neon."
+    entry_body = t(
+        lang,
+        "<strong>Launch.</strong> VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC decision references. Arabic extracted from ZATCA official PDF via Claude vision; validated by Fable + Neon cross-check.",
+        "<strong>الإطلاق.</strong> تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC ذات الصلة.",
     )
     return (
         head(title, lang, path)
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <article>
-    <h1>{header_h}</h1>
-    <p>{header_p}</p>
-    <h2>{entry_date}</h2>
-    <p>{entry_body}</p>
-  </article>
-</div>
-{FOOTER(lang)}
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<article class="article-page">'
+        + f"<h1>{esc(title)}</h1>"
+        + f"<p>{esc(header_p)}</p>"
+        + f"<h2>{entry_date}</h2>"
+        + f"<p>{entry_body}</p>"
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
     )
 
 
 def render_group_landing(lang: str) -> str:
     path = f"/{lang}/sa/vat/"
-    other_path = f"/{'ar' if lang == 'en' else 'en'}/sa/vat/"
-    if lang == "en":
-        title = "Value Added Tax — Saudi Arabia"
-        hero_h = "Value Added Tax"
-        p = "Saudi VAT Law (Royal Decree M/113), Implementing Regulations, and related GSTC decisions."
-        acts = [
-            ("VAT Law (M/113)", "53 articles", "/en/sa/vat/law/", True),
-            ("VAT Implementing Regulations", "To come", "#", False),
-            ("GCC VAT Agreement", "To come", "#", False),
-            ("Related GSTC decisions", "154 decisions", "/en/sa/vat/decisions/", True),
-        ]
-        home_crumb = "Home"
-    else:
-        title = "ضريبة القيمة المضافة — المملكة العربية السعودية"
-        hero_h = "ضريبة القيمة المضافة"
-        p = "نظام ضريبة القيمة المضافة السعودي (م/113) ولائحته التنفيذية وقرارات GSTC ذات الصلة."
-        acts = [
-            ("نظام ضريبة القيمة المضافة (م/113)", "53 مادة", "/ar/sa/vat/law/", True),
-            ("اللائحة التنفيذية", "قريبًا", "#", False),
-            ("الاتفاقية الموحدة لدول الخليج", "قريبًا", "#", False),
-            ("قرارات GSTC ذات الصلة", "154 قرارًا", "/ar/sa/vat/decisions/", True),
-        ]
-        home_crumb = "الرئيسية"
-    cards = []
-    for name, sub, href, active in acts:
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/vat/'
+    hero_h = t(lang, "Value Added Tax", "ضريبة القيمة المضافة")
+    p = t(
+        lang,
+        "Saudi VAT Law (Royal Decree M/113), Implementing Regulations, and related GSTC decisions.",
+        "نظام ضريبة القيمة المضافة السعودي (م/113) ولائحته التنفيذية وقرارات GSTC ذات الصلة.",
+    )
+    acts_en = [
+        ("VAT Law (M/113)", "/en/sa/vat/law/", True, "53 articles"),
+        ("VAT Implementing Regulations", "#", False, "Coming soon"),
+        ("GCC VAT Agreement", "#", False, "Coming soon"),
+        ("Related GSTC decisions", "/en/sa/vat/decisions/", True, "154 decisions"),
+    ]
+    acts_ar = [
+        ("نظام ضريبة القيمة المضافة (م/113)", "/ar/sa/vat/law/", True, "53 مادة"),
+        ("اللائحة التنفيذية", "#", False, "قريبًا"),
+        ("الاتفاقية الموحدة لدول الخليج", "#", False, "قريبًا"),
+        ("قرارات GSTC ذات الصلة", "/ar/sa/vat/decisions/", True, "154 قرارًا"),
+    ]
+    acts = acts_en if lang == "en" else acts_ar
+    items = []
+    for name, href, active, note in acts:
         if active:
-            cards.append(f'<div class="card"><a href="{href}"><h3>{esc(name)}</h3><p>{esc(sub)}</p></a></div>')
-        else:
-            cards.append(
-                f'<div class="card disabled"><h3>{esc(name)}</h3><p>{esc(sub)}</p></div>'
+            items.append(
+                f'<li><span class="name"><a href="{href}">{esc(name)}</a></span>'
+                f'<span class="count">{esc(note)}</span></li>'
             )
+        else:
+            items.append(
+                f'<li class="disabled"><span class="name">{esc(name)}</span>'
+                f'<span class="count">{esc(note)}</span></li>'
+            )
+    home_crumb = t(lang, "Home", "الرئيسية")
     return (
-        head(title, lang, path)
+        head(hero_h, lang, path)
         + "</head>\n<body>\n"
-        + MASTHEAD(lang, other_path)
-        + f"""
-<div class="container">
-  {DISCLAIMER(lang)}
-  <p class="crumb">
-    <a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span>
-    <span>{hero_h}</span>
-  </p>
-  <section class="hero">
-    <h1>{hero_h}</h1>
-    <p>{p}</p>
-  </section>
-  <div class="cards">{"".join(cards)}</div>
-</div>
-{FOOTER(lang)}
-</body></html>
-"""
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
     )
 
 
-def write(path: Path, content: str):
+def write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content)
 
 
-def main():
+def main() -> None:
     data = json.loads(ENRICHED.read_text())
     decisions = json.loads(DECISIONS.read_text())
     articles = data["articles"]
     act_meta = data["act"]
+    total = len(articles)
 
-    # Static CSS
     write(SITE / "static" / "style.css", STYLE_CSS)
+    write(SITE / "static" / "theme.js", THEME_JS)
+    write(SITE / "static" / "app.js", APP_JS)
 
-    # Landing + About + Updates per lang
     for lang in ("en", "ar"):
         write(SITE / lang / "index.html", render_home(lang))
         write(SITE / lang / "about" / "index.html", render_about(lang))
         write(SITE / lang / "updates" / "index.html", render_updates(lang))
         write(SITE / lang / "sa" / "vat" / "index.html", render_group_landing(lang))
-        write(SITE / lang / "sa" / "vat" / "law" / "index.html", render_act_landing(articles, lang, act_meta))
+        write(
+            SITE / lang / "sa" / "vat" / "law" / "index.html",
+            render_law_page(articles, lang, act_meta, decisions),
+        )
 
-    # Articles
     for art in articles:
         n = art["article_number"]
-        write(
-            SITE / "en" / "sa" / "vat" / "law" / f"article-{n}" / "index.html",
-            render_article(art, "en", articles, decisions, act_meta),
-        )
-        write(
-            SITE / "ar" / "sa" / "vat" / "law" / f"article-{n}" / "index.html",
-            render_article(art, "ar", articles, decisions, act_meta),
-        )
+        for lang in ("en", "ar"):
+            write(
+                SITE / lang / "sa" / "vat" / "law" / f"article-{n}" / "index.html",
+                render_article_page(art, lang, total, decisions, act_meta),
+            )
 
-    # Decision cards
+    for lang in ("en", "ar"):
+        write(
+            SITE / lang / "sa" / "vat" / "decisions" / "index.html",
+            render_decisions_landing(decisions, lang),
+        )
     for did, meta in decisions.items():
         slug = did.lower()
         write(
@@ -705,24 +1099,27 @@ def main():
             render_decision(did, meta),
         )
 
-    # Sitemap
-    urls = []
+    urls: list[str] = []
     today = "2026-12-20"
     for lang in ("en", "ar"):
-        urls.extend([
-            f"<url><loc>{BASE_URL}/{lang}/</loc><lastmod>{today}</lastmod></url>",
-            f"<url><loc>{BASE_URL}/{lang}/about/</loc><lastmod>{today}</lastmod></url>",
-            f"<url><loc>{BASE_URL}/{lang}/updates/</loc><lastmod>{today}</lastmod></url>",
-            f"<url><loc>{BASE_URL}/{lang}/sa/vat/</loc><lastmod>{today}</lastmod></url>",
-            f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/</loc><lastmod>{today}</lastmod></url>",
-        ])
+        urls.extend(
+            [
+                f"<url><loc>{BASE_URL}/{lang}/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/about/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/updates/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/vat/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/</loc><lastmod>{today}</lastmod></url>",
+            ]
+        )
         for art in articles:
             urls.append(
                 f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/article-{art['article_number']}/</loc><lastmod>{today}</lastmod></url>"
             )
     for did in decisions:
         slug = did.lower()
-        urls.append(f"<url><loc>{BASE_URL}/en/sa/vat/decisions/{slug}/</loc><lastmod>{today}</lastmod></url>")
+        urls.append(
+            f"<url><loc>{BASE_URL}/en/sa/vat/decisions/{slug}/</loc><lastmod>{today}</lastmod></url>"
+        )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -731,27 +1128,32 @@ def main():
     )
     write(SITE / "sitemap.xml", sitemap)
 
-    # robots.txt
     write(
         SITE / "robots.txt",
         f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
     )
+    write(
+        SITE / "index.html",
+        '<!doctype html><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0; url=/en/">'
+        "<title>NizamLex</title>"
+        '<link rel="canonical" href="https://nizamlex.com/en/">',
+    )
 
-    # Root redirect to /en/
-    write(SITE / "index.html", '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/en/"><title>NizamLex</title><link rel="canonical" href="https://nizamlex.com/en/">')
-
-    # CF Pages _redirects (naliev legacy prefix → nizamlex new URL)
-    redirects = []
+    redirects: list[str] = []
     for art in articles:
         n = art["article_number"]
         redirects.append(
-            f"https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/art-{n}/* https://nizamlex.com/en/sa/vat/law/article-{n}/:splat 301"
+            f"https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/art-{n}/* "
+            f"https://nizamlex.com/en/sa/vat/law/article-{n}/:splat 301"
         )
-    redirects.append("https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/* https://nizamlex.com/en/sa/vat/law/ 301")
+    redirects.append(
+        "https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/* "
+        "https://nizamlex.com/en/sa/vat/law/ 301"
+    )
     write(SITE / "_redirects", "\n".join(redirects) + "\n")
 
     print(f"built {sum(1 for _ in SITE.rglob('*.html'))} HTML pages")
-    print(f"sitemap: {sum(1 for _ in open(SITE / 'sitemap.xml').read().split('<url>'))-1} urls")
 
 
 if __name__ == "__main__":
