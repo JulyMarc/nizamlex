@@ -16,7 +16,7 @@ Last synced to reality 2026-12-20 after Phase 1 shipped and Fable backlog review
 | NZML-023 | `scripts/release.py` wrapper: build → deploy → cache-bust → smoke → TG notify. Absorbs NZML-005. | high | todo | small | true |
 | NZML-012 | `docs/naming-and-reserved-words.md` — KSA MCI policy audit (CLAUDE.md references this file but it doesn't exist) | medium | todo | small | true |
 | NZML-030 | About page: add "versioning policy" paragraph (what "consolidated as of" means, how amendments get recorded) | low | todo | tiny | true |
-| NZML-031 | Fix `_headers` processing on CF Pages: Direct Upload treats `_headers` as a static asset instead of config. Options: (a) extend cf-write token with Rulesets:Edit and set CSP/Permissions-Policy via zone Transform Rules; (b) reverse-engineer wrangler metafile-registration flow in `scripts/deploy_pages.py`. Currently 3 of 5 security headers set (HSTS zone-level + nosniff + referrer-policy); CSP + Permissions-Policy missing. | medium | todo | small | partial |
+| NZML-031 | ✅ DONE 2026-12-20 — Owner expanded cf-write with `Zone:Transform Rules:Edit`. Created ruleset `d8926d803448483a86303adeb6071483` on nizamlex.com zone in phase `http_response_headers_transform` that sets CSP + Permissions-Policy. All 5 security headers now live (HSTS, nosniff, referrer-policy, CSP, Permissions-Policy). | — | done | — | — |
 | NZML-032 | Decommission `nizamlex.com` block in `/etc/caddy/Caddyfile` + delete `/var/www/nizamlex.com/` once CF Pages is proven stable (1 week). Blocked on owner root session. | low | blocked | tiny | false |
 
 ## Week 2 (pipeline hardening + Phase 2A start)

@@ -19,6 +19,12 @@ cf-write). Mortvy Caddy-блок вычищается при следующей 
 **Pending:** первое DNS-01 renewal ~2027-02-18 (60 дней от issuance 2026-12-20). Поставить watchdog check в логи Caddy
 на эту дату — НЕ грузить владельца преждевременным test-subdomain ТЗ.
 
+## Security headers (2026-12-20)
+- HSTS enabled zone-level (`/zones/{id}/settings/security_header`) with max-age 31536000, includeSubDomains, preload.
+- CSP + Permissions-Policy set via zone Transform Rules (phase `http_response_headers_transform`, ruleset id `d8926d803448483a86303adeb6071483`). CF Pages Direct Upload API serves the `_headers` file as a static asset instead of processing it as config, so Transform Rules is the active mechanism — do not rely on `_headers` for header policy on this site.
+- nosniff + referrer-policy come from CF Pages default response headers.
+- All 5 headers verified on live: see `curl -sI https://nizamlex.com/en/` output in session 2026-12-20.
+
 ## Launch log (2026-12-20)
 - cf-readonly + cf-write tokens issued (1y / 90d TTL, IPv4-bound 167.179.72.182).
 - All 5 CF zones visible via cf-readonly; vat.qa weekly_cf_report migrated.
