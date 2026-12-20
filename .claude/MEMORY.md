@@ -1,18 +1,19 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-20):** LIVE at https://nizamlex.com on Cloudflare Pages.
-Phase 1 complete — VAT Law M/113 published (53 articles × EN + AR,
-154 GSTC decisions, ConsultantPlus-style single-page law view + per-article
-permalinks). Local hardening fixes (provenance wording, `_redirects` cleanup,
-`NZML-018` 53/53 numeric-diff + Art 2/3/53 AR fidelity fixes, `NZML-013`
-unit tests) built and verified locally — **ready to deploy** via `scripts/release.py`.
+**Status (2026-12-20):** LIVE at https://nizamlex.com on Cloudflare Pages
+(deployment `8f39ecd8-3bfe-49d5-a459-1e4b7cf62416` / `8f39ecd8.nizamlex.pages.dev`,
+Playwright smoke 18/18 OK). Phase 1 complete — VAT Law M/113 published
+(53 articles × EN + AR, 154 GSTC decisions, ConsultantPlus-style single-page
+law view + per-article permalinks), with Week-2 hardening (`NZML-018` 53/53
+numeric-diff + Art 2/3/53 AR fidelity fixes, `NZML-013` unit tests, honest
+provenance, `_redirects` cleanup) deployed at `23e4acc`.
 
 ## Phase
-Phase 1 shipped; Week-2 pipeline hardening (`NZML-018`, `NZML-013`) complete.
-Next = deploy hardening fixes → `NZML-006` (`naliev.com` 301) / `NZML-035`
-(`www` CF Redirect Rule) / `NZML-034` (GSC indexing) → Phase 2A (`NZML-014`:
-text-layer acts only — GCC VAT Agreement + RETT + E-invoicing + GSTC rules,
-~192 articles; `sa-vat-ir` is image-only and goes in Phase 2B `NZML-015`).
+Phase 1 shipped and hardened (`NZML-018`, `NZML-013` complete and live).
+Next = `NZML-006` (`naliev.com` 301) / `NZML-035` (`www` CF Redirect Rule) /
+`NZML-034` (GSC indexing) → Phase 2A (`NZML-014`: text-layer acts only —
+GCC VAT Agreement + RETT + E-invoicing + GSTC rules, ~192 articles;
+`sa-vat-ir` is image-only and goes in Phase 2B `NZML-015`).
 
 ## Hosting / architecture
 - **Serving**: Cloudflare Pages project `nizamlex` (Direct Upload via
