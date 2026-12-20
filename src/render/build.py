@@ -684,12 +684,10 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
     for ch in chapters:
         ch_h_en = f"Chapter {ch['roman']} — {ch['title_en']}"
         ch_h_ar = f'الفصل {ch["ordinal_ar"]}: {ch["title_ar"]}'
-        ar_chapter_label = f'الفصل {ch["ordinal_ar"]}: {ch["title_ar"]}'
         if lang == "en":
             ch_header = (
                 f'<section class="chapter-section">'
                 f"<h2>{esc(ch_h_en)}</h2>"
-                f'<p class="chapter-ar" lang="ar" dir="rtl">{esc(ar_chapter_label)}</p>'
             )
         else:
             ch_header = (

@@ -43,6 +43,19 @@ sa-tax-ref (authoring)  →  build.py (rewrites URLs)  →  nizamlex/site/  → 
 - **Reserved words audit**: `docs/naming-and-reserved-words.md` lists KSA MCI-restricted terms. If a new
   section ever uses "wazir / marsum / sharia" in a product context, re-audit before publish.
 
+## UI / CSS change discipline (learned 2026-12-20)
+- A UI or CSS change is NOT done until `scripts/smoke.py` has run, screenshots
+  are reviewed with the Read tool, and the deployed pages visually match the
+  intent in both desktop (1280) and mobile (375) viewports — both EN and AR.
+- Grepping the served HTML is insufficient; it caught zero of the real issues
+  (slipping `.name`/`.count`, missing grid on `.law-layout`, default `<ul>` bullets).
+- Any CSS/JS asset URL in `head()` must carry `?v=<content-hash>` so CF edge
+  and browser caches invalidate on content change (CF default `max-age=14400`
+  on static assets otherwise freezes the old stylesheet for 4 hours).
+- After rebuild + rsync, purge CF: `curl -X POST .../zones/$CF_ZONE_NIZAMLEX/purge_cache
+  -H "Authorization: Bearer $CF_API_TOKEN" --data '{"purge_everything":true}'`
+  with `cf-write.env` (variable is `CF_API_TOKEN`, not `CF_API_TOKEN_WRITE`).
+
 ## Publishing policy
 - Deploy from an interactive Claude session on explicit "деплой nizamlex" command — never from cron.
 - Cron does: data refresh (daily), change detection (tripwire), weekly analytics. Not deploy.
