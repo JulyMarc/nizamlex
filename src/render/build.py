@@ -1161,7 +1161,22 @@ def main() -> None:
         "https://naliev.com/studies/sa-tax/sa/sa-vat-law-m113/* "
         "https://nizamlex.com/en/sa/vat/law/ 301"
     )
+    # Internal legacy aliases (if any backlinks exist with hyphenated slugs)
+    redirects.append("/www.nizamlex.com/* https://nizamlex.com/:splat 301!")
     write(SITE / "_redirects", "\n".join(redirects) + "\n")
+
+    # CF Pages _headers — restore security headers that Caddy used to set.
+    headers_block = """/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/static/*
+  Cache-Control: public, max-age=86400, must-revalidate
+"""
+    write(SITE / "_headers", headers_block)
 
     print(f"built {sum(1 for _ in SITE.rglob('*.html'))} HTML pages")
 
