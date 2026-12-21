@@ -883,20 +883,20 @@ def render_home(lang: str) -> str:
         "القوانين واللوائح وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة.",
     )
     groups_en = [
-        ("VAT", "/en/sa/vat/", True, "Value Added Tax — 53 articles, 154 decisions"),
-        ("E-invoicing", "#", False, "Coming soon"),
-        ("Income tax", "#", False, "Coming soon"),
+        ("VAT", "/en/sa/vat/", True, "Value Added Tax — M/113 + GCC + E-invoicing"),
+        ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
+        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and decisions"),
         ("Zakat", "#", False, "Coming soon"),
+        ("Income tax", "#", False, "Coming soon"),
         ("Excise", "#", False, "Coming soon"),
-        ("RETT", "#", False, "Coming soon"),
     ]
     groups_ar = [
-        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "53 مادة، 154 قرارًا"),
-        ("الفوترة الإلكترونية", "#", False, "قريبًا"),
-        ("ضريبة الدخل", "#", False, "قريبًا"),
+        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + الاتفاقية الخليجية + الفوترة الإلكترونية"),
+        ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
+        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC والقرارات"),
         ("الزكاة", "#", False, "قريبًا"),
+        ("ضريبة الدخل", "#", False, "قريبًا"),
         ("الضريبة الانتقائية", "#", False, "قريبًا"),
-        ("ضريبة التصرفات العقارية", "#", False, "قريبًا"),
     ]
     groups = groups_en if lang == "en" else groups_ar
     items = []
@@ -1031,15 +1031,17 @@ def render_group_landing(lang: str) -> str:
     )
     acts_en = [
         ("VAT Law (M/113)", "/en/sa/vat/law/", True, "53 articles"),
+        ("GCC VAT Framework Agreement", "/en/sa/vat/gcc/", True, "79 articles"),
+        ("E-Invoicing Regulation", "/en/sa/vat/einvoicing-reg/", True, "7 articles"),
+        ("E-Invoicing Resolution", "/en/sa/vat/einvoicing-res/", True, "11 articles"),
         ("VAT Implementing Regulations", "#", False, "Coming soon"),
-        ("GCC VAT Agreement", "#", False, "Coming soon"),
-        ("Related GSTC decisions", "/en/sa/vat/decisions/", True, "154 decisions"),
     ]
     acts_ar = [
         ("نظام ضريبة القيمة المضافة (م/113)", "/ar/sa/vat/law/", True, "53 مادة"),
+        ("الاتفاقية الموحدة لدول الخليج", "/ar/sa/vat/gcc/", True, "79 مادة"),
+        ("لائحة الفوترة الإلكترونية", "/ar/sa/vat/einvoicing-reg/", True, "7 مادة"),
+        ("القرار الإداري للفوترة الإلكترونية", "/ar/sa/vat/einvoicing-res/", True, "11 مادة"),
         ("اللائحة التنفيذية", "#", False, "قريبًا"),
-        ("الاتفاقية الموحدة لدول الخليج", "#", False, "قريبًا"),
-        ("قرارات GSTC ذات الصلة", "/ar/sa/vat/decisions/", True, "154 قرارًا"),
     ]
     acts = acts_en if lang == "en" else acts_ar
     items = []
@@ -1054,6 +1056,371 @@ def render_group_landing(lang: str) -> str:
                 f'<li class="disabled"><span class="name">{esc(name)}</span>'
                 f'<span class="count">{esc(note)}</span></li>'
             )
+    home_crumb = t(lang, "Home", "الرئيسية")
+    return (
+        head(hero_h, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+# ============================================================
+# Phase 2A: generic multi-act rendering (6 acts × 2 langs).
+# Reuses Phase 1 templates (head/masthead/disclaimer/footer) but with its own
+# article + act-page renderers so VAT Law's chapter-specific logic stays untouched.
+# ============================================================
+
+
+PHASE2A_ACTS = [
+    "sa-einvoicing-reg",
+    "sa-einvoicing-res",
+    "sa-gstc-rules",
+    "sa-gstc-committee-rules",
+    "sa-rett-law",
+    "sa-rett-ir",
+    "gcc-vat-agreement",
+]
+
+# Group-level metadata. Keys: "vat" shares with Phase 1; "rett" and "disputes" are new.
+GROUPS = {
+    "vat":      {"en": "Value Added Tax",   "ar": "ضريبة القيمة المضافة"},
+    "rett":     {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
+    "disputes": {"en": "Tax Disputes",      "ar": "المنازعات الضريبية"},
+}
+
+
+def _p2a_article_url(lang: str, group: str, act_slug: str, art_key) -> str:
+    """URL for a Phase 2A article permalink. art_key is int or 'annex1'/'annex2'."""
+    if isinstance(art_key, str) and not art_key.isdigit() and art_key.startswith("annex"):
+        return f"/{lang}/sa/{group}/{act_slug}/{art_key}/"
+    return f"/{lang}/sa/{group}/{act_slug}/article-{art_key}/"
+
+
+def render_phase2a_act_page(enriched: dict, lang: str) -> str:
+    """Long single-page view for a Phase 2A act (all articles inline + sticky nav)."""
+    act = enriched["act"]
+    group = act["group"]
+    slug = act["slug"]
+    arts = enriched["articles"]
+    path = f"/{lang}/sa/{group}/{slug}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/{group}/{slug}/'
+    title = act["name_en"] if lang == "en" else act["name_ar"]
+    desc = t(
+        lang,
+        f"Full text of {act['name_en']} — {act['n_articles']} articles, Arabic original with English translation.",
+        f"النص الكامل لـ {act['name_ar']} — {act['n_articles']} مادة، النص العربي الرسمي مع الترجمة الإنجليزية.",
+    )
+    group_crumb = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    # Sticky nav (no chapters for Phase 2A)
+    nav_items = []
+    for a in arts:
+        k = a["article_key"]
+        href = f"#article-{k}"
+        label = (
+            f"Art. {k}" if lang == "en"
+            else f"م. {k}"
+        ) if (isinstance(a["article_number"], int) or k.isdigit()) else k.capitalize()
+        nav_items.append(f'<li><a href="{href}">{label}</a></li>')
+    nav_heading = t(lang, "Contents", "المحتويات")
+    nav_html = (
+        f'<nav class="law-nav" aria-label="{nav_heading}">'
+        f"<h2>{nav_heading}</h2>"
+        f'<ul>{"".join(nav_items)}</ul></nav>'
+    )
+
+    # Body: articles inline
+    body_blocks = []
+    translate_attr = ' translate="no"' if lang == "ar" else ""
+    dir_attr = "rtl" if lang == "ar" else "ltr"
+    for a in arts:
+        k = a["article_key"]
+        body = bidi_safe(a["body_en"] if lang == "en" else a["body_ar"])
+        title_short = a["title_en"] if lang == "en" else a["title_ar"]
+        # Fallback title if missing
+        if not title_short:
+            if isinstance(a["article_number"], int):
+                title_short = t(lang, f"Article {a['article_number']}", f"المادة {a['article_number']}")
+            else:
+                title_short = k.capitalize()
+        permalink = _p2a_article_url(lang, group, slug, k)
+        body_blocks.append(
+            f'<article class="article-inline" id="article-{k}">'
+            f"<h3>"
+            f'<a href="{permalink}">{esc(title_short)}</a> '
+            f'<span class="anchor">#</span>'
+            f"</h3>"
+            f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+            "</article>"
+        )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Legislation",
+        "legislationIdentifier": act["id"],
+        "name": act["name_en"],
+        "inLanguage": lang,
+        "legislationJurisdiction": "SA",
+        "url": f"{BASE_URL}{path}",
+        "legislationType": "Statute",
+        "legislationDateVersion": act["effective_date"],
+        "legislationResponsible": {
+            "@type": "GovernmentOrganization",
+            "name": "Zakat, Tax and Customs Authority (ZATCA)",
+        },
+    }
+
+    return (
+        head(title, lang, path, desc)
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/">{group_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title)}</span>"
+        + "</p>"
+        + '<div class="law-layout">'
+        + nav_html
+        + '<div class="law-body">'
+        + f"<h1>{esc(title)}</h1>"
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
+        + translation_badge(lang)
+        + "".join(body_blocks)
+        + "</div></div></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_phase2a_article_page(art: dict, enriched: dict, lang: str) -> str:
+    """Standalone permalink view for a single Phase 2A article."""
+    act = enriched["act"]
+    group = act["group"]
+    slug = act["slug"]
+    k = art["article_key"]
+    n = art["article_number"]
+    arts = enriched["articles"]
+    keys = [a["article_key"] for a in arts]
+    idx = keys.index(k)
+    prev_k = keys[idx - 1] if idx > 0 else None
+    next_k = keys[idx + 1] if idx < len(keys) - 1 else None
+
+    path = _p2a_article_url(lang, group, slug, k)
+    other_lang = "ar" if lang == "en" else "en"
+    other_path = _p2a_article_url(other_lang, group, slug, k)
+
+    body = bidi_safe(art["body_en"] if lang == "en" else art["body_ar"])
+    title_short = art["title_en"] if lang == "en" else art["title_ar"]
+    if not title_short:
+        if isinstance(n, int):
+            title_short = t(lang, f"Article {n}", f"المادة {n}")
+        else:
+            title_short = k.capitalize()
+    desc = body[:160].replace("\n", " ")
+    act_crumb = act["name_en"] if lang == "en" else act["name_ar"]
+    group_crumb = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    # AR excerpt on EN page
+    translate_attr = ' translate="no"' if lang == "ar" else ""
+    dir_attr = "rtl" if lang == "ar" else "ltr"
+    ar_excerpt = ""
+    if lang == "en" and art.get("body_ar"):
+        ar_body = esc(bidi_safe(art["body_ar"]))
+        ar_full = other_path
+        ar_excerpt = (
+            '<details class="ar-excerpt" id="ar">'
+            '<summary><span lang="ar" dir="rtl">النص العربي الرسمي</span> '
+            "(Official Arabic text)</summary>"
+            f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{ar_body}</div>'
+            f'<p class="source-note">Source: sa-tax-ref enriched data from ZATCA PDF. '
+            f'Full AR page: <a href="{ar_full}">here</a>.</p>'
+            "</details>"
+        )
+
+    # Prev/next nav
+    pn_parts = []
+    if prev_k is not None:
+        prev_href = _p2a_article_url(lang, group, slug, prev_k)
+        prev_label = t(lang, "Previous", "السابقة")
+        prev_short = prev_k.capitalize() if isinstance(prev_k, str) and not prev_k.isdigit() else (
+            t(lang, f"Article {prev_k}", f"المادة {prev_k}")
+        )
+        pn_parts.append(
+            f'<a href="{prev_href}">'
+            f'<span class="pn-label">{prev_label}</span>'
+            f"{prev_short}</a>"
+        )
+    else:
+        pn_parts.append("<span></span>")
+    if next_k is not None:
+        next_href = _p2a_article_url(lang, group, slug, next_k)
+        next_label = t(lang, "Next", "التالية")
+        next_short = next_k.capitalize() if isinstance(next_k, str) and not next_k.isdigit() else (
+            t(lang, f"Article {next_k}", f"المادة {next_k}")
+        )
+        pn_parts.append(
+            f'<a class="pn-next" href="{next_href}">'
+            f'<span class="pn-label">{next_label}</span>'
+            f"{next_short}</a>"
+        )
+    else:
+        pn_parts.append('<span class="pn-next"></span>')
+    prev_next_html = f'<nav class="prev-next">{"".join(pn_parts)}</nav>'
+
+    # Cite block
+    if lang == "ar":
+        cite_text = f'{title_short} من {act["name_ar"]}'
+    else:
+        url = f"{BASE_URL}{path}"
+        cite_text = (
+            f"{act['name_en']}, {title_short} "
+            f"(consolidated as of {act['effective_date']}). NizamLex, {url}"
+        )
+    cite_html = (
+        f'<div class="cite-block"><h3>{t(lang, "Cite this article", "الاستشهاد")}</h3>'
+        f'<div class="cite-text">{cite_text}</div></div>'
+    )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Legislation",
+        "legislationIdentifier": f"{act['id']}:{k}",
+        "name": title_short,
+        "inLanguage": lang,
+        "legislationJurisdiction": "SA",
+        "url": f"{BASE_URL}{path}",
+        "legislationType": "Article",
+        "legislationDateVersion": act["effective_date"],
+        "isPartOf": {
+            "@type": "Legislation",
+            "name": act["name_en"],
+            "identifier": act["id"],
+        },
+        "legislationResponsible": {
+            "@type": "GovernmentOrganization",
+            "name": "Zakat, Tax and Customs Authority (ZATCA)",
+        },
+    }
+
+    return (
+        head(title_short, lang, path, desc)
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/">{group_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/{slug}/">{esc(act_crumb)}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title_short)}</span>"
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">{esc(act_crumb)}</p>'
+        + f"<h1>{esc(title_short)}</h1>"
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
+        + translation_badge(lang)
+        + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+        + ar_excerpt
+        + cite_html
+        + prev_next_html
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_group_landing_rett(lang: str) -> str:
+    path = f"/{lang}/sa/rett/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/rett/'
+    hero_h = t(lang, GROUPS["rett"]["en"], GROUPS["rett"]["ar"])
+    p = t(
+        lang,
+        "Saudi Real Estate Transaction Tax Law and its Implementing Regulations.",
+        "نظام ضريبة التصرفات العقارية السعودي ولائحته التنفيذية.",
+    )
+    acts_en = [
+        ("RETT Law", "/en/sa/rett/law/", True, "20 articles"),
+        ("RETT Implementing Regulations", "/en/sa/rett/ir/", True, "15 articles"),
+    ]
+    acts_ar = [
+        ("نظام ضريبة التصرفات العقارية", "/ar/sa/rett/law/", True, "20 مادة"),
+        ("اللائحة التنفيذية", "/ar/sa/rett/ir/", True, "15 مادة"),
+    ]
+    acts = acts_en if lang == "en" else acts_ar
+    items = []
+    for name, href, active, note in acts:
+        items.append(
+            f'<li><span class="name"><a href="{href}">{esc(name)}</a></span>'
+            f'<span class="count">{esc(note)}</span></li>'
+        )
+    home_crumb = t(lang, "Home", "الرئيسية")
+    return (
+        head(hero_h, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_group_landing_disputes(lang: str, n_decisions: int) -> str:
+    path = f"/{lang}/sa/disputes/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/disputes/'
+    hero_h = t(lang, GROUPS["disputes"]["en"], GROUPS["disputes"]["ar"])
+    p = t(
+        lang,
+        "Rules of procedure for Saudi tax dispute committees (GSTC) and published decisions.",
+        "قواعد عمل لجان تسوية الخلافات الضريبية (GSTC) والقرارات المنشورة.",
+    )
+    acts_en = [
+        ("GSTC Working Rules", "/en/sa/disputes/gstc-rules/", True, "9 articles"),
+        ("GSTC Committee Rules", "/en/sa/disputes/gstc-committee-rules/", True, "51 articles"),
+        ("GSTC decisions", "/en/sa/disputes/decisions/", True, f"{n_decisions} decisions"),
+    ]
+    acts_ar = [
+        ("قواعد عمل الأمانة العامة للجان الضريبية", "/ar/sa/disputes/gstc-rules/", True, "9 مادة"),
+        ("قواعد عمل لجان الفصل", "/ar/sa/disputes/gstc-committee-rules/", True, "51 مادة"),
+        ("قرارات لجان GSTC", "/ar/sa/disputes/decisions/", True, f"{n_decisions} قرارًا"),
+    ]
+    acts = acts_en if lang == "en" else acts_ar
+    items = []
+    for name, href, active, note in acts:
+        items.append(
+            f'<li><span class="name"><a href="{href}">{esc(name)}</a></span>'
+            f'<span class="count">{esc(note)}</span></li>'
+        )
     home_crumb = t(lang, "Home", "الرئيسية")
     return (
         head(hero_h, lang, path)
@@ -1122,20 +1489,58 @@ def main() -> None:
                 render_article_page(art, lang, total, decisions, act_meta),
             )
 
+    # Decisions moved from /sa/vat/decisions/ to /sa/disputes/decisions/ (2026-12-21)
+    # Old URLs 301 → new via Zone Redirect Rule in CF (ruleset separate).
     for lang in ("en", "ar"):
         write(
-            SITE / lang / "sa" / "vat" / "decisions" / "index.html",
+            SITE / lang / "sa" / "disputes" / "decisions" / "index.html",
             render_decisions_landing(decisions, lang),
         )
     for did, meta in decisions.items():
         slug = did.lower()
         write(
-            SITE / "en" / "sa" / "vat" / "decisions" / slug / "index.html",
+            SITE / "en" / "sa" / "disputes" / "decisions" / slug / "index.html",
             render_decision(did, meta),
         )
 
+    # Phase 2A acts (6 text-layer acts, 192 articles total) — new 2026-12-21.
+    phase2a_enriched = {}
+    for act_id in PHASE2A_ACTS:
+        p = ROOT / "data" / "extracted" / f"{act_id}.phase2a.json"
+        if not p.exists():
+            print(f"[warn] {act_id}: {p} missing — skipping")
+            continue
+        phase2a_enriched[act_id] = json.loads(p.read_text())
+
+    for act_id, enriched in phase2a_enriched.items():
+        act = enriched["act"]
+        group = act["group"]
+        slug = act["slug"]
+        for lang in ("en", "ar"):
+            # Long act page
+            write(
+                SITE / lang / "sa" / group / slug / "index.html",
+                render_phase2a_act_page(enriched, lang),
+            )
+            # Article permalinks
+            for a in enriched["articles"]:
+                k = a["article_key"]
+                sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
+                write(
+                    SITE / lang / "sa" / group / slug / sub / "index.html",
+                    render_phase2a_article_page(a, enriched, lang),
+                )
+
+    # New group landings
+    for lang in ("en", "ar"):
+        write(SITE / lang / "sa" / "rett" / "index.html", render_group_landing_rett(lang))
+        write(
+            SITE / lang / "sa" / "disputes" / "index.html",
+            render_group_landing_disputes(lang, len(decisions)),
+        )
+
     urls: list[str] = []
-    today = "2026-12-20"
+    today = "2026-12-21"
     for lang in ("en", "ar"):
         urls.extend(
             [
@@ -1144,16 +1549,31 @@ def main() -> None:
                 f"<url><loc>{BASE_URL}/{lang}/updates/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/vat/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/rett/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/disputes/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/disputes/decisions/</loc><lastmod>{today}</lastmod></url>",
             ]
         )
         for art in articles:
             urls.append(
                 f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/article-{art['article_number']}/</loc><lastmod>{today}</lastmod></url>"
             )
+        # Phase 2A acts + their articles
+        for act_id, enriched in phase2a_enriched.items():
+            act = enriched["act"]
+            urls.append(
+                f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/</loc><lastmod>{today}</lastmod></url>"
+            )
+            for a in enriched["articles"]:
+                k = a["article_key"]
+                sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
+                urls.append(
+                    f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{today}</lastmod></url>"
+                )
     for did in decisions:
         slug = did.lower()
         urls.append(
-            f"<url><loc>{BASE_URL}/en/sa/vat/decisions/{slug}/</loc><lastmod>{today}</lastmod></url>"
+            f"<url><loc>{BASE_URL}/en/sa/disputes/decisions/{slug}/</loc><lastmod>{today}</lastmod></url>"
         )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1215,13 +1635,28 @@ def main() -> None:
     ]
     for art in articles:
         llms_lines.append(f"- {BASE_URL}/en/sa/vat/law/article-{art['article_number']}/")
-    llms_lines.append(f"- {BASE_URL}/en/sa/vat/decisions/")
+    # Phase 2A acts
+    for act_id, enriched in phase2a_enriched.items():
+        act = enriched["act"]
+        llms_lines.append(f"- {BASE_URL}/en/sa/{act['group']}/{act['slug']}/")
+        for a in enriched["articles"]:
+            k = a["article_key"]
+            sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
+            llms_lines.append(f"- {BASE_URL}/en/sa/{act['group']}/{act['slug']}/{sub}/")
+    llms_lines.append(f"- {BASE_URL}/en/sa/disputes/decisions/")
     llms_lines.append("")
     llms_lines.append("## Arabic")
     llms_lines.append("")
     llms_lines.append(f"- {BASE_URL}/ar/sa/vat/law/")
     for art in articles:
         llms_lines.append(f"- {BASE_URL}/ar/sa/vat/law/article-{art['article_number']}/")
+    for act_id, enriched in phase2a_enriched.items():
+        act = enriched["act"]
+        llms_lines.append(f"- {BASE_URL}/ar/sa/{act['group']}/{act['slug']}/")
+        for a in enriched["articles"]:
+            k = a["article_key"]
+            sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
+            llms_lines.append(f"- {BASE_URL}/ar/sa/{act['group']}/{act['slug']}/{sub}/")
     llms_lines.append("")
     llms_lines.append("## Updates")
     llms_lines.append("")

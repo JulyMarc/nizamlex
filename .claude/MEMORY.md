@@ -10,10 +10,18 @@ provenance, `_redirects` cleanup) deployed at `23e4acc`.
 
 ## Phase
 Phase 1 shipped and hardened (`NZML-018`, `NZML-013` complete and live).
-Next = `NZML-006` (`naliev.com` 301) / `NZML-035` (`www` CF Redirect Rule) /
-`NZML-034` (GSC indexing) → Phase 2A (`NZML-014`: text-layer acts only —
-GCC VAT Agreement + RETT + E-invoicing + GSTC rules, ~192 articles;
-`sa-vat-ir` is image-only and goes in Phase 2B `NZML-015`).
+Phase 2A shipped 2026-12-21 (`NZML-014`): 7 text-layer acts, 192 articles,
+URL hierarchy `/{lang}/sa/{vat,rett,disputes}/{slug}/`. 831 HTML pages live
+(up from 273). Decisions moved `/sa/vat/decisions/` → `/sa/disputes/decisions/`
+with 301 via CF Zone Redirect Rules (rules 3+4 in ruleset `3159eb7e...`).
+
+Next = `NZML-037` (GSTC decisions full-text flip; owner-approved 2026-12-21,
+scheduled for night/next session — depends on compendium-PDF extraction and
+sa-tax-ref 421-char cap fix) · `NZML-036` (validator improvements per Fable:
+presentation-forms linter + blind vision spot-check + digit normalization) ·
+`NZML-015` Phase 2B (image-only: sa-vat-ir, sa-zakat-ir, zakat decree; blocked
+on dual-vision protocol). Owner-queue: `NZML-006` (naliev.com 301), `NZML-034`
+(GSC request-indexing), `NZML-010` (revoke old vatqa token).
 
 ## Hosting / architecture
 - **Serving**: Cloudflare Pages project `nizamlex` (Direct Upload via
@@ -70,6 +78,22 @@ GCC VAT Agreement + RETT + E-invoicing + GSTC rules, ~192 articles;
 - `scripts/release.py` wrapper: build → deploy → smoke → optional TG notify.
   25 s end-to-end measured. `--skip-smoke` triggers TG "unverified" warning.
 - Required for any UI/CSS change per project CLAUDE.md UI-discipline rule.
+
+## Phase 2A content (shipped 2026-12-21)
+- **Pivot**: pdftotext extraction attempted first; comparison vs sa-tax-ref AR
+  showed sa-tax-ref is **already clean** for these text-layer acts (proper
+  lam-alif, titles, no BiDi mangling — unlike VAT Law M/113 where pypdf
+  broke it). Phase 2A uses `src/parse/enrich_phase2a.py` → sa-tax-ref directly;
+  pdftotext stays as a validator option (`src/parse/pdftotext_extract.py`).
+- 7 acts × 192 articles × 2 langs rendered via `render_phase2a_act_page` and
+  `render_phase2a_article_page` in `build.py`. No chapters, no related-decisions
+  for these acts (procedural rules don't have decision cross-refs in sa-tax-ref).
+- URL hierarchy: `/{lang}/sa/<group>/<slug>/` with 3 groups:
+  - `vat`: `law` (Phase 1), `gcc` (79), `einvoicing-reg` (7), `einvoicing-res` (11)
+  - `rett`: `law` (20), `ir` (15) — new group landing `/sa/rett/`
+  - `disputes`: `gstc-rules` (9), `gstc-committee-rules` (51), `decisions` (154)
+    — new group landing `/sa/disputes/`; decisions moved from `/sa/vat/decisions/`
+    with 301 via CF Zone Redirect Rules (rules 3 + 4 in ruleset `3159eb7e...`).
 
 ## Content pipeline (VAT Law M/113 as shipped)
 - AR extracted from ZATCA PDF via vision transcription (each page → PNG → vision
