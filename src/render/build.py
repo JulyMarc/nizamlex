@@ -1074,7 +1074,7 @@ def render_about(lang: str) -> str:
 <p><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Each article page and the full-law page link to the original source document on zatca.gov.sa.</p>
 <p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers directly (which commonly reorder RTL content), we render each page as an image and transcribe it with vision models. Extracted articles are checked with automated BiDi linters and a numeric-diff validator against the PDF text layer where available; there is no human legal review.</p>
 <p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
-<p><strong>GSTC decisions.</strong> We publish short summaries and keywords only; the full decision text remains in the ZATCA/GSTC official compendium. Each summary links to the original compendium.</p>
+<p><strong>GSTC decisions.</strong> We publish the full verbatim Arabic text of 543 GSTC VAT decisions under the KSA Copyright Law M/41 exclusion for administrative-committee decisions. Each page carries the compendium source link, SHA256 of the archived source, decision number, and date. Personal data is redacted upstream (PDPL). An unofficial machine-translated English version is being rolled out. 154 earlier decisions are retained as short-summary abstracts (older). Rollback rules are codified in the project policy.</p>
 <p><strong>Updates.</strong> We track amendments to published acts on a best-effort basis; changes are logged on the <a href="/en/updates/">Updates</a> page. For the authoritative current text, always consult the primary source (ZATCA, Bureau of Experts, or boe.gov.sa).</p>
 
 <h2 id="versioning">Versioning</h2>
@@ -1095,7 +1095,7 @@ def render_about(lang: str) -> str:
 <p><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. كل صفحة مادة والصفحة الكاملة للنظام تربط بوثيقة المصدر الأصلية على zatca.gov.sa.</p>
 <p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF مباشرة (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونحولها إلى نص باستخدام نماذج الرؤية. تُفحص المواد المستخرجة بمدققات BiDi آلية ومطابقة رقمية مقابل طبقة النص في PDF حيثما توفرت، دون مراجعة قانونية بشرية.</p>
 <p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
-<p><strong>قرارات GSTC.</strong> ننشر ملخصات قصيرة وكلمات مفتاحية فقط؛ النص الكامل للقرار يبقى في المجموعة الرسمية لـ ZATCA/GSTC.</p>
+<p><strong>قرارات GSTC.</strong> ننشر النص العربي الكامل حرفيًا لـ 543 قرارًا لـ GSTC في مادة ضريبة القيمة المضافة، استنادًا إلى استثناء م/41 من نظام حقوق المؤلف السعودي الخاص بقرارات اللجان الإدارية. تحمل كل صفحة رابط المجموعة الأصلية، وبصمة SHA256 للمصدر المؤرشف، ورقم القرار وتاريخه. تُعالج البيانات الشخصية عند المصدر وفق نظام حماية البيانات الشخصية (PDPL). تجري حاليًا إضافة ترجمة إنجليزية غير رسمية بالذكاء الاصطناعي. ويحتفظ الموقع بـ 154 قرارًا أقدم على هيئة ملخصات قصيرة (نسخ مختصرة، أقدم). محفزات التراجع موثقة في سياسة المشروع.</p>
 <p><strong>التحديثات.</strong> نتابع التعديلات على الأنظمة المنشورة قدر الإمكان؛ تُسجَّل التغييرات في صفحة <a href="/ar/updates/">التحديثات</a>. للنص الرسمي النافذ، يُرجى دائمًا الرجوع إلى المصدر الأولي (هيئة الزكاة والضريبة والجمارك، هيئة الخبراء، أو boe.gov.sa).</p>
 <h2 id="versioning">إصدارات النص</h2>
 <p>تحمل كل صفحة تاريخ "<em>محدَّث حتى</em>". هذا التاريخ هو آخر نقطة جرى فيها التحقق من نص المادة مقابل المصدر الرسمي لـ ZATCA — وليس رقم إصدار. إذا صدر تعديل بعد هذا التاريخ، يتم تحديث الصفحة قدر الإمكان دون التزام بإطار زمني محدد، ويسجل سجل <a href="/ar/updates/">التحديثات</a> ما تغير ومن أي مصدر وفي أي تاريخ. لا يعيد الموقع بناء النسخ التاريخية للنصوص الملغاة؛ للرجوع إليها، انظر أرشيف ZATCA أو جريدة أم القرى مباشرة.</p>
@@ -1974,8 +1974,11 @@ def main() -> None:
         "  no human legal review.",
         "- English translations are AI-assisted and not reviewed by a Saudi-licensed lawyer.",
         "  The Arabic version always prevails on any discrepancy.",
-        "- GSTC decision pages publish short summaries and keywords only; full decision text",
-        "  remains in the official ZATCA/GSTC compendium.",
+        "- GSTC decision pages: 543 decisions at /sa/disputes/verified-decisions/ carry",
+        "  the full verbatim Arabic text under KSA Copyright Law M/41 (administrative-committee",
+        "  exclusion) with compendium source link, SHA256 of the archived source, and attribution.",
+        "  154 earlier decisions at /sa/disputes/decisions/ are short-summary abstracts (older).",
+        "  English MT rollout in progress; Arabic original prevails on any discrepancy.",
         "",
         "## How to cite",
         "",
