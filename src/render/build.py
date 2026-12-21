@@ -196,6 +196,15 @@ html[lang="ar"] .prev-next .pn-next { text-align: left; margin-left: 0; margin-r
 .related-decisions-inline li { padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
 .related-decisions-inline li .date { color: var(--muted); font-size: 13px; }
 
+/* NZML-037 verified decisions */
+.tag-row { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-row .tag { display: inline-block; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
+.en-summary, .principle, .ar-verbatim { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.en-summary h2, .principle h2, .ar-verbatim h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 12px; }
+.principle blockquote { margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--accent); color: var(--text); font-family: var(--font-ar); font-size: 17px; line-height: 1.8; text-align: right; }
+html[lang="ar"] .principle blockquote { border-left: none; border-right: 2px solid var(--accent); padding: 0 14px 0 0; }
+.ar-verbatim .body-ar { font-family: var(--font-ar); font-size: 17px; line-height: 1.95; white-space: pre-wrap; }
+
 /* -------- Long full-law page (ConsultantPlus pattern) -------- */
 .law-layout { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
 .law-nav {
@@ -1395,6 +1404,199 @@ def render_group_landing_rett(lang: str) -> str:
     )
 
 
+# ============================================================
+# NZML-037: verified GSTC decisions (full text).
+# ============================================================
+
+
+def render_verified_decision(d: dict, lang: str) -> str:
+    """Full-text decision page. AR verbatim (PDPL-cleaned); EN = short summary
+    only until MT batch is approved."""
+    did = d["id"]
+    path = f"/{lang}/sa/disputes/verified-decisions/{did}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/disputes/verified-decisions/{did}/'
+    dec_num = d.get("decision_number") or did
+    date = esc(d.get("date") or "")
+    outcome = esc(d.get("outcome") or "")
+    tags = d.get("topic_tags") or []
+    principle = esc(d.get("appellate_principle") or "")
+    body_ar = bidi_safe(d.get("body_ar") or "")
+    summary_ar = esc(d.get("summary_ar") or "")
+    summary_en = esc(d.get("summary_en") or "")
+    src_url = esc(d.get("source_url") or "")
+    sha = esc(d.get("sha256") or "")[:12]
+
+    title = t(lang, f"GSTC decision {dec_num}", f"قرار لجنة ضريبية {dec_num}")
+    home_crumb = t(lang, "Home", "الرئيسية")
+    disp_crumb = t(lang, "Tax Disputes", "المنازعات الضريبية")
+    verif_crumb = t(lang, "Verified decisions", "القرارات المعتمدة")
+
+    # Attribution block (every decision page carries this, per docs/decision-policy-m41.md).
+    attribution = (
+        f'<p class="meta-line">'
+        f'<span>{t(lang, "Source", "المصدر")}: '
+        f'<a href="{src_url}" rel="noopener">GSTC compendium (PDF)</a></span>'
+        f'<span class="dot">·</span>'
+        f'<span>SHA256: <code>{sha}…</code></span>'
+        f'<span class="dot">·</span>'
+        f'<span>{t(lang, "Decision", "القرار")}: {esc(dec_num)}</span>'
+        f'<span class="dot">·</span>'
+        f'<span>{t(lang, "Date", "التاريخ")}: {date}</span>'
+        f'</p>'
+    )
+
+    # Tags
+    tag_html = ""
+    if tags:
+        tag_items = "".join(f'<span class="tag">{esc(x)}</span>' for x in tags)
+        tag_html = f'<p class="tag-row">{tag_items}</p>'
+
+    # AR body (verbatim, white-space preserved)
+    ar_block = (
+        f'<section class="ar-verbatim">'
+        f'<h2>{t(lang, "Decision text (Arabic, verbatim)", "نص القرار (باللغة العربية، النص الأصلي)")}</h2>'
+        f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{esc(body_ar)}</div>'
+        f'</section>'
+    )
+
+    # Appellate principle extract
+    principle_block = ""
+    if principle:
+        principle_block = (
+            f'<section class="principle">'
+            f'<h2>{t(lang, "Appellate principle", "المبدأ الاستئنافي")}</h2>'
+            f'<blockquote lang="ar" dir="rtl" translate="no">{principle}</blockquote>'
+            f'</section>'
+        )
+
+    # EN section = summary only, with explicit note
+    en_block = ""
+    if lang == "en":
+        en_block = (
+            f'<section class="en-summary">'
+            f'<h2>Summary (English)</h2>'
+            f'<p>{summary_en}</p>'
+            f'<p class="translation-badge" style="margin:0">Unofficial machine translation of the full decision text is not yet published; '
+            f'this short abstract is the only English content for this decision. The Arabic original prevails.</p>'
+            f'</section>'
+        )
+    else:
+        # On AR page, surface summary_ar as a "خلاصة" box above the body
+        if summary_ar:
+            en_block = (
+                f'<section class="en-summary">'
+                f'<h2>خلاصة</h2>'
+                f'<p>{summary_ar}</p>'
+                f'</section>'
+            )
+
+    # Compliance footer
+    policy_link = t(lang, "Policy", "السياسة")
+    rollback_note = t(
+        lang,
+        "Reproduced under KSA Copyright Law M/41 exclusion for administrative-committee decisions. "
+        "PDPL-redacted at source. Rollback triggers listed in the project policy. ",
+        "منشور وفقًا لاستثناء قانون حقوق المؤلف السعودي (م/41) لقرارات اللجان الإدارية. "
+        "جرت معالجة البيانات الشخصية عند المصدر. محفزات التراجع في سياسة المشروع. ",
+    )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "DigitalDocument",
+        "identifier": did,
+        "inLanguage": lang,
+        "name": title,
+        "url": f"{BASE_URL}{path}",
+        "datePublished": d.get("date"),
+        "about": "Saudi tax dispute decision",
+        "isBasedOn": {
+            "@type": "DigitalDocument",
+            "url": d.get("source_url"),
+            "sha256": d.get("sha256"),
+        },
+        "publisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL},
+    }
+
+    return (
+        head(title, lang, path, principle[:160] or summary_en[:160])
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/disputes/">{disp_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/disputes/verified-decisions/">{verif_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(dec_num)}</span>"
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">GSTC · {esc(d.get("committee_level") or "")}</p>'
+        + f"<h1>{esc(title)}</h1>"
+        + attribution
+        + tag_html
+        + en_block
+        + principle_block
+        + ar_block
+        + f'<p class="source-note" style="margin-top:36px">{rollback_note} '
+        f'<a href="/{lang}/about/#decisions-policy">{policy_link}</a></p>'
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_verified_decisions_landing(decisions: list, lang: str) -> str:
+    path = f"/{lang}/sa/disputes/verified-decisions/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/disputes/verified-decisions/'
+    hero_h = t(lang, "Verified GSTC decisions (full text)", "القرارات المعتمدة للجان الضريبية (النص الكامل)")
+    p = t(
+        lang,
+        f"{len(decisions)} VAT-related decisions, each verified from the official GSTC compendium (SHA256-pinned, PDPL-redacted at source). Full Arabic text is reproduced; English summaries only — unofficial machine translations will be added as a batch.",
+        f"{len(decisions)} قرارًا ضريبيًا، كل منها معتمد من مجموعة GSTC الرسمية (مُثبَّت بـ SHA256، معالجة البيانات الشخصية عند المصدر). النص العربي الكامل منسوخ؛ الملخصات بالإنجليزية فقط.",
+    )
+    home_crumb = t(lang, "Home", "الرئيسية")
+    disp_crumb = t(lang, "Tax Disputes", "المنازعات الضريبية")
+
+    # sort by date desc
+    sorted_dec = sorted(decisions, key=lambda x: x.get("date") or "", reverse=True)
+    rows = []
+    for d in sorted_dec:
+        did = d["id"]
+        date = esc(d.get("date") or "")
+        dec_num = esc(d.get("decision_number") or did)
+        principle = esc((d.get("appellate_principle") or "")[:160])
+        href = f"/{lang}/sa/disputes/verified-decisions/{did}/"
+        principle_html = f' — <span style="color:var(--muted)">{principle}</span>' if principle else ""
+        rows.append(
+            f'<li><span class="name">'
+            f'<a href="{href}">{dec_num}</a>'
+            f'{principle_html}'
+            f'</span>'
+            f'<span class="count">{date}</span></li>'
+        )
+    return (
+        head(hero_h, lang, path, "")
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/disputes/">{disp_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(rows)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
 def render_group_landing_disputes(lang: str, n_decisions: int) -> str:
     path = f"/{lang}/sa/disputes/"
     other_path = f'/{"ar" if lang == "en" else "en"}/sa/disputes/'
@@ -1407,12 +1609,14 @@ def render_group_landing_disputes(lang: str, n_decisions: int) -> str:
     acts_en = [
         ("GSTC Working Rules", "/en/sa/disputes/gstc-rules/", True, "9 articles"),
         ("GSTC Committee Rules", "/en/sa/disputes/gstc-committee-rules/", True, "51 articles"),
-        ("GSTC decisions", "/en/sa/disputes/decisions/", True, f"{n_decisions} decisions"),
+        ("Verified GSTC decisions (full text)", "/en/sa/disputes/verified-decisions/", True, "543 decisions"),
+        ("GSTC decision abstracts (older)", "/en/sa/disputes/decisions/", True, f"{n_decisions} abstracts"),
     ]
     acts_ar = [
         ("قواعد عمل الأمانة العامة للجان الضريبية", "/ar/sa/disputes/gstc-rules/", True, "9 مادة"),
         ("قواعد عمل لجان الفصل", "/ar/sa/disputes/gstc-committee-rules/", True, "51 مادة"),
-        ("قرارات لجان GSTC", "/ar/sa/disputes/decisions/", True, f"{n_decisions} قرارًا"),
+        ("القرارات المعتمدة (النص الكامل)", "/ar/sa/disputes/verified-decisions/", True, "543 قرارًا"),
+        ("ملخصات قرارات اللجان", "/ar/sa/disputes/decisions/", True, f"{n_decisions} ملخصًا"),
     ]
     acts = acts_en if lang == "en" else acts_ar
     items = []
@@ -1531,6 +1735,22 @@ def main() -> None:
                     render_phase2a_article_page(a, enriched, lang),
                 )
 
+    # NZML-037: full-text verified GSTC decisions (543, from sa-tax-ref/verified_vat_decisions.jsonl)
+    verified_path = ROOT / "data" / "extracted" / "gstc-verified-decisions.json"
+    verified_dec = []
+    if verified_path.exists():
+        verified_dec = json.loads(verified_path.read_text()).get("decisions", [])
+        for lang in ("en", "ar"):
+            write(
+                SITE / lang / "sa" / "disputes" / "verified-decisions" / "index.html",
+                render_verified_decisions_landing(verified_dec, lang),
+            )
+            for d in verified_dec:
+                write(
+                    SITE / lang / "sa" / "disputes" / "verified-decisions" / d["id"] / "index.html",
+                    render_verified_decision(d, lang),
+                )
+
     # New group landings
     for lang in ("en", "ar"):
         write(SITE / lang / "sa" / "rett" / "index.html", render_group_landing_rett(lang))
@@ -1575,6 +1795,15 @@ def main() -> None:
         urls.append(
             f"<url><loc>{BASE_URL}/en/sa/disputes/decisions/{slug}/</loc><lastmod>{today}</lastmod></url>"
         )
+    # Verified decisions (NZML-037) — both EN and AR landings + per-decision pages
+    for lang in ("en", "ar"):
+        urls.append(
+            f"<url><loc>{BASE_URL}/{lang}/sa/disputes/verified-decisions/</loc><lastmod>{today}</lastmod></url>"
+        )
+        for d in verified_dec:
+            urls.append(
+                f"<url><loc>{BASE_URL}/{lang}/sa/disputes/verified-decisions/{d['id']}/</loc><lastmod>{today}</lastmod></url>"
+            )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

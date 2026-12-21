@@ -59,6 +59,29 @@ data/extracted/*.json  →  src/render/build.py  →  site/  →  scripts/releas
   -H "Authorization: Bearer $CF_API_TOKEN" --data '{"purge_everything":true}'`
   with `cf-write.env` (variable is `CF_API_TOKEN`, not `CF_API_TOKEN_WRITE`).
 
+## GSTC decisions republication policy (NZML-037, 2026-12-21)
+Policy change: publish full verbatim AR text of GSTC decisions (previously
+summary + keywords only). Legal basis + full rules in
+`docs/decision-policy-m41.md`. Key points for agents:
+- Full-text AR only from sources that passed sa-tax-ref's `pdpl_redactor.py`
+  with residual-name count of 0 (`verified_vat_decisions.jsonl`).
+- EN body: unofficial machine translation only, with visible per-page notice.
+  Arabic original always prevails on discrepancy.
+- Attribution on every decision page: compendium volume + year + direct PDF
+  link + decision-ID + SHA256 of archived source.
+- Per-decision pages only; never mirror a full compendium PDF.
+- Rollback triggers (any = 24-hour revert to summary-mode, no debate):
+  written notice from ZATCA / GSTC / MOJ / Bureau of Experts; notice from
+  a KSA-licensed lawyer representing an affected party; discovery of
+  un-redacted PII on a live page; regulatory change narrowing republishable
+  content or compendium terms.
+- Rollback mechanism: replace full-text page with its short-summary
+  counterpart, keep URL, log in Updates + ARCHIVE.md.
+- M/41 exact-article citation gate: `docs/decision-policy-m41.md` records
+  that the exclusion-clause article number was not independently re-verified
+  online when written (Fable gate). Confirm against boe.gov.sa before
+  marketing the "full text" as a feature.
+
 ## Publishing policy
 - Deploy from an interactive Claude session on explicit "деплой nizamlex" command — never from cron.
 - Cron does: data refresh (daily), change detection (tripwire), weekly analytics. Not deploy.

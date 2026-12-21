@@ -79,6 +79,27 @@ on dual-vision protocol). Owner-queue: `NZML-006` (naliev.com 301), `NZML-034`
   25 s end-to-end measured. `--skip-smoke` triggers TG "unverified" warning.
 - Required for any UI/CSS change per project CLAUDE.md UI-discipline rule.
 
+## GSTC decisions policy flip (NZML-037, shipped 2026-12-21)
+- **New**: 543 verified GSTC decisions (VAT) live at `/{lang}/sa/disputes/verified-decisions/`
+  with full verbatim AR body (median 5.6 KB, max 58 KB).
+- Source: `~/projects/sa-tax-ref/data/corpus/gstc/verified_vat_decisions.jsonl`
+  (VERIFIED_OFFICIAL, PDPL-redacted at source via `sa_tax_ref.pdpl_redactor`;
+  mean redactions 0, max 1 across 543). Transformed to nizamlex format by
+  `src/parse/enrich_verified_decisions.py` → `data/extracted/gstc-verified-decisions.json`.
+- Each page carries attribution (Source link, SHA256, decision number, date),
+  tag pills, EN short summary + explicit "unofficial machine translation not
+  yet published" notice, appellate principle (AR verbatim with accent border),
+  decision text (AR verbatim), and policy-rollback footer.
+- Old 154 truncated-summary decisions kept at `/{lang}/sa/disputes/decisions/`
+  (labelled "abstracts (older)"); not deleted. The disputes group landing links
+  both — "Verified decisions (full text) · 543" and "Abstracts (older) · 154".
+- Policy basis: `docs/decision-policy-m41.md` (KSA Copyright Law M/41
+  exclusion for administrative-committee decisions; exact article number not
+  independently re-verified online — Fable gate). Rollback triggers codified
+  in root `CLAUDE.md`.
+- EN full-text MT is NZML-039 (open, needs owner's ~$10-20 API-budget OK via
+  Haiku 4.5: 543 decisions × ~5.6 KB AR ≈ 500 K tokens).
+
 ## Phase 2A content (shipped 2026-12-21)
 - **Pivot**: pdftotext extraction attempted first; comparison vs sa-tax-ref AR
   showed sa-tax-ref is **already clean** for these text-layer acts (proper
