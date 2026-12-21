@@ -27,6 +27,16 @@ GCC VAT Agreement + RETT + E-invoicing + GSTC rules, ~192 articles;
   (`/zones/{id}/settings/security_header`) — `max-age=31536000; includeSubDomains; preload`.
 - **Cert renewal (karab Caddy)**: moot now that DNS no longer points to karab.
 
+## Zone Redirect Rules (NZML-035, 2026-12-21)
+- Ruleset `3159eb7e3ea740b890f49a87463f6a5a`, phase `http_request_dynamic_redirect`.
+- Rule 1: `www.nizamlex.com/*` → 301 `https://nizamlex.com/<path>` (preserves query).
+- Rule 2: apex `/` → 302 `https://nizamlex.com/en/` (default language).
+- CF Pages Direct Upload does not reliably process `_redirects` either (same quirk as `_headers`),
+  so Zone rules are authoritative. The `_redirects` file in `site/` is kept as a belt-and-suspenders
+  defense but is not relied on.
+- cf-write token scope expanded 2026-12-21 with `Zone:Single Redirect:Edit` (UI label; same phase as
+  Dynamic URL Redirects at API level). NZML-035 closed.
+
 ## Security headers (all 5 live, verified 2026-12-20)
 - HSTS — zone-level setting (see above).
 - Content-Security-Policy + Permissions-Policy — zone Transform Rules
