@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "doc": "Per-act source registry. snapshot_date = date when the AR text was last verified against the PDF (NOT when the law took effect; see enriched data's effective_date for that). pdf_sha256 = SHA256 of the archived source PDF. pdf_local_path is under ~/projects/sa-tax-ref/. amendments records known consolidation events reflected in the published text.",
+  "acts": {
+    "sa-vat-law-m113": {
+      "act_name_en": "Saudi VAT Law (Royal Decree M/113)",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/vat_law_ar.pdf",
+      "pdf_sha256": "383a7e04f909e5ca1bc6853759db874a5c96b0976134085d5352a8ab733c5819",
+      "snapshot_date": "2026-12-20",
+      "last_verified_by": "NZML-018 numeric-diff 53/53 clean",
+      "amendments": [
+        {"decree": "M/26", "year": 2024, "note": "Editorial corrections; Art 53 royal order numbers updated"}
+      ]
+    },
+    "gcc-vat-agreement": {
+      "act_name_en": "GCC VAT Framework Agreement",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/gcc_vat_agreement_ar.pdf",
+      "pdf_sha256": "851458ec660bd3fced016c96ef572cce0b57da12d5eb0737c10d252ecb797158",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship, pdftotext ↔ sa-tax-ref cross-check",
+      "amendments": []
+    },
+    "sa-einvoicing-reg": {
+      "act_name_en": "Saudi E-Invoicing Regulation",
+      "pdf_source_url": "https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx",
+      "pdf_local_path": "data/raw/zatca/einvoicing_reg_ar.pdf",
+      "pdf_sha256": "aa62800dc6fa5c152e298649730e21ce12766f667011f989ca8c4e312127d7a1",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    },
+    "sa-einvoicing-res": {
+      "act_name_en": "Saudi E-Invoicing Resolution (2023)",
+      "pdf_source_url": "https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx",
+      "pdf_local_path": "data/raw/zatca/einvoicing_res_2023_ar.pdf",
+      "pdf_sha256": "eb03f37ebabd7a4f50f6f142e79c34f56a1c7ef798f24ad53f5ddafb9e970f20",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    },
+    "sa-gstc-rules": {
+      "act_name_en": "GSTC Working Rules",
+      "pdf_source_url": "https://gstc.gov.sa/",
+      "pdf_local_path": "data/raw/zatca/gstc_working_rules_ar.pdf",
+      "pdf_sha256": "f680d51ec227e9103a08e583001eadc6d82413c1e741768f1f8128be38dfbab0",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    },
+    "sa-gstc-committee-rules": {
+      "act_name_en": "GSTC Committee Rules",
+      "pdf_source_url": "https://gstc.gov.sa/",
+      "pdf_local_path": "data/raw/gstc_rules/gstc_committee_rules_ar.pdf",
+      "pdf_sha256": "8128157e94f4b47b06f46dacbcb6299a5871481c235659f99c91f9c601b0b812",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    },
+    "sa-rett-law": {
+      "act_name_en": "Real Estate Transaction Tax Law",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/RETTLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/rett_law_ar.pdf",
+      "pdf_sha256": "2113aab58f47f409a769e2efef28493b5cb3b1c1f0d6d6f452753204c5dda199",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    },
+    "sa-rett-ir": {
+      "act_name_en": "RETT Implementing Regulation",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/RETTLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/rett_ir_ar.pdf",
+      "pdf_sha256": "d00518d7c8c7c17ea23418c01b273b370ae15d4e03b26b56716e0541f50e4df8",
+      "snapshot_date": "2026-12-21",
+      "last_verified_by": "NZML-014 Phase 2A ship",
+      "amendments": []
+    }
+  }
+}

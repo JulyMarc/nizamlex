@@ -25,11 +25,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ENRICHED = ROOT / "data" / "extracted" / "vat-law-m113.enriched.json"
 DECISIONS = ROOT / "data" / "extracted" / "vat-related-decisions.json"
+SOURCES_REGISTRY_PATH = ROOT / "data" / "sources.json"
 SITE = ROOT / "site"
 
 BRAND = "NizamLex"
 TAG = "Independent Saudi tax reference"
 BASE_URL = "https://nizamlex.com"
+
+VAT_LAW_ACT_ID = "sa-vat-law-m113"
+FRESHNESS_WARN_DAYS = 90  # NZML-040: warn if source_snapshot_date older than this
+
+# Loaded per-act source metadata (snapshot_date, pdf_sha256, amendments).
+# Shape: {"acts": {"<id>": {snapshot_date, pdf_sha256, pdf_source_url, amendments: [...]}}}
+SOURCES_REGISTRY: dict = {"acts": {}}
+if SOURCES_REGISTRY_PATH.exists():
+    SOURCES_REGISTRY = json.loads(SOURCES_REGISTRY_PATH.read_text(encoding="utf-8"))
 
 CHAPTERS_EN: dict[str, tuple[str, str]] = {
     "الأول": ("I", "Preliminary provisions"),
@@ -147,6 +157,30 @@ a:hover { text-decoration: underline; }
 }
 .article-page .meta-line span { white-space: nowrap; }
 .article-page .meta-line .dot { color: var(--line); }
+
+/* NZML-040 source/version banner */
+.source-banner {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 12px 14px;
+  margin: 10px 0 20px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.source-banner-head { margin: 0 0 6px; }
+.source-banner-sub {
+  margin: 0 0 10px; font-size: 13px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.source-banner-sub .dot { color: var(--line); }
+.source-banner code { font-size: 11px; }
+.source-banner .btn-source {
+  display: inline-block; font-size: 13px; padding: 5px 11px;
+  border: 1px solid var(--accent); border-radius: 3px;
+  text-decoration: none; color: var(--accent);
+}
+.source-banner .btn-source:hover { background: var(--accent); color: var(--bg); }
+[dir="rtl"] .source-banner { border-left: 1px solid var(--line); border-right: 3px solid var(--accent); }
 .article-page .title-sup {
   font-size: 13px; color: var(--muted); margin: 0 0 4px;
   text-transform: uppercase; letter-spacing: 0.04em;
@@ -477,6 +511,89 @@ def group_by_chapter(articles: list[dict]) -> list[dict]:
     return out
 
 
+def get_source_info(act_id: str) -> dict:
+    """Return the sources.json entry for act_id, or an empty dict."""
+    return SOURCES_REGISTRY.get("acts", {}).get(act_id, {}) or {}
+
+
+def _days_since(date_str: str) -> int | None:
+    """Days between date_str (YYYY-MM-DD) and today. None if unparseable."""
+    if not date_str:
+        return None
+    try:
+        from datetime import date
+        y, m, d = (int(x) for x in date_str.split("-"))
+        delta = date.today() - date(y, m, d)
+        return delta.days
+    except Exception:
+        return None
+
+
+def consolidation_banner(lang: str, act_id: str) -> str:
+    """NZML-040: visible act-level banner with consolidation, snapshot date, primary-source button.
+
+    Returns "" when sources.json has no entry for this act.
+    """
+    info = get_source_info(act_id)
+    if not info:
+        return ""
+    snapshot = info.get("snapshot_date") or ""
+    pdf_url = info.get("pdf_source_url") or ""
+    sha = (info.get("pdf_sha256") or "")[:12]
+    amendments = info.get("amendments") or []
+
+    amd_line = ""
+    if amendments:
+        parts = []
+        for a in amendments:
+            label = a.get("decree") or ""
+            yr = a.get("year")
+            note = a.get("note") or ""
+            bit = f"{label}" + (f" ({yr})" if yr else "")
+            if note:
+                bit += f" — {esc(note)}"
+            parts.append(bit)
+        amd_text = "; ".join(parts)
+        amd_line = t(
+            lang,
+            f"Consolidated text reflecting amendments: {amd_text}.",
+            f"نص موحَّد يعكس التعديلات: {amd_text}.",
+        )
+    else:
+        amd_line = t(
+            lang,
+            "Consolidated text; no post-enactment amendments known at snapshot time.",
+            "نص موحَّد؛ لا توجد تعديلات لاحقة معلومة وقت أخذ النسخة.",
+        )
+
+    snap_label = t(lang, "Source snapshot", "تاريخ النسخة من المصدر")
+    btn_label = t(lang, "View primary source (PDF)", "عرض المصدر الأولي (PDF)")
+
+    pdf_link = f'<a class="btn-source" href="{esc(pdf_url)}" rel="noopener">{btn_label}</a>' if pdf_url else ""
+    sha_html = f'<span class="dot">·</span><span>SHA256 <code>{esc(sha)}…</code></span>' if sha else ""
+
+    return (
+        f'<aside class="source-banner" aria-label="{t(lang, "Source and version", "المصدر والإصدار")}">'
+        f'<p class="source-banner-head">{amd_line}</p>'
+        f'<p class="source-banner-sub">'
+        f'<span>{snap_label}: <strong>{esc(snapshot)}</strong></span>'
+        f'{sha_html}'
+        f'</p>'
+        f'{pdf_link}'
+        f'</aside>'
+    )
+
+
+def freshness_warnings() -> list[str]:
+    """NZML-040: build-time check — list acts whose snapshot is older than FRESHNESS_WARN_DAYS."""
+    warnings = []
+    for act_id, info in SOURCES_REGISTRY.get("acts", {}).items():
+        age = _days_since(info.get("snapshot_date") or "")
+        if age is not None and age > FRESHNESS_WARN_DAYS:
+            warnings.append(f"⚠️  act {act_id}: snapshot_date {info.get('snapshot_date')} is {age} days old (>{FRESHNESS_WARN_DAYS})")
+    return warnings
+
+
 def source_meta_line(lang: str, act_meta: dict, effective: str) -> str:
     official = esc(act_meta.get("official_source") or "https://zatca.gov.sa/")
     date_label = t(lang, "Consolidated", "آخر تحديث")
@@ -642,6 +759,7 @@ def render_article_page(
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
         + f"<h1>{esc(title_short)}</h1>"
         + f'<p class="chapter-line">{esc(chapter_line)}</p>'
+        + consolidation_banner(lang, VAT_LAW_ACT_ID)
         + source_meta_line(lang, act_meta, art.get("effective_date", ""))
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
@@ -775,6 +893,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         + nav_html
         + '<div class="law-body">'
         + f"<h1>{esc(title)}</h1>"
+        + consolidation_banner(lang, VAT_LAW_ACT_ID)
         + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"))
         + translation_badge(lang)
         + "".join(body_sections)
@@ -956,7 +1075,7 @@ def render_about(lang: str) -> str:
 <p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers directly (which commonly reorder RTL content), we render each page as an image and transcribe it with vision models. Extracted articles are checked with automated BiDi linters and a numeric-diff validator against the PDF text layer where available; there is no human legal review.</p>
 <p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
 <p><strong>GSTC decisions.</strong> We publish short summaries and keywords only; the full decision text remains in the ZATCA/GSTC official compendium. Each summary links to the original compendium.</p>
-<p><strong>Updates.</strong> Official source URLs are checked quarterly for amendments; changes are logged on the <a href="/en/updates/">Updates</a> page.</p>
+<p><strong>Updates.</strong> We track amendments to published acts on a best-effort basis; changes are logged on the <a href="/en/updates/">Updates</a> page. For the authoritative current text, always consult the primary source (ZATCA, Bureau of Experts, or boe.gov.sa).</p>
 
 <h2 id="versioning">Versioning</h2>
 <p>Each page carries a "<em>Consolidated as of</em>" date. That date is the last point at which the article's text was last checked against the official ZATCA source — not an edition number. If an amendment is published after that date, the page is updated on a best-effort basis with no guaranteed timeframe, and the <a href="/en/updates/">Updates</a> log records what changed, from which source, and on which date. The site does not reconstruct historical versions of superseded text; for that, consult the ZATCA archive or Umm Al-Qura Gazette directly.</p>
@@ -977,7 +1096,7 @@ def render_about(lang: str) -> str:
 <p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF مباشرة (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونحولها إلى نص باستخدام نماذج الرؤية. تُفحص المواد المستخرجة بمدققات BiDi آلية ومطابقة رقمية مقابل طبقة النص في PDF حيثما توفرت، دون مراجعة قانونية بشرية.</p>
 <p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
 <p><strong>قرارات GSTC.</strong> ننشر ملخصات قصيرة وكلمات مفتاحية فقط؛ النص الكامل للقرار يبقى في المجموعة الرسمية لـ ZATCA/GSTC.</p>
-<p><strong>التحديثات.</strong> يتم التحقق من عناوين URL للمصادر الرسمية ربع سنويًا.</p>
+<p><strong>التحديثات.</strong> نتابع التعديلات على الأنظمة المنشورة قدر الإمكان؛ تُسجَّل التغييرات في صفحة <a href="/ar/updates/">التحديثات</a>. للنص الرسمي النافذ، يُرجى دائمًا الرجوع إلى المصدر الأولي (هيئة الزكاة والضريبة والجمارك، هيئة الخبراء، أو boe.gov.sa).</p>
 <h2 id="versioning">إصدارات النص</h2>
 <p>تحمل كل صفحة تاريخ "<em>محدَّث حتى</em>". هذا التاريخ هو آخر نقطة جرى فيها التحقق من نص المادة مقابل المصدر الرسمي لـ ZATCA — وليس رقم إصدار. إذا صدر تعديل بعد هذا التاريخ، يتم تحديث الصفحة قدر الإمكان دون التزام بإطار زمني محدد، ويسجل سجل <a href="/ar/updates/">التحديثات</a> ما تغير ومن أي مصدر وفي أي تاريخ. لا يعيد الموقع بناء النسخ التاريخية للنصوص الملغاة؛ للرجوع إليها، انظر أرشيف ZATCA أو جريدة أم القرى مباشرة.</p>
 <h2>إخلاءات المسؤولية</h2>
@@ -1210,6 +1329,7 @@ def render_phase2a_act_page(enriched: dict, lang: str) -> str:
         + nav_html
         + '<div class="law-body">'
         + f"<h1>{esc(title)}</h1>"
+        + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
         + "".join(body_blocks)
@@ -1346,6 +1466,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str) -> str:
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
         + f"<h1>{esc(title_short)}</h1>"
+        + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
@@ -1761,6 +1882,12 @@ def main() -> None:
 
     urls: list[str] = []
     today = "2026-12-21"
+    # NZML-040: per-act snapshot_date → sitemap <lastmod> for act/article URLs.
+    vat_snapshot = get_source_info(VAT_LAW_ACT_ID).get("snapshot_date") or today
+    phase2a_snapshots = {
+        act_id: (get_source_info(act_id).get("snapshot_date") or today)
+        for act_id in phase2a_enriched.keys()
+    }
     for lang in ("en", "ar"):
         urls.extend(
             [
@@ -1768,7 +1895,7 @@ def main() -> None:
                 f"<url><loc>{BASE_URL}/{lang}/about/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/updates/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/vat/</loc><lastmod>{today}</lastmod></url>",
-                f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/</loc><lastmod>{vat_snapshot}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/rett/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/disputes/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/disputes/decisions/</loc><lastmod>{today}</lastmod></url>",
@@ -1776,19 +1903,20 @@ def main() -> None:
         )
         for art in articles:
             urls.append(
-                f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/article-{art['article_number']}/</loc><lastmod>{today}</lastmod></url>"
+                f"<url><loc>{BASE_URL}/{lang}/sa/vat/law/article-{art['article_number']}/</loc><lastmod>{vat_snapshot}</lastmod></url>"
             )
-        # Phase 2A acts + their articles
+        # Phase 2A acts + their articles — lastmod = per-act snapshot_date
         for act_id, enriched in phase2a_enriched.items():
             act = enriched["act"]
+            lm = phase2a_snapshots.get(act_id, today)
             urls.append(
-                f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/</loc><lastmod>{today}</lastmod></url>"
+                f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/</loc><lastmod>{lm}</lastmod></url>"
             )
             for a in enriched["articles"]:
                 k = a["article_key"]
                 sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
                 urls.append(
-                    f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{today}</lastmod></url>"
+                    f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{lm}</lastmod></url>"
                 )
     for did in decisions:
         slug = did.lower()
@@ -1927,6 +2055,14 @@ def main() -> None:
     write(SITE / "_headers", headers_block)
 
     print(f"built {sum(1 for _ in SITE.rglob('*.html'))} HTML pages")
+
+    # NZML-040 freshness check (non-fatal; CI/release log visibility).
+    warns = freshness_warnings()
+    if warns:
+        print("")
+        print(f"NZML-040 freshness warnings ({len(warns)}):")
+        for w in warns:
+            print(f"  {w}")
 
 
 if __name__ == "__main__":

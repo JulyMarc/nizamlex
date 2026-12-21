@@ -1,8 +1,10 @@
 # Generated / derived artifacts
 site/
 data/raw/
+data/raw-pages/
 data/extracted/
 data/validated/
+logs/
 
 # Local toolchain
 .venv/

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "doc": "Primary-source watch list. For each entry, scripts/tripwire.py fetches the URL, computes SHA256 of the response body, and alerts via send_tg.py if it differs from baseline_sha256. Update baseline_sha256 after confirming the change is legitimate.",
+  "sources": [
+    {
+      "id": "boe-labor-law-M51",
+      "label": "Saudi Labor Law M/51 (consolidated) — boe.gov.sa",
+      "url": "",
+      "baseline_sha256": "",
+      "notes": "Fill `url` with the authoritative boe.gov.sa URL once owner has VPN access + we confirm the consolidated page. Then run scripts/tripwire.py --set-baseline boe-labor-law-M51 to seed.",
+      "last_checked_utc": "",
+      "last_change_detected_utc": ""
+    }
+  ]
+}
