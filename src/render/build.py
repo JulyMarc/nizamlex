@@ -208,6 +208,20 @@ a:hover { text-decoration: underline; }
 .home-section .home-blurb { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
 .home-section:first-of-type { margin-top: 32px; }
 
+/* NZML-050 Option B — Royal Decree gazette gallery pages */
+.decree-meta { font-size: 13px; color: var(--muted); margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.decree-source { font-size: 12px; color: var(--muted); margin: 10px 0 16px; }
+.decree-refs { margin: 18px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--accent) 3%, transparent); }
+.decree-refs h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px; }
+.decree-refs ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.decree-refs li { padding: 4px 8px; }
+.decree-refs a { text-decoration: none; }
+.decree-refs a:hover { text-decoration: underline; }
+.decree-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0 0; }
+.decree-page { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fafafa; }
+.decree-page img { display: block; width: 100%; height: auto; }
+.decree-page figcaption { padding: 6px 10px; font-size: 12px; color: var(--muted); text-align: center; background: var(--bg); border-top: 1px solid var(--line); }
+
 /* NZML-040 source/version banner */
 .source-banner {
   border: 1px solid var(--line);
@@ -1703,6 +1717,115 @@ def _boe_article_url(lang: str, group: str, slug: str, number) -> str:
 
 BOE_VIEWER_PREFIX = "https://laws.boe.gov.sa"
 
+# NZML-050 Option B — JPG scans of Royal Decree gazettes archived locally so we can
+# serve authoritative pre-amendment visual snapshots without boe's JS viewer.
+DECREES_RAW = ROOT / "data" / "raw" / "boe" / "amendments"
+
+
+def _decree_slug(viewer_guid: str) -> str:
+    """Short, URL-safe identifier for a Royal Decree gazette gallery."""
+    return viewer_guid[:12]
+
+
+def _decree_viewer_url(viewer_guid: str, lang: str) -> str:
+    return f"/{lang}/sa/royal-decrees/{_decree_slug(viewer_guid)}/"
+
+
+def render_royal_decree_gallery(viewer_guid: str, pages: list[dict], references: list[dict], lang: str) -> str:
+    """Gallery page showing the Umm Al-Qura gazette JPG scans for one Royal Decree
+    (as linked from boe.gov.sa). `references` = list of {act_id, article_number,
+    decree, decree_date_hijri, effective_date_hijri} pointing BACK to the articles
+    this decree amends.
+    """
+    path = _decree_viewer_url(viewer_guid, lang)
+    other_lang = "ar" if lang == "en" else "en"
+    other_path = _decree_viewer_url(viewer_guid, other_lang)
+    # Most descriptive piece we have is the decree number — reuse from any reference
+    decree = references[0].get("decree") if references else ""
+    decree_date = references[0].get("decree_date_hijri") if references else ""
+    effective_date = references[0].get("effective_date_hijri") if references else ""
+    title = t(lang, f"Royal Decree {decree}", f"المرسوم الملكي {decree}") if decree else "Royal Decree"
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    # Refs block: list each article this decree touched, grouped by act
+    by_act: dict[str, list[dict]] = {}
+    for ref in references:
+        by_act.setdefault(ref.get("act_id", ""), []).append(ref)
+    refs_html_parts = []
+    for aid, refs in by_act.items():
+        # Only Labor Law for now — direct link
+        if aid == "sa-labor-law":
+            items = []
+            for r in sorted(refs, key=lambda x: x.get("article_number") or 0):
+                n = r.get("article_number")
+                items.append(
+                    f'<li><a href="/{lang}/sa/labor/law/article-{n}/">{t(lang, f"Article {n}", f"المادة {n}")}</a></li>'
+                )
+            heading = t(lang, "Articles amended by this decree", "المواد المُعدَّلة بهذا المرسوم")
+            refs_html_parts.append(
+                f'<section class="decree-refs"><h3>{heading} ({len(items)})</h3><ul>{"".join(items)}</ul></section>'
+            )
+
+    # Image gallery
+    page_html = []
+    for p in sorted(pages, key=lambda x: x.get("page", 0)):
+        n = p.get("page", 0)
+        img_url = f"/decrees/{viewer_guid}/page-{n:03d}.jpg"
+        page_html.append(
+            f'<figure class="decree-page">'
+            f'<img src="{img_url}" alt="{t(lang, f"Page {n}", f"صفحة {n}")}" loading="lazy"/>'
+            f'<figcaption>{t(lang, f"Page {n}", f"صفحة {n}")}</figcaption>'
+            f'</figure>'
+        )
+    gallery_html = f'<div class="decree-gallery">{"".join(page_html)}</div>'
+
+    meta_bits = []
+    if decree:
+        meta_bits.append(f'<span class="am-decree">{esc(decree)}</span>')
+    if decree_date:
+        g = hijri_to_gregorian(decree_date)
+        g_html = f' <span class="am-gregorian">({esc(g)})</span>' if g else ""
+        meta_bits.append(f'<span>{t(lang, "issued", "صدر")}: <code>{esc(decree_date)}H</code>{g_html}</span>')
+    if effective_date:
+        g = hijri_to_gregorian(effective_date)
+        g_html = f' <span class="am-gregorian">({esc(g)})</span>' if g else ""
+        meta_bits.append(f'<span>{t(lang, "effective", "نافذ")}: <code>{esc(effective_date)}H</code>{g_html}</span>')
+    meta_html = '<p class="decree-meta">' + ' · '.join(meta_bits) + '</p>' if meta_bits else ''
+
+    boe_link = f'{BOE_VIEWER_PREFIX}/BoeLaws/Laws/Viewer/{viewer_guid}'
+    boe_html = (
+        f'<p class="decree-source">{t(lang, "Source scan from the Umm Al-Qura Gazette; archived locally for geo-availability. Primary viewer on boe.gov.sa:", "مسح من جريدة أم القرى الرسمية؛ مؤرشف محليًا لضمان الوصول دوليًا. العارض الأصلي على boe.gov.sa:")} '
+        f'<a href="{boe_link}" rel="noopener">boe viewer</a></p>'
+    )
+
+    desc = t(
+        lang,
+        f"Royal Decree {decree} — original Umm Al-Qura Gazette scan, archived from the Bureau of Experts (boe.gov.sa).",
+        f"المرسوم الملكي {decree} — مسح الجريدة الرسمية «أم القرى»، مؤرشف من هيئة الخبراء (boe.gov.sa).",
+    )
+    return (
+        head(title, lang, path, desc)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/royal-decrees/">{t(lang, "Royal Decrees", "المراسيم الملكية")}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title)}</span>"
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">{t(lang, "Royal Decree", "مرسوم ملكي")}</p>'
+        + f'<h1>{esc(title)}</h1>'
+        + meta_html
+        + boe_html
+        + "".join(refs_html_parts)
+        + gallery_html
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
 
 def _article_history_html(article: dict, act: dict, lang: str) -> str:
     """NZML-050 point-in-time: a compact chronological timeline of every state
@@ -1842,6 +1965,11 @@ def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
         e_date = esc(am.get("effective_date_hijri") or "")
         viewer = am.get("viewer_pdf_url") or ""
         viewer_abs = f"{BOE_VIEWER_PREFIX}{viewer}" if viewer.startswith("/") else viewer
+        # Local gallery URL if we've archived this decree's JPG scans
+        local_gallery = ""
+        m = re.search(r"/Viewer/([a-f0-9-]+)", viewer)
+        if m:
+            local_gallery = _decree_viewer_url(m.group(1), lang)
         text_ar = esc(am.get("text_ar") or "")
         bits = []
         if decree:
@@ -1854,7 +1982,9 @@ def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
             greg = hijri_to_gregorian(e_date)
             greg_html = f' <span class="am-gregorian">({esc(greg)})</span>' if greg else ""
             bits.append(f'<span class="am-date">{t(lang, "effective", "نافذ")}: <code>{e_date}H</code>{greg_html}</span>')
-        if viewer_abs:
+        if local_gallery:
+            bits.append(f'<a class="am-pdf" href="{local_gallery}">{t(lang, "View gazette scan", "عرض المسح الرسمي")}</a>')
+        elif viewer_abs:
             bits.append(f'<a class="am-pdf" href="{esc(viewer_abs)}" rel="noopener">{t(lang, "Source PDF", "ملف المصدر")}</a>')
         meta_line = (
             '<p class="am-meta">' + '<span class="dot">·</span>'.join(bits) + '</p>'
@@ -2604,6 +2734,51 @@ def main() -> None:
     labor_enriched = boe_enriched.get("sa-labor-law")
     for lang in ("en", "ar"):
         write(SITE / lang / "sa" / "labor" / "index.html", render_group_landing_labor(lang, labor_enriched))
+
+    # NZML-050 Option B — Royal Decree gazette gallery pages. Collect all unique
+    # viewer_guids referenced by boe-ingested acts, write one gallery per decree
+    # with cross-refs back to the amended articles, copy JPG scans from data/raw.
+    decree_refs: dict[str, list[dict]] = {}
+    for act_id, enriched in boe_enriched.items():
+        act = enriched["act"]
+        for a in enriched["articles"]:
+            for am in a.get("amendments") or []:
+                vurl = am.get("viewer_pdf_url") or ""
+                m = re.search(r"/Viewer/([a-f0-9-]+)", vurl)
+                if not m:
+                    continue
+                vg = m.group(1)
+                decree_refs.setdefault(vg, []).append({
+                    "act_id": act_id,
+                    "article_number": a["number"],
+                    "decree": am.get("decree"),
+                    "decree_date_hijri": am.get("decree_date_hijri"),
+                    "effective_date_hijri": am.get("effective_date_hijri"),
+                })
+    import shutil
+    DECREES_SITE_DIR = SITE / "decrees"
+    for vg, refs in decree_refs.items():
+        amd_dir = DECREES_RAW / vg
+        manifest_path = amd_dir / "manifest.json"
+        if not manifest_path.exists():
+            # Scan not yet downloaded — render an empty placeholder (just the
+            # metadata + back-link). Harmless; replaced on next build when the
+            # JPGs land.
+            pages = []
+        else:
+            pages = json.loads(manifest_path.read_text()).get("pages") or []
+        # Copy JPG files into site/decrees/<vg>/
+        site_decree_dir = DECREES_SITE_DIR / vg
+        site_decree_dir.mkdir(parents=True, exist_ok=True)
+        for p in pages:
+            src = amd_dir / f"page-{p['page']:03d}.jpg"
+            dst = site_decree_dir / f"page-{p['page']:03d}.jpg"
+            if src.exists() and (not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime):
+                shutil.copy2(src, dst)
+        # Write gallery HTML per language
+        for lang in ("en", "ar"):
+            html = render_royal_decree_gallery(vg, pages, refs, lang)
+            write(SITE / lang / "sa" / "royal-decrees" / _decree_slug(vg) / "index.html", html)
 
     # NZML-037: full-text verified GSTC decisions (543, from sa-tax-ref/verified_vat_decisions.jsonl)
     verified_path = ROOT / "data" / "extracted" / "gstc-verified-decisions.json"
