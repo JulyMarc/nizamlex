@@ -180,6 +180,21 @@ a:hover { text-decoration: underline; }
 .am-pdf { text-decoration: none; }
 .am-pdf:hover { text-decoration: underline; }
 .am-text { font-family: var(--font-ar); font-size: 14px; line-height: 1.85; white-space: pre-wrap; margin: 0; padding: 4px 8px; }
+.am-gregorian { color: var(--muted); font-size: 11px; }
+/* NZML-050 point-in-time history */
+.pit-history { margin: 24px 0 10px; padding: 16px 18px 14px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--accent) 3%, transparent); }
+.pit-history h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 12px; }
+.pit-timeline { list-style: none; padding: 0; margin: 0 0 10px; position: relative; }
+.pit-timeline:before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+[dir="rtl"] .pit-timeline:before { left: auto; right: 7px; }
+.tl-row { display: flex; gap: 10px; margin: 0 0 8px; position: relative; }
+[dir="rtl"] .tl-row { flex-direction: row-reverse; }
+.tl-marker { color: var(--accent); font-size: 14px; line-height: 1; z-index: 1; padding: 0 2px; background: var(--bg); min-width: 14px; text-align: center; }
+.tl-current .tl-marker { color: var(--accent); font-size: 16px; }
+.tl-body { flex: 1; font-size: 14px; }
+.tl-head { font-weight: 500; }
+.tl-date { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.pit-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 10px 0 0; line-height: 1.5; }
 .act-list { list-style: none; padding: 0; margin: 20px 0 0; }
 .act-list > li { margin: 10px 0; }
 .act-list a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
@@ -1629,6 +1644,129 @@ def _boe_article_url(lang: str, group: str, slug: str, number) -> str:
 BOE_VIEWER_PREFIX = "https://laws.boe.gov.sa"
 
 
+def _article_history_html(article: dict, act: dict, lang: str) -> str:
+    """NZML-050 point-in-time: a compact chronological timeline of every state
+    the article has been in — from original enactment through each amendment
+    to current — with Hijri + Gregorian dates and a note that the "current" text
+    shown above is the latest consolidated state.
+    """
+    amendments = article.get("amendments") or []
+    if not amendments:
+        return ""
+    heading = t(lang, "Point-in-time history", "تسلسل حالات المادة")
+
+    # Starting state: act's original enactment
+    act_decree = act.get("royal_decree") or "M/51"
+    original_hijri = act.get("decree_date_hijri") or ""
+    original_greg = hijri_to_gregorian(original_hijri)
+
+    # Chronologically sort amendments by effective_date_hijri (fallback decree_date)
+    def _sort_key(am):
+        d = am.get("effective_date_hijri") or am.get("decree_date_hijri") or ""
+        try:
+            y, m, dd = (int(x) for x in d.split("/"))
+            return (y, m, dd)
+        except Exception:
+            return (0, 0, 0)
+
+    sorted_amends = sorted(amendments, key=_sort_key)
+
+    rows = []
+    # First row: original enactment
+    orig_label = t(lang, f"Original text — {act_decree}", f"النص الأصلي — {esc(act_decree)}")
+    orig_meta = ""
+    if original_hijri:
+        g = f" ({esc(original_greg)})" if original_greg else ""
+        orig_meta = f'<span class="tl-date"><code>{esc(original_hijri)}H</code>{g}</span>'
+    rows.append(
+        f'<li class="tl-row tl-original">'
+        f'<span class="tl-marker">●</span>'
+        f'<div class="tl-body"><div class="tl-head">{orig_label}</div>{orig_meta}</div>'
+        f'</li>'
+    )
+
+    # One row per amendment
+    for i, am in enumerate(sorted_amends, 1):
+        decree = esc(am.get("decree") or "")
+        eff = am.get("effective_date_hijri")
+        iss = am.get("decree_date_hijri")
+        shown = eff or iss
+        shown_greg = hijri_to_gregorian(shown) if shown else ""
+        when_label = t(lang, "effective", "نافذ") if eff else t(lang, "issued", "صدر")
+        meta_html = ""
+        if shown:
+            g = f" ({esc(shown_greg)})" if shown_greg else ""
+            meta_html = f'<span class="tl-date">{when_label}: <code>{esc(shown)}H</code>{g}</span>'
+        label = t(lang, f"Amended by {decree}", f"عُدِّلت بـ {decree}")
+        rows.append(
+            f'<li class="tl-row tl-amended">'
+            f'<span class="tl-marker">◆</span>'
+            f'<div class="tl-body"><div class="tl-head">{label}</div>{meta_html}</div>'
+            f'</li>'
+        )
+
+    # Final row: current consolidated state
+    current_label = t(lang, "Current consolidated text (shown above)", "النص الموحَّد الحالي (المعروض أعلاه)")
+    rows.append(
+        f'<li class="tl-row tl-current">'
+        f'<span class="tl-marker">★</span>'
+        f'<div class="tl-body"><div class="tl-head">{current_label}</div></div>'
+        f'</li>'
+    )
+
+    note = t(
+        lang,
+        "Pre-amendment historical texts are archived in the original Royal Decrees (linked below in Amendments). Umm Al-Qura gazette is the primary source for any historical reconstruction.",
+        "النصوص التاريخية قبل كل تعديل محفوظة في المراسيم الملكية الأصلية (روابطها في قسم التعديلات أدناه). الجريدة الرسمية «أم القرى» هي المصدر الأساسي لأي إعادة بناء للنص التاريخي.",
+    )
+    return (
+        f'<section class="pit-history" aria-label="{heading}">'
+        f'<h3>{heading}</h3>'
+        f'<ul class="pit-timeline">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        f'</section>'
+    )
+
+
+def hijri_to_gregorian(hijri_date: str) -> str:
+    """Convert a Hijri date "YYYY/MM/DD" to Gregorian "YYYY-MM-DD" (approximation).
+
+    Uses the standard Umm al-Qura linear approximation (±1-2 days). Good enough
+    to help a non-Arabic reader place an amendment in Gregorian time; the Hijri
+    original remains the authoritative representation.
+    """
+    try:
+        y, m, d = (int(x) for x in hijri_date.split("/"))
+    except Exception:
+        return ""
+    # Convert Hijri date to Julian day (Umm al-Qura linear formula)
+    # jd = int((11 * y + 3) / 30) + 354 * y + 30 * m - int((m - 1) / 2) + d + 1948440 - 385
+    try:
+        jd = (
+            int((11 * y + 3) / 30)
+            + 354 * y
+            + 30 * m
+            - int((m - 1) / 2)
+            + d
+            + 1948440
+            - 385
+        )
+        # Julian day → Gregorian
+        l = jd + 68569
+        n = (4 * l) // 146097
+        l = l - (146097 * n + 3) // 4
+        i = (4000 * (l + 1)) // 1461001
+        l = l - (1461 * i) // 4 + 31
+        j = (80 * l) // 2447
+        gd = l - (2447 * j) // 80
+        l = j // 11
+        gm = j + 2 - 12 * l
+        gy = 100 * (n - 49) + i + l
+        return f"{gy:04d}-{gm:02d}-{gd:02d}"
+    except Exception:
+        return ""
+
+
 def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
     """Render per-article amendment pills + inline historic-text block.
 
@@ -1649,9 +1787,13 @@ def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
         if decree:
             bits.append(f'<span class="am-decree">{decree}</span>')
         if d_date:
-            bits.append(f'<span class="am-date">{t(lang, "issued", "صدر")}: <code>{d_date}H</code></span>')
+            greg = hijri_to_gregorian(d_date)
+            greg_html = f' <span class="am-gregorian">({esc(greg)})</span>' if greg else ""
+            bits.append(f'<span class="am-date">{t(lang, "issued", "صدر")}: <code>{d_date}H</code>{greg_html}</span>')
         if e_date:
-            bits.append(f'<span class="am-date">{t(lang, "effective", "نافذ")}: <code>{e_date}H</code></span>')
+            greg = hijri_to_gregorian(e_date)
+            greg_html = f' <span class="am-gregorian">({esc(greg)})</span>' if greg else ""
+            bits.append(f'<span class="am-date">{t(lang, "effective", "نافذ")}: <code>{e_date}H</code>{greg_html}</span>')
         if viewer_abs:
             bits.append(f'<a class="am-pdf" href="{esc(viewer_abs)}" rel="noopener">{t(lang, "Source PDF", "ملف المصدر")}</a>')
         meta_line = (
@@ -1843,6 +1985,7 @@ def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
         + consolidation_banner(lang, act["id"])
         + (translation_badge(lang) if lang == "en" else "")
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+        + _article_history_html(article, act, lang)
         + _boe_amendment_timeline_html(article.get("amendments") or [], lang)
         + "</article></div>"
         + footer_html(lang)
