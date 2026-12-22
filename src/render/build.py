@@ -1466,19 +1466,21 @@ GROUPS = {
     "income-tax":      {"en": "Income Tax & Transfer Pricing", "ar": "ضريبة الدخل وتسعير المعاملات"},
     "excise":          {"en": "Excise Tax", "ar": "الضريبة الانتقائية"},
     "zakat":           {"en": "Zakat", "ar": "الزكاة"},
-    "data-protection": {"en": "Data Protection (PDPL)", "ar": "حماية البيانات الشخصية"},
-    "arbitration":     {"en": "Arbitration", "ar": "التحكيم"},
-    "bankruptcy":      {"en": "Bankruptcy", "ar": "الإفلاس"},
+    "data-protection":  {"en": "Data Protection (PDPL)", "ar": "حماية البيانات الشخصية"},
+    "arbitration":      {"en": "Arbitration", "ar": "التحكيم"},
+    "bankruptcy":       {"en": "Bankruptcy", "ar": "الإفلاس"},
+    "commercial-court": {"en": "Commercial Court", "ar": "المحكمة التجارية"},
 }
 
 # Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
 # Each entry: act_id → (enriched JSON file in data/extracted/, group, slug).
 # 2026-12-22 expansion wave 2: PDPL, Arbitration, Bankruptcy added.
 BOE_ACTS = {
-    "sa-labor-law":          {"file": "boe-labor-law.json",                  "group": "labor",          "slug": "law"},
-    "sa-pdpl":               {"file": "boe-personal-data-protection.json",   "group": "data-protection", "slug": "law"},
-    "sa-arbitration-law":    {"file": "boe-arbitration-law.json",            "group": "arbitration",    "slug": "law"},
-    "sa-bankruptcy-law":     {"file": "boe-bankruptcy-law.json",             "group": "bankruptcy",     "slug": "law"},
+    "sa-labor-law":           {"file": "boe-labor-law.json",                 "group": "labor",           "slug": "law"},
+    "sa-pdpl":                {"file": "boe-personal-data-protection.json",  "group": "data-protection", "slug": "law"},
+    "sa-arbitration-law":     {"file": "boe-arbitration-law.json",           "group": "arbitration",     "slug": "law"},
+    "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",            "group": "bankruptcy",      "slug": "law"},
+    "sa-commercial-court-law":{"file": "boe-commercial-court-law.json",      "group": "commercial-court","slug": "law"},
 }
 
 
@@ -2804,6 +2806,15 @@ def main() -> None:
                 "نظام الإفلاس السعودي مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
                 [("Bankruptcy Law", "/en/sa/bankruptcy/law/", f"{bk['n_articles']} articles")],
                 [("نظام الإفلاس", "/ar/sa/bankruptcy/law/", f"{bk['n_articles']} مادة")],
+            ))
+        if "sa-commercial-court-law" in boe_enriched:
+            cc = boe_enriched["sa-commercial-court-law"]["act"]
+            write(SITE / lang / "sa" / "commercial-court" / "index.html", _render_group_landing(
+                lang, "commercial-court",
+                "Saudi Commercial Court Law — largest boe-ingested corpus to date (633 articles, 210+ amendments tracked).",
+                "نظام المحكمة التجارية السعودي — أكبر مجموعة من هيئة الخبراء مُدرجة حتى الآن (633 مادة، أكثر من 210 تعديلًا).",
+                [("Commercial Court Law", "/en/sa/commercial-court/law/", f"{cc['n_articles']} articles")],
+                [("نظام المحكمة التجارية", "/ar/sa/commercial-court/law/", f"{cc['n_articles']} مادة")],
             ))
 
     # NZML-050 Option B — Royal Decree gazette gallery pages. Collect all unique

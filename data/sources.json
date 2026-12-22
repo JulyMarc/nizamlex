@@ -194,6 +194,17 @@
       "amendments": [
         {"decree": "1 per-article amendment", "year": 2026, "note": "See per-article amendment timeline"}
       ]
+    },
+    "sa-commercial-court-law": {
+      "act_name_en": "Commercial Court Law",
+      "pdf_source_url": "https://laws.boe.gov.sa/",
+      "pdf_local_path": "data/raw/boe/commercial-court-law/ar.html",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "wave 3 boe archive via Jeddah VM",
+      "amendments": [
+        {"decree": "210+ per-article amendments", "year": 2026, "note": "See per-article amendment timeline"}
+      ]
     }
   }
 }
