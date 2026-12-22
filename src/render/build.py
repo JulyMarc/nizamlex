@@ -233,8 +233,9 @@ html[lang="ar"] .prev-next .pn-next { text-align: left; margin-left: 0; margin-r
 /* NZML-037 verified decisions */
 .tag-row { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 6px; }
 .tag-row .tag { display: inline-block; font-size: 12px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
-.en-summary, .principle, .ar-verbatim { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
-.en-summary h2, .principle h2, .ar-verbatim h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 12px; }
+.en-summary, .principle, .ar-verbatim, .en-full { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.en-summary h2, .principle h2, .ar-verbatim h2, .en-full h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 12px; }
+.en-full .body-en { font-family: var(--font-en); font-size: 16px; line-height: 1.75; white-space: pre-wrap; }
 .principle blockquote { margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--accent); color: var(--text); font-family: var(--font-ar); font-size: 17px; line-height: 1.8; text-align: right; }
 html[lang="ar"] .principle blockquote { border-left: none; border-right: 2px solid var(--accent); padding: 0 14px 0 0; }
 .ar-verbatim .body-ar { font-family: var(--font-ar); font-size: 17px; line-height: 1.95; white-space: pre-wrap; }
@@ -1546,6 +1547,7 @@ def render_verified_decision(d: dict, lang: str) -> str:
     summary_en = esc(d.get("summary_en") or "")
     src_url = esc(d.get("source_url") or "")
     sha = esc(d.get("sha256") or "")[:12]
+    body_en = (d.get("body_en") or "").strip()
 
     title = t(lang, f"GSTC decision {dec_num}", f"قرار لجنة ضريبية {dec_num}")
     home_crumb = t(lang, "Home", "الرئيسية")
@@ -1590,17 +1592,34 @@ def render_verified_decision(d: dict, lang: str) -> str:
             f'</section>'
         )
 
-    # EN section = summary only, with explicit note
+    # EN section: summary + (if NZML-039 MT present) full unofficial-MT body
     en_block = ""
     if lang == "en":
-        en_block = (
-            f'<section class="en-summary">'
-            f'<h2>Summary (English)</h2>'
-            f'<p>{summary_en}</p>'
-            f'<p class="translation-badge" style="margin:0">Unofficial machine translation of the full decision text is not yet published; '
-            f'this short abstract is the only English content for this decision. The Arabic original prevails.</p>'
-            f'</section>'
-        )
+        if body_en:
+            # Strip Haiku's markdown emphasis (**bold**, __italic__) — noisy for legal text.
+            body_en_clean = re.sub(r"\*\*(.+?)\*\*", r"\1", body_en)
+            body_en_clean = re.sub(r"__(.+?)__", r"\1", body_en_clean)
+            en_block = (
+                f'<section class="en-summary">'
+                f'<h2>Summary (English)</h2>'
+                f'<p>{summary_en}</p>'
+                f'</section>'
+                f'<section class="en-full">'
+                f'<h2>Decision text (English, unofficial machine translation)</h2>'
+                f'<div class="body body-en" lang="en" dir="ltr">{esc(body_en_clean)}</div>'
+                f'<p class="translation-badge" style="margin:12px 0 0">Unofficial machine translation (Claude Haiku 4.5). '
+                f'The Arabic original always prevails on any discrepancy.</p>'
+                f'</section>'
+            )
+        else:
+            en_block = (
+                f'<section class="en-summary">'
+                f'<h2>Summary (English)</h2>'
+                f'<p>{summary_en}</p>'
+                f'<p class="translation-badge" style="margin:0">Unofficial machine translation of the full decision text is not yet published; '
+                f'this short abstract is the only English content for this decision. The Arabic original prevails.</p>'
+                f'</section>'
+            )
     else:
         # On AR page, surface summary_ar as a "خلاصة" box above the body
         if summary_ar:
