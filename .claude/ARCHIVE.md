@@ -1,0 +1,55 @@
+# ARCHIVE — nizamlex.com
+
+Completed tasks and research results. Append-only. BACKLOG.md holds only open work.
+
+## Completed tasks
+
+| ID | Task | Done |
+|---|---|---|
+| NZML-007 | Owner registered `sc-domain:nizamlex.com` in GSC + granted service-account access. | 2026-12-20 |
+| NZML-008 | Initial sitemap submitted (270 URLs, 0 warnings). | 2026-12-20 |
+| NZML-012 | `docs/naming-and-reserved-words.md` KSA MCI reserved-word audit. | 2026-12-20 |
+| NZML-013 | `tests/test_build.py` — 9 unit tests (sitemap/canonical/hreflang/placeholders/codenames/`_redirects`/fidelity/numeric-diff). | 2026-12-20 |
+| NZML-017 | Art 53 extraction: footnote split from body; royal order numbers fixed. (`9432b06`) | 2026-12-20 |
+| NZML-018 | `numeric_diff.py` — lam-alif, page-numbers, U+066B thousands sep; caught+fixed Art 2/3/53 AR fidelity defects. | 2026-12-20 |
+| NZML-021 | `llms.txt` at `/` with honest provenance + AI-cite guidance. (`3dff856`) | 2026-12-20 |
+| NZML-023 | `scripts/release.py` wrapper: build → deploy → smoke → optional TG. Absorbs NZML-005. | 2026-12-20 |
+| NZML-025 | Migrated from karab-Caddy to Cloudflare Pages (Direct Upload via cf-write). | 2026-12-20 |
+| NZML-030 | /about/ versioning policy paragraph (EN + AR). | 2026-12-20 |
+| NZML-031 | CF Zone Transform Rules for CSP + Permissions-Policy (ruleset `d8926d80…`). All 5 security headers live. | 2026-12-20 |
+| NZML-033 | `scripts/gsc_query.py` ad-hoc GSC query (queries/pages/countries/coverage). | 2026-12-20 |
+| NZML-014 | Phase 2A — 7 text-layer acts via `enrich_phase2a.py` (gcc-vat, einvoicing-reg/res, gstc-rules, gstc-committee-rules, rett-law/ir); 192 articles; URL hierarchy `/{lang}/sa/{vat,rett,disputes}/{slug}/`. | 2026-12-21 |
+| NZML-035 | CF Zone Redirect Rules (`3159eb7e…`): www→apex, apex-root→/en/, legacy `/vat/decisions/*`→`/disputes/decisions/*`. | 2026-12-21 |
+| NZML-036 | Validator improvements — lint_n3_presentation_forms + AR_TO_WESTERN already existed; blind vision spot-check deferred (vision pipeline retired by Path 1 pivot anyway). | 2026-12-21 |
+| NZML-037 | 543 verified GSTC decisions flip — full AR verbatim at `/{lang}/sa/disputes/verified-decisions/`, policy basis `docs/decision-policy-m41.md`, rollback triggers in CLAUDE.md. Old 154 abstracts kept at `/decisions/`. | 2026-12-21 |
+| NZML-040 | Versioning infrastructure: /about/ quarterly rewrite, `data/sources.json` schema, `.source-banner` UI, build freshness warning, sitemap `<lastmod>`=snapshot_date, 1-URL tripwire script (Labor slot ready). Deploy `acc28217`. | 2026-12-21 |
+| NZML-039 | 543 Haiku 4.5 MT translations ($30.73), stratified Fable QA 77 samples ($36.80, 49% MAJOR), Fable retranslate 38 MAJOR ($23.14). `render_verified_decision` updated for body_en with disclaimer. Live. | 2026-12-22 |
+| NZML-041 | Oracle Cloud Free Tier VM in me-jeddah-1 (x86 E2.1 Micro Always Free, IP 80.225.65.155, geo-verified SA via ipinfo.io). SSH key `~/.ssh/oci_jeddah_vm`, OCI config `~/.oci/config`. | 2026-12-21 |
+| NZML-042 | Raw boe.gov.sa corpus archive in `data/raw/boe/` (gitignored): 15/18 priority acts (labor, companies, civil-transactions, commercial-court, PDPL, income-tax, enforcement, VAT, RETT, bankruptcy, arbitration, investment, zakat, commercial-register, anti-concealment). VAT IR / Excise / GCC VAT missing because boe hosts royal decrees only (not implementing regs/multilateral agreements). | 2026-12-22 |
+| NZML-015 | ❌ CANCELLED — Image-only vision pipeline no longer needed; boe archive has clean consolidated text. Superseded by NZML-043. | 2026-12-22 |
+| NZML-016 | ❌ CANCELLED — Phase 3 (CIT/TP/Excise from scratch) no longer needed; boe archive has clean consolidated text. Superseded by NZML-043. | 2026-12-22 |
+| NZML-044 | ❌ DROPPED — VAT IR / Excise / GCC VAT not on boe (different source). VAT + GCC VAT already in Phase 2A, Excise deferred (0 EN search volume). | 2026-12-22 |
+
+## Dropped (do not resurrect without new signal)
+
+| ID | Task | Why dropped |
+|---|---|---|
+| NZML-005 | standalone `scripts/deploy.sh` | Absorbed into NZML-023 release wrapper. |
+| NZML-010 | Weekly CF analytics report | Fable + owner 2026-12-20: ritual on zero traffic, GSC manual check is sufficient. |
+| NZML-019 | BibTeX / APA cite variants | Legal readers don't cite BibTeX. Plain-text cite with copy button is enough. |
+| NZML-024 | DNS-01 cert renewal watchdog | NZML-025 (CF Pages) obsoletes the whole Caddy renewal cycle. |
+| NZML-032 | Decommission Caddy `nizamlex.com` block | Low priority, blocked on owner root. Harmless to leave. |
+
+## Research
+
+Reports from this project are saved under `~/reports/nizamlex-*/`:
+- `~/reports/nizamlex-architecture-review-2026-12-20/` — Fable recommended migrating karab-Caddy → CF Pages.
+- `~/reports/nizamlex-ux-review-2026-12-20/` — Fable UX critique.
+- `~/reports/nizamlex-backlog-review-2026-12-20/` — Fable backlog prioritization.
+- `~/reports/nizamlex-week1-fable-2026-12-20/` — Fable artefact review.
+- `~/reports/nizamlex-expansion-2026-12-21/` — Fable + Neon: dual-track beyond-tax, Labor pilot as single biggest non-KSA EN draw.
+- `~/reports/nizamlex-versioning-2026-12-21/` — Fable scoped NZML-040 (`superseded_article_id` dropped as Phase 4 premature).
+- `~/reports/nizamlex-labor-source-2026-12-21/` — Fable + Neon: boe.gov.sa geo-blocked, use Jeddah VM; Neon caught WIPO=2005-only + missing amendments.
+- `~/reports/nizamlex-rethink-2026-12-21/` — Fable supply-chain reframe (the decisive pivot): boe is a supply-chain improvement, not a demand threat. SERP competitors are Mondaq/Lexology, not boe. nizamlex = decisions corpus + current consolidated EN + cross-refs.
+- `~/reports/nizamlex-nontax-demand-2026-12-21/` — Google Ads non-KSA EN demand: `saudi labor law` 720/mo, `saudi income tax` 720, `saudi employment contract` 480, decisions/PDPL/enforcement/commercial court = 0.
+- `~/reports/nizamlex-boe-features-2026-12-22/` — Neon web-check: boe FR/DE/RU/ES are fake (Error 500), EN is abstract-only, historical editions tab is an empty label. OTD EN PDFs do exist on ministry mirrors (hrsd/misa/sadr/zatca/sdaia/eisar). Fable: cross-refs + decisions > OTD-fed EN > point-in-time.

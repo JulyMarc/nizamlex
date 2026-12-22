@@ -33,11 +33,42 @@ income tax 720, saudi employment contract 480, saudi vat law 50, saudi companies
 law 50, decisions/PDPL/enforcement = 0. Confirms Fable thesis: Labor + Income Tax
 = the draw; decisions = value-add after landing, not SEO entry.
 
-**Running/queued (2026-12-22):** QA stratified Fable sample on 543 MT translations
-(~100 decisions, $40 cap, in background `bks3nj00m`), 3 ratio-anomaly candidates
-flagged for priority QA (gstc-tvac-va-2026-281627 0.21, v-242143-2024- 0.53,
-tvdr-vsr-2021-125 0.46). NZML-042 boe archive DONE (15/18 acts, 4.7 MB raw HTML in
-`data/raw/boe/`, gitignored).
+**Shipped afternoon of 2026-12-22 (post-pivot):**
+- NZML-039 closed: Fable QA (77 samples, 49% MAJOR) + Fable retranslate 38
+  MAJOR ($23.14) + redeploy — real MAJOR issues (Hijri month conversions,
+  AM/PM flips, GAZT→ZATCA confusion, hallucinations). Owner chose Path C
+  (fix sample MAJORs, publish, stop re-QA); loop would never converge on
+  49% rate within sane budget.
+- Second boe recon from Jeddah VM found: 4/6 boe languages are 12986-byte
+  Error 500 pages (only AR real + EN abstract-only); historical editions
+  `الإصدارات` tab is a label without data; amendment popups per article
+  are genuinely real (106 articles / 65 Royal Decree PDFs for Labor Law).
+- Neon web-research correction: official EN translations DO exist as
+  scattered PDFs from boe's Official Translation Department (OTD) +
+  ministry mirrors. Resolution No. 483 (1445-06-20) mandates BOE to
+  translate existing laws to EN by Jan 2026. Fable+Neon triangulated
+  value stack: cross-refs + decisions corpus > OTD-fed EN > point-in-time.
+- NZML-043a shipped (commit `617f149`): `src/parse/parse_boe_popups.py`
+  parses boe LawDetails HTML → {act, articles, amendments} JSON.
+  Labor Law baseline: 243/245 articles parsed, 124 amendments, 95
+  decrees extracted.
+- NZML-043b shipped (commit `e77f2dc`, deploy `fe1877b6`): Labor Law live
+  at /sa/labor/ (new group) + /sa/labor/law/ (single-page) + 243 per-
+  article permalinks. Status pills (amended/revoked/current), sticky nav
+  with amendment dots, inline amendment timelines with Source PDF links
+  back to boe. 2409 HTML pages total (was 1919, +486 from Labor).
+- NZML-043c running: Haiku MT batch 241 Labor articles → EN body.
+  Projected $5-6, ~15 min. Watcher `bujrohxz8` on `logs/mt_labor-*.log`.
+- NZML-044 dropped: 3 "empty" boe acts (VAT IR, Excise, GCC VAT) aren't
+  on boe at all — they're ZATCA or multilateral, and we already have
+  VAT Law + GCC VAT via sa-tax-ref.
+
+**Outstanding (visible in BACKLOG):**
+- NZML-043d: homepage group tile for Labor (code edit staged, awaits
+  MT batch completion so the tile links to populated EN pages).
+- OTD PDF ingestion (post-043 follow-up, not yet task-captured): fetch
+  Labor Law official OTD EN PDF from hrsd.gov.sa/misa.gov.sa, use as
+  canonical EN base, keep Haiku delta only for post-OTD amendments.
 
 **Owner-queue:** NZML-006 (naliev.com 301), NZML-034 (GSC request-indexing),
 NZML-010 (revoke old vatqa token).

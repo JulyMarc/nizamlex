@@ -1,68 +1,114 @@
 # BACKLOG — nizamlex.com
 
-Last synced to reality 2026-12-20 after Phase 1 shipped, Week-1 closeout, and
-pipeline-hardening pass (NZML-018 + NZML-013 + provenance/fidelity fixes).
+Open work only. Done tasks → `.claude/ARCHIVE.md`. Current objective per Path 1
+(2026-12-22): commercial B2B spine (Labor / Companies / Civil Transactions / PDPL
+/ Enforcement / Investment) fed from `laws.boe.gov.sa` via Jeddah VM, with the
+543 GSTC decisions corpus + cross-agency practice layer as the unique moat.
 
-## Week 1 (ship first)
-
-| ID | Task | Priority | Status | Effort | Auto |
-|---|---|---|---|---|---|
-| NZML-017 | ✅ DONE 2026-12-20 (`9432b06`) — Art 53 extraction: footnote stripped from body; royal order numbers corrected (`25711` / `1445/04/08` / `26040`). | — | done | — | — |
-| NZML-025 | ✅ DONE 2026-12-20 (`9432b06`) — Migrated from karab-Caddy to Cloudflare Pages (`scripts/deploy_pages.py`). | — | done | — | — |
-| NZML-007 | ✅ DONE 2026-12-20 — Owner registered `sc-domain:nizamlex.com` + verified via TXT + granted `vatqa-gsc-reader@gtrendsapi-509219` Restricted role. | — | done | — | — |
-| NZML-008 | ✅ DONE 2026-12-20 — Sitemap submitted (270 URLs, 0 warnings, 0 errors); indexed count 0 as expected on day of verification. | — | done | — | — |
-| NZML-033 | ✅ DONE 2026-12-20 (`3943ea8`) — `scripts/gsc_query.py` ad-hoc GSC query (queries / pages / countries / coverage). | — | done | — | — |
-| NZML-034 | Request Google indexing for the ~5 priority URLs (home, law landing, 2-3 top articles) via GSC UI "URL inspection → Request indexing" — rate-limited to ~10/day. Owner action. | medium | todo | tiny | false |
-| NZML-021 | ✅ DONE 2026-12-20 (`3dff856`, provenance corrected) — `llms.txt` at `/` with honest extraction/validation provenance + AI-cite guidance. | — | done | — | — |
-| NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` (**must be configured on `naliev.com` / `julymarc.github.io`**, not in `nizamlex/site/_redirects`). | high | todo | small | partial |
-| NZML-035 | ✅ DONE 2026-12-21 — Zone Redirect Rules on `nizamlex.com`, ruleset `3159eb7e3ea740b890f49a87463f6a5a`, phase `http_request_dynamic_redirect`. Rule 1: `http.host eq "www.nizamlex.com"` → 301 to `concat("https://nizamlex.com", http.request.uri.path)` (preserve query). Rule 2: `http.host eq "nizamlex.com" and http.request.uri.path eq "/"` → 302 to `https://nizamlex.com/en/`. Verified: www/.../article-1/ → 301 apex same path; apex / → 302 /en/; /en/ still 200. | — | done | — | — |
-| NZML-023 | ✅ DONE 2026-12-20 (`3dff856`) — `scripts/release.py` wrapper: build → deploy → smoke → TG notify. Absorbs NZML-005. | — | done | — | — |
-| NZML-012 | ✅ DONE 2026-12-20 (`3dff856`) — `docs/naming-and-reserved-words.md` KSA MCI policy audit added. | — | done | — | — |
-| NZML-030 | ✅ DONE 2026-12-20 (`3dff856`) — About page versioning policy paragraph added (EN + AR). | — | done | — | — |
-| NZML-031 | ✅ DONE 2026-12-20 (`ffd7d45`) — Owner expanded cf-write with `Zone:Transform Rules:Edit`. Created ruleset `d8926d803448483a86303adeb6071483` on nizamlex.com zone in phase `http_response_headers_transform` that sets CSP + Permissions-Policy. All 5 security headers now live. | — | done | — | — |
-| NZML-032 | Decommission `nizamlex.com` block in `/etc/caddy/Caddyfile` + delete `/var/www/nizamlex.com/` once CF Pages is proven stable (1 week). Blocked on owner root session. | low | blocked | tiny | false |
-
-## Week 2 (pipeline hardening + Phase 2A start)
+## Summary
 
 | ID | Task | Priority | Status | Effort | Auto |
 |---|---|---|---|---|---|
-| NZML-018 | ✅ DONE 2026-12-20 — Fixed lam-alif ordinal reversals, page-number/footnote stripping, and U+066B thousands sep in `src/validate/numeric_diff.py` (53/53 parsed, 0 flagged). Audit caught & fixed real AR fidelity defects in Art 2 (missing `الفقرة (2) من` + leaked Ch. 2 heading), Art 3(3) (wrong deregistration paragraph + truncated 5(أ)), and Art 53 footnote royal order numbers. | — | done | — | — |
-| NZML-013 | ✅ DONE 2026-12-20 — Added `tests/test_build.py` (9 tests: sitemap resolution/count, canonical, hreflang, zero `href="#"` placeholders, zero internal codename leaks, `_redirects` syntax, Art 2/3/53 fidelity regressions, numeric-diff validator). | — | done | — | — |
-| NZML-014 | ✅ DONE 2026-12-21 — Phase 2A shipped (192 articles across 7 acts, text-layer). Pivot: pdftotext extraction showed sa-tax-ref AR is already clean for these acts (unlike VAT Law M/113 where pypdf mangled BiDi) — so Phase 2A uses `src/parse/enrich_phase2a.py` → sa-tax-ref directly, no vision needed. URL hierarchy: `/{lang}/sa/{vat,rett,disputes}/{slug}/`. Decisions moved from `/sa/vat/decisions/` → `/sa/disputes/decisions/` with 301 via Zone Redirect Rules (rules 3 + 4 in ruleset `3159eb7e...`). Site now 831 HTML pages (was 273). | — | done | — | — |
-| NZML-036 | ✅ PARTIAL-DONE 2026-12-21 — On inspection (a) `lint_n3_presentation_forms` already in `src/validate/bidi_linters.py` and (c) `AR_TO_WESTERN` digit normalization already in `src/validate/numeric_diff.py` (both from Phase 1). (b) blind 10% vision spot-check per act — deferred to Phase 2B when the vision pipeline is actually active for image-only acts. | — | done | — | — |
-| NZML-038 | Labor Law pilot — pivoted 2026-12-21: feed from boe.gov.sa via Jeddah VM (NZML-041). Full consolidated AR text at `https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/08381293-6388-48e2-8ad2-a9a700f2aa94/1` (273 KB, 50+ articles with status pills, M/51 + amendments through M/44 2024). Replaces original "vision-extract from owner-fetched PDF" plan. Depends on NZML-043 (boe ingestion pipeline). Positioning per Fable rethink: Labor is the single biggest non-KSA EN draw (720/mo in US+GB+IN+DE+AE, 2900/mo global). Non-moat on its own — decisions↔article linkage is the differentiator. | high | blocked | medium | false |
-| NZML-037 | ✅ DONE 2026-12-21 — Decisions flip shipped: 543 verified GSTC decisions (VAT) live at `/{lang}/sa/disputes/verified-decisions/` with full verbatim AR (median 5.6 KB), attribution + SHA256 + policy footer. Policy basis `docs/decision-policy-m41.md`; rollback triggers in root `CLAUDE.md`. Old 154 truncated summaries kept at `/decisions/` as "abstracts (older)". 1919 HTML pages total (was 831). EN full-text MT is NZML-039. | — | done | — | — |
-| NZML-039 | Machine-translate the 543 verified-decision full AR bodies to EN via Claude Haiku 4.5 (via `claude --print` CLI; subscription path — no standalone API key). Owner API-budget OK 2026-12-21 (soft cap $40, dry-run projection ~$32). Followed by stratified Fable QA ~18% sample (50 random + targeted longest/shortest/pdpl/higher-committee); MAJOR/REJECT re-translated via Fable. In-progress tmux session `nzml039`, log `logs/nzml039-*.log`. Scripts: `scripts/mt_decisions.py`, `scripts/qa_mt_sample.py`. | medium | in_progress | medium | false |
-| NZML-040 | ✅ DONE 2026-12-21 (deploy `acc28217`) — Versioning infrastructure. Fable-reviewed scope (`~/reports/nizamlex-versioning-2026-12-21/`): (1) **Hotfix**: /about/ "checked quarterly" rewritten to "best-effort basis" EN + AR. (2) **Schema**: `data/sources.json` — per-act `snapshot_date`, `pdf_sha256`, `pdf_source_url`, `amendments[]` (8 acts). (3) **UI**: `.source-banner` on every act page (consolidation line + snapshot date + SHA256 prefix + "View primary source (PDF)" button). (4) **Freshness warning**: `build.py` prints acts with `snapshot_date` older than 90 days. (5) **Sitemap**: `<lastmod>` = `snapshot_date` for act/article URLs (1654 URLs @ 2026-12-21 + 108 @ 2026-12-20). (6) **Tripwire**: `scripts/tripwire.py` + `data/tripwire_sources.json` — generic URL hash watch with TG alert; Labor URL slot ready, blocked on owner VPN + boe.gov.sa PDF download. `superseded_article_id` + previous-versions `/archive/` + diff viewer deferred to Phase 4 (trigger = first real amendment on a published act, see docs/decision-policy-m41.md counterpart). | — | done | — | — |
-
-## Later
-
-| ID | Task | Priority | Status | Effort | Auto |
-|---|---|---|---|---|---|
-| NZML-015 | ❌ CANCELLED 2026-12-22 (Path 1 pivot). Image-only vision pipeline no longer needed — boe.gov.sa has clean consolidated text for VAT IR + Zakat + all tax acts via NZML-041 Jeddah VM. Superseded by NZML-043 boe ingestion. | — | done | — | — |
-| NZML-020 | Decisions listing: client-side filter by year + substring (activate when count > 400) | medium | todo | small | true |
-| NZML-016 | ❌ CANCELLED 2026-12-22 (Path 1 pivot). CIT + TP + Excise now fed from boe.gov.sa consolidated text via NZML-041 VM. Superseded by NZML-043. | — | done | — | — |
+| NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` | high | todo (owner) | small | false |
+| NZML-034 | GSC "Request Indexing" for ~5 priority URLs | medium | todo (owner) | tiny | false |
+| NZML-038 | Labor Law pilot (/sa/labor/) — AR shipped via NZML-043; EN body + homepage tile pending NZML-043c/d | high | in_progress | medium | partial |
+| NZML-043 | Path 1 pivot execution — boe ingestion pipeline (sub-tasks below) | high | in_progress | medium | partial |
+| NZML-045 | Decision↔article linkage for Labor (VAT has 1700 in sa-tax-ref; replicate pattern) | medium | todo | medium | true |
+| NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars / ZATCA / MISA pointers | medium | todo | large | partial |
+| NZML-047 | OTD PDF ingestion (Labor EN from hrsd/misa, use as canonical base, Haiku translates only delta) | medium | todo | medium | true |
+| NZML-048 | Companies Law (M/132) — second boe act after Labor pilot GSC gate (~6–8 weeks) | medium | blocked | medium | true |
+| NZML-049 | Delegation links parser — resolve `تحدد اللائحة ...` → implementing-reg article pointer | low | todo | medium | true |
+| NZML-050 | Point-in-time version viewer (Phase 4) — Hijri↔Gregorian timeline, text-as-of-date | low | blocked | xlarge | false |
+| NZML-020 | Decisions listing: client-side year + substring filter (activate when count > 400, already true) | low | todo | small | true |
 | NZML-022 | Custom 404 page | low | todo | tiny | true |
-| NZML-009 | `scripts/tripwire.py` — daily ZATCA/GSTC change watch, TG alert. Defer 2–4 weeks; VAT law changes rare, monthly manual check cheaper. | low | todo | small | true |
+| NZML-009 | Multi-URL tripwire infra — extend `scripts/tripwire.py` + `data/tripwire_sources.json` to also watch ZATCA / GSTC / MISA/HRSD pages | low | todo | small | true |
 
-## Dropped (do not resurrect without new signal)
+## NZML-038 — Labor Law pilot
 
-| ID | Task | Why dropped |
-|---|---|---|
-| NZML-010 | Weekly CF analytics report | Ritual on zero traffic; GSC manual check is sufficient until real traffic lands. Fable + owner 2026-12-20. |
-| NZML-019 | BibTeX / APA cite variants | Legal readers and ZATCA consultants don't cite BibTeX. Plain-text cite with copy button is enough (already shipped). |
-| NZML-024 | DNS-01 cert renewal watchdog | NZML-025 (CF Pages migration) obsoletes the whole Caddy renewal cycle. |
-| NZML-005 | standalone `scripts/deploy.sh` | Rolled into NZML-023 (release wrapper). |
+**Status**: AR fully live `/sa/labor/` + `/sa/labor/law/` + 243 article permalinks
+with status pills and inline amendment timelines (deploy `fe1877b6`, 2026-12-22).
+EN body is a placeholder ("Unofficial machine translation is being prepared").
 
-## Blocked by
+**Remaining**:
+- MT batch (NZML-043c, currently running, ~$6 Haiku projection).
+- Merge + redeploy with EN bodies.
+- Homepage group tile for Labor (code change staged, awaits MT so the tile links
+  to populated pages).
+- GSC "Request Indexing" on Labor URLs after EN is live.
+- 60–90 day GSC gate; if non-branded non-KSA impressions on `saudi labor law`
+  queries materialize, expand to NZML-048 Companies Law next.
 
-- NZML-008 blocked on NZML-007.
-- NZML-015, NZML-016 blocked on NZML-014 + fixed dual-vision protocol + GSC data.
-- NZML-025 blocks none of the other week-1 items because migration cutover is incremental.
+## NZML-043 — Path 1 pivot execution
 
-## Priority stack (Fable, 2026-12-20)
+Sub-tasks:
 
-- Fix known defects before adding content (NZML-017 + Art 2/3/53 fidelity fixes — done, pending deploy).
-- Harden validator before 3× content scale-up (NZML-018 + NZML-013 — done).
-- Trust-layer complete (About methodology corrected + llms.txt + schema.org/Legislation + translation badge).
-- Next: deploy current fixes → NZML-006 (`naliev.com` 301) + NZML-034 (GSC request indexing) + NZML-035 (`www` Redirect Rule) → NZML-014 (Phase 2A text-layer acts).
+- **NZML-043a** ✅ `src/parse/parse_boe_popups.py` ships boe HTML → JSON (`617f149`).
+  Labor Law baseline: 243/245 articles parsed, 124 amendments, 95 decrees, 46
+  Hijri decree dates, 38 Hijri effective dates. 2 missing (240/242) are boe's
+  renumbering artefacts — not real gaps.
+- **NZML-043b** ✅ `render_boe_act_page` + `render_boe_article_page` +
+  `render_group_landing_labor` in build.py, status pills + sticky nav + inline
+  amendment timeline with Source PDF links back to boe (`e77f2dc`). 486 new HTML
+  pages. Deploy `fe1877b6`.
+- **NZML-043c** 🔄 In progress — Haiku MT batch 241 remaining Labor articles
+  via `scripts/mt_labor.py`. Log `logs/mt_labor-*.log`. Watcher
+  `bujrohxz8`. Projection ~$6 of $15 cap. Then: `scripts/merge_labor_en.py` →
+  rebuild → redeploy.
+- **NZML-043d** 📝 Staged — Homepage group tile for Labor (hero text + 4th
+  active tile). Code change in working tree; commit together with the EN deploy.
+
+## NZML-045 / NZML-046 / NZML-047 — Moat layers
+
+These are the Fable+Neon-triangulated value stack on top of boe:
+
+1. **NZML-045 Decision↔article linkage**. For each GSTC decision body, detect
+   citations like `المادة (X) من نظام ضريبة القيمة المضافة` and link decision →
+   article. sa-tax-ref already produced ~1700 such links for VAT Law; port the
+   approach, run on all 543 verified decisions, surface on each article page
+   under "Related committee decisions" and on each decision under "Cited laws".
+2. **NZML-046 Cross-agency pointers**. Statutes on boe + implementing regs on
+   ZATCA + circulars on HRSD/MISA are fragmented. Build a small manual (or
+   LLM-assisted) curation table that cross-links Labor article → HRSD circular;
+   VAT article → ZATCA implementing reg article. Start with Labor (biggest
+   non-KSA EN demand).
+3. **NZML-047 OTD PDF ingestion**. Download the official OTD EN PDF for Labor
+   Law from hrsd.gov.sa/misa.gov.sa (Neon web-research confirmed these exist as
+   stale snapshots). Parse to article-level EN. Use as canonical EN base. Haiku
+   then only translates the amendment deltas (M/44 2024 that isn't in the OTD
+   snapshot). Mark `Official OTD / Nizamlex amended translation` badges per
+   article. This replaces full Haiku MT in the long run.
+
+Order: NZML-045 first (cheap, uses existing infra), then NZML-046 (manual +
+LLM), then NZML-047 (new PDF parser + badge UI).
+
+## NZML-050 — Point-in-time viewer (Phase 4)
+
+Deferred per Fable+Neon triangulation: moat value is lower than cross-refs or
+decisions. Enable only when we have a real second amendment event on a published
+act (Labor M/44 is already in; the Phase-4 trigger is the next one we observe
+on another act). Data to support it already exists in `boe-labor-law.json`
+amendment timeline; this is a renderer + Hijri↔Gregorian converter task, not a
+data task.
+
+## Blocked / waiting
+
+- NZML-038 EN body + homepage tile — waits NZML-043c MT batch completion.
+- NZML-048 Companies Law — waits NZML-038 GSC gate (~6–8 weeks).
+- NZML-050 point-in-time viewer — waits a second real amendment event.
+- NZML-006 / NZML-034 — owner actions.
+
+## Priority stack (triangulated Fable + Neon, 2026-12-22)
+
+1. Ship Labor EN (close NZML-043c/d + NZML-038 tile).
+2. Decision↔article linkage (NZML-045) — cheap, high moat value, uses existing
+   543-decision corpus.
+3. OTD PDF ingestion for Labor EN canonical base (NZML-047) — replaces Haiku
+   long-term, reduces maintenance liability.
+4. Cross-agency pointers (NZML-046).
+5. Then (and only then) assess whether Companies Law (NZML-048) traction
+   warrants adding a second act.
+
+Do NOT do without a triangulation ping: multilingual FR/DE/RU/ES (Fable+Neon
+2026-12-22: zero non-KSA EN demand; UI boilerplate on boe side), new vision
+pipeline (killed by Path 1 pivot), BibTeX cite variants (dropped), weekly CF
+analytics ritual (dropped).
