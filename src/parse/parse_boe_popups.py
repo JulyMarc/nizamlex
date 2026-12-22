@@ -283,6 +283,53 @@ LABOR_LAW_META = {
     "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/08381293-6388-48e2-8ad2-a9a700f2aa94/1",
 }
 
+# 2026-12-22 expansion wave (owner-approved despite Fable+Neon triangulation).
+# Additional boe archives with amendment data. commercial-court (210 amendments,
+# 846 articles) intentionally deferred to a future wave.
+BOE_ACTS_META = {
+    "sa-labor-law": LABOR_LAW_META,
+    "sa-income-tax-law-boe": {
+        "boe_guid": "",  # filled after locating via search
+        "slug": "income-tax-law",
+        "title_ar": "نظام ضريبة الدخل",
+        "title_en": "Income Tax Law (boe snapshot)",
+        "royal_decree": "M/1",
+        "decree_date_hijri": "1425/01/15",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-pdpl": {
+        "boe_guid": "",
+        "slug": "personal-data-protection",
+        "title_ar": "نظام حماية البيانات الشخصية",
+        "title_en": "Personal Data Protection Law",
+        "royal_decree": "M/19",
+        "decree_date_hijri": "1443/09/09",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-arbitration-law": {
+        "boe_guid": "",
+        "slug": "arbitration-law",
+        "title_ar": "نظام التحكيم",
+        "title_en": "Arbitration Law",
+        "royal_decree": "M/34",
+        "decree_date_hijri": "1433/05/24",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-bankruptcy-law": {
+        "boe_guid": "",
+        "slug": "bankruptcy-law",
+        "title_ar": "نظام الإفلاس",
+        "title_en": "Bankruptcy Law",
+        "royal_decree": "M/50",
+        "decree_date_hijri": "1439/05/28",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+}
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()

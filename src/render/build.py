@@ -1207,9 +1207,11 @@ def render_home(lang: str) -> str:
             "Non-tax statutes for foreign businesses operating in KSA. Growing coverage — more acts as they are ingested from the Bureau of Experts.",
             [
                 ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
+                ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
+                ("Arbitration", "/en/sa/arbitration/", True, "Arbitration Law M/34"),
+                ("Bankruptcy", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50"),
                 ("Companies Law", "#", False, "Coming after Labor GSC gate"),
                 ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
-                ("Personal Data Protection (PDPL)", "#", False, "Coming after Labor GSC gate"),
             ],
         ),
     ]
@@ -1231,9 +1233,11 @@ def render_home(lang: str) -> str:
             "الأنظمة غير الضريبية للأعمال الأجنبية العاملة في المملكة. التغطية تتوسّع تدريجيًا بإدراج أنظمة جديدة من هيئة الخبراء.",
             [
                 ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
-                ("الشركات", "#", False, "قريبًا بعد تحقّق الظهور في البحث لنظام العمل"),
+                ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
+                ("التحكيم", "/ar/sa/arbitration/", True, "نظام التحكيم م/34"),
+                ("الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50"),
+                ("الشركات", "#", False, "قريبًا"),
                 ("المعاملات المدنية", "#", False, "قريبًا"),
-                ("حماية البيانات الشخصية (PDPL)", "#", False, "قريبًا"),
             ],
         ),
     ]
@@ -1455,19 +1459,26 @@ PHASE2A_ACTS = [
 
 # Group-level metadata.
 GROUPS = {
-    "vat":         {"en": "Value Added Tax", "ar": "ضريبة القيمة المضافة"},
-    "rett":        {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
-    "disputes":    {"en": "Tax Disputes", "ar": "المنازعات الضريبية"},
-    "labor":       {"en": "Labor & Employment", "ar": "العمل"},
-    "income-tax":  {"en": "Income Tax & Transfer Pricing", "ar": "ضريبة الدخل وتسعير المعاملات"},
-    "excise":      {"en": "Excise Tax", "ar": "الضريبة الانتقائية"},
-    "zakat":       {"en": "Zakat", "ar": "الزكاة"},
+    "vat":             {"en": "Value Added Tax", "ar": "ضريبة القيمة المضافة"},
+    "rett":            {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
+    "disputes":        {"en": "Tax Disputes", "ar": "المنازعات الضريبية"},
+    "labor":           {"en": "Labor & Employment", "ar": "العمل"},
+    "income-tax":      {"en": "Income Tax & Transfer Pricing", "ar": "ضريبة الدخل وتسعير المعاملات"},
+    "excise":          {"en": "Excise Tax", "ar": "الضريبة الانتقائية"},
+    "zakat":           {"en": "Zakat", "ar": "الزكاة"},
+    "data-protection": {"en": "Data Protection (PDPL)", "ar": "حماية البيانات الشخصية"},
+    "arbitration":     {"en": "Arbitration", "ar": "التحكيم"},
+    "bankruptcy":      {"en": "Bankruptcy", "ar": "الإفلاس"},
 }
 
 # Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
-# Each entry: act_id → enriched JSON file in data/extracted/
+# Each entry: act_id → (enriched JSON file in data/extracted/, group, slug).
+# 2026-12-22 expansion wave 2: PDPL, Arbitration, Bankruptcy added.
 BOE_ACTS = {
-    "sa-labor-law": "boe-labor-law.json",
+    "sa-labor-law":          {"file": "boe-labor-law.json",                  "group": "labor",          "slug": "law"},
+    "sa-pdpl":               {"file": "boe-personal-data-protection.json",   "group": "data-protection", "slug": "law"},
+    "sa-arbitration-law":    {"file": "boe-arbitration-law.json",            "group": "arbitration",    "slug": "law"},
+    "sa-bankruptcy-law":     {"file": "boe-bankruptcy-law.json",             "group": "bankruptcy",     "slug": "law"},
 }
 
 
@@ -1707,12 +1718,13 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + "</p>"
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
-        + f"<h1>{esc(title_short)}</h1>"
+        + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}</h1>'
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        + _boe_amendment_timeline_html(art.get("amendments") or [], lang)
         + related_decisions_inline(art.get("related_decisions") or [], all_decisions or {}, lang)
         + cite_html
         + prev_next_html
@@ -2041,8 +2053,9 @@ def _boe_status_pill(status: str, lang: str) -> str:
 def render_boe_act_page(enriched: dict, lang: str) -> str:
     """Single-page view of a boe-ingested act (Labor Law etc.)."""
     act = enriched["act"]
-    group = "labor"  # extend when more boe-ingested groups are added
-    slug = "law"
+    cfg = BOE_ACTS.get(act["id"], {"group": "labor", "slug": "law"})
+    group = cfg["group"]
+    slug = cfg["slug"]
     arts = enriched["articles"]
     path = f"/{lang}/sa/{group}/{slug}/"
     other_path = f'/{"ar" if lang == "en" else "en"}/sa/{group}/{slug}/'
@@ -2142,8 +2155,9 @@ def render_boe_act_page(enriched: dict, lang: str) -> str:
 def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
     """Permalink page for one article of a boe-ingested act."""
     act = enriched["act"]
-    group = "labor"
-    slug = "law"
+    cfg = BOE_ACTS.get(act["id"], {"group": "labor", "slug": "law"})
+    group = cfg["group"]
+    slug = cfg["slug"]
     n = article["number"]
     path = _boe_article_url(lang, group, slug, n)
     other_path = _boe_article_url("ar" if lang == "en" else "en", group, slug, n)
@@ -2738,7 +2752,8 @@ def main() -> None:
     # by src/parse/parse_boe_popups.py; we render a single-page view + per-article
     # permalinks and the "/sa/labor/" group landing.
     boe_enriched = {}
-    for act_id, fname in BOE_ACTS.items():
+    for act_id, cfg in BOE_ACTS.items():
+        fname = cfg["file"] if isinstance(cfg, dict) else cfg
         p = ROOT / "data" / "extracted" / fname
         if not p.exists():
             print(f"[warn] {act_id}: {p} missing — skipping")
@@ -2746,20 +2761,50 @@ def main() -> None:
         boe_enriched[act_id] = json.loads(p.read_text())
 
     for act_id, enriched in boe_enriched.items():
+        cfg = BOE_ACTS[act_id]
+        group, slug = cfg["group"], cfg["slug"]
         for lang in ("en", "ar"):
             write(
-                SITE / lang / "sa" / "labor" / "law" / "index.html",
+                SITE / lang / "sa" / group / slug / "index.html",
                 render_boe_act_page(enriched, lang),
             )
             for a in enriched["articles"]:
                 write(
-                    SITE / lang / "sa" / "labor" / "law" / f"article-{a['number']}" / "index.html",
+                    SITE / lang / "sa" / group / slug / f"article-{a['number']}" / "index.html",
                     render_boe_article_page(a, enriched, lang),
                 )
-    # /sa/labor/ group landing
+    # Group landings for boe-ingested groups. labor has a richer landing with tile;
+    # others use the generic helper.
     labor_enriched = boe_enriched.get("sa-labor-law")
     for lang in ("en", "ar"):
         write(SITE / lang / "sa" / "labor" / "index.html", render_group_landing_labor(lang, labor_enriched))
+        if "sa-pdpl" in boe_enriched:
+            pdpl = boe_enriched["sa-pdpl"]["act"]
+            write(SITE / lang / "sa" / "data-protection" / "index.html", _render_group_landing(
+                lang, "data-protection",
+                "Saudi Personal Data Protection Law (PDPL) and per-article amendment history from the Bureau of Experts.",
+                "نظام حماية البيانات الشخصية السعودي (PDPL) مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
+                [("Personal Data Protection Law", "/en/sa/data-protection/law/", f"{pdpl['n_articles']} articles")],
+                [("نظام حماية البيانات الشخصية", "/ar/sa/data-protection/law/", f"{pdpl['n_articles']} مادة")],
+            ))
+        if "sa-arbitration-law" in boe_enriched:
+            arb = boe_enriched["sa-arbitration-law"]["act"]
+            write(SITE / lang / "sa" / "arbitration" / "index.html", _render_group_landing(
+                lang, "arbitration",
+                "Saudi Arbitration Law with per-article amendment history from the Bureau of Experts.",
+                "نظام التحكيم السعودي مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
+                [("Arbitration Law", "/en/sa/arbitration/law/", f"{arb['n_articles']} articles")],
+                [("نظام التحكيم", "/ar/sa/arbitration/law/", f"{arb['n_articles']} مادة")],
+            ))
+        if "sa-bankruptcy-law" in boe_enriched:
+            bk = boe_enriched["sa-bankruptcy-law"]["act"]
+            write(SITE / lang / "sa" / "bankruptcy" / "index.html", _render_group_landing(
+                lang, "bankruptcy",
+                "Saudi Bankruptcy Law with per-article amendment history from the Bureau of Experts.",
+                "نظام الإفلاس السعودي مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
+                [("Bankruptcy Law", "/en/sa/bankruptcy/law/", f"{bk['n_articles']} articles")],
+                [("نظام الإفلاس", "/ar/sa/bankruptcy/law/", f"{bk['n_articles']} مادة")],
+            ))
 
     # NZML-050 Option B — Royal Decree gazette gallery pages. Collect all unique
     # viewer_guids referenced by boe-ingested acts, write one gallery per decree
@@ -2875,14 +2920,15 @@ def main() -> None:
                 urls.append(
                     f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{lm}</lastmod></url>"
                 )
-        # NZML-043: boe-ingested acts (Labor Law) — labor group landing + act single-page + per-article
-        urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/</loc><lastmod>{today}</lastmod></url>")
+        # NZML-043 + 2026-12-22 wave 2: boe-ingested acts (Labor + PDPL + Arbitration + Bankruptcy)
         for act_id, enriched in boe_enriched.items():
-            act = enriched["act"]
+            cfg = BOE_ACTS[act_id]
+            group, slug = cfg["group"], cfg["slug"]
             lm = get_source_info(act_id).get("snapshot_date") or today
-            urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/law/</loc><lastmod>{lm}</lastmod></url>")
+            urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/</loc><lastmod>{today}</lastmod></url>")
+            urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/{slug}/</loc><lastmod>{lm}</lastmod></url>")
             for a in enriched["articles"]:
-                urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/law/article-{a['number']}/</loc><lastmod>{lm}</lastmod></url>")
+                urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/{slug}/article-{a['number']}/</loc><lastmod>{lm}</lastmod></url>")
     for did in decisions:
         slug = did.lower()
         urls.append(

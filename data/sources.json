@@ -161,6 +161,39 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
       "amendments": []
+    },
+    "sa-pdpl": {
+      "act_name_en": "Personal Data Protection Law (M/19)",
+      "pdf_source_url": "https://laws.boe.gov.sa/",
+      "pdf_local_path": "data/raw/boe/personal-data-protection/ar.html",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "wave 2 boe archive via Jeddah VM",
+      "amendments": [
+        {"decree": "24 per-article amendments", "year": 2026, "note": "See per-article amendment timeline"}
+      ]
+    },
+    "sa-arbitration-law": {
+      "act_name_en": "Arbitration Law (M/34)",
+      "pdf_source_url": "https://laws.boe.gov.sa/",
+      "pdf_local_path": "data/raw/boe/arbitration-law/ar.html",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "wave 2 boe archive via Jeddah VM",
+      "amendments": [
+        {"decree": "1 per-article amendment", "year": 2026, "note": "See per-article amendment timeline"}
+      ]
+    },
+    "sa-bankruptcy-law": {
+      "act_name_en": "Bankruptcy Law (M/50)",
+      "pdf_source_url": "https://laws.boe.gov.sa/",
+      "pdf_local_path": "data/raw/boe/bankruptcy-law/ar.html",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "wave 2 boe archive via Jeddah VM",
+      "amendments": [
+        {"decree": "1 per-article amendment", "year": 2026, "note": "See per-article amendment timeline"}
+      ]
     }
   }
 }
