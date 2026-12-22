@@ -682,6 +682,12 @@ def prev_next(lang: str, n: int, total: int) -> str:
 
 
 def related_decisions_inline(decisions_ids: list[dict], all_decisions: dict, lang: str) -> str:
+    """Render the "Related GSTC decisions" block for an article page.
+
+    Uses `/sa/disputes/decisions/<id>/` paths (the current canonical location
+    for legacy 154 abstract decisions). Older `/sa/vat/decisions/*` URLs still
+    301-redirect here via NZML-035 Zone Redirect Rules.
+    """
     if not decisions_ids:
         return ""
     lines = []
@@ -689,15 +695,93 @@ def related_decisions_inline(decisions_ids: list[dict], all_decisions: dict, lan
         did = d["id"]
         meta = all_decisions.get(did, {})
         date = esc(meta.get("date") or d.get("date") or "")
-        href = f"/{lang}/sa/vat/decisions/{did.lower()}/"
+        href = f"/{lang}/sa/disputes/decisions/{did.lower()}/"
+        para = d.get("paragraph")
+        para_html = f'<span class="para">{t(lang, "para", "فقرة")} {esc(str(para))}</span>' if para else ""
         lines.append(
             f'<li><a href="{href}">{esc(did)}</a>'
+            f'{para_html}'
             f'<span class="date">{date}</span></li>'
         )
     heading = t(lang, "Related GSTC decisions", "قرارات اللجان ذات الصلة")
     return (
         f'<div class="related-decisions-inline">'
         f"<h3>{heading} ({len(decisions_ids)})</h3>"
+        f'<ul>{"".join(lines)}</ul></div>'
+    )
+
+
+def related_articles_inline(article_refs: list[dict], lang: str) -> str:
+    """Render the "Cited laws / related articles" block on a decision page.
+
+    article_refs = [{"act_id": ..., "article_key": ..., "paragraph": ...}, ...]
+    """
+    if not article_refs:
+        return ""
+    # Human-readable act labels (fallback = act_id itself)
+    act_labels = {
+        "sa-vat-law-m113": t(lang, "VAT Law M/113", "نظام ضريبة القيمة المضافة م/113"),
+        "sa-vat-ir": t(lang, "VAT Implementing Regulations", "اللائحة التنفيذية لضريبة القيمة المضافة"),
+        "gcc-vat-agreement": t(lang, "GCC VAT Agreement", "الاتفاقية الموحدة لضريبة القيمة المضافة"),
+        "sa-einvoicing-reg": t(lang, "E-Invoicing Regulation", "لائحة الفوترة الإلكترونية"),
+        "sa-einvoicing-res": t(lang, "E-Invoicing Resolution", "القرار الإداري للفوترة الإلكترونية"),
+        "sa-rett-law": t(lang, "RETT Law", "نظام ضريبة التصرفات العقارية"),
+        "sa-rett-ir": t(lang, "RETT Implementing Regulations", "اللائحة التنفيذية لضريبة التصرفات العقارية"),
+        "sa-gstc-rules": t(lang, "GSTC Working Rules", "قواعد عمل الأمانة العامة"),
+        "sa-gstc-committee-rules": t(lang, "GSTC Committee Rules", "قواعد عمل لجان الفصل"),
+        "sa-cit-law": t(lang, "Income Tax Law", "نظام ضريبة الدخل"),
+        "sa-cit-ir": t(lang, "Income Tax Implementing Regulations", "اللائحة التنفيذية لضريبة الدخل"),
+        "sa-tp-bylaws": t(lang, "Transfer Pricing Bylaws", "تعليمات تسعير المعاملات"),
+        "sa-excise-law": t(lang, "Excise Tax Law", "نظام الضريبة الانتقائية"),
+        "sa-excise-ir": t(lang, "Excise Tax Implementing Regulations", "اللائحة التنفيذية للضريبة الانتقائية"),
+        "sa-zakat-decree-m40": t(lang, "Zakat Royal Decree M/40", "مرسوم ملكي م/40"),
+        "sa-zakat-ir": t(lang, "Zakat Implementing Regulations", "اللائحة التنفيذية لجباية الزكاة"),
+    }
+    # Act group + slug mapping for URL (mirrors enrich_phase2a_act_page)
+    group_slug = {
+        "sa-vat-law-m113":          ("vat", "law"),
+        "sa-vat-ir":                ("vat", "ir"),
+        "gcc-vat-agreement":        ("vat", "gcc"),
+        "sa-einvoicing-reg":        ("vat", "einvoicing-reg"),
+        "sa-einvoicing-res":        ("vat", "einvoicing-res"),
+        "sa-rett-law":              ("rett", "law"),
+        "sa-rett-ir":               ("rett", "ir"),
+        "sa-gstc-rules":            ("disputes", "gstc-rules"),
+        "sa-gstc-committee-rules":  ("disputes", "gstc-committee-rules"),
+        "sa-cit-law":               ("income-tax", "law"),
+        "sa-cit-ir":                ("income-tax", "ir"),
+        "sa-tp-bylaws":             ("income-tax", "tp"),
+        "sa-excise-law":            ("excise", "law"),
+        "sa-excise-ir":             ("excise", "ir"),
+        "sa-zakat-decree-m40":      ("zakat", "decree"),
+        "sa-zakat-ir":              ("zakat", "ir"),
+    }
+    lines = []
+    for ref in article_refs:
+        aid = ref.get("act_id", "")
+        ak = ref.get("article_key", "")
+        para = ref.get("paragraph")
+        label = act_labels.get(aid, aid)
+        gs = group_slug.get(aid)
+        if not gs:
+            continue
+        group, slug = gs
+        if aid == "sa-vat-law-m113":
+            # Phase 1 VAT Law uses article-N style and lives at /sa/vat/law/article-N/
+            href = f"/{lang}/sa/vat/law/article-{ak}/" if str(ak).isdigit() else f"/{lang}/sa/vat/law/#article-{ak}"
+        else:
+            # Phase 2A: /sa/{group}/{slug}/article-{N}/
+            sub = f"article-{ak}" if str(ak).isdigit() else ak
+            href = f"/{lang}/sa/{group}/{slug}/{sub}/"
+        art_label = t(lang, f"Article {ak}", f"المادة {ak}")
+        para_html = f'<span class="para">{t(lang, "para", "فقرة")} {esc(str(para))}</span>' if para else ""
+        lines.append(
+            f'<li><a href="{href}">{esc(label)} — {esc(art_label)}</a>{para_html}</li>'
+        )
+    heading = t(lang, "Cited laws & articles", "الأنظمة والمواد المستشهد بها")
+    return (
+        f'<div class="related-articles-inline">'
+        f"<h3>{heading} ({len(article_refs)})</h3>"
         f'<ul>{"".join(lines)}</ul></div>'
     )
 
@@ -1021,6 +1105,7 @@ def render_decision(did: str, meta: dict, lang: str = "en") -> str:
         + translation_badge(lang)
         + (f"<p><strong>Keywords:</strong> {keywords}</p>" if keywords else "")
         + (f"<p>{summary}</p>" if summary else "<p><em>Summary not available.</em></p>")
+        + related_articles_inline(meta.get("related_articles") or [], lang)
         + '<p style="color:var(--muted);font-size:13px;margin-top:40px">'
         "NizamLex publishes short summaries and keywords only; the full decision text "
         "is available in the ZATCA/GSTC official compendium."
@@ -1041,20 +1126,22 @@ def render_home(lang: str) -> str:
         "الأنظمة السعودية وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة، مع تاريخ التعديلات لكل مادة.",
     )
     groups_en = [
-        ("VAT", "/en/sa/vat/", True, "Value Added Tax — M/113 + GCC + E-invoicing"),
+        ("VAT", "/en/sa/vat/", True, "VAT Law M/113 + Implementing Regs + GCC + E-invoicing"),
+        ("Income Tax & Transfer Pricing", "/en/sa/income-tax/", True, "Income Tax Law + IR + TP Bylaws"),
         ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
-        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
+        ("Zakat", "/en/sa/zakat/", True, "Royal Decree M/40 + Implementing Regulations"),
+        ("Excise Tax", "/en/sa/excise/", True, "Excise Tax Law + Implementing Regulations"),
         ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
-        ("Zakat", "#", False, "Coming soon"),
-        ("Income tax", "#", False, "Coming soon"),
+        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
     ]
     groups_ar = [
-        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + الاتفاقية الخليجية + الفوترة الإلكترونية"),
+        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + اللائحة التنفيذية + الاتفاقية الخليجية + الفوترة الإلكترونية"),
+        ("ضريبة الدخل وتسعير المعاملات", "/ar/sa/income-tax/", True, "نظام ضريبة الدخل + اللائحة التنفيذية + تعليمات تسعير المعاملات"),
         ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
-        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
+        ("الزكاة", "/ar/sa/zakat/", True, "المرسوم الملكي م/40 + اللائحة التنفيذية"),
+        ("الضريبة الانتقائية", "/ar/sa/excise/", True, "النظام + اللائحة التنفيذية"),
         ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
-        ("الزكاة", "#", False, "قريبًا"),
-        ("ضريبة الدخل", "#", False, "قريبًا"),
+        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
     ]
     groups = groups_en if lang == "en" else groups_ar
     items = []
@@ -1251,15 +1338,26 @@ PHASE2A_ACTS = [
     "sa-rett-law",
     "sa-rett-ir",
     "gcc-vat-agreement",
+    # 2026-12-22 Phase 2B wave — 8 additional text-layer acts from sa-tax-ref.
+    "sa-vat-ir",
+    "sa-cit-law",
+    "sa-cit-ir",
+    "sa-tp-bylaws",
+    "sa-excise-law",
+    "sa-excise-ir",
+    "sa-zakat-decree-m40",
+    "sa-zakat-ir",
 ]
 
-# Group-level metadata. Keys: "vat" shares with Phase 1; "rett", "disputes",
-# "labor" are new.
+# Group-level metadata.
 GROUPS = {
-    "vat":      {"en": "Value Added Tax",   "ar": "ضريبة القيمة المضافة"},
-    "rett":     {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
-    "disputes": {"en": "Tax Disputes",      "ar": "المنازعات الضريبية"},
-    "labor":    {"en": "Labor & Employment", "ar": "العمل"},
+    "vat":         {"en": "Value Added Tax", "ar": "ضريبة القيمة المضافة"},
+    "rett":        {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
+    "disputes":    {"en": "Tax Disputes", "ar": "المنازعات الضريبية"},
+    "labor":       {"en": "Labor & Employment", "ar": "العمل"},
+    "income-tax":  {"en": "Income Tax & Transfer Pricing", "ar": "ضريبة الدخل وتسعير المعاملات"},
+    "excise":      {"en": "Excise Tax", "ar": "الضريبة الانتقائية"},
+    "zakat":       {"en": "Zakat", "ar": "الزكاة"},
 }
 
 # Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
@@ -1276,7 +1374,7 @@ def _p2a_article_url(lang: str, group: str, act_slug: str, art_key) -> str:
     return f"/{lang}/sa/{group}/{act_slug}/article-{art_key}/"
 
 
-def render_phase2a_act_page(enriched: dict, lang: str) -> str:
+def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | None = None) -> str:
     """Long single-page view for a Phase 2A act (all articles inline + sticky nav)."""
     act = enriched["act"]
     group = act["group"]
@@ -1325,6 +1423,7 @@ def render_phase2a_act_page(enriched: dict, lang: str) -> str:
             else:
                 title_short = k.capitalize()
         permalink = _p2a_article_url(lang, group, slug, k)
+        rel = related_decisions_inline(a.get("related_decisions") or [], all_decisions or {}, lang)
         body_blocks.append(
             f'<article class="article-inline" id="article-{k}">'
             f"<h3>"
@@ -1332,6 +1431,7 @@ def render_phase2a_act_page(enriched: dict, lang: str) -> str:
             f'<span class="anchor">#</span>'
             f"</h3>"
             f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+            f'{rel}'
             "</article>"
         )
 
@@ -1377,7 +1477,7 @@ def render_phase2a_act_page(enriched: dict, lang: str) -> str:
     )
 
 
-def render_phase2a_article_page(art: dict, enriched: dict, lang: str) -> str:
+def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisions: dict | None = None) -> str:
     """Standalone permalink view for a single Phase 2A article."""
     act = enriched["act"]
     group = act["group"]
@@ -1509,6 +1609,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str) -> str:
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        + related_decisions_inline(art.get("related_decisions") or [], all_decisions or {}, lang)
         + cite_html
         + prev_next_html
         + "</article></div>"
@@ -1833,6 +1934,95 @@ def render_group_landing_rett(lang: str) -> str:
         + "</div>"
         + footer_html(lang)
         + "</body></html>\n"
+    )
+
+
+def _render_group_landing(lang: str, group: str, hero_p_en: str, hero_p_ar: str,
+                         acts_en: list[tuple[str, str, str]], acts_ar: list[tuple[str, str, str]]) -> str:
+    """Generic group landing for new 2026-12-22 groups (income-tax/excise/zakat).
+
+    Each act entry: (name, href, note_text). All entries are assumed active.
+    """
+    path = f"/{lang}/sa/{group}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/{group}/'
+    hero_h = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
+    p = t(lang, hero_p_en, hero_p_ar)
+    acts = acts_en if lang == "en" else acts_ar
+    items = []
+    for name, href, note in acts:
+        items.append(
+            f'<li><span class="name"><a href="{href}">{esc(name)}</a></span>'
+            f'<span class="count">{esc(note)}</span></li>'
+        )
+    home_crumb = t(lang, "Home", "الرئيسية")
+    return (
+        head(hero_h, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(p)}</p>"
+        + "</section>"
+        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_group_landing_income_tax(lang: str) -> str:
+    return _render_group_landing(
+        lang, "income-tax",
+        "Saudi Income Tax Law, its Implementing Regulations, and the Transfer Pricing Bylaws.",
+        "نظام ضريبة الدخل السعودي ولائحته التنفيذية وتعليمات تسعير المعاملات.",
+        [
+            ("Income Tax Law", "/en/sa/income-tax/law/", "69 articles"),
+            ("Income Tax Implementing Regulations", "/en/sa/income-tax/ir/", "75 articles"),
+            ("Transfer Pricing Bylaws", "/en/sa/income-tax/tp/", "27 articles"),
+        ],
+        [
+            ("نظام ضريبة الدخل", "/ar/sa/income-tax/law/", "69 مادة"),
+            ("اللائحة التنفيذية لنظام ضريبة الدخل", "/ar/sa/income-tax/ir/", "75 مادة"),
+            ("تعليمات تسعير المعاملات", "/ar/sa/income-tax/tp/", "27 مادة"),
+        ],
+    )
+
+
+def render_group_landing_excise(lang: str) -> str:
+    return _render_group_landing(
+        lang, "excise",
+        "Saudi Excise Tax Law and its Implementing Regulations (tobacco, sweetened beverages, energy drinks).",
+        "نظام الضريبة الانتقائية السعودي ولائحته التنفيذية (التبغ والمشروبات المحلاة ومشروبات الطاقة).",
+        [
+            ("Excise Tax Law", "/en/sa/excise/law/", "30 articles"),
+            ("Excise Tax Implementing Regulations", "/en/sa/excise/ir/", "67 articles"),
+        ],
+        [
+            ("نظام الضريبة الانتقائية", "/ar/sa/excise/law/", "30 مادة"),
+            ("اللائحة التنفيذية للضريبة الانتقائية", "/ar/sa/excise/ir/", "67 مادة"),
+        ],
+    )
+
+
+def render_group_landing_zakat(lang: str) -> str:
+    return _render_group_landing(
+        lang, "zakat",
+        "Saudi Zakat — Royal Decree M/40 and the Implementing Regulations for Zakat Collection.",
+        "الزكاة في المملكة العربية السعودية — المرسوم الملكي م/40 واللائحة التنفيذية لجباية الزكاة.",
+        [
+            ("Zakat Royal Decree M/40", "/en/sa/zakat/decree/", "3 articles"),
+            ("Zakat Implementing Regulations", "/en/sa/zakat/ir/", "128 articles"),
+        ],
+        [
+            ("مرسوم ملكي م/40 بشأن جباية الزكاة", "/ar/sa/zakat/decree/", "3 مادة"),
+            ("اللائحة التنفيذية لجباية الزكاة", "/ar/sa/zakat/ir/", "128 مادة"),
+        ],
     )
 
 
@@ -2174,7 +2364,7 @@ def main() -> None:
             # Long act page
             write(
                 SITE / lang / "sa" / group / slug / "index.html",
-                render_phase2a_act_page(enriched, lang),
+                render_phase2a_act_page(enriched, lang, decisions),
             )
             # Article permalinks
             for a in enriched["articles"]:
@@ -2182,7 +2372,7 @@ def main() -> None:
                 sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
                 write(
                     SITE / lang / "sa" / group / slug / sub / "index.html",
-                    render_phase2a_article_page(a, enriched, lang),
+                    render_phase2a_article_page(a, enriched, lang, decisions),
                 )
 
     # NZML-043: boe-ingested acts (Labor Law first). Each act is a JSON emitted
@@ -2235,6 +2425,10 @@ def main() -> None:
             SITE / lang / "sa" / "disputes" / "index.html",
             render_group_landing_disputes(lang, len(decisions)),
         )
+        # 2026-12-22 Phase 2B wave group landings.
+        write(SITE / lang / "sa" / "income-tax" / "index.html", render_group_landing_income_tax(lang))
+        write(SITE / lang / "sa" / "excise" / "index.html", render_group_landing_excise(lang))
+        write(SITE / lang / "sa" / "zakat" / "index.html", render_group_landing_zakat(lang))
 
     urls: list[str] = []
     today = "2026-12-21"
@@ -2255,6 +2449,9 @@ def main() -> None:
                 f"<url><loc>{BASE_URL}/{lang}/sa/rett/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/disputes/</loc><lastmod>{today}</lastmod></url>",
                 f"<url><loc>{BASE_URL}/{lang}/sa/disputes/decisions/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/income-tax/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/excise/</loc><lastmod>{today}</lastmod></url>",
+                f"<url><loc>{BASE_URL}/{lang}/sa/zakat/</loc><lastmod>{today}</lastmod></url>",
             ]
         )
         for art in articles:
