@@ -1034,27 +1034,27 @@ def render_decision(did: str, meta: dict, lang: str = "en") -> str:
 def render_home(lang: str) -> str:
     path = f"/{lang}/"
     other_path = f'/{"ar" if lang == "en" else "en"}/'
-    hero_h = t(lang, "Saudi Tax Reference", "المرجع الضريبي السعودي")
+    hero_h = t(lang, "Saudi Law Reference", "المرجع النظامي السعودي")
     hero_p = t(
         lang,
-        "Laws, regulations, and GSTC decisions — Arabic originals with English translations, article-by-article.",
-        "القوانين واللوائح وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة.",
+        "KSA statutes and GSTC decisions — Arabic originals with English translations, article-by-article, with per-article amendment history.",
+        "الأنظمة السعودية وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة، مع تاريخ التعديلات لكل مادة.",
     )
     groups_en = [
         ("VAT", "/en/sa/vat/", True, "Value Added Tax — M/113 + GCC + E-invoicing"),
         ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
-        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and decisions"),
+        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
+        ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
         ("Zakat", "#", False, "Coming soon"),
         ("Income tax", "#", False, "Coming soon"),
-        ("Excise", "#", False, "Coming soon"),
     ]
     groups_ar = [
         ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + الاتفاقية الخليجية + الفوترة الإلكترونية"),
         ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
-        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC والقرارات"),
+        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
+        ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
         ("الزكاة", "#", False, "قريبًا"),
         ("ضريبة الدخل", "#", False, "قريبًا"),
-        ("الضريبة الانتقائية", "#", False, "قريبًا"),
     ]
     groups = groups_en if lang == "en" else groups_ar
     items = []

@@ -11,8 +11,8 @@ Open work only. Done tasks → `.claude/ARCHIVE.md`. Current objective per Path 
 |---|---|---|---|---|---|
 | NZML-006 | 301 redirect `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` | high | todo (owner) | small | false |
 | NZML-034 | GSC "Request Indexing" for ~5 priority URLs | medium | todo (owner) | tiny | false |
-| NZML-038 | Labor Law pilot (/sa/labor/) — AR shipped via NZML-043; EN body + homepage tile pending NZML-043c/d | high | in_progress | medium | partial |
-| NZML-043 | Path 1 pivot execution — boe ingestion pipeline (sub-tasks below) | high | in_progress | medium | partial |
+| NZML-038 | Labor Law pilot — AR + EN both live; awaits NZML-034 Request Indexing + 60-90d GSC gate for traction signal | high | review | medium | false |
+| NZML-043 | ✅ DONE 2026-12-22 — Path 1 pivot execution (all a/b/c/d sub-tasks shipped). Labor Law 243 articles × EN + AR live with amendment timelines. See ARCHIVE.md. | — | done | — | — |
 | NZML-045 | Decision↔article linkage for Labor (VAT has 1700 in sa-tax-ref; replicate pattern) | medium | todo | medium | true |
 | NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars / ZATCA / MISA pointers | medium | todo | large | partial |
 | NZML-047 | OTD PDF ingestion (Labor EN from hrsd/misa, use as canonical base, Haiku translates only delta) | medium | todo | medium | true |
@@ -50,12 +50,12 @@ Sub-tasks:
   `render_group_landing_labor` in build.py, status pills + sticky nav + inline
   amendment timeline with Source PDF links back to boe (`e77f2dc`). 486 new HTML
   pages. Deploy `fe1877b6`.
-- **NZML-043c** 🔄 In progress — Haiku MT batch 241 remaining Labor articles
-  via `scripts/mt_labor.py`. Log `logs/mt_labor-*.log`. Watcher
-  `bujrohxz8`. Projection ~$6 of $15 cap. Then: `scripts/merge_labor_en.py` →
-  rebuild → redeploy.
-- **NZML-043d** 📝 Staged — Homepage group tile for Labor (hero text + 4th
-  active tile). Code change in working tree; commit together with the EN deploy.
+- **NZML-043c** ✅ DONE — Haiku 4.5 MT batch 243 Labor articles ($6.23, 0
+  errors, 0 truncation). `scripts/mt_labor.py` + `scripts/merge_labor_en.py`.
+  Merged into `data/extracted/boe-labor-law.json`.
+- **NZML-043d** ✅ DONE — Homepage group tile for Labor added (hero text
+  updated to "Saudi Law Reference" + 4th active tile). All Labor EN pages
+  now show real translations. Deploy `a28f1b71`.
 
 ## NZML-045 / NZML-046 / NZML-047 — Moat layers
 

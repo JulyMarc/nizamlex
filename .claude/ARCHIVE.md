@@ -29,6 +29,7 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 | NZML-015 | ❌ CANCELLED — Image-only vision pipeline no longer needed; boe archive has clean consolidated text. Superseded by NZML-043. | 2026-12-22 |
 | NZML-016 | ❌ CANCELLED — Phase 3 (CIT/TP/Excise from scratch) no longer needed; boe archive has clean consolidated text. Superseded by NZML-043. | 2026-12-22 |
 | NZML-044 | ❌ DROPPED — VAT IR / Excise / GCC VAT not on boe (different source). VAT + GCC VAT already in Phase 2A, Excise deferred (0 EN search volume). | 2026-12-22 |
+| NZML-043 | Path 1 ingestion. 043a `parse_boe_popups.py` (243/245 articles, 124 amendments). 043b `render_boe_act_page` + status pills + inline amendment timeline + `/sa/labor/` group (`e77f2dc`). 043c Haiku MT 243 articles ($6.23, 0 errors). 043d homepage Labor tile. Final deploy `a28f1b71`, 2409 HTML pages. | 2026-12-22 |
 
 ## Dropped (do not resurrect without new signal)
 
