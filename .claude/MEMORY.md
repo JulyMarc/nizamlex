@@ -1,27 +1,53 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-20):** LIVE at https://nizamlex.com on Cloudflare Pages
-(deployment `8f39ecd8-3bfe-49d5-a459-1e4b7cf62416` / `8f39ecd8.nizamlex.pages.dev`,
-Playwright smoke 18/18 OK). Phase 1 complete — VAT Law M/113 published
-(53 articles × EN + AR, 154 GSTC decisions, ConsultantPlus-style single-page
-law view + per-article permalinks), with Week-2 hardening (`NZML-018` 53/53
-numeric-diff + Art 2/3/53 AR fidelity fixes, `NZML-013` unit tests, honest
-provenance, `_redirects` cleanup) deployed at `23e4acc`.
+**Status (2026-12-22):** LIVE at https://nizamlex.com, commit `c17c7bf`, deploy
+`8eb5a1ff.nizamlex.pages.dev`, smoke 18/18. 1919 HTML pages: 53-art VAT Law M/113 +
+Phase 2A (7 text-layer acts, 192 articles) + 543 verified GSTC VAT decisions with
+full-text AR verbatim + unofficial-MT EN body (shipped today via NZML-039 Haiku 4.5
+batch, $30.73 total, 0 errors).
 
-## Phase
+## STRATEGIC PIVOT 2026-12-22 — Path 1 (Fable supply-chain reframe)
+Discovered 2026-12-21 via Oracle Jeddah Free Tier VM (NZML-041, Always Free x86 Micro
+on `me-jeddah-1`, geo-verified SA via ipinfo.io): `laws.boe.gov.sa` is a full-fledged
+public KSA legal portal — 538+ acts, 6 languages, per-article amendment tracking
+(`مادة معدلة`/`ملغية` popups with decree + Hijri effectiveness date + full
+amendment text + PDF link), historical editions (`الإصدارات`), full-text search
+with filters, status pills (ساري/لاغي), 8M+ views on Labor Law. Geo-blocked from
+non-KSA IPs (karab Europe gets TCP timeout, zero Wayback), hence invisible in our
+SERP competition — Fable's reframe: **this is a supply-chain change, not a demand-side
+threat**. Our SERP competitors are stale Mondaq/Lexology/WIPO 2005 PDFs, not boe.
+
+**Path 1 committed (owner 2026-12-22):** nizamlex pivots to 10-15 priority commercial/
+tax acts fed from boe via Jeddah VM + decisions corpus as unique moat + current
+consolidated EN layer for foreign-business audience. Decisions = moat (not in boe).
+Phase 2B/3 original roadmaps **cancelled** (NZML-015, NZML-016). Labor pilot
+(NZML-038) reframed to pull from boe URL, blocker now NZML-043 (ingestion pipeline).
+
+**Fable+Neon triangulation reports** (all 2026-12-21 dir timestamps):
+`~/reports/nizamlex-rethink-2026-12-21/` (the pivot decision review),
+`-versioning-2026-12-21/`, `-labor-source-2026-12-21/`, `-expansion-2026-12-21/`,
+`-nontax-demand-2026-12-21/sa-demand.csv`.
+
+**Google Ads non-KSA EN demand (US+GB+IN+DE+AE)**: saudi labor law 720/mo, saudi
+income tax 720, saudi employment contract 480, saudi vat law 50, saudi companies
+law 50, decisions/PDPL/enforcement = 0. Confirms Fable thesis: Labor + Income Tax
+= the draw; decisions = value-add after landing, not SEO entry.
+
+**Running/queued (2026-12-22):** QA stratified Fable sample on 543 MT translations
+(~100 decisions, $40 cap, in background `bks3nj00m`), 3 ratio-anomaly candidates
+flagged for priority QA (gstc-tvac-va-2026-281627 0.21, v-242143-2024- 0.53,
+tvdr-vsr-2021-125 0.46). NZML-042 boe archive DONE (15/18 acts, 4.7 MB raw HTML in
+`data/raw/boe/`, gitignored).
+
+**Owner-queue:** NZML-006 (naliev.com 301), NZML-034 (GSC request-indexing),
+NZML-010 (revoke old vatqa token).
+
+## Phase (legacy — kept for context)
 Phase 1 shipped and hardened (`NZML-018`, `NZML-013` complete and live).
 Phase 2A shipped 2026-12-21 (`NZML-014`): 7 text-layer acts, 192 articles,
-URL hierarchy `/{lang}/sa/{vat,rett,disputes}/{slug}/`. 831 HTML pages live
-(up from 273). Decisions moved `/sa/vat/decisions/` → `/sa/disputes/decisions/`
-with 301 via CF Zone Redirect Rules (rules 3+4 in ruleset `3159eb7e...`).
-
-Next = `NZML-037` (GSTC decisions full-text flip; owner-approved 2026-12-21,
-scheduled for night/next session — depends on compendium-PDF extraction and
-sa-tax-ref 421-char cap fix) · `NZML-036` (validator improvements per Fable:
-presentation-forms linter + blind vision spot-check + digit normalization) ·
-`NZML-015` Phase 2B (image-only: sa-vat-ir, sa-zakat-ir, zakat decree; blocked
-on dual-vision protocol). Owner-queue: `NZML-006` (naliev.com 301), `NZML-034`
-(GSC request-indexing), `NZML-010` (revoke old vatqa token).
+URL hierarchy `/{lang}/sa/{vat,rett,disputes}/{slug}/`. Decisions moved
+`/sa/vat/decisions/` → `/sa/disputes/decisions/` with 301 via CF Zone Redirect
+Rules (rules 3+4 in ruleset `3159eb7e...`).
 
 ## Hosting / architecture
 - **Serving**: Cloudflare Pages project `nizamlex` (Direct Upload via
