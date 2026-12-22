@@ -221,6 +221,12 @@ a:hover { text-decoration: underline; }
 .decree-page { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fafafa; }
 .decree-page img { display: block; width: 100%; height: auto; }
 .decree-page figcaption { padding: 6px 10px; font-size: 12px; color: var(--muted); text-align: center; background: var(--bg); border-top: 1px solid var(--line); }
+.decree-disclaimer { font-size: 11px; color: var(--muted); font-style: italic; margin: 4px 0 20px; }
+.decree-gallery-wrap { margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.decree-gallery-wrap > summary { padding: 12px 0 10px; cursor: pointer; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+.decree-gallery-wrap > summary::before { content: "ⓘ"; color: var(--accent); font-size: 15px; font-weight: 400; }
+.decree-gallery-wrap > summary::-webkit-details-marker { display: none; }
+.decree-gallery-wrap[open] > summary { padding-bottom: 14px; }
 
 /* NZML-040 source/version banner */
 .source-banner {
@@ -484,9 +490,10 @@ JS_V = _asset_hash(APP_JS)
 THEME_V = _asset_hash(THEME_JS)
 
 
-def head(title: str, lang: str, path: str, description: str = "") -> str:
+def head(title: str, lang: str, path: str, description: str = "", noindex: bool = False) -> str:
     desc = esc(description or TAG)
     canonical = f"{BASE_URL}{path}"
+    noindex_meta = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
     if lang == "en":
         alt = path.replace("/en/", "/ar/", 1)
         hreflangs = (
@@ -508,6 +515,7 @@ def head(title: str, lang: str, path: str, description: str = "") -> str:
         f'<meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f"<title>{esc(title)} · {BRAND}</title>\n"
         f'<meta name="description" content="{desc}">\n'
+        f'{noindex_meta}'
         f'<link rel="canonical" href="{canonical}">\n'
         f"{hreflangs}\n"
         f'<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">\n'
@@ -1794,8 +1802,9 @@ def render_royal_decree_gallery(viewer_guid: str, pages: list[dict], references:
 
     boe_link = f'{BOE_VIEWER_PREFIX}/BoeLaws/Laws/Viewer/{viewer_guid}'
     boe_html = (
-        f'<p class="decree-source">{t(lang, "Source scan from the Umm Al-Qura Gazette; archived locally for geo-availability. Primary viewer on boe.gov.sa:", "مسح من جريدة أم القرى الرسمية؛ مؤرشف محليًا لضمان الوصول دوليًا. العارض الأصلي على boe.gov.sa:")} '
+        f'<p class="decree-source">{t(lang, "Official gazette scan archived for cross-border legal reference and citation stability. Primary viewer on boe.gov.sa:", "مسح رسمي للجريدة مؤرشف لضمان ثبات المرجعية والاستشهاد القانوني عبر الحدود. العارض الأصلي على boe.gov.sa:")} '
         f'<a href="{boe_link}" rel="noopener">boe viewer</a></p>'
+        f'<p class="decree-disclaimer">{t(lang, "Unofficial archival reference. NizamLex is not affiliated with the Bureau of Experts, the Umm Al-Qura Gazette, or any Saudi government authority.", "مرجع أرشيفي غير رسمي. NizamLex ليست تابعة لهيئة الخبراء أو جريدة أم القرى أو أي جهة حكومية سعودية.")}</p>'
     )
 
     desc = t(
@@ -1803,8 +1812,18 @@ def render_royal_decree_gallery(viewer_guid: str, pages: list[dict], references:
         f"Royal Decree {decree} — original Umm Al-Qura Gazette scan, archived from the Bureau of Experts (boe.gov.sa).",
         f"المرسوم الملكي {decree} — مسح الجريدة الرسمية «أم القرى»، مؤرشف من هيئة الخبراء (boe.gov.sa).",
     )
+    # Gallery wrapped in <details> so foreign readers get a compact page by
+    # default (opening the scans is a deliberate action, not a wall of noise).
+    gallery_block = (
+        f'<details class="decree-gallery-wrap">'
+        f'<summary>{t(lang, "Show gazette scan pages", "عرض صفحات المسح الرسمي")} '
+        f'<span class="rel-count">({len(pages)})</span></summary>'
+        f'{gallery_html}'
+        f'</details>'
+    ) if pages else ""
+
     return (
-        head(title, lang, path, desc)
+        head(title, lang, path, desc, noindex=True)
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
         + '<div class="container">'
@@ -1820,7 +1839,7 @@ def render_royal_decree_gallery(viewer_guid: str, pages: list[dict], references:
         + meta_html
         + boe_html
         + "".join(refs_html_parts)
-        + gallery_html
+        + gallery_block
         + "</article></div>"
         + footer_html(lang)
         + "</body></html>\n"
