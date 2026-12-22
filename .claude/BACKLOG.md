@@ -23,6 +23,11 @@ Open work only. Done tasks → `.claude/ARCHIVE.md`. Current objective per Path 
 | NZML-020 | Decisions listing: client-side year + substring filter (activate when count > 400, already true) | low | todo | small | true |
 | NZML-022 | Custom 404 page | low | todo | tiny | true |
 | NZML-009 | Multi-URL tripwire infra — extend `scripts/tripwire.py` + `data/tripwire_sources.json` to also watch ZATCA / GSTC / MISA/HRSD pages | low | todo | small | true |
+| NZML-052 | Royal Decree gazette gallery — Umm Al-Qura JPG scans for 59 unique Labor Law amendment decrees. Playwright scrape on VM, local archive, `/royal-decrees/<guid>/` pages. Neon's language/UX/noindex/disclaimer fixes applied. See ARCHIVE.md. | — | done | — | — |
+| NZML-053 | M/41 Saudi Copyright Law citation verification (Fable gate open since NZML-037). Not on boe under straightforward queries; needs multi-source validation via WIPO Lex / Saudi Legal Portal / academic citations. Blocks "verbatim decisions" marketing claim. | medium | todo | small | partial |
+| NZML-054 | OCR + English structured summary on decree gallery pages. Neon: unlock removes `noindex` only after ≥250 words of EN summary per page. OCR Haiku 4.5 on JPG pages → EN summary generation. Estimated $5-8. Post-GSC-gate. | low | blocked | medium | true |
+| NZML-055 | OCI account → Pay As You Go ($1 budget alert) to exempt Jeddah VM from 7-day idle reclamation while keeping Always Free at $0. Neon rec. | medium | todo (owner) | tiny | false |
+| NZML-056 | Click tracking on "View gazette scan" + "boe viewer" links to measure real foreign-business interest in gazette provenance. If >5%/mo → trigger expansion to Tax block (CIT+VAT amendments), NOT Commercial Court (overreach per Neon). | low | blocked | tiny | true |
 
 ## NZML-038 — Labor Law pilot
 
