@@ -29,7 +29,7 @@ SOURCES_REGISTRY_PATH = ROOT / "data" / "sources.json"
 SITE = ROOT / "site"
 
 BRAND = "NizamLex"
-TAG = "Independent Saudi tax reference"
+TAG = "Independent Saudi law reference"
 BASE_URL = "https://nizamlex.com"
 
 VAT_LAW_ACT_ID = "sa-vat-law-m113"
@@ -61,6 +61,28 @@ CHAPTERS_EN: dict[str, tuple[str, str]] = {
     "السابع عشر": ("XVII", "Imposition of penalties and review of violations"),
     "الثامن عشر": ("XVIII", "Final provisions"),
 }
+
+
+def normalize_decree(d: str | None, lang: str = "en") -> str:
+    """Normalize a Royal Decree number for display.
+
+    boe amendment popups quote decrees as "م/134" (RTL in Arabic context). In
+    English copy the same tokens get bidi-flipped to "134/م" which reads as
+    garbage. Canonicalize to "M/134" in EN and leave the Arabic form intact
+    for AR pages.
+    """
+    if not d:
+        return ""
+    s = d.strip()
+    if lang == "en":
+        import re as _re
+        m = _re.match(r"^\s*م\s*/\s*(\d+)\s*$", s)
+        if m:
+            return f"M/{m.group(1)}"
+        m = _re.match(r"^\s*(\d+)\s*/\s*م\s*$", s)
+        if m:
+            return f"M/{m.group(1)}"
+    return s
 
 
 def esc(s: str | None) -> str:
@@ -195,12 +217,20 @@ a:hover { text-decoration: underline; }
 .tl-head { font-weight: 500; }
 .tl-date { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .pit-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 10px 0 0; line-height: 1.5; }
-.act-list { list-style: none; padding: 0; margin: 20px 0 0; }
-.act-list > li { margin: 10px 0; }
-.act-list a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
-.act-list a:hover { border-color: var(--accent); }
+.act-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.act-list > li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; transition: border-color 0.15s; }
+.act-list > li:hover { border-color: var(--accent); }
+.act-list > li.disabled { opacity: 0.55; }
+.act-list a { text-decoration: none; display: block; }
+.act-list a:hover { text-decoration: none; }
+.act-list .name { display: block; font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--text); }
+.act-list .name a { color: inherit; }
+.act-list .count { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .act-list strong { display: block; font-size: 16px; font-weight: 600; }
 .act-list .tile-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.history-jump { display: inline-block; font-size: 12px; padding: 3px 10px; margin: 0 8px; vertical-align: middle; border-radius: 10px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); text-decoration: none; }
+.history-jump:hover { background: var(--accent); color: var(--bg); }
 
 /* Homepage thematic sections */
 .home-section { margin: 40px 0 0; }
@@ -224,7 +254,8 @@ a:hover { text-decoration: underline; }
 .decree-disclaimer { font-size: 11px; color: var(--muted); font-style: italic; margin: 4px 0 20px; }
 .decree-gallery-wrap { margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .decree-gallery-wrap > summary { padding: 12px 0 10px; cursor: pointer; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
-.decree-gallery-wrap > summary::before { content: "ⓘ"; color: var(--accent); font-size: 15px; font-weight: 400; }
+.decree-gallery-wrap > summary::before { content: "▸"; color: var(--accent); font-size: 14px; font-weight: 400; display: inline-block; transition: transform 0.15s; }
+.decree-gallery-wrap[open] > summary::before { transform: rotate(90deg); }
 .decree-gallery-wrap > summary::-webkit-details-marker { display: none; }
 .decree-gallery-wrap[open] > summary { padding-bottom: 14px; }
 
@@ -301,7 +332,11 @@ html[lang="ar"] .prev-next .pn-next { text-align: left; margin-left: 0; margin-r
   display: flex; align-items: center; gap: 8px;
 }
 .related-decisions-inline > summary::before, .related-articles-inline > summary::before {
-  content: "ⓘ"; color: var(--accent); font-size: 15px; font-weight: 400;
+  content: "▸"; color: var(--accent); font-size: 14px; font-weight: 400;
+  display: inline-block; transition: transform 0.15s;
+}
+.related-decisions-inline[open] > summary::before, .related-articles-inline[open] > summary::before {
+  transform: rotate(90deg);
 }
 .related-decisions-inline > summary::-webkit-details-marker, .related-articles-inline > summary::-webkit-details-marker { display: none; }
 .related-decisions-inline[open] > summary, .related-articles-inline[open] > summary { padding-bottom: 6px; }
@@ -571,7 +606,7 @@ def translation_badge(lang: str) -> str:
 
 def footer_html(lang: str) -> str:
     about = t(lang, "About", "حول")
-    sub = t(lang, TAG, "مرجع ضريبي سعودي مستقل")
+    sub = t(lang, TAG, "مرجع نظامي سعودي مستقل")
     return (
         f'<footer>© 2026 {BRAND} · {sub} · '
         f'<a href="/{lang}/about/">{about}</a></footer>'
@@ -614,6 +649,17 @@ def _days_since(date_str: str) -> int | None:
         return delta.days
     except Exception:
         return None
+
+
+def history_jump_button(lang: str) -> str:
+    """Compact anchor link to #history for amended articles, emitted right next
+    to the status pill so the reader can get to the Point-in-Time timeline
+    without scrolling past the whole article body first.
+    """
+    return (
+        f'<a class="history-jump" href="#history">'
+        f'{t(lang, "View history", "عرض التسلسل")} ↓</a>'
+    )
 
 
 def consolidation_banner(lang: str, act_id: str) -> str:
@@ -1720,7 +1766,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + "</p>"
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
-        + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}</h1>'
+        + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
@@ -1770,7 +1816,7 @@ def render_royal_decree_gallery(viewer_guid: str, pages: list[dict], references:
     other_lang = "ar" if lang == "en" else "en"
     other_path = _decree_viewer_url(viewer_guid, other_lang)
     # Most descriptive piece we have is the decree number — reuse from any reference
-    decree = references[0].get("decree") if references else ""
+    decree = normalize_decree(references[0].get("decree") if references else "", lang)
     decree_date = references[0].get("decree_date_hijri") if references else ""
     effective_date = references[0].get("effective_date_hijri") if references else ""
     title = t(lang, f"Royal Decree {decree}", f"المرسوم الملكي {decree}") if decree else "Royal Decree"
@@ -1910,7 +1956,7 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
 
     # One row per amendment
     for i, am in enumerate(sorted_amends, 1):
-        decree = esc(am.get("decree") or "")
+        decree = esc(normalize_decree(am.get("decree") or "", lang))
         eff = am.get("effective_date_hijri")
         iss = am.get("decree_date_hijri")
         shown = eff or iss
@@ -1943,7 +1989,7 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
         "النصوص التاريخية قبل كل تعديل محفوظة في المراسيم الملكية الأصلية (روابطها في قسم التعديلات أدناه). الجريدة الرسمية «أم القرى» هي المصدر الأساسي لأي إعادة بناء للنص التاريخي.",
     )
     return (
-        f'<section class="pit-history" aria-label="{heading}">'
+        f'<section class="pit-history" id="history" aria-label="{heading}">'
         f'<h3>{heading}</h3>'
         f'<ul class="pit-timeline">{"".join(rows)}</ul>'
         f'<p class="pit-note">{note}</p>'
@@ -2000,7 +2046,7 @@ def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
     heading = t(lang, "Amendments", "التعديلات")
     rows = []
     for am in amendments:
-        decree = esc(am.get("decree") or "")
+        decree = esc(normalize_decree(am.get("decree") or "", lang))
         d_date = esc(am.get("decree_date_hijri") or "")
         e_date = esc(am.get("effective_date_hijri") or "")
         viewer = am.get("viewer_pdf_url") or ""
@@ -2213,7 +2259,7 @@ def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
         + "</p>"
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb or "")}</p>'
-        + f'<h1>{esc(art_title)} {status_pill}</h1>'
+        + f'<h1>{esc(art_title)} {status_pill}{history_jump_button(lang) if article.get("amendments") else ""}</h1>'
         + consolidation_banner(lang, act["id"])
         + (translation_badge(lang) if lang == "en" else "")
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'

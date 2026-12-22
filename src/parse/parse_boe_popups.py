@@ -331,6 +331,43 @@ BOE_ACTS_META = {
 }
 
 
+PER_ACT_META = {
+    "sa-labor-law": LABOR_LAW_META,
+    "sa-pdpl": {
+        "title_ar": "نظام حماية البيانات الشخصية",
+        "title_en": "Personal Data Protection Law",
+        "royal_decree": "M/19",
+        "decree_date_hijri": "1443/02/09",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-arbitration-law": {
+        "title_ar": "نظام التحكيم",
+        "title_en": "Arbitration Law",
+        "royal_decree": "M/34",
+        "decree_date_hijri": "1433/05/24",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-bankruptcy-law": {
+        "title_ar": "نظام الإفلاس",
+        "title_en": "Bankruptcy Law",
+        "royal_decree": "M/50",
+        "decree_date_hijri": "1439/05/28",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+    "sa-commercial-court-law": {
+        "title_ar": "النظام التجاري (نظام المحكمة التجارية)",
+        "title_en": "Commercial Court Law",
+        "royal_decree": "M/93",
+        "decree_date_hijri": "1441/08/15",
+        "snapshot_date": "2026-12-22",
+        "source_url": "https://laws.boe.gov.sa/",
+    },
+}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--html", default=str(ROOT / "data" / "raw" / "boe" / "labor-law" / "ar.html"))
@@ -343,7 +380,8 @@ def main() -> int:
         print(f"missing {html_path}", file=sys.stderr)
         return 2
 
-    data = parse_act(html_path, args.act_id, LABOR_LAW_META)
+    meta = PER_ACT_META.get(args.act_id, LABOR_LAW_META)
+    data = parse_act(html_path, args.act_id, meta)
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2))

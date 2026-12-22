@@ -84,8 +84,8 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-042 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "M/134", "year": 2019, "note": "Worker definition amended (per Article 2 popup)"},
-        {"decree": "M/44", "year": 2024, "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H"}
+        {"decree": "M/134", "year": 2019, "note": "Worker definition amended (Article 2)"},
+        {"decree": "M/44", "year": 2024, "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H = 2025-02-19"}
       ]
     },
     "sa-vat-ir": {
@@ -96,7 +96,7 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
       "amendments": [
-        {"decree": "2026 amendment package", "year": 2026, "note": "ZATCA 2026 editorial amendments; see /updates/"}
+        {"decree": "ZATCA 2024 editorial package", "year": 2024, "note": "48 of 82 articles amended; full before/after on per-article pages"}
       ]
     },
     "sa-cit-law": {
@@ -170,7 +170,7 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "24 per-article amendments", "year": 2026, "note": "See per-article amendment timeline"}
+        {"decree": "Per-article amendments", "year": 2024, "note": "24 of 43 articles amended; see per-article Point-in-Time History"}
       ]
     },
     "sa-arbitration-law": {
@@ -181,7 +181,7 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "1 per-article amendment", "year": 2026, "note": "See per-article amendment timeline"}
+        {"decree": "Per-article amendments", "year": 2024, "note": "1 article amended; see per-article Point-in-Time History"}
       ]
     },
     "sa-bankruptcy-law": {
@@ -192,7 +192,7 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "1 per-article amendment", "year": 2026, "note": "See per-article amendment timeline"}
+        {"decree": "Per-article amendments", "year": 2024, "note": "1 article amended; see per-article Point-in-Time History"}
       ]
     },
     "sa-commercial-court-law": {
@@ -203,7 +203,7 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 3 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "210+ per-article amendments", "year": 2026, "note": "See per-article amendment timeline"}
+        {"decree": "Per-article amendments", "year": 2024, "note": "210 of 633 articles amended; see per-article Point-in-Time History"}
       ]
     }
   }
