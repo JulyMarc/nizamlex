@@ -202,6 +202,12 @@ a:hover { text-decoration: underline; }
 .act-list strong { display: block; font-size: 16px; font-weight: 600; }
 .act-list .tile-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
 
+/* Homepage thematic sections */
+.home-section { margin: 40px 0 0; }
+.home-section h2 { font-size: 20px; font-weight: 600; margin: 0 0 6px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+.home-section .home-blurb { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+.home-section:first-of-type { margin-top: 32px; }
+
 /* NZML-040 source/version banner */
 .source-banner {
   border: 1px solid var(--line);
@@ -266,13 +272,27 @@ html[lang="ar"] .prev-next .pn-next { text-align: left; margin-left: 0; margin-r
 .cite-block h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 6px; color: var(--muted); }
 .cite-block .cite-text { color: var(--text); font-size: 14px; line-height: 1.5; }
 
-.related-decisions-inline {
-  margin: 32px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line);
+.related-decisions-inline, .related-articles-inline {
+  margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line);
 }
-.related-decisions-inline h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px; }
-.related-decisions-inline ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.related-decisions-inline li { padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+.related-decisions-inline > summary, .related-articles-inline > summary {
+  padding: 10px 0 10px 4px; cursor: pointer; font-size: 13px; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); font-weight: 600; list-style: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.related-decisions-inline > summary::before, .related-articles-inline > summary::before {
+  content: "ⓘ"; color: var(--accent); font-size: 15px; font-weight: 400;
+}
+.related-decisions-inline > summary::-webkit-details-marker, .related-articles-inline > summary::-webkit-details-marker { display: none; }
+.related-decisions-inline[open] > summary, .related-articles-inline[open] > summary { padding-bottom: 6px; }
+.rel-count { color: var(--muted); font-weight: 400; margin-left: 4px; }
+[dir="rtl"] .rel-count { margin-left: 0; margin-right: 4px; }
+.related-decisions-inline ul, .related-articles-inline ul { list-style: none; margin: 0 0 10px; padding: 0 0 0 6px; font-size: 14px; border-left: 2px solid var(--line); }
+[dir="rtl"] .related-decisions-inline ul, [dir="rtl"] .related-articles-inline ul { padding: 0 6px 0 0; border-left: none; border-right: 2px solid var(--line); }
+.related-decisions-inline li { padding: 4px 8px; display: flex; justify-content: space-between; gap: 12px; }
 .related-decisions-inline li .date { color: var(--muted); font-size: 13px; }
+.related-decisions-inline li .para, .related-articles-inline li .para { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.related-articles-inline li { padding: 4px 8px; }
 
 /* NZML-037 verified decisions */
 .tag-row { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -697,11 +717,8 @@ def prev_next(lang: str, n: int, total: int) -> str:
 
 
 def related_decisions_inline(decisions_ids: list[dict], all_decisions: dict, lang: str) -> str:
-    """Render the "Related GSTC decisions" block for an article page.
-
-    Uses `/sa/disputes/decisions/<id>/` paths (the current canonical location
-    for legacy 154 abstract decisions). Older `/sa/vat/decisions/*` URLs still
-    301-redirect here via NZML-035 Zone Redirect Rules.
+    """Related GSTC decisions block — collapsed <details> by default so it stays
+    out of the article's visual flow on mobile and on single-page views.
     """
     if not decisions_ids:
         return ""
@@ -720,9 +737,10 @@ def related_decisions_inline(decisions_ids: list[dict], all_decisions: dict, lan
         )
     heading = t(lang, "Related GSTC decisions", "قرارات اللجان ذات الصلة")
     return (
-        f'<div class="related-decisions-inline">'
-        f"<h3>{heading} ({len(decisions_ids)})</h3>"
-        f'<ul>{"".join(lines)}</ul></div>'
+        f'<details class="related-decisions-inline">'
+        f'<summary>{heading} <span class="rel-count">({len(decisions_ids)})</span></summary>'
+        f'<ul>{"".join(lines)}</ul>'
+        f'</details>'
     )
 
 
@@ -795,9 +813,10 @@ def related_articles_inline(article_refs: list[dict], lang: str) -> str:
         )
     heading = t(lang, "Cited laws & articles", "الأنظمة والمواد المستشهد بها")
     return (
-        f'<div class="related-articles-inline">'
-        f"<h3>{heading} ({len(article_refs)})</h3>"
-        f'<ul>{"".join(lines)}</ul></div>'
+        f'<details class="related-articles-inline" open>'
+        f'<summary>{heading} <span class="rel-count">({len(article_refs)})</span></summary>'
+        f'<ul>{"".join(lines)}</ul>'
+        f'</details>'
     )
 
 
@@ -1140,41 +1159,82 @@ def render_home(lang: str) -> str:
         "KSA statutes and GSTC decisions — Arabic originals with English translations, article-by-article, with per-article amendment history.",
         "الأنظمة السعودية وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة، مع تاريخ التعديلات لكل مادة.",
     )
-    groups_en = [
-        ("VAT", "/en/sa/vat/", True, "VAT Law M/113 + Implementing Regs + GCC + E-invoicing"),
-        ("Income Tax & Transfer Pricing", "/en/sa/income-tax/", True, "Income Tax Law + IR + TP Bylaws"),
-        ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
-        ("Zakat", "/en/sa/zakat/", True, "Royal Decree M/40 + Implementing Regulations"),
-        ("Excise Tax", "/en/sa/excise/", True, "Excise Tax Law + Implementing Regulations"),
-        ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
-        ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
+    # Hierarchical IA — group tiles by thematic area, not by one long flat list.
+    sections_en = [
+        (
+            "Tax Law",
+            "KSA tax statutes and the General Secretariat of Tax Committees (GSTC) corpus.",
+            [
+                ("VAT", "/en/sa/vat/", True, "VAT Law M/113 + Implementing Regs + GCC + E-invoicing"),
+                ("Income Tax & Transfer Pricing", "/en/sa/income-tax/", True, "Income Tax Law + IR + TP Bylaws"),
+                ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
+                ("Zakat", "/en/sa/zakat/", True, "Royal Decree M/40 + Implementing Regulations"),
+                ("Excise Tax", "/en/sa/excise/", True, "Excise Tax Law + Implementing Regulations"),
+                ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
+            ],
+        ),
+        (
+            "Employment & Commercial Law",
+            "Non-tax statutes for foreign businesses operating in KSA. Growing coverage — more acts as they are ingested from the Bureau of Experts.",
+            [
+                ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
+                ("Companies Law", "#", False, "Coming after Labor GSC gate"),
+                ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
+                ("Personal Data Protection (PDPL)", "#", False, "Coming after Labor GSC gate"),
+            ],
+        ),
     ]
-    groups_ar = [
-        ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + اللائحة التنفيذية + الاتفاقية الخليجية + الفوترة الإلكترونية"),
-        ("ضريبة الدخل وتسعير المعاملات", "/ar/sa/income-tax/", True, "نظام ضريبة الدخل + اللائحة التنفيذية + تعليمات تسعير المعاملات"),
-        ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
-        ("الزكاة", "/ar/sa/zakat/", True, "المرسوم الملكي م/40 + اللائحة التنفيذية"),
-        ("الضريبة الانتقائية", "/ar/sa/excise/", True, "النظام + اللائحة التنفيذية"),
-        ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
-        ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
+    sections_ar = [
+        (
+            "القانون الضريبي",
+            "الأنظمة الضريبية السعودية وقرارات الأمانة العامة للجان الضريبية (GSTC).",
+            [
+                ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + اللائحة التنفيذية + الاتفاقية الخليجية + الفوترة الإلكترونية"),
+                ("ضريبة الدخل وتسعير المعاملات", "/ar/sa/income-tax/", True, "نظام ضريبة الدخل + اللائحة التنفيذية + تعليمات تسعير المعاملات"),
+                ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
+                ("الزكاة", "/ar/sa/zakat/", True, "المرسوم الملكي م/40 + اللائحة التنفيذية"),
+                ("الضريبة الانتقائية", "/ar/sa/excise/", True, "النظام + اللائحة التنفيذية"),
+                ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
+            ],
+        ),
+        (
+            "قانون العمل والقانون التجاري",
+            "الأنظمة غير الضريبية للأعمال الأجنبية العاملة في المملكة. التغطية تتوسّع تدريجيًا بإدراج أنظمة جديدة من هيئة الخبراء.",
+            [
+                ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
+                ("الشركات", "#", False, "قريبًا بعد تحقّق الظهور في البحث لنظام العمل"),
+                ("المعاملات المدنية", "#", False, "قريبًا"),
+                ("حماية البيانات الشخصية (PDPL)", "#", False, "قريبًا"),
+            ],
+        ),
     ]
-    groups = groups_en if lang == "en" else groups_ar
-    items = []
-    for name, href, active, note in groups:
-        if active:
-            items.append(
-                f"<li>"
-                f'<span class="name"><a href="{href}">{esc(name)}</a></span>'
-                f'<span class="count">{esc(note)}</span>'
-                "</li>"
-            )
-        else:
-            items.append(
-                f'<li class="disabled">'
-                f'<span class="name">{esc(name)}</span>'
-                f'<span class="count">{esc(note)}</span>'
-                "</li>"
-            )
+    sections = sections_en if lang == "en" else sections_ar
+
+    html = []
+    for heading, blurb, tiles in sections:
+        items = []
+        for name, href, active, note in tiles:
+            if active:
+                items.append(
+                    f"<li>"
+                    f'<span class="name"><a href="{href}">{esc(name)}</a></span>'
+                    f'<span class="count">{esc(note)}</span>'
+                    "</li>"
+                )
+            else:
+                items.append(
+                    f'<li class="disabled">'
+                    f'<span class="name">{esc(name)}</span>'
+                    f'<span class="count">{esc(note)}</span>'
+                    "</li>"
+                )
+        html.append(
+            f'<section class="home-section">'
+            f'<h2>{esc(heading)}</h2>'
+            f'<p class="home-blurb">{esc(blurb)}</p>'
+            f'<ul class="act-list">{"".join(items)}</ul>'
+            f'</section>'
+        )
     return (
         head(hero_h, lang, path)
         + "</head>\n<body>\n"
@@ -1185,7 +1245,7 @@ def render_home(lang: str) -> str:
         + f"<h1>{esc(hero_h)}</h1>"
         + f"<p>{esc(hero_p)}</p>"
         + "</section>"
-        + f'<ul class="act-list">{"".join(items)}</ul>'
+        + "".join(html)
         + "</div>"
         + footer_html(lang)
         + "</body></html>\n"
