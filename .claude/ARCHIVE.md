@@ -30,6 +30,9 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 | NZML-016 | ❌ CANCELLED — Phase 3 (CIT/TP/Excise from scratch) no longer needed; boe archive has clean consolidated text. Superseded by NZML-043. | 2026-12-22 |
 | NZML-044 | ❌ DROPPED — VAT IR / Excise / GCC VAT not on boe (different source). VAT + GCC VAT already in Phase 2A, Excise deferred (0 EN search volume). | 2026-12-22 |
 | NZML-043 | Path 1 ingestion. 043a `parse_boe_popups.py` (243/245 articles, 124 amendments). 043b `render_boe_act_page` + status pills + inline amendment timeline + `/sa/labor/` group (`e77f2dc`). 043c Haiku MT 243 articles ($6.23, 0 errors). 043d homepage Labor tile. Final deploy `a28f1b71`, 2409 HTML pages. | 2026-12-22 |
+| NZML-045 | Decision↔article linkage (`enrich_decision_links.py`). Ported 1700 links from sa-tax-ref `dx[]` into Phase 1 VAT Law (21/53), Phase 2A + 2B acts, and all 154 legacy decisions. New `related_articles_inline` helper + `related_decisions_inline` with paragraph markers. Deploy `7d567326`. | 2026-12-22 |
+| NZML-050 | Point-in-time history timeline on Labor article permalinks + Hijri↔Gregorian converter (Umm al-Qura linear approximation, ±1 day). Original enactment → each amendment sorted by effective_date_hijri → Current consolidated. Deploy `4a579cd9`. | 2026-12-22 |
+| NZML-051 | Phase 2B wave — 8 additional acts from sa-tax-ref (VAT IR, CIT Law + IR, TP Bylaws, Excise Law + IR, Zakat Decree + IR; 481 articles). 3 new groups (income-tax, excise, zakat). Homepage hero re-titled "Saudi Law Reference" with 7 active tiles. EN inherited: Excise/Zakat/TP 100%; VAT IR + CIT need Haiku MT (`scripts/mt_phase2a.py` + `merge_phase2a_en.py`). Deploy `d032cbcc`. | 2026-12-22 |
 
 ## Dropped (do not resurrect without new signal)
 

@@ -13,12 +13,13 @@ Open work only. Done tasks → `.claude/ARCHIVE.md`. Current objective per Path 
 | NZML-034 | GSC "Request Indexing" for ~5 priority URLs | medium | todo (owner) | tiny | false |
 | NZML-038 | Labor Law pilot — AR + EN both live; awaits NZML-034 Request Indexing + 60-90d GSC gate for traction signal | high | review | medium | false |
 | NZML-043 | ✅ DONE 2026-12-22 — Path 1 pivot execution (all a/b/c/d sub-tasks shipped). Labor Law 243 articles × EN + AR live with amendment timelines. See ARCHIVE.md. | — | done | — | — |
-| NZML-045 | Decision↔article linkage for Labor (VAT has 1700 in sa-tax-ref; replicate pattern) | medium | todo | medium | true |
+| NZML-045 | ✅ DONE 2026-12-22 — sa-tax-ref's 1700 decision↔article links ported. 154/154 legacy decisions have related_articles; VAT Law 21/53, VAT IR 44/82, CIT Law 28/69 etc. Both sides render inline. Deploy `7d567326`. | — | done | — | — |
 | NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars / ZATCA / MISA pointers | medium | todo | large | partial |
 | NZML-047 | OTD PDF ingestion (Labor EN from hrsd/misa, use as canonical base, Haiku translates only delta) | medium | todo | medium | true |
 | NZML-048 | Companies Law (M/132) — second boe act after Labor pilot GSC gate (~6–8 weeks) | medium | blocked | medium | true |
 | NZML-049 | Delegation links parser — resolve `تحدد اللائحة ...` → implementing-reg article pointer | low | todo | medium | true |
-| NZML-050 | Point-in-time version viewer (Phase 4) — Hijri↔Gregorian timeline, text-as-of-date | low | blocked | xlarge | false |
+| NZML-050 | ✅ DONE 2026-12-22 — point-in-time history timeline on Labor article permalinks with Hijri↔Gregorian converter. Each amended article: Original (M/51 1426-08-23H = 2005-09-27) → Amended by M/134 (2019-07-30) → Amended by M/44 (effective 2025-02-19) → Current. Deploy `4a579cd9`. | — | done | — | — |
+| NZML-051 | Phase 2B wave — 8 additional sa-tax-ref acts shipped (VAT IR, CIT Law + IR, TP Bylaws, Excise Law + IR, Zakat Decree M/40 + IR). 481 new articles. 3 new groups (income-tax, excise, zakat). Homepage rewritten to 7 active tiles. Awaits final MT batch for VAT IR + CIT EN (~$8 Haiku, running). | medium | review | medium | partial |
 | NZML-020 | Decisions listing: client-side year + substring filter (activate when count > 400, already true) | low | todo | small | true |
 | NZML-022 | Custom 404 page | low | todo | tiny | true |
 | NZML-009 | Multi-URL tripwire infra — extend `scripts/tripwire.py` + `data/tripwire_sources.json` to also watch ZATCA / GSTC / MISA/HRSD pages | low | todo | small | true |
