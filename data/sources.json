@@ -87,6 +87,80 @@
         {"decree": "M/134", "year": 2019, "note": "Worker definition amended (per Article 2 popup)"},
         {"decree": "M/44", "year": 2024, "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H"}
       ]
+    },
+    "sa-vat-ir": {
+      "act_name_en": "VAT Implementing Regulations",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/vat_ir_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": [
+        {"decree": "2026 amendment package", "year": 2026, "note": "ZATCA 2026 editorial amendments; see /updates/"}
+      ]
+    },
+    "sa-cit-law": {
+      "act_name_en": "Income Tax Law",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/IncomeTaxRegulations.aspx",
+      "pdf_local_path": "data/raw/zatca/cit_law_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-cit-ir": {
+      "act_name_en": "Income Tax Implementing Regulations",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/IncomeTaxRegulations.aspx",
+      "pdf_local_path": "data/raw/zatca/cit_ir_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-tp-bylaws": {
+      "act_name_en": "Transfer Pricing Bylaws",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/transfer-pricing-byelaws.aspx",
+      "pdf_local_path": "data/raw/zatca/tp_bylaws_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-excise-law": {
+      "act_name_en": "Excise Tax Law",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ExciseTaxLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/excise_law_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-excise-ir": {
+      "act_name_en": "Excise Tax Implementing Regulations",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ExciseTaxLaw.aspx",
+      "pdf_local_path": "data/raw/zatca/excise_ir_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-zakat-decree-m40": {
+      "act_name_en": "Zakat Royal Decree M/40",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/Zakat.aspx",
+      "pdf_local_path": "data/raw/zatca/zakat_decree_m40_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
+    },
+    "sa-zakat-ir": {
+      "act_name_en": "Zakat Implementing Regulations",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/Zakat.aspx",
+      "pdf_local_path": "data/raw/zatca/zakat_ir_ar.pdf",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "amendments": []
     }
   }
 }

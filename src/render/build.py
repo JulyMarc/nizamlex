@@ -681,16 +681,23 @@ def freshness_warnings() -> list[str]:
     return warnings
 
 
-def source_meta_line(lang: str, act_meta: dict, effective: str) -> str:
+def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = "") -> str:
+    """One-line act meta: source link + optional decree ref + effective date.
+
+    `decree` defaults to empty — pass "M/113" etc. where it's useful. Only Phase 1
+    VAT Law needs the hardcoded decree reference; Phase 2A/2B acts leave this
+    empty since the full consolidation_banner right above already carries the
+    decree information.
+    """
     official = esc(act_meta.get("official_source") or "https://zatca.gov.sa/")
     date_label = t(lang, "Consolidated", "آخر تحديث")
     source_label = t(lang, "Source", "المصدر")
+    decree_bit = f'<span class="dot">·</span><span>{esc(t(lang, "Royal Decree", "مرسوم ملكي"))} {esc(decree)}</span>' if decree else ""
     return (
         f'<p class="meta-line">'
         f"<span>{source_label}: "
         f'<a href="{official}" rel="noopener">ZATCA</a></span>'
-        f'<span class="dot">·</span>'
-        f"<span>Royal Decree M/113</span>"
+        f'{decree_bit}'
         f'<span class="dot">·</span>'
         f"<span>{date_label}: {esc(effective)}</span>"
         "</p>"
@@ -930,7 +937,7 @@ def render_article_page(
         + f"<h1>{esc(title_short)}</h1>"
         + f'<p class="chapter-line">{esc(chapter_line)}</p>'
         + consolidation_banner(lang, VAT_LAW_ACT_ID)
-        + source_meta_line(lang, act_meta, art.get("effective_date", ""))
+        + source_meta_line(lang, act_meta, art.get("effective_date", ""), "M/113")
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
@@ -1064,7 +1071,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         + '<div class="law-body">'
         + f"<h1>{esc(title)}</h1>"
         + consolidation_banner(lang, VAT_LAW_ACT_ID)
-        + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"))
+        + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"), "M/113")
         + translation_badge(lang)
         + "".join(body_sections)
         + "</div></div></div>"
@@ -1373,17 +1380,17 @@ def render_group_landing(lang: str) -> str:
     )
     acts_en = [
         ("VAT Law (M/113)", "/en/sa/vat/law/", True, "53 articles"),
+        ("VAT Implementing Regulations", "/en/sa/vat/ir/", True, "82 articles"),
         ("GCC VAT Framework Agreement", "/en/sa/vat/gcc/", True, "79 articles"),
         ("E-Invoicing Regulation", "/en/sa/vat/einvoicing-reg/", True, "7 articles"),
         ("E-Invoicing Resolution", "/en/sa/vat/einvoicing-res/", True, "11 articles"),
-        ("VAT Implementing Regulations", "#", False, "Coming soon"),
     ]
     acts_ar = [
         ("نظام ضريبة القيمة المضافة (م/113)", "/ar/sa/vat/law/", True, "53 مادة"),
+        ("اللائحة التنفيذية لضريبة القيمة المضافة", "/ar/sa/vat/ir/", True, "82 مادة"),
         ("الاتفاقية الموحدة لدول الخليج", "/ar/sa/vat/gcc/", True, "79 مادة"),
         ("لائحة الفوترة الإلكترونية", "/ar/sa/vat/einvoicing-reg/", True, "7 مادة"),
         ("القرار الإداري للفوترة الإلكترونية", "/ar/sa/vat/einvoicing-res/", True, "11 مادة"),
-        ("اللائحة التنفيذية", "#", False, "قريبًا"),
     ]
     acts = acts_en if lang == "en" else acts_ar
     items = []
