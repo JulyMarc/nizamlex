@@ -158,6 +158,35 @@ a:hover { text-decoration: underline; }
 .article-page .meta-line span { white-space: nowrap; }
 .article-page .meta-line .dot { color: var(--line); }
 
+/* NZML-043 boe-ingested acts: status pills + amendment timeline */
+.status-pill {
+  display: inline-block; font-size: 11px; padding: 2px 8px;
+  border-radius: 10px; margin: 0 6px; font-weight: 600;
+  letter-spacing: 0.02em; text-transform: uppercase; vertical-align: middle;
+}
+.status-pill.amended { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); border: 1px solid var(--accent); }
+.status-pill.revoked { background: color-mix(in srgb, #c00 20%, transparent); color: #c66; border: 1px solid #c66; }
+.law-nav .nav-pill { color: var(--accent); font-weight: 700; margin: 0 4px; }
+.law-nav .nav-pill.revoked { color: #c66; }
+.am-timeline { margin: 14px 0 10px; border-left: 2px solid var(--accent); padding-left: 10px; background: color-mix(in srgb, var(--accent) 5%, transparent); border-radius: 0 4px 4px 0; }
+[dir="rtl"] .am-timeline { border-left: none; border-right: 2px solid var(--accent); padding-left: 0; padding-right: 10px; border-radius: 4px 0 0 4px; }
+.am-timeline > summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 6px 0; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.am-timeline > ul { list-style: none; padding: 0 0 6px 0; margin: 6px 0 0 0; }
+.am-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.am-row:first-child { border-top: none; }
+.am-meta { font-size: 12px; color: var(--muted); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.am-meta .dot { color: var(--line); }
+.am-decree { font-weight: 600; color: var(--accent); }
+.am-pdf { text-decoration: none; }
+.am-pdf:hover { text-decoration: underline; }
+.am-text { font-family: var(--font-ar); font-size: 14px; line-height: 1.85; white-space: pre-wrap; margin: 0; padding: 4px 8px; }
+.act-list { list-style: none; padding: 0; margin: 20px 0 0; }
+.act-list > li { margin: 10px 0; }
+.act-list a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.act-list a:hover { border-color: var(--accent); }
+.act-list strong { display: block; font-size: 16px; font-weight: 600; }
+.act-list .tile-meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+
 /* NZML-040 source/version banner */
 .source-banner {
   border: 1px solid var(--line);
@@ -1224,11 +1253,19 @@ PHASE2A_ACTS = [
     "gcc-vat-agreement",
 ]
 
-# Group-level metadata. Keys: "vat" shares with Phase 1; "rett" and "disputes" are new.
+# Group-level metadata. Keys: "vat" shares with Phase 1; "rett", "disputes",
+# "labor" are new.
 GROUPS = {
     "vat":      {"en": "Value Added Tax",   "ar": "ضريبة القيمة المضافة"},
     "rett":     {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
     "disputes": {"en": "Tax Disputes",      "ar": "المنازعات الضريبية"},
+    "labor":    {"en": "Labor & Employment", "ar": "العمل"},
+}
+
+# Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
+# Each entry: act_id → enriched JSON file in data/extracted/
+BOE_ACTS = {
+    "sa-labor-law": "boe-labor-law.json",
 }
 
 
@@ -1475,6 +1512,279 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str) -> str:
         + cite_html
         + prev_next_html
         + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+# ============================================================
+# Path 1 (NZML-043): boe-ingested acts (Labor Law etc.)
+# ============================================================
+
+def _boe_article_url(lang: str, group: str, slug: str, number) -> str:
+    return f"/{lang}/sa/{group}/{slug}/article-{number}/"
+
+
+BOE_VIEWER_PREFIX = "https://laws.boe.gov.sa"
+
+
+def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
+    """Render per-article amendment pills + inline historic-text block.
+
+    Each amendment: decree M/X, Hijri decree date, Hijri effective date, text,
+    and a link back to the Umm Al-Qura PDF snapshot hosted by boe."""
+    if not amendments:
+        return ""
+    heading = t(lang, "Amendments", "التعديلات")
+    rows = []
+    for am in amendments:
+        decree = esc(am.get("decree") or "")
+        d_date = esc(am.get("decree_date_hijri") or "")
+        e_date = esc(am.get("effective_date_hijri") or "")
+        viewer = am.get("viewer_pdf_url") or ""
+        viewer_abs = f"{BOE_VIEWER_PREFIX}{viewer}" if viewer.startswith("/") else viewer
+        text_ar = esc(am.get("text_ar") or "")
+        bits = []
+        if decree:
+            bits.append(f'<span class="am-decree">{decree}</span>')
+        if d_date:
+            bits.append(f'<span class="am-date">{t(lang, "issued", "صدر")}: <code>{d_date}H</code></span>')
+        if e_date:
+            bits.append(f'<span class="am-date">{t(lang, "effective", "نافذ")}: <code>{e_date}H</code></span>')
+        if viewer_abs:
+            bits.append(f'<a class="am-pdf" href="{esc(viewer_abs)}" rel="noopener">{t(lang, "Source PDF", "ملف المصدر")}</a>')
+        meta_line = (
+            '<p class="am-meta">' + '<span class="dot">·</span>'.join(bits) + '</p>'
+            if bits else ""
+        )
+        rows.append(
+            f'<li class="am-row">'
+            f'{meta_line}'
+            f'<div class="am-text" lang="ar" dir="rtl" translate="no">{text_ar}</div>'
+            f'</li>'
+        )
+    return (
+        f'<details class="am-timeline" open>'
+        f'<summary>{heading} ({len(amendments)})</summary>'
+        f'<ul>{"".join(rows)}</ul>'
+        f'</details>'
+    )
+
+
+def _boe_status_pill(status: str, lang: str) -> str:
+    if status == "amended":
+        return f'<span class="status-pill amended">{t(lang, "Amended", "مُعدَّلة")}</span>'
+    if status == "revoked":
+        return f'<span class="status-pill revoked">{t(lang, "Revoked", "ملغاة")}</span>'
+    return ""
+
+
+def render_boe_act_page(enriched: dict, lang: str) -> str:
+    """Single-page view of a boe-ingested act (Labor Law etc.)."""
+    act = enriched["act"]
+    group = "labor"  # extend when more boe-ingested groups are added
+    slug = "law"
+    arts = enriched["articles"]
+    path = f"/{lang}/sa/{group}/{slug}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/{group}/{slug}/'
+    title = act.get("title_en") if lang == "en" else act.get("title_ar")
+    desc = t(
+        lang,
+        f"Full text of {act.get('title_en')} — {act.get('n_articles')} articles with per-article amendment history sourced from the Bureau of Experts.",
+        f"النص الكامل لـ {act.get('title_ar')} — {act.get('n_articles')} مادة مع التعديلات لكل مادة من هيئة الخبراء.",
+    )
+    group_crumb = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    nav_items = []
+    for a in arts:
+        n = a["number"]
+        label = f"Art. {n}" if lang == "en" else f"م. {n}"
+        pill = ""
+        if a["status"] == "amended":
+            pill = ' <span class="nav-pill">•</span>'
+        elif a["status"] == "revoked":
+            pill = ' <span class="nav-pill revoked">✕</span>'
+        nav_items.append(f'<li><a href="#article-{n}">{label}{pill}</a></li>')
+    nav_heading = t(lang, "Contents", "المحتويات")
+    nav_html = (
+        f'<nav class="law-nav" aria-label="{nav_heading}">'
+        f"<h2>{nav_heading}</h2>"
+        f'<ul>{"".join(nav_items)}</ul></nav>'
+    )
+
+    # Article inline blocks
+    body_blocks = []
+    translate_attr = ' translate="no"' if lang == "ar" else ""
+    dir_attr = "rtl" if lang == "ar" else "ltr"
+    for a in arts:
+        n = a["number"]
+        permalink = _boe_article_url(lang, group, slug, n)
+        art_title = t(lang, f"Article {n}", f"المادة {n}")
+        status_pill = _boe_status_pill(a["status"], lang)
+        if lang == "en":
+            body = (a.get("body_en") or "").strip()
+            if not body:
+                body = t(
+                    lang,
+                    "Unofficial machine translation is being prepared. The Arabic original text is authoritative.",
+                    "",
+                )
+        else:
+            body = a.get("body_ar") or ""
+        body_blocks.append(
+            f'<article class="article-inline" id="article-{n}">'
+            f'<h3><a href="{permalink}">{esc(art_title)}</a> {status_pill} <span class="anchor">#</span></h3>'
+            f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+            f'{_boe_amendment_timeline_html(a.get("amendments") or [], lang)}'
+            f'</article>'
+        )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Legislation",
+        "legislationIdentifier": act.get("id"),
+        "name": act.get("title_en"),
+        "inLanguage": lang,
+        "legislationJurisdiction": "SA",
+        "url": f"{BASE_URL}{path}",
+        "legislationType": "Statute",
+        "legislationDateVersion": act.get("snapshot_date"),
+    }
+
+    source_url = act.get("source_url") or ""
+    boe_act_meta = {"official_source": source_url}
+
+    return (
+        head(title or act.get("id") or "", lang, path, desc)
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/">{group_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(title or '')}</span>"
+        + "</p>"
+        + '<div class="law-layout">'
+        + nav_html
+        + '<div class="law-body">'
+        + f"<h1>{esc(title or '')}</h1>"
+        + consolidation_banner(lang, act["id"])
+        + (translation_badge(lang) if lang == "en" else "")
+        + "".join(body_blocks)
+        + "</div></div></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
+    """Permalink page for one article of a boe-ingested act."""
+    act = enriched["act"]
+    group = "labor"
+    slug = "law"
+    n = article["number"]
+    path = _boe_article_url(lang, group, slug, n)
+    other_path = _boe_article_url("ar" if lang == "en" else "en", group, slug, n)
+    act_title = act.get("title_en") if lang == "en" else act.get("title_ar")
+    art_title = t(lang, f"Article {n}", f"المادة {n}")
+    title_short = f"{art_title} — {act_title}"
+    desc = t(
+        lang,
+        f"{act_title}, article {n}. Per-article amendment history from the Bureau of Experts.",
+        f"{act_title}، المادة {n}. تاريخ التعديلات للمادة من هيئة الخبراء.",
+    )
+    group_crumb = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
+    home_crumb = t(lang, "Home", "الرئيسية")
+    act_crumb = act_title
+    status_pill = _boe_status_pill(article["status"], lang)
+
+    translate_attr = ' translate="no"' if lang == "ar" else ""
+    dir_attr = "rtl" if lang == "ar" else "ltr"
+    if lang == "en":
+        body = (article.get("body_en") or "").strip()
+        if not body:
+            body = "Unofficial machine translation is being prepared. The Arabic original text is authoritative."
+    else:
+        body = article.get("body_ar") or ""
+
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Legislation",
+        "legislationIdentifier": f"{act.get('id')}:{n}",
+        "name": f"{act.get('title_en')} — Article {n}",
+        "inLanguage": lang,
+        "legislationJurisdiction": "SA",
+        "url": f"{BASE_URL}{path}",
+        "legislationType": "Statute",
+        "legislationDateVersion": act.get("snapshot_date"),
+    }
+    boe_act_meta = {"official_source": act.get("source_url") or ""}
+
+    return (
+        head(title_short, lang, path, desc)
+        + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/">{group_crumb}</a> <span class="sep">›</span> '
+        + f'<a href="/{lang}/sa/{group}/{slug}/">{esc(act_crumb or "")}</a> <span class="sep">›</span> '
+        + f'<span>{esc(art_title)}</span>'
+        + "</p>"
+        + '<article class="article-page">'
+        + f'<p class="title-sup">{esc(act_crumb or "")}</p>'
+        + f'<h1>{esc(art_title)} {status_pill}</h1>'
+        + consolidation_banner(lang, act["id"])
+        + (translation_badge(lang) if lang == "en" else "")
+        + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+        + _boe_amendment_timeline_html(article.get("amendments") or [], lang)
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_group_landing_labor(lang: str, enriched: dict | None = None) -> str:
+    path = f"/{lang}/sa/labor/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/sa/labor/'
+    hero_h = t(lang, GROUPS["labor"]["en"], GROUPS["labor"]["ar"])
+    p = t(
+        lang,
+        "Saudi Labor Law M/51 and related employment regulation, sourced consolidated from the Bureau of Experts (laws.boe.gov.sa) with per-article amendment history and primary-source links to each Royal Decree.",
+        "نظام العمل السعودي م/51 وما يرتبط به من لوائح العمل، نص موحّد مأخوذ من هيئة الخبراء (laws.boe.gov.sa) مع تاريخ التعديلات لكل مادة وروابط المصدر الأولي لكل مرسوم ملكي.",
+    )
+    tiles = []
+    if enriched:
+        act = enriched["act"]
+        act_title = act.get("title_en") if lang == "en" else act.get("title_ar")
+        tiles.append(
+            f'<li><a href="/{lang}/sa/labor/law/">'
+            f'<strong>{esc(act_title or "")}</strong>'
+            f'<span class="tile-meta">{act.get("n_articles", 0)} {t(lang, "articles", "مادة")} · {t(lang, "snapshot", "تاريخ النسخة")} {esc(act.get("snapshot_date") or "")}</span>'
+            f'</a></li>'
+        )
+    title = hero_h
+    home_crumb = t(lang, "Home", "الرئيسية")
+
+    return (
+        head(title, lang, path, esc(p))
+        + "</head><body>"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<p class="crumb">'
+        + f'<a href="/{lang}/">{home_crumb}</a> <span class="sep">›</span> '
+        + f"<span>{esc(hero_h)}</span>"
+        + "</p>"
+        + f'<h1>{esc(hero_h)}</h1>'
+        + f'<p class="lede">{esc(p)}</p>'
+        + f'<ul class="act-list">{"".join(tiles)}</ul>'
+        + "</div>"
         + footer_html(lang)
         + "</body></html>\n"
     )
@@ -1875,6 +2185,33 @@ def main() -> None:
                     render_phase2a_article_page(a, enriched, lang),
                 )
 
+    # NZML-043: boe-ingested acts (Labor Law first). Each act is a JSON emitted
+    # by src/parse/parse_boe_popups.py; we render a single-page view + per-article
+    # permalinks and the "/sa/labor/" group landing.
+    boe_enriched = {}
+    for act_id, fname in BOE_ACTS.items():
+        p = ROOT / "data" / "extracted" / fname
+        if not p.exists():
+            print(f"[warn] {act_id}: {p} missing — skipping")
+            continue
+        boe_enriched[act_id] = json.loads(p.read_text())
+
+    for act_id, enriched in boe_enriched.items():
+        for lang in ("en", "ar"):
+            write(
+                SITE / lang / "sa" / "labor" / "law" / "index.html",
+                render_boe_act_page(enriched, lang),
+            )
+            for a in enriched["articles"]:
+                write(
+                    SITE / lang / "sa" / "labor" / "law" / f"article-{a['number']}" / "index.html",
+                    render_boe_article_page(a, enriched, lang),
+                )
+    # /sa/labor/ group landing
+    labor_enriched = boe_enriched.get("sa-labor-law")
+    for lang in ("en", "ar"):
+        write(SITE / lang / "sa" / "labor" / "index.html", render_group_landing_labor(lang, labor_enriched))
+
     # NZML-037: full-text verified GSTC decisions (543, from sa-tax-ref/verified_vat_decisions.jsonl)
     verified_path = ROOT / "data" / "extracted" / "gstc-verified-decisions.json"
     verified_dec = []
@@ -1937,6 +2274,14 @@ def main() -> None:
                 urls.append(
                     f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{lm}</lastmod></url>"
                 )
+        # NZML-043: boe-ingested acts (Labor Law) — labor group landing + act single-page + per-article
+        urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/</loc><lastmod>{today}</lastmod></url>")
+        for act_id, enriched in boe_enriched.items():
+            act = enriched["act"]
+            lm = get_source_info(act_id).get("snapshot_date") or today
+            urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/law/</loc><lastmod>{lm}</lastmod></url>")
+            for a in enriched["articles"]:
+                urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/labor/law/article-{a['number']}/</loc><lastmod>{lm}</lastmod></url>")
     for did in decisions:
         slug = did.lower()
         urls.append(

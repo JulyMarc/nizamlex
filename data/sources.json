@@ -75,6 +75,18 @@
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
       "amendments": []
+    },
+    "sa-labor-law": {
+      "act_name_en": "Labor Law (Royal Decree M/51)",
+      "pdf_source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/08381293-6388-48e2-8ad2-a9a700f2aa94/1",
+      "pdf_local_path": "data/raw/boe/labor-law/ar.html",
+      "pdf_sha256": "",
+      "snapshot_date": "2026-12-22",
+      "last_verified_by": "NZML-042 boe archive via Jeddah VM",
+      "amendments": [
+        {"decree": "M/134", "year": 2019, "note": "Worker definition amended (per Article 2 popup)"},
+        {"decree": "M/44", "year": 2024, "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H"}
+      ]
     }
   }
 }
