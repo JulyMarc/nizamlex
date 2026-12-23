@@ -1,12 +1,16 @@
 # MEMORY — nizamlex.com
 
 **Status (2026-12-23 end of day):** LIVE at https://nizamlex.com,
-latest deploy `b3b4a816.nizamlex.pages.dev`, commit `676da64`, 13
+latest deploy `a9421c43.nizamlex.pages.dev`, commit `d3c48a4`, 16
 successful releases today. ALL 5 BOE Laws now bilingual AR + EN on
-prod: Labor M/51 (243, Haiku batch NZML-043c), PDPL M/19 (43, SDAIA
-OTD), Arbitration M/34 (58, Haiku NZML-067), Bankruptcy M/50 (231,
-Haiku NZML-067), Commercial Courts M/93 (94, Haiku NZML-067). Plus
-53-art VAT Law M/113 + 22 Phase 2A acts + 543 verified GSTC decisions.
+prod — Labor M/51 (243, Haiku NZML-043c), PDPL M/19 (43, SDAIA OTD),
+Arbitration M/34 (58, Haiku NZML-067), Bankruptcy M/50 (231, Haiku
+NZML-067), Commercial Courts M/93 (94, Haiku NZML-067) — PLUS 2 IRs
+also bilingual: Arbitration IR (19, NZML-063b) + Bankruptcy IR
+(98, NZML-063b). Plus 53-art VAT Law M/113 + 22 Phase 2A acts +
+543 verified GSTC decisions. Historical-codes status model (NZML-064)
+registered as infra; 1931 Code sits in `historical_codes:` section
+awaiting owner publication decision (NZML-064b).
 
 **Day's shipped stack (owner-approved sequence c → a → b-059):**
 - **NZML-061 ingest sanity gate** — fail-closed on registry, wired into
