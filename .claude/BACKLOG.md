@@ -2,258 +2,296 @@
 
 Open work only. Done tasks → `.claude/ARCHIVE.md`.
 
-Current objective (Path 1 pivot, 2026-12-22): sustain the Labor Law pilot through
-the ~60-90 day GSC gate; close Fable's open M/41 gate; keep the Jeddah VM alive
-so the one-shot gazette-scan archive doesn't have to be redone. Do NOT expand
-boe scraping to the other 14 archived acts until Labor pilot shows SEO traction
-(Fable + Neon triangulation, 2026-12-22).
+## Current objective (2026-12-23 evening)
 
-## Current sequence (2026-12-23, owner-approved) — c + a done, b partial
+**PIT Pivot v2 plan executing** (`docs/pit-pivot-master-plan-v2-2026-12-23.md`),
+authored after Fable round-5 critique
+(`~/reports/nizamlex-pit-pivot-review-round5-2026-12-23/REVIEW.md`).
 
-1. **(c) NZML-053** — citation gate CLOSED. M/169 Art 4 ¶2 verified.
-2. **(a) NZML-063** — three real Laws LIVE (M/34, M/50, M/93).
-3. **(b) NZML-059** — partial: b.1 (crawler audit — robots.txt already
-   OK), b.2 (`/updates/` corrections feed), b.3 (JSON-LD jurisdiction +
-   LegalForce + sdPublisher) DONE. Remaining: b.3 rest (isBasedOn, @id,
-   Hijri identifier, DigitalDocument for decisions), b.4 sibling
-   `.json`/`.md` twins + llms.txt rewrite, b.5 IndexNow + CF 20k
-   file-ceiling check in release.py.
+Target of this phase: ship **Pathfinder 1a (VAT Law M/113 only)** live with
+PIT viewer + binding-pilot (30-50 rate-boundary GSTC decisions) + AI-cite
+static layer, then checkpoint gate (NZML-092). Realistic timeline 8-10 weeks
+to mid/late-Feb 2027. Full 23-act tax corpus is post-checkpoint, gated on
+AI-cite + practitioner-feedback signal (NOT GSC alone — indexing lag).
 
-Design and review outcome in `docs/plan-2026-12-23-sequence-cab.md`.
-Reviews under `~/reports/nizamlex-plan-cab-2026-12-23/`.
+Labor GSC pilot (NZML-038) runs in parallel but is **not** this phase's gate.
 
-## Pending strategic pivot (2026-12-23 evening — in review)
+## Active plan (v2) sequence
 
-Owner has committed to pivoting from "current consolidated text + amendment
-list" (gov.uk pattern) to **Consultant+-style point-in-time law viewer**
-(full redaction reconstruction from Umm Al-Qura). 3–6 month commitment.
-Fable + Neon architectural review in progress: prompt + outputs under
-`~/reports/nizamlex-pit-pivot-review-2026-12-23/`.
+| Phase | Tasks | Est |
+|---|---|---|
+| **0 — State sync + Master Plan v2 + pre-auth gates** | 075, 076 (done), 077 (done), 078 | ~1 day + owner |
+| **1 — Foundation (parallel)** | 079, 080, 081, 082, 047, 093 | 1-2 wk |
+| **2 — Pathfinder 1a: VAT Law M/113** | 083, 084, 085, 086, 087p, 088, 089, 090, 091 | 4-6 wk |
+| **3 — Checkpoint gate** | 092 | 1 wk |
+| Post-checkpoint | 1b (VAT IR via ZATCA editions) + rest of tax stack | TBD |
 
-**Pipeline sequencing directive (owner, 2026-12-23):** when execution
-starts, process **one act at a time to completion**, not shallow-pass
-across the corpus. Each act must be fully reconstructed, validated,
-audited and shipped before the next starts. Order (tax corpus first):
+## New tasks (v2 plan)
 
-1. VAT (M/113 + IR)
-2. Excise (M/86 + IR)
-3. CIT / Income Tax Law (M/1 + IR)
-4. RETT (M/84 + IR)
-5. Zakat (Decree M/40 + IR)
-6. E-invoicing / TP Bylaws / GSTC Rules
-7. Then non-tax Laws (Labor, PDPL, Arbitration, Bankruptcy, Commercial
-   Courts, etc.) in a later phase.
-
-This order matches project monetisation focus (tax reference, AI-cite).
-Non-tax laws may re-sequence after a review of their demand signal.
-
-## Open
+Summary first; full H3 blocks below for the critical-path items.
 
 | ID | Task | Priority | Status | Effort | Auto |
 |---|---|---|---|---|---|
-| NZML-062 | 11 empty-AR articles (10 in sa-excise-ir at nums 1-4, 8, 16-18, 49, 60; VAT IR art 32). EN populated from EN-only ZATCA amendments PDF; AR counterpart was not sourced. Either hand-reconstruct AR from ZATCA's AR source, or add a visible "AR counterpart pending" badge. Not mislabel — passive incompleteness. Surfaced by `scripts/audit_corpus_mislabel.py` on 2026-12-23. | low | todo | small | true |
-| NZML-063b | Follow-on to NZML-063: fresh re-scrape of Arbitration IR and Bankruptcy IR via Jeddah VM (NOT from quarantined JSONs), gate-validated, published under `/sa/{slug}/ir/` with bidirectional link to parent Law. Sequenced after all three real Laws stabilise on prod. | medium | blocked (NZML-063) | small | partial |
-| NZML-064 | Historical / largely-repealed status model: `legislationLegalForce: NotInForce`, `noindex`, visible banner, separate `/sa/historical-codes/` section. Needed before 1931 Commercial Code can leave quarantine. Idea; not committed. | low | idea | medium | false |
-| NZML-006 | `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` (301). Verified not done: naliev root still 200, article URLs 404 — need actual 301. Owner-owned since it's naliev's DNS/host. | high | todo (owner) | small | false |
-| NZML-034 | GSC "URL Inspection → Request Indexing" on ~10-12 priority URLs (home EN+AR, VAT Law landing+art-1, Labor Law landing+art-1+art-77, disputes verified-decisions, 1-2 top decree galleries). Rate-limited ~10/day in the GSC UI. | high | todo (owner) | tiny | false |
-| NZML-055 | OCI account → Pay As You Go ($1 budget alert) to exempt the Jeddah VM from 7-day idle reclamation while keeping Always Free at $0. Neon rec. 2 min in OCI UI. | medium | todo (owner) | tiny | false |
-| NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars; VAT article ↔ ZATCA implementing-reg article; CIT article ↔ ZATCA circulars. Qanoniah's selling point. Start with Labor (biggest non-KSA EN demand). Manual + LLM-assisted curation table, surfaced on article pages. | medium | todo | large | partial |
-| NZML-047 | OTD PDF ingestion for the only structurally-clean boe act awaiting EN: **PDPL M/19** (SDAIA V2 April-2023 PDF with M/148 amendments, 43 articles, confirmed matching our AR). Bankruptcy pulled from this task after 2026-12-23 second mislabel discovery (goes to NZML-063 re-scrape instead). Labor already EN-complete. OTD count check served as oracle that caught Bankruptcy mislabel. | medium | todo | small | true |
-| NZML-049 | Delegation links parser: scan article bodies for `تحدد اللائحة ...` / `يحدد النظام ...` style cross-references and link them to the implementing-reg article they point to. Cheap compliance-practitioner value. | low | todo | medium | true |
-| NZML-048 | Companies Law M/132 — second boe act after Labor's GSC gate (6-8 wk). Full NZML-043 pipeline. Gate: Labor shows non-branded non-KSA EN impressions; if not, pivot per Fable's "decisions > laws" moat ranking. Must be registered in `data/acts_registry.yaml` under `planned` and promoted to `in_force` only after ingest-sanity gate passes. | medium | blocked (GSC gate) | medium | true |
-| NZML-065 | **Sequence step (b) remainder** — finish static agent-citation layer. Needed: (b.3 rest) `isBasedOn` → pinned BOE viewer URL from `data/acts_registry.yaml`, `@id` canonical URL field, `legislationIdentifier` with Hijri year (`"SA:RD:M/51-1426H:Art-77"`), switch decision pages from `@type: Legislation` to `@type: DigitalDocument`, `datePublished` vs `dateModified` semantics; (b.4) sibling `.json`/`.md` twins for every article/decision page with `<link rel="alternate">` and `_headers` content-type, `/llms.txt` rewrite (per-act MD index, canonical citation template, coverage table, SHA-256 recipe); (b.5) IndexNow wired into `release.py` for Bing/ChatGPT/Perplexity discovery, CF Pages 20 000-file deploy ceiling check in `release.py` (warn 15k, fail 18.5k). AI-cite KPI measurement protocol also sits here. | high | todo | large | partial |
-| NZML-050 | Point-in-time text viewer / diff. NZML-050 shipped the timeline; owner asked for "big B" which became NZML-052 (gazette scans). This slot is now the deeper step: OCR the gazette scans + render per-article pre-amendment text with diff viewer. Separately tracked as NZML-054. | — | superseded | — | — |
-| NZML-068 | Versioning audit + Wave 0 prerequisites. **Done this session (2026-12-23)**: W0.1 unified `_article_history_html` schema (source_kind: boe_popup/zatca_diff/manual_registry + kind: amendment/repeal, defaults preserve pre-W0 render), Phase 1 VAT + Phase 2A renderers wired. W0.2 Income Tax M/1 81/81 articles (was 80 — Art 61 regex miss on `و` with stray space) + act-header mislabel fixed (parser used to default to LABOR_LAW_META). W0.3 repeal-popup classifier (`يلغى/ينسخ/يستعاض عن/ألغيت/ملغاة`) — Labor Law now shows 9 repeals + 115 amendments. W0.4 article-sequence completeness gate in ingest_sanity (fail on `skipped_unknown_number > max_skipped_unknown`, warn on 1..N gaps). 41 tests pass; gate clear; build 4523 pages. Waves 1-5 remain. | high | in_progress | medium | partial |
-| NZML-069 | Parser: bis-article (`مكرر`) + naked-ordinal support. Labor Law has 2 bis articles (79bis, 229bis added by M/44 of 1446 AH) and Commercial Court M/93 has 2 naked ordinals (19, 26) — h3 label lacks the "المادة" prefix. Both acts carry `max_skipped_unknown: 2` in registry as temporary tolerance; this task flips the fix on and lets us drop that override. | medium | todo | small | true |
-| NZML-070 | Parser: `_DECREE_RE` NBSP / colon variants. Per Neon round-2 2026-12-23, 6+ amendment records across the corpus come out with `decree: None` because the regex requires ASCII spaces between `المرسوم الملكي رقم` and the decree number. Add NBSP (U+00A0) + colon tolerance; verify by re-running on Labor + Income Tax and asserting no amendment has `decree: None` where popup text contains "المرسوم". | medium | todo | small | true |
-| NZML-071 | Phase 2A stale act-level metadata audit. **Audit done 2026-12-23** (`scripts/audit_phase2a_metadata.py`, `docs/phase2a-metadata-audit-2026-12-23.md`): **12 / 22** Phase 2A files STALE. Worst — `sa-cit-law` (act 2004-07-30 on 2018 GSTC PDF body, missing M/52+M/153 of 1441H per Neon round-3); `sa-rett-law` (act 2020-10-04 but max per-art 2024-09-22 = M/84); `sa-zakat-ir` (act 2019-03-15 but max per-art 2025-04-09 = MR 1248 Art 73 — body is MR 1007 content). Only 3 FRESH: `gcc-vat-agreement`, `sa-einvoicing-reg`, `sa-einvoicing-res`. Also 4 files use `gstc.gov.sa` as `official_source` (secondary source — need ZATCA-direct). Owner per act: re-stamp or re-ingest from ZATCA current consolidated edition. | high | in_progress | medium | partial |
-| NZML-072 | **Wave 1 strategy — Neon confirmed by body-diff (2026-12-23)**. `scripts/wave1_cit_body_diff.py` + `docs/wave1-cit-body-diff-2026-12-23.md`: all **14/14** Neon-flagged articles have similarity < 0.90 vs ZATCA (median 0.612 vs overall median 0.979). Of 69 shared articles: 32 byte-equivalent, 22 minor, 4 substantive, **11 rewritten / different act-era** — and 14 of the "non-byte-equivalent" cluster are exactly Neon's list. Example (Art 56): BOE uses "المصلحة" (pre-2017 Department), ZATCA uses "الهيئة" (post-2017 Authority) + added penalty paragraph. **Wave 1 inverts**: ZATCA `sa-cit-law` stays canonical; graft BOE popups + `NotInForce` stubs for Arts 44-55 onto ZATCA body. Do NOT retire Phase 2A. GSTC cross-refs preserved. | high | ready (inverted plan, owner-approve) | small | false |
-| NZML-073 | **Hidden GSTC-citation corruption** — **Audit done 2026-12-23** (`scripts/audit_gstc_crossrefs.py`, `docs/gstc-crossref-audit-2026-12-23.md`). 1 487 cross-refs scanned; **381 OUT_OF_RANGE** (paragraph exceeds article's parsed paragraph count) + **224 CROSS_ACT** (decision ID prefix doesn't match act group). Worst: `sa-gstc-committee-rules` 86.0% contaminated (197/229); `sa-zakat-ir` 56.7% (166/293 — matches Neon's "293 Zakat decisions"); `sa-rett-ir` 112.5% (45 flags on 40 refs, refs hit both kinds); `sa-excise-ir` 57.4%; `sa-cit-ir` 41.1%; `sa-cit-law` 17.5% (29/166 — matches Neon's CIT specific findings). Relatively clean: `sa-vat-ir` 5.2%. Blocks confident re-use of GSTC cross-refs across most of the Phase 2A corpus. Next: triage per act (OUT_OF_RANGE: parser issue vs real mis-cite; CROSS_ACT: scraper bug vs legitimate cross-act cite). | high | in_progress | medium | partial |
-| NZML-054 | OCR + English structured summary on decree gallery pages. Neon: remove `noindex` only after ≥250 words of EN summary per page. Pipeline: Haiku 4.5 vision on JPG scans → structured summary (decree, dates, articles amended, amendment class) → pre-amendment article-text reconstruction where possible. Estimated $5-8. Blocks SEO traction on decree URLs. | medium | blocked (GSC gate) | medium | true |
-| NZML-056 | Click tracking on "View gazette scan" and "boe viewer" links. If >5%/mo on Labor → trigger Tax-block expansion (CIT + VAT amendments, both small). Do NOT auto-trigger Commercial Court (210 amendments) — overreach per Neon. | low | blocked (GSC gate) | tiny | true |
-| NZML-009 | Multi-URL tripwire — extend `scripts/tripwire.py` + `data/tripwire_sources.json` to watch boe/ZATCA/GSTC/MISA/HRSD main entry pages for amendment events. Cheap daily cron on karab. Alerts via TG. | low | todo | small | true |
-| NZML-020 | Decisions landing: client-side year + substring filter. Count is already >400 (543 verified + 154 legacy), threshold passed. Pagefind or a small inline JS. | low | todo | small | true |
+| NZML-075 | State hygiene — commit last_release_file_count.json; sync MEMORY/BACKLOG to HEAD d1def91; smoke 6 label-corrected pages | high | todo | tiny | true |
+| NZML-076 | Fable round-5 review | — | done 2026-12-23 | — | — |
+| NZML-077 | Master Plan v2 drafted (docs/pit-pivot-master-plan-v2-2026-12-23.md) | — | done 2026-12-23 | — | — |
+| NZML-078 | Owner-queue extended — NZML-055 (OCI PAYG), NZML-034 (GSC request-indexing), NZML-006 (naliev 301), cf-write R2 scope expansion | critical | todo (owner) | tiny each | false |
+| NZML-079 | build.py refactor → src/render/{core,decisions,phase1_vat,phase2a,boe_consolidated,pit_viewer,router}.py; byte-identical dry-run; 41/41 tests green no test code changes | critical | todo | large | false |
+| NZML-080 | Data schema finalization in data/pit/ — provisions, GLOBAL instruments with effects[], amendment_events, redactions, act_successions, circular_bindings, decision_provision_bindings; transitional_note text; kind enum +royal_order/com_resolution/circular; CF file-count projection table in acceptance | critical | todo | medium | false |
+| NZML-081 | G6 review tool — static HTML + minimal Python HTTP server; Umm Al-Qura L / word-diff R; A/R/Space keyboard; writes SHA-256 + adjudications.yaml | critical | todo | medium | false |
+| NZML-082 | body_en Option C policy — docs/body-en-policy.md; 3 provisos (latest-EN provenance, is_landmark_en instrument flag, UI-asymmetry banner); enforce in pit_viewer | high | todo | small | true |
+| NZML-083 | G1 Instrument register (VAT M/113) — triangulated BOE + ZATCA + Umm Al-Qura + Big-4; every instrument applied or out_of_scope_omnibus; MUST include A/638 Royal Order (5%→15%) | high | blocked (080, 079) | medium | partial |
+| NZML-084 | Gazette acquisition — Umm Al-Qura issue PDFs via Jeddah VM; SHA-256; immutable `data/raw/uqn/<issue>.pdf`. Days-per-instrument budget due to UQN WAF quirks + M/52/M/70/M/153-type retrieval friction | high | blocked (078, 083) | medium | partial |
+| NZML-085 | Haiku 4.5 vision extraction per instrument → amendment_events.json + proposed body_ar; dual-engine OCR on **every amending clause**; 100% parity on numbers/dates/percentages/decree-numbers/negations | high | blocked (084) | large | partial |
+| NZML-086 | G2 endpoint convergence vs ZATCA consolidation; ≥98% tokens / 100% substantive; residual → adjudications.yaml; re-run G1 register sweep as precondition | high | blocked (085) | medium | partial |
+| NZML-087p | GSTC binding PILOT — 30-50 rate-boundary VAT decisions (5%↔15% boundary 2020-07); schema accepts null period + IR targets (pending_1b) + period range → list of redactions; act-resolution via decision-number prefix (NOT body regex); OCR-noise normalization pass; binding validation gate (sample audit + abstention default act_only) | high | blocked (080) | medium | false |
+| NZML-088 | G6 owner diff review per event via NZML-081 tool; SHA-256 lock per approve; gap-banner on reject | critical | blocked (081, 086) | medium | false |
+| NZML-089 | AI-cite static layer on PIT pages — static HTML changelog + `<link rel="alternate">` to same-origin `/data/pit/`; llms.txt update; IndexNow push (ownership moves here from NZML-065 b.5b) | high | blocked (090) | medium | true |
+| NZML-090 | pit_viewer.py production renderer — latest redaction (SEO) + date-picker + word-diff + gap-banner + transitional note + EUR-Lex disclaimer; R2 bundle OR same-origin `/data/pit/` per NZML-080 CF projection decision | high | blocked (088) | large | partial |
+| NZML-091 | Weekly Friday Umm Al-Qura ritual — cron + user systemd; fetch new issues → diff-match → proposed event → owner 72h SLA; **alert-on-fetch-failure** via send_tg.py (not silent skip) | medium | blocked (090 ship) | medium | true |
+| NZML-092 | Checkpoint gate — throughput (hours/article, API actual), AI-cite probe (ChatGPT/Claude/Perplexity on 5 queries), direct feedback; GSC directional-only at checkpoint, re-read +4wk. **No-go branch written in advance**: stop backfill, keep consolidated engine + decisions moat | high | blocked (090 ship) | small | false |
+| NZML-093 | Phase 2A STALE fix (parallel to Pathfinder 1a) — refresh 12 stale phase2a files to current ZATCA consolidations; CIT: fix flipped-negation Art 77(b)(1) + post-M/70 ZATCA edition (**subsumes canonical-source half of NZML-072**; NZML-072 keeps the BOE-popup display layer) | high | todo | medium | partial |
+
+### NZML-075 — State hygiene
+
+```yaml
+id: NZML-075
+priority: high
+status: todo
+created: 2026-12-23
+effort: tiny
+auto_ok: true
+acceptance:
+  - data/last_release_file_count.json committed
+  - .claude/MEMORY.md current to HEAD d1def91
+  - .claude/BACKLOG.md (this file) matches v2 plan
+  - 6 label-corrected pages smoke-pass on prod (Labor, PDPL, CIT,
+    Arbitration, Bankruptcy, Commercial Courts)
+```
+
+### NZML-078 — Owner-queue extended
+
+```yaml
+id: NZML-078
+priority: critical
+status: todo (owner)
+created: 2026-12-23
+effort: tiny
+auto_ok: false
+blocks: [NZML-083, NZML-084, NZML-090, NZML-092]
+acceptance:
+  - NZML-055: OCI account → PAYG + $1 alert (keeps Jeddah VM alive)
+  - NZML-034: GSC request-indexing on 10-12 priority URLs (starts
+    indexing clock during build; without this NZML-092 GSC signal is
+    structurally blank)
+  - NZML-006: naliev.com/studies/sa-tax → nizamlex 301
+  - cf-write token scope expansion: R2:Bucket:Write (NZML-090 depends)
+notes: >
+  5 min total owner work. Non-skippable. Each sub-item resolves a
+  live NZML-0xx ticket in the owner queue.
+```
+
+### NZML-079 — build.py refactor
+
+```yaml
+id: NZML-079
+priority: critical
+status: todo
+created: 2026-12-23
+effort: large
+auto_ok: false
+blocks: [NZML-083, NZML-090]
+acceptance:
+  - src/render/build.py 3885 lines decomposed into:
+    src/render/core.py (head, masthead, footer, disclaimer, t())
+    src/render/decisions.py (GSTC rendering)
+    src/render/phase1_vat.py (legacy)
+    src/render/phase2a.py (legacy)
+    src/render/boe_consolidated.py (legacy label-corrected)
+    src/render/pit_viewer.py (new, stub only here — populated in NZML-090)
+    src/render/router.py (dispatches per act_id)
+  - scripts/release.py --dry-run produces byte-identical output vs HEAD d1def91
+  - 41/41 existing tests green WITHOUT modifying test code
+  - CF file-count projection added (feeds NZML-080 acceptance)
+notes: >
+  Sequencing: NZML-079 ships first (byte-identical). NZML-080's Hijri
+  calendar swap (replacing linear ±2-day converter in current
+  build.py:2395-2435) is SEPARATE and ships after, with its own
+  diff-review of affected legacy pages.
+```
+
+### NZML-080 — Data schema finalization
+
+```yaml
+id: NZML-080
+priority: critical
+status: todo
+created: 2026-12-23
+effort: medium
+auto_ok: false
+blocks: [NZML-083, NZML-087p, NZML-090]
+acceptance:
+  - data/pit/ layout per Master Plan v2 §Data model v2
+  - entities: provisions, instruments (GLOBAL with effects[]),
+    amendment_events, redactions, act_successions, circular_bindings,
+    decision_provision_bindings
+  - kind enum: royal_decree, royal_order, com_resolution,
+    ministerial_resolution, board_resolution, governor_decision, circular
+  - redactions: has_transitional_rules (bool) + transitional_note (text)
+  - instruments: is_landmark_en (bool) + landmark_reason (text)
+  - decision_provision_bindings: target_act, target_status (resolved |
+    pending_1b | act_only), disputed_period_start/end (nullable),
+    applicable_redaction_ids (list), case_class (substantive | procedural)
+  - Hijri↔Gregorian via official Umm Al-Qura calendar table (replaces
+    build.py:2395-2435 linear converter)
+  - CF file-count projection table (current + b.4 twins + full-corpus
+    PIT twins vs 14k warn / 18k fail); R2-vs-Pages placement decided
+  - fixtures + unit tests for sanity (monotonic effective_from,
+    no unintended overlaps, serialisation roundtrip)
+```
+
+### NZML-081 — G6 review tool
+
+```yaml
+id: NZML-081
+priority: critical
+status: todo
+created: 2026-12-23
+effort: medium
+auto_ok: false
+blocks: [NZML-088]
+acceptance:
+  - scripts/review_amendment.html (static) + scripts/review_server.py
+    (minimal Python HTTP for YAML writes, localhost only)
+  - Left pane: Umm Al-Qura scan or text + source PDF link + decree ID
+  - Right pane: word-level diff prev→proposed with red/green +
+    emphasis on numbers/dates/percentages/decree-numbers/Arabic negations
+  - Keyboard: A=approve → SHA-256 + adjudications.yaml append + redaction
+    locked + signed_at + signed_by:owner; R=reject → prompt reason;
+    Space=next
+  - Smoke: synthetic amendment event → full approve cycle → artefact
+    verified before any production use
+notes: >
+  Highest-leverage task in Phase 1. Owner-hours bottleneck dominates
+  API cost. 3-5× throughput here cascades through NZML-088 + weekly
+  ritual + every future act.
+```
+
+### NZML-087p — GSTC binding PILOT (sharpened)
+
+```yaml
+id: NZML-087p
+priority: high
+status: todo
+created: 2026-12-23
+effort: medium
+auto_ok: false
+blocked_by: [NZML-080]
+acceptance:
+  - Scope: 30-50 VAT decisions, filtered to disputes with disputed
+    period crossing or adjacent to July 2020 5%→15% boundary
+  - Act resolution via decision-number PREFIX (V/VT/VA/VD), NOT body
+    text (all 543 decisions recite "نظام ضريبة الدخل" jurisdictionally
+    → body regex would mis-route to CIT)
+  - OCR-noise normalization pass on body_ar before any period/number
+    regex (token splits like "المستأنِ فة", "رقمVA" — Fable round-5 §Q6.3d)
+  - disputed_tax_period: {start, end, null for procedural}
+  - applicable_redaction_ids: LIST (period can cross July 2020 boundary)
+  - target_status: resolved | pending_1b (IR-level) | act_only
+  - Binding validation gate: sample audit (N ≥ 10%) vs decision body
+    text; abstention default = act_only when confidence < threshold
+notes: >
+  Full 543 binding is a post-checkpoint workstream (NZML-087-full),
+  NOT inside Phase 2. Rationale: NZML-073 showed 40-86% contamination
+  on automated cross-referencing; shipping broken binding harms moat.
+```
+
+### NZML-092 — Checkpoint gate
+
+```yaml
+id: NZML-092
+priority: high
+status: todo
+created: 2026-12-23
+effort: small
+auto_ok: false
+blocked_by: [NZML-090 live on prod]
+acceptance:
+  - Measured: actual hours/article inc. G6 review; API cost vs $150-600
+    projected band
+  - Primary signals: AI-cite probe (5 Saudi VAT historical-rate queries
+    across ChatGPT, Claude, Perplexity → count nizamlex citations);
+    direct practitioner feedback
+  - Secondary signal: GSC impressions on PIT URLs — DIRECTIONAL ONLY at
+    checkpoint date (indexing lag; NZML-034 clock only just started);
+    re-read GSC at checkpoint +4 weeks
+  - Go branch: throughput ≤2× Neon estimate AND (AI-cite >0 OR direct
+    feedback positive) → proceed to 1b (VAT IR via ZATCA editions) +
+    tax queue
+  - No-go branch: throughput >2× Neon estimate OR AI-cite zero after
+    +4wk re-read OR owner review hours unsustainable → STOP historical
+    backfill. Keep consolidated-current engine + 543 GSTC decisions
+    moat (act-level binding only, no redaction binding). Preserve
+    NZML-091 ritual for Pathfinder 1a only. Non-tax PIT never schedules.
+notes: >
+  No-go branch MUST be written before Phase 2 starts. A gate run by
+  the person who built it has no no-go unless pre-committed.
+```
+
+## Pre-existing tasks (reconciled with v2)
+
+| ID | Task | Priority | Status | Effort | Auto |
+|---|---|---|---|---|---|
+| NZML-047 | **MOVED TO PHASE 1**: PDPL SDAIA sync — AR body resync to post-M/148 from SDAIA V2 PDF; fixes live AR/EN contradiction. No longer a Pathfinder #2; just a sync task. | high | todo | small | true |
+| NZML-068 | Versioning audit — W0 shipped; Waves 1-5 remain but **largely superseded by v2 PIT plan** (materialized redactions replace popup grafting). Keep OPEN for Wave 0 post-work (test coverage, parser edge cases). | medium | in_progress | medium | partial |
+| NZML-069 | Parser: bis-article (مكرر) + naked-ordinal support (Labor 79bis/229bis; Commercial Courts 19, 26). Removes `max_skipped_unknown: 2` tolerance. | medium | todo | small | true |
+| NZML-071 | Phase 2A metadata audit — **SUBSUMED by NZML-093 for the re-stamp half**. This ticket now tracks only secondary-source migration (4 files on gstc.gov.sa → ZATCA-direct) after NZML-093 lands. | medium | blocked (NZML-093) | small | partial |
+| NZML-072 | Wave 1 BOE-popup grafting + NotInForce stubs for CIT Arts 44-55. **Keep separate from NZML-093**: 093 fixes canonical AR source; 072 is the display layer graft. 072 ships AFTER 093 (canonical source must be correct first). | medium | ready, blocked (NZML-093) | small | false |
+| NZML-073 | GSTC cross-ref corruption audit — 605/1487 flagged. Triage per act POST-Pathfinder-1a (not inside 1a scope; VAT-only portion is 5.2% already clean). | medium | blocked (post-1a) | medium | partial |
+| NZML-063b | Fresh IR re-scrape — DONE for Arbitration + Bankruptcy IR. **Move to ARCHIVE.** | — | done | — | — |
+| NZML-064 | Historical-codes status model — infra shipped; 1931 Code publication is NZML-064b (owner-gated, parked). | low | parked | — | — |
+| NZML-062 | 11 empty-AR articles (sa-excise-ir, VAT IR Art 32) — EN-only ZATCA amendments source. Hand-reconstruct AR OR add "AR counterpart pending" badge. **Not in 1a scope.** | low | todo | small | true |
+| NZML-046 | Cross-agency unification (Labor↔HRSD, VAT↔ZATCA IR, CIT↔ZATCA circulars) — Qanoniah selling point. **Blocked by tax queue post-checkpoint.** | medium | blocked (post-1a) | large | partial |
+| NZML-048 | Companies Law M/132 — second BOE act. **Blocked by Labor GSC gate AND v2 checkpoint.** | medium | blocked (GSC + 1a) | medium | true |
+| NZML-049 | Delegation links parser (تحدد اللائحة / يحدد النظام cross-refs). **Not in 1a scope.** | low | todo | medium | true |
+| NZML-050 | Point-in-time text viewer / diff — **superseded by v2 PIT plan**. | — | superseded | — | — |
+| NZML-054 | OCR + EN summary on decree galleries — **blocked by Labor GSC gate**; separate from v2 PIT (v2 uses vision on Umm Al-Qura issues, not decree galleries). | medium | blocked (GSC gate) | medium | true |
+| NZML-056 | Click tracking on "View gazette scan" / "boe viewer" — Labor GSC gate dependency. | low | blocked (GSC gate) | tiny | true |
+| NZML-065 b.5b | IndexNow + KPI probe — IndexNow ownership MOVES to NZML-089 (v2 AI-cite layer). KPI probe remains here. | low | todo | small | true |
+| NZML-009 | Multi-URL tripwire (BOE/ZATCA/GSTC/MISA/HRSD daily cron). Owner has NZML-091 ritual as the PIT-specific equivalent; this one covers content changes outside PIT corpus. | low | todo | small | true |
+| NZML-020 | Decisions landing — client-side year + substring filter (>400 count). | low | todo | small | true |
 | NZML-022 | Custom 404 page. | low | todo | tiny | true |
+| NZML-006 | naliev.com 301 (owner) — **now in NZML-078 bundle**. | high | todo (owner) | small | false |
+| NZML-034 | GSC Request Indexing (owner) — **now in NZML-078 bundle; critical for NZML-092 signal**. | critical | todo (owner) | tiny | false |
+| NZML-055 | OCI PAYG (owner) — **now in NZML-078 bundle; non-skippable**. | critical | todo (owner) | tiny | false |
 
-## Ideas (owner 2026-12-22 — need Fable+Neon triangulation before execution)
+## Ideas (owner 2026-12-22, not scheduled)
 
-Raw ideas owner wants to work through with Fable + Neon in a separate session
-before committing engineering time. Do NOT silently start building these —
-each needs its own triangulation ping first (same pattern as the Path 1
-pivot). Priority stays `idea` until that validation lands.
-
-### NZML-057 — Article TOC summaries ("о чём эта статья")
-
-**Triangulation verdict (Fable + Neon, 2026-12-22):** BUILD — second pick
-after NZML-059. Pilot on Labor + VAT only (≤50 chars, hash-coupled to
-body so stale summaries are visible). Status: Ideas; moves to Open after
-step (b) NZML-059 ships, if budget remains.
-
-
-Owner wording (2026-12-22): «к статьям законов в оглавлении добавить краткие
-приписки о чём они, если это вообще возможно; понятно что законодатель это
-не предусмотрел и это наша самодеятельность, но может быть это упростит
-навигацию».
-
-What: beside every article number in a law's sticky-nav / contents tree,
-render a short (≤100-char) one-liner summary of what the article is about.
-Not statute-authored — our own editorial layer.
-
-Open questions for Fable+Neon:
-- Does this materially help foreign counsel navigate a 243-article Labor
-  Law, or is it clutter that fights the sticky-nav density?
-- How to generate: Haiku 4.5 one-shot per article? Fable only for the ~5
-  priority acts? Owner-written for a flagship few?
-- Do we visibly mark these as editorial / non-authoritative, or let
-  readers treat them as the article title?
-- Cost + maintenance: when an article is amended, does the summary
-  auto-regenerate? Does stale summary = bigger reputational risk than no
-  summary?
-- i18n: AR summaries side-by-side with the article title, or EN-only in
-  EN nav?
-
-### NZML-058 — Legal entity syntax highlighting ("code-editor-style colour layer") — KILLED
-
-**Triangulation verdict (Fable + Neon, 2026-12-22):** KILL — both reviewers
-independently rejected. Risks: looks like "IDE cosplay" next to Lexis,
-Bidi contrast issues on dark theme, NER pipeline cost on 5000+ bilingual
-articles, no evidence professionals want this. Do NOT revive without a
-new signal (e.g. user demand data from GSC/RUM after b-059 ships).
-
-
-Owner wording: «в тексте предусмотреть какой-то дополнительный слой для
-визуального упрощения, например, цветовая (не навязчивая, слабым подсветом)
-дифференциация каких либо сущностей, например субъектов/объектов нормы,
-каких то действий или условий и т.д., аналогично тому как подсвечиваются спец
-слова в коде программном, надо ресёрч провести того что можно было бы из
-подсветки редакторов кода использовать или того как юридические тексты можно
-было бы подсвечивать, обогащать и делать удобными для чтения, это применимо
-к англ и араб текстам сразу, но чтобы это можно было включить и отключить
-при просмотре».
-
-What: an opt-in visual layer that colour-codes legal entities in the article
-body — subjects (employer / taxpayer / authority), objects (contract / tax
-period / sum), conditions ("if … then …"), temporal markers, penalty
-amounts, cross-references. Subtle, not neon.
-
-Open questions:
-- Prior art: law-journal typography, Westlaw/Lexis highlighters, Casemine
-  colour conventions, academic legal-text annotation research. What do
-  professionals actually find usable vs decorative?
-- NER pipeline: classical NER / spaCy Arabic / LLM structured extraction /
-  manually-written regex. Cost of running on 5000+ articles twice
-  (AR + EN).
-- Toggle UI: per-article? Per-session (localStorage)? URL query param?
-- Bidi issues in Arabic highlights — are span colours stable across RTL?
-- Does it actually help a foreign-counsel skim, or does it look
-  childish next to a Lexis document?
-- Regression risk: contrast on the dark theme we already run.
-
-### NZML-059 — Agent-ergonomic service layer ("make nizamlex good for AI agents") — ADOPTED AS SEQUENCE STEP (b)
-
-**Triangulation verdict (Fable + Neon, 2026-12-22 + 2026-12-23):** TOP PICK,
-static-only slice (JSON-LD complete + HTML provenance block + sibling
-`.json`/`.md` twins + `/llms.txt` update; NO MCP, NO `?format=json`).
-Full design and open questions in `docs/plan-2026-12-23-sequence-cab.md`
-§ (b-059) Review outcome. Originally captured as idea below for context;
-authoritative scope now lives in the plan doc.
-
-
-Owner wording: «если это ещё не предусмотрено, подумать как сервис сделать
-удобным для агентов, чтобы они не запутались в версиях, в нормах и т.д.,
-чтобы понимали куда и как».
-
-What: explicit affordances for LLM/agent consumers on top of what's already
-there (schema.org/Legislation, per-article permalinks, AR-first disclosures):
-- Machine-readable `/.well-known/nizamlex.json` with site capabilities,
-  current corpus version, canonical URL patterns.
-- `?format=json` on every article/decision URL returning the structured
-  record (body_ar, body_en, amendments[], related_decisions[]).
-- An MCP server exposing search / browse / cross-ref / point-in-time
-  queries.
-- Agent-focused docs on `/agents/` explaining how to disambiguate
-  versions, how `snapshot_date` works, what "unofficial MT" means.
-
-Open questions:
-- Who's the actual consumer — code-pipe agents building RAG, or end-user
-  AI assistants like Claude/ChatGPT responding to a KSA-law question?
-  Design priorities differ.
-- MCP vs REST vs just-well-marked-HTML: pick one and do it well, don't
-  half-ship all three.
-- Rate-limiting, attribution requirements, citation guidance if an agent
-  reproduces our MT.
-- Does MCP exposure improve our AI-cite rate (the actual KPI from
-  NZML-021 llms.txt)? Measurable or theatre?
-
-### NZML-060 — Legal calculators / outcome tools — DEFERRED / NEAR-KILLED
-
-**Triangulation verdict (Fable + Neon, 2026-12-22):** DEFER (Fable) /
-KILL (Neon). Both flagged: no clear "which calculator exactly" hypothesis;
-risk of edging into regulated advice (KSA Law of Legal Profession) without
-a licensed partner. Do NOT start without (a) an owner-written concrete
-calculator spec, (b) a fresh triangulation on advice-vs-reference
-boundary for that specific calculator.
-
-
-Owner wording: «возможно нужно сделать какие то калькуляторы или
-определяторы последствий при условии ввода исходных состояний, но тоже
-лучше сначала проанализировать востребованность подобного и сложность в
-реализации и поддержке».
-
-What: given input state (employment duration, salary, termination reason;
-or taxable supply value; or arbitration award size), compute statutory
-outcomes (end-of-service gratuity, VAT amount, enforcement fees, appeal
-deadlines).
-
-Open questions:
-- Legal exposure: calculator output *feels* authoritative, invites
-  reliance, trips the KSA Law of Legal Profession. Even with disclaimers
-  it is different from publishing statutory text.
-- Audience validation: do foreign HR / tax / compliance teams actually
-  want calculators from an independent reference, or do they already use
-  Big-4 / in-house tools they trust more?
-- Build cost: each calculator is ~weeks of work (rules, edge cases,
-  tests, bilingual UI). Maintenance when the statute changes.
-- Priority list: end-of-service gratuity (most-searched), VAT on supply
-  (narrow but high-intent), notice periods, excise rates — in what order?
-- Alternative shape: NOT calculators but interactive "what-article-
-  applies-to-you" decision trees that pass readers to the real statute
-  text we already host. Lower legal risk.
+- **NZML-057** — Article TOC summaries. Fable+Neon verdict: BUILD pilot
+  (Labor+VAT, ≤50 chars, hash-coupled). Post-1a.
+- **NZML-058** — Legal-entity syntax highlighting — KILLED.
+- **NZML-059** — Agent-ergonomic static layer — ADOPTED, shipped as b.1-b.4
+  of NZML-065. Remainder (b.5b IndexNow) moved into NZML-089.
+- **NZML-060** — Legal calculators — DEFERRED/near-KILLED (M/38 risk).
+- **NZML-064b** — Publish 1931 Commercial Code under /sa/historical-codes/
+  with NotInForce model — owner-gated, parked.
 
 ## Still-active workstreams
 
-**NZML-038 Labor Law pilot** — AR + EN both live on `/sa/labor/`. 243 articles with
-status pills, amendment timelines, point-in-time history, Hijri↔Gregorian
-conversion, and gazette-scan galleries for each Royal Decree. Awaits owner's
-NZML-034 Request-Indexing pass and the 60-90 day GSC gate for traction signal.
-
-**M/41 gate (NZML-053)** — only reputational-risk open item from today's reviews.
-Fable called it out explicitly on gazette-gallery rollout. Independent of GSC
-traction.
-
-## Priority stack (triangulated Fable + Neon, 2026-12-22)
-
-1. Owner pass through NZML-006, NZML-034, NZML-055 (all ≤5 min each).
-2. NZML-053 M/41 verification (independent, blocks "verbatim" marketing).
-3. Wait for Labor GSC gate (6-8 weeks).
-4. If traction → NZML-047 OTD PDF ingestion for Labor (lowers maintenance
-   liability vs full-corpus Haiku MT), then NZML-048 Companies Law.
-5. If no traction → NZML-046 cross-agency pointers (deepens existing audience
-   instead of growing it), or pivot per next triangulation.
-6. NZML-054 OCR/EN summary + NZML-056 click tracking ride together with step
-   4 (needed to unlock decree pages from `noindex`).
+- **NZML-038 Labor Law pilot** — AR + EN live on `/sa/labor/`. Awaits
+  NZML-034 (in NZML-078) and 60-90 day GSC gate. Parallel to v2 PIT work;
+  not blocking.
 
 ## Do NOT do without a new signal
 
-(All dropped/killed in earlier triangulations; listed here so they don't creep
-back in.)
-
-- Multilingual FR/DE/RU/ES acts (zero non-KSA EN demand; UI boilerplate on boe).
-- Fresh vision OCR pipeline for text-layer acts (Phase 1 pivot killed this; sa-
-  tax-ref's AR is clean and boe scans are archival only).
-- BibTeX / APA cite variants (dropped; plain-text cite with copy button is enough).
-- Weekly CF Analytics ritual (dropped on zero traffic).
-- Expand boe scraping to other 14 archived acts (Commercial Court 210 etc.) —
-  overreach per Neon until Labor pilot's GSC gate confirms demand.
-- vat.qa strategic re-review — parked in the global OWNER-QUEUE; nizamlex pivot
-  must settle first (Fable + Neon 2026-12-22).
+- Multilingual FR/DE/RU/ES acts.
+- Fresh vision OCR pipeline for text-layer acts (sa-tax-ref AR is clean).
+- BibTeX / APA cite variants.
+- Weekly CF Analytics ritual.
+- Expand BOE scraping to the other 14 acts (Commercial Court 210 etc.) —
+  overreach per Neon until Labor pilot shows GSC traction AND v2
+  checkpoint says-go.
+- vat.qa strategic re-review — parked until nizamlex pivot settles.
+- Full 543 GSTC decision binding inside Pathfinder 1a (pilot of 30-50
+  only; full set is post-checkpoint).
+- PDPL Pathfinder #2 (full G1-G6) — dropped; replaced by NZML-047 sync.

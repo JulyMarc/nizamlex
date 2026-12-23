@@ -1,15 +1,37 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 late evening, Wave 0 session):** LIVE prod unchanged
-(latest deploy `a9421c43.nizamlex.pages.dev`, commit `d3c48a4`). Local
-branch `main` has +343 lines not yet committed: W0.1/0.2/0.3/0.4 of the
-versioning stack (NZML-068) done — unified `_article_history_html`
-schema with source_kind + kind, Income Tax M/1 extraction fixed from
-80/81 to 81/81 with correct act-header, repeal-popup classifier shipping
-on Labor Law (9 repeals + 115 amendments, previously all "amendments"),
-article-sequence completeness gate in ingest_sanity. 41 tests pass;
-gate clear; build 4523 pages. Fable + Neon round-2 reviews landed with
-a hard DISAGREEMENT on Wave 1 strategy — logged as NZML-072 blocker.
+**Status (2026-12-23 23:30 UTC, PIT Pivot v2 session):** HEAD = `d1def91`
+on main; branch clean except `data/last_release_file_count.json` +1 and
+new `docs/pit-pivot-master-plan-v2-2026-12-23.md`. Prod deploy status:
+`d1def91` likely not yet pushed — confirm via smoke.
+
+**PIT Pivot v2 plan committed** after Fable round-5 critique (round-4
+Fable aborted at 2-line IOU; Neon round-4 full 247-line architectural
+review stood). v2 doc: `docs/pit-pivot-master-plan-v2-2026-12-23.md` —
+508 lines. BACKLOG.md rewritten to NZML-075..093 + reconciled existing
+tasks. Headline change: PDPL Pathfinder #2 **dropped**; replaced by
+`small`-effort NZML-047 SDAIA sync in Phase 1. Full 543 GSTC binding
+descoped to 30-50-decision pilot (NZML-087p); full set is post-checkpoint.
+Instruments GLOBAL with `effects[]` (not per-act — M/113 itself amends
+CIT Art 67). kind enum extended for A/638 (Royal Order for 5%→15%).
+Checkpoint NZML-092 has explicit no-go branch: stop backfill, keep
+consolidated+decisions moat.
+
+**Reviews this session**:
+- `~/reports/nizamlex-pit-pivot-review-2026-12-23/{prompt,neon,fable}.md`
+  (round-4: Neon full, Fable IOU)
+- `~/reports/nizamlex-pit-pivot-review-round5-2026-12-23/{prompt,REVIEW,fable-raw}.json`
+  (round-5: Fable 25KB repo-grounded, 10 structural deltas, $3.93)
+
+**Realistic 1a timeline** (Fable round-5): 8-10 weeks to mid/late-Feb
+2027 with NZML-087p pilot scope; 12-16 weeks if full 543 binding kept
+inside Phase 2.
+
+**Prior session state (PIT pivot v1 context)**: Wave 0 shipped
+(NZML-068 — unified _article_history_html, repeal-popup classifier,
+Income Tax 81/81, article-sequence gate). 41/41 tests green. Wave 1
+superseded by PIT pivot — NZML-072 (BOE popup grafting for CIT Arts
+44-55) kept as display layer AFTER NZML-093 fixes canonical source.
 
 **Status (2026-12-23 end of day):** LIVE at https://nizamlex.com,
 latest deploy `a9421c43.nizamlex.pages.dev`, commit `d3c48a4`, 16
