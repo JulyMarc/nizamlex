@@ -22,6 +22,31 @@ boe scraping to the other 14 archived acts until Labor pilot shows SEO traction
 Design and review outcome in `docs/plan-2026-12-23-sequence-cab.md`.
 Reviews under `~/reports/nizamlex-plan-cab-2026-12-23/`.
 
+## Pending strategic pivot (2026-12-23 evening — in review)
+
+Owner has committed to pivoting from "current consolidated text + amendment
+list" (gov.uk pattern) to **Consultant+-style point-in-time law viewer**
+(full redaction reconstruction from Umm Al-Qura). 3–6 month commitment.
+Fable + Neon architectural review in progress: prompt + outputs under
+`~/reports/nizamlex-pit-pivot-review-2026-12-23/`.
+
+**Pipeline sequencing directive (owner, 2026-12-23):** when execution
+starts, process **one act at a time to completion**, not shallow-pass
+across the corpus. Each act must be fully reconstructed, validated,
+audited and shipped before the next starts. Order (tax corpus first):
+
+1. VAT (M/113 + IR)
+2. Excise (M/86 + IR)
+3. CIT / Income Tax Law (M/1 + IR)
+4. RETT (M/84 + IR)
+5. Zakat (Decree M/40 + IR)
+6. E-invoicing / TP Bylaws / GSTC Rules
+7. Then non-tax Laws (Labor, PDPL, Arbitration, Bankruptcy, Commercial
+   Courts, etc.) in a later phase.
+
+This order matches project monetisation focus (tax reference, AI-cite).
+Non-tax laws may re-sequence after a review of their demand signal.
+
 ## Open
 
 | ID | Task | Priority | Status | Effort | Auto |
