@@ -53,15 +53,36 @@ EXPECTED_ARTICLES: dict[str, tuple[str, int, str]] = {
 }
 
 # Hallmark patterns indicating a document is NOT a standalone law.
+# Broadened 2026-12-23 after missing sa-bankruptcy-law in the first pass:
+# that IR opened with "يكون للألفاظ والمصطلحات الواردة في هذه اللائحة"
+# (not caught by the old narrow "لأغراض تطبيق النظام" list).
 IR_HALLMARK_OPENINGS = [
-    "لأغراض تطبيق النظام",            # "For the purpose of applying the Law"
+    "لأغراض تطبيق النظام",                 # "for purpose of applying the Law"
     "لأغراض تطبيق هذه اللائحة",
+    "في هذه اللائحة",                      # "in these Regulations" (any form)
+    "في هذه اللوائح",
+    "في هذا القرار",                       # "in this Resolution"
+    "في هذه القواعد",                      # "in these Rules"
+    "في هذه التعليمات",                    # "in these Instructions"
+    "لأغراض هذه اللائحة",
+    "لأغراض تطبيق أحكام النظام",
 ]
 IR_HALLMARK_CLOSINGS = [
-    "تنشر هذه اللائحة",                # "These Regulations are published"
+    "تنشر هذه اللائحة",                    # "these Regulations shall be published"
+    "تنشر اللائحة",
+    "تنشر هذه اللوائح",
+    "تنشر هذه القواعد",
+    "ويعمل بها من تاريخ نشرها",            # IR effective-date clause
 ]
+# Any art 1 that references a *named law* by its royal-decree number
+# (e.g. "المرسوم الملكي رقم م/50", "نظام الإفلاس, الصادر بالمرسوم الملكي")
+# is almost certainly a subordinate instrument, not a standalone Law.
+IR_LAW_REFERENCE_PATTERN = re.compile(
+    r"(نظام\s+[^,،]{2,40}.{0,15}الصادر\s+بالمرسوم\s+الملكي"
+    r"|المرسوم\s+الملكي\s+رقم\s*\(?\s*م\s*/\s*\d+)"
+)
 ARCHAIC_REPEALED_MARKERS = [
-    "نائبنا العام",                    # "Our Deputy General" (pre-1953)
+    "نائبنا العام",                        # "Our Deputy General" (pre-1953)
 ]
 
 
@@ -115,10 +136,15 @@ def flag_articles(arts: list[dict]) -> dict:
     last_body = (arts[-1].get("body_ar") or "").strip()
     out["first_art_ar_snippet"] = first_body[:120]
     out["last_art_ar_snippet"] = last_body[:120]
-    if any(first_body.startswith(x) for x in IR_HALLMARK_OPENINGS):
+    # Any-occurrence match, not startswith — IR markers may appear mid-sentence.
+    if any(x in first_body for x in IR_HALLMARK_OPENINGS):
         out["opens_ir_like"] = True
     if any(x in last_body for x in IR_HALLMARK_CLOSINGS):
         out["closes_ir_like"] = True
+    if IR_LAW_REFERENCE_PATTERN.search(first_body):
+        out["refs_parent_law_in_art1"] = True
+    else:
+        out["refs_parent_law_in_art1"] = False
     full_corpus = " ".join((a.get("body_ar") or "") for a in arts)
     if any(x in full_corpus for x in ARCHAIC_REPEALED_MARKERS):
         out["archaic_repealed_markers"] = True
@@ -157,6 +183,8 @@ def audit_act(act_id: str, file_path: pathlib.Path) -> dict:
         flags.append("OPENS_IR_LIKE")
     if claims_law and row["closes_ir_like"]:
         flags.append("CLOSES_IR_LIKE")
+    if claims_law and row.get("refs_parent_law_in_art1"):
+        flags.append("ART1_REFS_PARENT_LAW")
     if row["archaic_repealed_markers"]:
         flags.append("ARCHAIC_REPEALED")
     if row["count_within_tolerance"] is False:
@@ -175,11 +203,10 @@ def audit_act(act_id: str, file_path: pathlib.Path) -> dict:
 def main() -> None:
     results: list[dict] = []
 
-    # BOE-ingested (only 3 after surgical C)
+    # BOE-ingested (2 after 2026-12-23 second surgical C: Labor + PDPL).
     boe_files = {
         "sa-labor-law": EXTRACTED / "boe-labor-law.json",
         "sa-pdpl": EXTRACTED / "boe-personal-data-protection.json",
-        "sa-bankruptcy-law": EXTRACTED / "boe-bankruptcy-law.json",
     }
     for aid, p in boe_files.items():
         if p.exists():

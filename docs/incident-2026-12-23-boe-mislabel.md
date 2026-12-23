@@ -2,14 +2,23 @@
 
 ## TL;DR
 
-Two acts published 2026-12-22 under the labels "Arbitration Law M/34 (2012)"
-and "Commercial Court Law M/93 (2020)" were in fact the Arbitration
-Implementing Regulations (19 arts) and the 1931 Ottoman-era Commercial Code
-(633 arts, largely repealed). They were served on prod for ~24h with full
-`schema.org/Legislation` JSON-LD claiming the wrong identity. Detected
-2026-12-23 while preparing the OTD EN ingestion (NZML-047) when external
-article counts were cross-checked against our data. Resolved the same day
-via surgical unpublish (Fable + Neon review, option C over A/B/D).
+**Three acts** published 2026-12-22 were in fact different documents than
+their labels claimed:
+- "Arbitration Law M/34 (2012)" → actually the Arbitration Implementing
+  Regulations (19 arts, real M/34 has 58).
+- "Commercial Court Law M/93 (2020)" → actually the 1931 Ottoman-era
+  Commercial Code (633 arts, largely repealed; real M/93 has ~69).
+- "Bankruptcy Law M/50 (2018)" → actually the Implementing Regulations
+  of the Bankruptcy Law (98 arts, real M/50 Law has 231). **Discovered
+  on 2026-12-23 while preparing OTD EN ingestion**, after the first two
+  were already unpublished — the Bankruptcy OTD PDF had 231 articles
+  vs our 98, which prompted re-inspection of Art 1 (which literally
+  references "في المادة (الأولى) من نظام الإفلاس، الصادر بالمرسوم
+  الملكي رقم (م/50)" — an IR referencing the Law it implements).
+
+All three sat on prod for ~24h with false `schema.org/Legislation`
+JSON-LD. Resolved via two sequential surgical unpublishes (same-day
+Fable + Neon review; option C over A/B/D).
 
 ## Timeline
 
@@ -79,11 +88,21 @@ contained the royal-decree number we expected.
 
 ## What was NOT affected
 
-Corpus audit (`audit_corpus_mislabel.py`, 2026-12-23) found no other
-mislabelled acts among the 19 remaining:
-- Labor M/51, PDPL M/19, Bankruptcy M/50 — BOE-ingested, all counts
-  match external sources, no IR hallmarks in law-claims, correct
-  titles, correct identity.
+**First-pass audit was itself incomplete** — it used a narrow
+`IR_HALLMARK_OPENINGS` list (only `"لأغراض تطبيق النظام"`-style)
+which missed Bankruptcy IR's opening (`"يكون للألفاظ والمصطلحات الواردة
+في هذه اللائحة"`). Fixed after the second discovery by broadening to
+include `"في هذه اللائحة"` + `"في هذه اللوائح"` variants and adding
+an `ART1_REFS_PARENT_LAW` flag that fires when Art 1 references a
+royal-decree-numbered parent law. The quarantined IRs (arb, 1931
+code, bankruptcy) all trigger the broadened gate.
+
+**Re-run of audit after broadening** (`audit_corpus_mislabel.py`,
+2026-12-23 v2) on the 18 remaining published acts: zero mislabel
+candidates.
+- Labor M/51, PDPL M/19 — BOE-ingested, all counts match external
+  sources, no IR hallmarks in law-claims, correct titles, correct
+  identity.
 - 15 ZATCA Phase 2A acts — all counts match, correct titles.
 - VAT Law M/113 Phase 1 — clean.
 

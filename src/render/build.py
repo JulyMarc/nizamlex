@@ -1254,8 +1254,8 @@ def render_home(lang: str) -> str:
             [
                 ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
                 ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
-                ("Bankruptcy", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50"),
                 ("Arbitration Law M/34", "#", False, "Under re-scrape with sanity gate"),
+                ("Bankruptcy Law M/50", "#", False, "Under re-scrape with sanity gate"),
                 ("Commercial Court Law M/93", "#", False, "Under re-scrape with sanity gate"),
                 ("Companies Law", "#", False, "Coming after Labor GSC gate"),
                 ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
@@ -1281,8 +1281,8 @@ def render_home(lang: str) -> str:
             [
                 ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
                 ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
-                ("الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50"),
                 ("نظام التحكيم م/34", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
+                ("نظام الإفلاس م/50", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
                 ("نظام المحكمة التجارية م/93", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
                 ("الشركات", "#", False, "قريبًا"),
                 ("المعاملات المدنية", "#", False, "قريبًا"),
@@ -1537,8 +1537,13 @@ GROUPS = {
 BOE_ACTS = {
     "sa-labor-law":           {"file": "boe-labor-law.json",                 "group": "labor",           "slug": "law"},
     "sa-pdpl":                {"file": "boe-personal-data-protection.json",  "group": "data-protection", "slug": "law"},
-    "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",            "group": "bankruptcy",      "slug": "law"},
 }
+# 2026-12-23 second P0 discovery: sa-bankruptcy-law was ALSO the Implementing
+# Regulations (98 arts; manifest title_ar literally said
+# "الئحة التنفيذية لنظام الإفلاس"), not the M/50 Law (231 arts). Unpublished
+# the same day during NZML-047 OTD prep. Raw renamed to data/raw/boe/
+# bankruptcy-ir and extracted to boe-bankruptcy-ir.json. Returns under
+# `/sa/bankruptcy/law/` only after NZML-061 gate + real M/50 Law re-scrape.
 
 
 def _p2a_article_url(lang: str, group: str, act_slug: str, art_key) -> str:
