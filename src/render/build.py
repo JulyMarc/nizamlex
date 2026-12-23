@@ -1476,7 +1476,7 @@ def render_about(lang: str) -> str:
 <p><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. كل صفحة مادة والصفحة الكاملة للنظام تربط بوثيقة المصدر الأصلية على zatca.gov.sa.</p>
 <p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF مباشرة (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونحولها إلى نص باستخدام نماذج الرؤية. تُفحص المواد المستخرجة بمدققات BiDi آلية ومطابقة رقمية مقابل طبقة النص في PDF حيثما توفرت، دون مراجعة قانونية بشرية.</p>
 <p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
-<p><strong>قرارات GSTC.</strong> ننشر النص العربي الكامل حرفيًا لـ 543 قرارًا لـ GSTC في مادة ضريبة القيمة المضافة، استنادًا إلى استثناء م/41 من نظام حقوق المؤلف السعودي الخاص بقرارات اللجان الإدارية. تحمل كل صفحة رابط المجموعة الأصلية، وبصمة SHA256 للمصدر المؤرشف، ورقم القرار وتاريخه. تُعالج البيانات الشخصية عند المصدر وفق نظام حماية البيانات الشخصية (PDPL). تجري حاليًا إضافة ترجمة إنجليزية غير رسمية بالذكاء الاصطناعي. ويحتفظ الموقع بـ 154 قرارًا أقدم على هيئة ملخصات قصيرة (نسخ مختصرة، أقدم). محفزات التراجع موثقة في سياسة المشروع.</p>
+<p><strong>قرارات GSTC.</strong> ننشر النص العربي الكامل حرفيًا لـ 543 قرارًا لـ GSTC في مادة ضريبة القيمة المضافة، استنادًا إلى استثناء المادة 4 ¶2 من نظام حقوق المؤلف السعودي الصادر بالمرسوم الملكي م/169 بتاريخ 14/08/1447هـ (وقد حلّ محلّ نظام حقوق المؤلف السابق م/41 لعام 1424هـ). تحمل كل صفحة رابط المجموعة الأصلية، وبصمة SHA256 للمصدر المؤرشف، ورقم القرار وتاريخه. تُعالج البيانات الشخصية عند المصدر وفق نظام حماية البيانات الشخصية (PDPL). تجري حاليًا إضافة ترجمة إنجليزية غير رسمية بالذكاء الاصطناعي. ويحتفظ الموقع بـ 154 قرارًا أقدم على هيئة ملخصات قصيرة (نسخ مختصرة، أقدم). محفزات التراجع موثقة في سياسة المشروع.</p>
 <p><strong>التحديثات.</strong> نتابع التعديلات على الأنظمة المنشورة قدر الإمكان؛ تُسجَّل التغييرات في صفحة <a href="/ar/updates/">التحديثات</a>. للنص الرسمي النافذ، يُرجى دائمًا الرجوع إلى المصدر الأولي (هيئة الزكاة والضريبة والجمارك، هيئة الخبراء، أو boe.gov.sa).</p>
 <h2 id="versioning">إصدارات النص</h2>
 <p>تحمل كل صفحة تاريخ "<em>محدَّث حتى</em>". هذا التاريخ هو آخر نقطة جرى فيها التحقق من نص المادة مقابل المصدر الرسمي لـ ZATCA — وليس رقم إصدار. إذا صدر تعديل بعد هذا التاريخ، يتم تحديث الصفحة قدر الإمكان دون التزام بإطار زمني محدد، ويسجل سجل <a href="/ar/updates/">التحديثات</a> ما تغير ومن أي مصدر وفي أي تاريخ. لا يعيد الموقع بناء النسخ التاريخية للنصوص الملغاة؛ للرجوع إليها، انظر أرشيف ZATCA أو جريدة أم القرى مباشرة.</p>
@@ -2279,7 +2279,15 @@ def _boe_popup_history_block(amendments: list[dict], act: dict, lang: str) -> st
         )
 
     # Final row: current consolidated state
-    current_label = t(lang, "Current consolidated text (shown above)", "النص الموحَّد الحالي (المعروض أعلاه)")
+    # Neutral label — BOE's body_ar is empirically as-enacted on several
+    # acts (Labor Art 75 pre-M/46, PDPL Art 5 pre-M/148) with amendments
+    # represented only via popups. Promising "consolidated" is inaccurate
+    # until the point-in-time pipeline lands per NZML-074 master plan.
+    current_label = t(
+        lang,
+        "Text shown above + amendments listed above",
+        "النص المعروض أعلاه + التعديلات المدرجة أعلاه",
+    )
     rows.append(
         f'<li class="tl-row tl-current">'
         f'<span class="tl-marker">★</span>'
@@ -2708,8 +2716,8 @@ def render_group_landing_labor(lang: str, enriched: dict | None = None) -> str:
     hero_h = t(lang, GROUPS["labor"]["en"], GROUPS["labor"]["ar"])
     p = t(
         lang,
-        "Saudi Labor Law M/51 and related employment regulation, sourced consolidated from the Bureau of Experts (laws.boe.gov.sa) with per-article amendment history and primary-source links to each Royal Decree.",
-        "نظام العمل السعودي م/51 وما يرتبط به من لوائح العمل، نص موحّد مأخوذ من هيئة الخبراء (laws.boe.gov.sa) مع تاريخ التعديلات لكل مادة وروابط المصدر الأولي لكل مرسوم ملكي.",
+        "Saudi Labor Law M/51 and related employment regulation, sourced from the Bureau of Experts (laws.boe.gov.sa) with per-article amendment popup history and primary-source links to each Royal Decree. The body text reflects what BOE serves; subsequent amendments are listed under each article.",
+        "نظام العمل السعودي م/51 وما يرتبط به من لوائح العمل، مصدره هيئة الخبراء (laws.boe.gov.sa) مع تاريخ التعديلات في النوافذ المنبثقة لكل مادة وروابط المصدر الأولي لكل مرسوم ملكي. النص المعروض هو ما تقدمه هيئة الخبراء؛ التعديلات اللاحقة مدرجة تحت كل مادة.",
     )
     tiles = []
     if enriched:

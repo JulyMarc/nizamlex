@@ -132,10 +132,19 @@ def parse_article_title(title_ar: str) -> tuple[int | None, str]:
     return None, t
 
 
-_DECREE_RE = re.compile(r"المرسوم\s+الملكي\s+رقم\s*\(?\s*(م/\s*\d+)\s*\)?")
+# NZML-070: BOE popup text uses several spacing styles around the decree
+# slash and often inserts a colon after "رقم":
+#   "المرسوم الملكي رقم : (م / 113)"    — colon + spaces around slash
+#   "المرسوم الملكي رقم (م\xa0/ 52)"    — NBSP between م and /
+#   "المرسوم الملكي رقم (م/113)"         — no spaces (older style)
+# Pattern tolerates: optional colon, optional parens, any whitespace
+# (incl. NBSP U+00A0 since `\s` under Python's default re.UNICODE matches it)
+# anywhere between م, /, and the number.
+_DECREE_RE = re.compile(r"المرسوم\s+الملكي\s+رقم\s*:?\s*\(?\s*(م\s*/\s*\d+)\s*\)?")
 # "\b" after an Arabic letter doesn't match (Arabic letters are word chars), so omit it.
-_DECREE_DATE_RE = re.compile(r"وتاريخ\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
-_EFFECTIVE_RE = re.compile(r"(?:ويعمل\s+بها\s+من\s+تاريخ|ويُعمل\s+بها\s+من\s+تاريخ)\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
+# Date form also sometimes carries a colon and tolerates NBSP in day/month gaps.
+_DECREE_DATE_RE = re.compile(r"وتاريخ\s*:?\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
+_EFFECTIVE_RE = re.compile(r"(?:ويعمل\s+بها\s+من\s+تاريخ|ويُعمل\s+بها\s+من\s+تاريخ)\s*:?\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
 
 
 # W0.3: Arabic repeal verbs that identify a repealing (as opposed to
@@ -174,7 +183,11 @@ def parse_amendment_text(text_ar: str) -> dict:
     }
     m = _DECREE_RE.search(text_ar)
     if m:
-        out["decree"] = m.group(1).replace(" ", "")
+        # Normalise "م / 113" / "م\xa0/113" → "م/113" so the registry
+        # and renderer see a stable canonical form.
+        decree = m.group(1)
+        decree = decree.replace("\xa0", "").replace(" ", "")
+        out["decree"] = decree
     m = _DECREE_DATE_RE.search(text_ar)
     if m:
         out["decree_date_hijri"] = f"{m.group(1)}/{int(m.group(2)):02d}/{int(m.group(3)):02d}"
