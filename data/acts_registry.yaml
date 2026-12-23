@@ -1,0 +1,133 @@
+# nizamlex acts registry — single source of truth for act identity.
+#
+# Consumed by:
+#   src/validate/ingest_sanity.py (fail-closed gate in scripts/release.py)
+#   tests/test_ingest_sanity.py (golden-set)
+#
+# Added by NZML-061 after the 2026-12-23 incident where the Wave 2 boe.gov.sa
+# scraper served Implementing Regulations and a repealed 1931 code under the
+# wrong royal-decree labels. Every act published via build.py BOE_ACTS MUST
+# appear here with status: in_force AND pass validation; quarantined entries
+# MUST stay out of BOE_ACTS; planned entries MUST stay out of BOE_ACTS until
+# status is promoted to in_force and the extracted JSON passes validation.
+#
+# Postmortem: docs/incident-2026-12-23-boe-mislabel.md
+# Audit (how we discovered it): scripts/audit_corpus_mislabel.py
+
+schema_version: 1
+
+# --- Live acts (published) --------------------------------------------------
+in_force:
+
+  sa-labor-law:
+    royal_decree: "M/51"
+    hijri_year: 1426
+    ar_name_must_contain: ["نظام العمل"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية", "القواعد"]
+    expected_article_count: 243
+    tolerance: 5
+    inferred_type_expected: law
+    extracted_file: boe-labor-law.json
+    boe_viewer_guid: "08381293-6388-48e2-8ad2-a9a700f2aa94"
+    external_oracle:
+      - name: "Bureau of Experts OTD"
+        url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/08381293-6388-48e2-8ad2-a9a700f2aa94/1"
+      - name: "ILO NATLEX"
+        url: "https://www.ilo.org/dyn/natlex/natlex4.detail?p_lang=en&p_isn=76704"
+    notes: "Live since NZML-043. Full 243-article EN via Haiku batch."
+
+  sa-pdpl:
+    royal_decree: "M/19"
+    hijri_year: 1443
+    ar_name_must_contain: ["حماية البيانات الشخصية"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية"]
+    expected_article_count: 43
+    tolerance: 0
+    inferred_type_expected: law
+    extracted_file: boe-personal-data-protection.json
+    boe_viewer_guid: ""   # not pinned yet; SDAIA served authoritative EN directly
+    external_oracle:
+      - name: "SDAIA English V2 April 2023 (OTD)"
+        url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+    notes: "Live since NZML-047 OTD merge (2026-12-23). All 43 EN bodies from SDAIA PDF."
+
+# --- Quarantined (must stay out of BOE_ACTS) --------------------------------
+# These extracted JSONs exist on disk but are structurally NOT the acts their
+# `act.royal_decree` field claims. Validator confirms the mismatch stays true.
+quarantined:
+
+  sa-arbitration-ir-quarantined:
+    royal_decree_claimed: "M/34"
+    inferred_type_expected: ir
+    extracted_file: boe-arbitration-ir.json
+    quarantine_reason: >
+      Wave 2 scraper served the Implementing Regulation of the Arbitration Law
+      (M/34, 2012) as if it were the Law itself. Real Law has 58 articles;
+      this file has 19 (IR body). Opening references both النظام and اللائحة.
+    unpublish_commit: "10e9f6a"
+
+  sa-bankruptcy-ir-quarantined:
+    royal_decree_claimed: "M/50"
+    inferred_type_expected: ir
+    extracted_file: boe-bankruptcy-ir.json
+    quarantine_reason: >
+      Wave 2 scraper served the Implementing Regulations of the Bankruptcy Law
+      (M/50, 2018) as if it were the Law itself. Real Law has 231 articles;
+      this file has 98 (IR body). Article 1 explicitly cites the parent decree
+      "المرسوم الملكي رقم (م/50)".
+    unpublish_commit: "16f4af5"
+
+  sa-commercial-code-1931-quarantined:
+    royal_decree_claimed: "M/93"
+    inferred_type_expected: historical
+    extracted_file: boe-commercial-code-1931.json
+    quarantine_reason: >
+      Wave 2 scraper served the 1931 Ottoman-era Commercial Code (633 arts,
+      largely repealed) as if it were M/93 — the 2020 Commercial Courts Law
+      (69 arts). Closing article says "على نائبنا العام تنفيذ هذا النظام"
+      (archaic pre-1953 formula), a reliable repealed-era marker.
+    unpublish_commit: "10e9f6a"
+
+# --- Planned (blocks publish until ingested + validated) --------------------
+# These acts are promised in the registry but intentionally have NO extracted
+# JSON. They must be re-scraped via Jeddah VM with pinned viewer GUID, then
+# promoted to in_force. Until then, build.py MUST NOT reference them.
+planned:
+
+  sa-arbitration-law:
+    royal_decree: "M/34"
+    hijri_year: 1433
+    ar_name_must_contain: ["نظام التحكيم"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية"]
+    expected_article_count: 58
+    tolerance: 2
+    inferred_type_expected: law
+    boe_viewer_guid: ""   # pin after Jeddah VM scrape
+    external_oracle:
+      - name: "WIPO Lex SA029"
+        url: "https://www.wipo.int/wipolex/en/text/544381"
+      - name: "Bureau of Experts (search by RD M/34)"
+        url: "https://laws.boe.gov.sa/"
+
+  sa-bankruptcy-law:
+    royal_decree: "M/50"
+    hijri_year: 1439
+    ar_name_must_contain: ["نظام الإفلاس"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية"]
+    expected_article_count: 231
+    tolerance: 3
+    inferred_type_expected: law
+    boe_viewer_guid: ""
+    external_oracle:
+      - name: "MISA mirror (PDF)"
+        url: "https://misa.gov.sa/app/uploads/2025/07/Bankruptcy-Law.pdf"
+
+  sa-commercial-court-law:
+    royal_decree: "M/93"
+    hijri_year: 1441
+    ar_name_must_contain: ["المحاكم التجارية"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية", "نائبنا العام"]
+    expected_article_count: 69
+    tolerance: 2
+    inferred_type_expected: law
+    boe_viewer_guid: ""

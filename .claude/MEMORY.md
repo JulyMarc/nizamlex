@@ -1,10 +1,82 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-22):** LIVE at https://nizamlex.com, commit `c17c7bf`, deploy
-`8eb5a1ff.nizamlex.pages.dev`, smoke 18/18. 1919 HTML pages: 53-art VAT Law M/113 +
-Phase 2A (7 text-layer acts, 192 articles) + 543 verified GSTC VAT decisions with
-full-text AR verbatim + unofficial-MT EN body (shipped today via NZML-039 Haiku 4.5
-batch, $30.73 total, 0 errors).
+**Status (2026-12-23 late):** LIVE at https://nizamlex.com, deploy
+`d6a0d746.nizamlex.pages.dev` (new ingest-gate commit not re-deployed —
+nothing in `site/` changed). **3491 HTML pages** (dropped from ~4000
+after two surgical C unpublishes). Covered: 53-art VAT Law M/113 + Phase 2A
+(22 text-layer acts) + 543 verified GSTC decisions (full-text AR + unofficial-MT
+EN via NZML-039 Haiku batch) + **Labor Law M/51** (243 arts, EN complete, per-art
+amendment history + 83 Royal Decree gazette-scan galleries) + **PDPL M/19** (43
+arts, EN complete via SDAIA OTD V2 April 2023, NZML-047 shipped 2026-12-23).
+**NZML-061 ingest sanity gate shipped same day** (fail-closed, wired into
+`scripts/release.py` before build, 25/25 tests green).
+
+## 2026-12-23 INCIDENT — 3 Wave 2 mislabels (NZML-INC1)
+
+Wave 2 scraper (2026-12-22 commit `5280144`) trusted boe.gov.sa search
+first-hit as act identity. Hit 3 wrong acts under wrong royal-decree labels:
+- "Arbitration Law M/34 (2012)" → actually Arbitration IR (19 arts; real
+  M/34 = 58).
+- "Commercial Court Law M/93 (2020)" → actually the 1931 Ottoman-era
+  Commercial Code (633 arts, largely repealed; real M/93 = ~69).
+- "Bankruptcy Law M/50 (2018)" → actually Bankruptcy IR (98 arts; real
+  M/50 = 231). Discovered during NZML-047 OTD prep when the Bankruptcy
+  EN PDF had 231 arts vs our 98.
+
+~24h on prod with false `schema.org/Legislation` JSON-LD. Two sequential
+**surgical C** unpublishes same day (Fable+Neon review, option C over
+A/B/D). Raw + extracted quarantined as `arbitration-ir/`,
+`commercial-code-1931/`, `bankruptcy-ir/`. 652 + 141 article URLs + 3
+group landings + 8 Royal Decree galleries removed. Homepage shows all
+three as disabled "Under re-scrape with sanity gate" placeholders.
+
+**Root cause**: scraper picked boe search hit #0 without preamble
+verification. First-pass audit missed Bankruptcy because narrow
+IR_HALLMARK_OPENINGS list (only `لأغراض تطبيق النظام`-style) didn't
+match its `يكون للألفاظ ... في هذه اللائحة` opening.
+
+**Postmortem**: `docs/incident-2026-12-23-boe-mislabel.md`.
+**Prevention (NZML-061, shipped 2026-12-23 same day — owner override of
+Fable+Neon "sleep on it" rec after surgical-C's stabilised prod)**:
+`data/acts_registry.yaml` (schema v1: 2 in_force + 3 quarantined + 3
+planned, each with royal_decree, hijri_year, ar/en name hints,
+expected_article_count ± tolerance, pinned boe_viewer_guid, external
+oracles). `src/validate/ingest_sanity.py` fail-closed loader with a
+preamble inferrer (law / ir / historical) combining broadened IR
+openings, closing-clause hallmarks, Art 1 cross-RD guard, and archaic
+pre-1953 markers; also cross-checks `build.py` BOE_ACTS ↔ registry so
+no quarantined/planned id can leak into publish. Wired into
+`scripts/release.py` BEFORE build (new exit code 5, no `--skip` flag
+by design). `tests/test_ingest_sanity.py` 16/16 green including 5
+synthesised failure modes (RD swap, forbidden title substring, count
+drift, Art 1 citing different parent decree, archaic marker). The 30s
+human `verified: true` sign-off step from the original spec is
+deferred to a follow-up (NZML-065 if needed) — the structural fail-
+closed gate covers the 2026-12-23 failure mode by itself, and a
+human-signature step adds friction without extra coverage until the
+next IR mislabel variant appears.
+**Deviation logged**: `docs/DEVIATIONS.md`.
+**Audit script**: `scripts/audit_corpus_mislabel.py` (broadened after
+P0-2). Re-run on 18 remaining acts: **0 mislabel**. Benign finds:
+sa-cit-law gaps 44-55 (repealed natural-gas tax), Labor gaps 240/242
+(renumbered), 11 empty-AR articles in sa-excise-ir + VAT IR 32
+(EN-only ZATCA amendment PDFs — NZML-062).
+
+## Reviews from 2026-12-23 session
+
+- **P0 mislabel review** (3 acts): `~/reports/nizamlex-p0-mislabel-2026-12-22/`
+  fable.md + neon.md. Both: surgical C.
+- **Sequencing review** (NZML-061 today vs tomorrow + OTD parallel vs after):
+  `~/reports/nizamlex-sequencing-2026-12-23/` fable.md + neon.md.
+  Both: gate B tomorrow. Fable X / Neon Y on OTD — went with X (OTD
+  produces gate oracle inputs, not downstream).
+- **Ideas review** (NZML-057..060): `~/reports/nizamlex-ideas-review-2026-12-22/`
+  fable.md + neon.md. Verdict: 057 BUILD pilot (Labor+VAT, ≤50 ch
+  catchlines, hash-coupled), 058 KILL, 059 BUILD static-only slice
+  (HTML provenance + JSON-LD + `/llms.txt` + static `.json`/`.md`
+  twins; no MCP, no `?format=json`), 060 DEFER (Fable) / KILL (Neon).
+  Open for owner to pick direction after P0 settles.
+
 
 ## STRATEGIC PIVOT 2026-12-22 — Path 1 (Fable supply-chain reframe)
 Discovered 2026-12-21 via Oracle Jeddah Free Tier VM (NZML-041, Always Free x86 Micro

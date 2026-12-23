@@ -4,11 +4,12 @@ Required gate before declaring a UI/content change done. Invokes existing script
 does not re-implement them.
 
 Exit codes:
-  0 — build + deploy + smoke all passed
+  0 — gate + build + deploy + smoke all passed
   1 — build failed
   2 — deploy failed
   3 — smoke failed
   4 — Telegram notify failed (release still counts as shipped)
+  5 — ingest sanity gate failed (NZML-061; no --skip flag — fail-closed)
 """
 import argparse
 import datetime
@@ -22,6 +23,7 @@ PY_PLAYWRIGHT = pathlib.Path("/home/rumen/research/job-search/.venv/bin/python3"
 BUILD = ROOT / "src" / "render" / "build.py"
 DEPLOY = ROOT / "scripts" / "deploy_pages.py"
 SMOKE = ROOT / "scripts" / "smoke.py"
+INGEST_GATE = ROOT / "src" / "validate" / "ingest_sanity.py"
 TG = pathlib.Path("/home/rumen/send_tg.py")
 
 
@@ -54,6 +56,15 @@ def main() -> int:
     args = ap.parse_args()
 
     started = datetime.datetime.now()
+
+    # NZML-061 ingest sanity gate — fail-closed, no bypass flag by design.
+    # Blocks publish if any registry entry mis-classifies, if any quarantined
+    # act_id leaked into build.py BOE_ACTS, or if article counts drift.
+    rc, _ = run([str(PY_PROJECT), str(INGEST_GATE)], "ingest_sanity_gate")
+    if rc:
+        if not args.no_tg:
+            tg(f"❌ nizamlex release: INGEST GATE failed at {started:%Y-%m-%d %H:%M}")
+        return 5
 
     rc, _ = run(["python3", str(BUILD)], "build")
     if rc:
