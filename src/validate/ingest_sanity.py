@@ -112,7 +112,7 @@ def load_registry() -> dict:
         reg = yaml.safe_load(fh)
     if reg.get("schema_version") != 1:
         raise RuntimeError(f"Unsupported registry schema_version: {reg.get('schema_version')}")
-    for section in ("in_force", "quarantined", "planned"):
+    for section in ("in_force", "quarantined", "planned", "historical_codes"):
         reg.setdefault(section, {}) or {}
     return reg
 
@@ -162,6 +162,29 @@ def validate_entry(act_id: str, meta: dict, section: str) -> ActCheck:
             chk.fail(f"[planned] must have no extracted_file; got {meta['extracted_file']!r}")
         if meta.get("boe_viewer_guid"):
             chk.warn(f"[planned] boe_viewer_guid set but entry still planned — promote to in_force once validated")
+        return chk
+
+    # Historical codes: like quarantined, but with the publishing path open
+    # (NZML-064). Extracted file must exist and must classify as historical;
+    # the gate here only validates the fixture — publish is gated on owner
+    # adding the act_id to build.py HISTORICAL_CODES separately.
+    if section == "historical_codes":
+        fname = meta.get("extracted_file")
+        if not fname:
+            chk.fail(f"[historical_codes] missing extracted_file")
+            return chk
+        path = EXTRACTED_DIR / fname
+        if not path.exists():
+            chk.fail(f"[historical_codes] extracted file not found: {path.relative_to(ROOT)}")
+            return chk
+        data = json.loads(path.read_text())
+        inferred, _ = infer_type(data.get("articles", []) or [])
+        chk.inferred_type = inferred
+        if inferred != meta.get("inferred_type_expected", "historical"):
+            chk.fail(
+                f"historical_codes inferred_type={inferred} but registry expects "
+                f"{meta.get('inferred_type_expected')}"
+            )
         return chk
 
     # in_force and quarantined both have extracted_file — load it.
@@ -266,6 +289,8 @@ def cross_check_build(reg: dict, build_ids: set[str]) -> list[str]:
     quarantined_ids = set((reg.get("quarantined") or {}).keys())
     planned_ids = set((reg.get("planned") or {}).keys())
 
+    historical_ids = set((reg.get("historical_codes") or {}).keys())
+
     unknown = build_ids - in_force_ids
     if unknown:
         errors.append(
@@ -278,6 +303,12 @@ def cross_check_build(reg: dict, build_ids: set[str]) -> list[str]:
     leaked_p = build_ids & planned_ids
     if leaked_p:
         errors.append(f"build.py BOE_ACTS references planned act_ids: {sorted(leaked_p)}")
+    # Historical codes publish through HISTORICAL_CODES, not BOE_ACTS.
+    leaked_h = build_ids & historical_ids
+    if leaked_h:
+        errors.append(
+            f"build.py BOE_ACTS references historical_codes act_ids (use HISTORICAL_CODES instead): {sorted(leaked_h)}"
+        )
     return errors
 
 
@@ -289,7 +320,7 @@ def main() -> int:
         return 2
 
     all_checks: list[ActCheck] = []
-    for section in ("in_force", "quarantined", "planned"):
+    for section in ("in_force", "quarantined", "planned", "historical_codes"):
         for act_id, meta in (reg.get(section) or {}).items():
             all_checks.append(validate_entry(act_id, meta or {}, section))
 

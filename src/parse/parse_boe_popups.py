@@ -365,6 +365,28 @@ PER_ACT_META = {
         "snapshot_date": "2026-12-23",
         "source_url": "https://laws.boe.gov.sa/",
     },
+    # NZML-063b: Implementing Regulations. IRs are issued by Ministerial
+    # Resolution (CoM Decision / Minister Order), NOT by Royal Decree —
+    # the royal_decree field below carries the PARENT Law's decree
+    # number for cross-reference, not this IR's own issuing instrument.
+    "sa-arbitration-ir": {
+        "title_ar": "اللائحة التنفيذية لنظام التحكيم",
+        "title_en": "Implementing Regulation of the Arbitration Law",
+        "royal_decree": "M/34",   # parent law decree
+        "decree_date_hijri": "1433/05/24",
+        "snapshot_date": "2026-12-23",
+        "source_url": "https://laws.boe.gov.sa/",
+        "parent_law_id": "sa-arbitration-law",
+    },
+    "sa-bankruptcy-ir": {
+        "title_ar": "اللائحة التنفيذية لنظام الإفلاس",
+        "title_en": "Implementing Regulations of the Bankruptcy Law",
+        "royal_decree": "M/50",   # parent law decree
+        "decree_date_hijri": "1439/05/28",
+        "snapshot_date": "2026-12-23",
+        "source_url": "https://laws.boe.gov.sa/",
+        "parent_law_id": "sa-bankruptcy-law",
+    },
 }
 
 

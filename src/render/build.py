@@ -1718,6 +1718,8 @@ BOE_ACTS = {
     "sa-arbitration-law":     {"file": "boe-arbitration-law.json",           "group": "arbitration",     "slug": "law"},
     "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",             "group": "bankruptcy",      "slug": "law"},
     "sa-commercial-court-law": {"file": "boe-commercial-court-law.json",       "group": "commercial-court", "slug": "law"},
+    "sa-arbitration-ir":      {"file": "boe-arbitration-ir-v2.json",          "group": "arbitration",     "slug": "ir"},
+    "sa-bankruptcy-ir":       {"file": "boe-bankruptcy-ir-v2.json",           "group": "bankruptcy",      "slug": "ir"},
 }
 # 2026-12-23 second P0 discovery: sa-bankruptcy-law was ALSO the Implementing
 # Regulations (98 arts; manifest title_ar literally said
@@ -3347,30 +3349,40 @@ def main() -> None:
             ))
         if "sa-arbitration-law" in boe_enriched:
             arb = boe_enriched["sa-arbitration-law"]["act"]
+            en_tiles = [("Arbitration Law", "/en/sa/arbitration/law/", f"{arb['n_articles']} articles")]
+            ar_tiles = [("نظام التحكيم", "/ar/sa/arbitration/law/", f"{arb['n_articles']} مادة")]
+            if "sa-arbitration-ir" in boe_enriched:
+                ir = boe_enriched["sa-arbitration-ir"]["act"]
+                en_tiles.append(("Implementing Regulation", "/en/sa/arbitration/ir/", f"{ir['n_articles']} articles"))
+                ar_tiles.append(("اللائحة التنفيذية", "/ar/sa/arbitration/ir/", f"{ir['n_articles']} مادة"))
             write(SITE / lang / "sa" / "arbitration" / "index.html", _render_group_landing(
                 lang, "arbitration",
-                "Saudi Arbitration Law with per-article amendment history from the Bureau of Experts.",
-                "نظام التحكيم السعودي مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
-                [("Arbitration Law", "/en/sa/arbitration/law/", f"{arb['n_articles']} articles")],
-                [("نظام التحكيم", "/ar/sa/arbitration/law/", f"{arb['n_articles']} مادة")],
+                "Saudi Arbitration Law (M/34, 2012) and its Implementing Regulation — per-article amendment history from the Bureau of Experts.",
+                "نظام التحكيم السعودي (م/34، 2012) ولائحته التنفيذية مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
+                en_tiles, ar_tiles,
             ))
         if "sa-bankruptcy-law" in boe_enriched:
             bk = boe_enriched["sa-bankruptcy-law"]["act"]
+            en_tiles = [("Bankruptcy Law", "/en/sa/bankruptcy/law/", f"{bk['n_articles']} articles")]
+            ar_tiles = [("نظام الإفلاس", "/ar/sa/bankruptcy/law/", f"{bk['n_articles']} مادة")]
+            if "sa-bankruptcy-ir" in boe_enriched:
+                ir = boe_enriched["sa-bankruptcy-ir"]["act"]
+                en_tiles.append(("Implementing Regulations", "/en/sa/bankruptcy/ir/", f"{ir['n_articles']} articles"))
+                ar_tiles.append(("اللائحة التنفيذية", "/ar/sa/bankruptcy/ir/", f"{ir['n_articles']} مادة"))
             write(SITE / lang / "sa" / "bankruptcy" / "index.html", _render_group_landing(
                 lang, "bankruptcy",
-                "Saudi Bankruptcy Law with per-article amendment history from the Bureau of Experts.",
-                "نظام الإفلاس السعودي مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
-                [("Bankruptcy Law", "/en/sa/bankruptcy/law/", f"{bk['n_articles']} articles")],
-                [("نظام الإفلاس", "/ar/sa/bankruptcy/law/", f"{bk['n_articles']} مادة")],
+                "Saudi Bankruptcy Law (M/50, 2018) and its Implementing Regulations — per-article amendment history from the Bureau of Experts.",
+                "نظام الإفلاس السعودي (م/50، 2018) ولائحته التنفيذية مع تاريخ التعديلات لكل مادة من هيئة الخبراء.",
+                en_tiles, ar_tiles,
             ))
         if "sa-commercial-court-law" in boe_enriched:
             cc = boe_enriched["sa-commercial-court-law"]["act"]
             write(SITE / lang / "sa" / "commercial-court" / "index.html", _render_group_landing(
                 lang, "commercial-court",
-                "Saudi Commercial Court Law — largest boe-ingested corpus to date (633 articles, 210+ amendments tracked).",
-                "نظام المحكمة التجارية السعودي — أكبر مجموعة من هيئة الخبراء مُدرجة حتى الآن (633 مادة، أكثر من 210 تعديلًا).",
-                [("Commercial Court Law", "/en/sa/commercial-court/law/", f"{cc['n_articles']} articles")],
-                [("نظام المحكمة التجارية", "/ar/sa/commercial-court/law/", f"{cc['n_articles']} مادة")],
+                "Saudi Law of Commercial Courts (M/93, 2020) — consolidated text from the Bureau of Experts.",
+                "نظام المحاكم التجارية السعودي (م/93، 2020) — النص الموحَّد من هيئة الخبراء.",
+                [("Law of Commercial Courts", "/en/sa/commercial-court/law/", f"{cc['n_articles']} articles")],
+                [("نظام المحاكم التجارية", "/ar/sa/commercial-court/law/", f"{cc['n_articles']} مادة")],
             ))
 
     # NZML-050 Option B — Royal Decree gazette gallery pages. Collect all unique
@@ -3502,12 +3514,17 @@ def main() -> None:
                 urls.append(
                     f"<url><loc>{BASE_URL}/{lang}/sa/{act['group']}/{act['slug']}/{sub}/</loc><lastmod>{lm}</lastmod></url>"
                 )
-        # NZML-043 + 2026-12-22 wave 2: boe-ingested acts (Labor + PDPL + Arbitration + Bankruptcy)
+        # NZML-043 + 2026-12-22 wave 2 + NZML-063b: boe-ingested acts.
+        # Dedupe group-landing emits (several acts can share the same group,
+        # e.g. sa-arbitration-law + sa-arbitration-ir both under "arbitration").
+        seen_groups: set[str] = set()
         for act_id, enriched in boe_enriched.items():
             cfg = BOE_ACTS[act_id]
             group, slug = cfg["group"], cfg["slug"]
             lm = get_source_info(act_id).get("snapshot_date") or today
-            urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/</loc><lastmod>{today}</lastmod></url>")
+            if group not in seen_groups:
+                urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/</loc><lastmod>{today}</lastmod></url>")
+                seen_groups.add(group)
             urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/{slug}/</loc><lastmod>{lm}</lastmod></url>")
             for a in enriched["articles"]:
                 urls.append(f"<url><loc>{BASE_URL}/{lang}/sa/{group}/{slug}/article-{a['number']}/</loc><lastmod>{lm}</lastmod></url>")

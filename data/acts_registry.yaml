@@ -96,6 +96,40 @@ in_force:
         url: "https://laws.moj.gov.sa/ar/legislation/5-3nY9odCRxj7FPBTXJG0Q"
     notes: "Live since NZML-063 step 3 (2026-12-23). Real 2020 Commercial Courts Law — plural المحاكم, not the 1931 singular المحكمة code that was mislabeled in Wave 2. Wave 2 search 'نظام المحكمة التجارية' (singular) returned the 1931 code only; the real GUID was found via Google. 94/96 articles parsed (parser skips 19, 26 — likely Arabic-ordinal number forms the current regex doesn't catch; cosmetic gap, fixable later)."
 
+  # NZML-063b: Implementing Regulations. These pair with the parent Laws
+  # above and link bidirectionally. `inferred_type_expected: ir` keeps
+  # the ingest gate honest — if the extracted body ever looks like a Law
+  # here (missing اللائحة framing or closing), the gate blocks publish.
+  # The `royal_decree` field carries the PARENT Law decree number; IRs
+  # themselves are issued by Ministerial/CoM resolution.
+  sa-arbitration-ir:
+    royal_decree: "M/34"   # parent Law decree
+    hijri_year: 1433
+    ar_name_must_contain: ["اللائحة التنفيذية", "التحكيم"]
+    expected_article_count: 19
+    tolerance: 0
+    inferred_type_expected: ir
+    extracted_file: boe-arbitration-ir-v2.json
+    boe_viewer_guid: "12752a60-2a4a-4cab-a05d-a9a700f274a5"
+    external_oracle:
+      - name: "Bureau of Experts — IR of Arbitration Law"
+        url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/12752a60-2a4a-4cab-a05d-a9a700f274a5/1"
+    notes: "Live since NZML-063b (2026-12-23). Re-scraped fresh via Jeddah VM through ingest_sanity.py; same GUID the Wave 2 scraper originally picked (first hit) for 'نظام التحكيم', now properly classified as IR. Links bidirectionally to sa-arbitration-law."
+
+  sa-bankruptcy-ir:
+    royal_decree: "M/50"   # parent Law decree
+    hijri_year: 1439
+    ar_name_must_contain: ["اللائحة التنفيذية", "الإفلاس"]
+    expected_article_count: 98
+    tolerance: 0
+    inferred_type_expected: ir
+    extracted_file: boe-bankruptcy-ir-v2.json
+    boe_viewer_guid: "a748e485-620c-45c4-8ca8-a9f40166406d"
+    external_oracle:
+      - name: "Bureau of Experts — IR of Bankruptcy Law"
+        url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/a748e485-620c-45c4-8ca8-a9f40166406d/1"
+    notes: "Live since NZML-063b (2026-12-23). Re-scraped fresh via Jeddah VM through ingest_sanity.py; same GUID the Wave 2 scraper originally picked (first hit) for 'نظام الإفلاس', now properly classified as IR. Links bidirectionally to sa-bankruptcy-law."
+
 # --- Quarantined (must stay out of BOE_ACTS) --------------------------------
 # These extracted JSONs exist on disk but are structurally NOT the acts their
 # `act.royal_decree` field claims. Validator confirms the mismatch stays true.
@@ -138,6 +172,31 @@ quarantined:
 # JSON. They must be re-scraped via Jeddah VM with pinned viewer GUID, then
 # promoted to in_force. Until then, build.py MUST NOT reference them.
 planned: {}   # all three P0-era planned acts promoted to in_force by NZML-063 steps 1-3 (2026-12-23)
+
+# --- Historical / repealed codes (NZML-064, 2026-12-23) --------------------
+# Candidate acts that are no longer in force but retain reference value
+# (replaced, repealed, or historical-only). Rendering is gated on explicit
+# owner approval — appearing in `historical_codes:` does NOT put the act
+# in BOE_ACTS (publish registry). When promoted, the render pipeline emits:
+#   schema.org/Legislation.legislationLegalForce = "NotInForce"
+#   HTML <meta name="robots" content="noindex,follow">
+#   A visible "Largely repealed — historical reference only" banner
+# so AI agents filtering live vs repealed law (Neon blind spot) don't
+# cite dead law as current. The 1931 Code sits here until that model
+# proves out.
+historical_codes:
+
+  sa-commercial-code-1931:
+    royal_decree_claimed: "M/93"   # label Wave 2 assigned; actually a pre-RD-numbering decree
+    inferred_type_expected: historical
+    status_label_en: "Largely repealed — historical reference only"
+    status_label_ar: "ملغي إلى حد كبير — مرجع تاريخي فقط"
+    extracted_file: boe-commercial-code-1931.json
+    repealed_by:
+      - name: "Law of Commercial Courts (M/93, 1441 AH / 2020)"
+        act_id: "sa-commercial-court-law"
+    boe_viewer_guid: "c58ba10c-4e89-4c06-98d7-a9a700f1c706"
+    notes: "Ottoman-era Commercial Code (1350 AH / 1931). 633 articles. Closing clause uses pre-1953 'نائبنا العام' formula, a reliable repealed-era marker. Not published (not in BOE_ACTS) until owner approves publication under /sa/historical-codes/ with the full NotInForce + noindex + banner treatment."
 
 # --- Legal-citation references (single source of truth) --------------------
 # Consumed by docs/decision-policy-m169.md and (future) build.py footer /
