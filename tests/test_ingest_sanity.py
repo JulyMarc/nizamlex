@@ -197,6 +197,77 @@ class TestSynthesisedFailures(_FixtureBase):
         self.assertEqual(chk.inferred_type, "historical")
 
 
+class TestSequenceCompleteness(_FixtureBase):
+    """W0.4 gate — would have caught Income Tax M/1 shipping Art 61 missing."""
+
+    def test_skipped_unknown_over_max_fails(self):
+        def mutate(d):
+            d.setdefault("_parse_stats", {})["skipped_unknown_number"] = 3
+        fname = self._mutate_and_write("in_force", "sa-pdpl", mutate)
+        meta = dict(_entry("in_force", "sa-pdpl"))
+        meta["extracted_file"] = fname
+        meta["max_skipped_unknown"] = 0
+        chk = ingest_sanity.validate_entry("sa-pdpl", meta, "in_force")
+        self.assertFalse(chk.ok)
+        self.assertTrue(any("parser skipped 3" in e for e in chk.errors), chk.errors)
+
+    def test_skipped_within_override_passes(self):
+        def mutate(d):
+            d.setdefault("_parse_stats", {})["skipped_unknown_number"] = 2
+        fname = self._mutate_and_write("in_force", "sa-pdpl", mutate)
+        meta = dict(_entry("in_force", "sa-pdpl"))
+        meta["extracted_file"] = fname
+        meta["max_skipped_unknown"] = 2
+        chk = ingest_sanity.validate_entry("sa-pdpl", meta, "in_force")
+        self.assertTrue(chk.ok, f"unexpected failures: {chk.errors}")
+
+    def test_sequence_gap_produces_warning(self):
+        def mutate(d):
+            # Drop one article so there's a numeric gap.
+            d["articles"] = [a for a in d["articles"] if a["number"] != 10]
+        fname = self._mutate_and_write("in_force", "sa-pdpl", mutate)
+        meta = dict(_entry("in_force", "sa-pdpl"))
+        meta["extracted_file"] = fname
+        # Keep expected_article_count aligned to avoid tripping the count gate.
+        meta["expected_article_count"] = 42
+        meta["tolerance"] = 0
+        chk = ingest_sanity.validate_entry("sa-pdpl", meta, "in_force")
+        self.assertTrue(chk.ok, f"should still PASS (warning only): {chk.errors}")
+        self.assertTrue(
+            any("article-number gap" in w and "10" in w for w in chk.warnings),
+            chk.warnings,
+        )
+
+    def test_allowed_number_gaps_silences_warning(self):
+        def mutate(d):
+            d["articles"] = [a for a in d["articles"] if a["number"] != 10]
+        fname = self._mutate_and_write("in_force", "sa-pdpl", mutate)
+        meta = dict(_entry("in_force", "sa-pdpl"))
+        meta["extracted_file"] = fname
+        meta["expected_article_count"] = 42
+        meta["tolerance"] = 0
+        meta["allowed_number_gaps"] = [[10, 10]]
+        chk = ingest_sanity.validate_entry("sa-pdpl", meta, "in_force")
+        self.assertTrue(chk.ok)
+        self.assertFalse(
+            any("article-number gap" in w for w in chk.warnings),
+            chk.warnings,
+        )
+
+    def test_income_tax_boe_now_complete(self):
+        """Regression fixture for W0.2: boe-income-tax-law.json must now parse
+        all 81 articles 1..81 with no gaps."""
+        path = REAL_EXTRACTED_DIR / "boe-income-tax-law.json"
+        if not path.exists():
+            self.skipTest("boe-income-tax-law.json not generated")
+        data = json.loads(path.read_text())
+        self.assertEqual(data["_parse_stats"]["skipped_unknown_number"], 0)
+        nums = sorted(a["number"] for a in data["articles"])
+        self.assertEqual(nums, list(range(1, 82)))
+        self.assertEqual(data["act"]["royal_decree"], "M/1")
+        self.assertIn("ضريبة الدخل", data["act"]["title_ar"])
+
+
 class TestBuildCrossCheck(unittest.TestCase):
     def test_no_quarantined_or_planned_in_boe_acts(self):
         build_ids = ingest_sanity.discover_build_act_ids()

@@ -1,5 +1,16 @@
 # MEMORY — nizamlex.com
 
+**Status (2026-12-23 late evening, Wave 0 session):** LIVE prod unchanged
+(latest deploy `a9421c43.nizamlex.pages.dev`, commit `d3c48a4`). Local
+branch `main` has +343 lines not yet committed: W0.1/0.2/0.3/0.4 of the
+versioning stack (NZML-068) done — unified `_article_history_html`
+schema with source_kind + kind, Income Tax M/1 extraction fixed from
+80/81 to 81/81 with correct act-header, repeal-popup classifier shipping
+on Labor Law (9 repeals + 115 amendments, previously all "amendments"),
+article-sequence completeness gate in ingest_sanity. 41 tests pass;
+gate clear; build 4523 pages. Fable + Neon round-2 reviews landed with
+a hard DISAGREEMENT on Wave 1 strategy — logged as NZML-072 blocker.
+
 **Status (2026-12-23 end of day):** LIVE at https://nizamlex.com,
 latest deploy `a9421c43.nizamlex.pages.dev`, commit `d3c48a4`, 16
 successful releases today. ALL 5 BOE Laws now bilingual AR + EN on

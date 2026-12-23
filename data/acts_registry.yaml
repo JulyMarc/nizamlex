@@ -26,6 +26,11 @@ in_force:
     ar_name_must_not_contain: ["اللائحة التنفيذية", "القواعد"]
     expected_article_count: 243
     tolerance: 5
+    # W0.4: two bis articles (Art 79 bis + Art 229 bis, both added by M/44
+    # of 1446 AH) use a naked ordinal in parens ("( التاسعة والسبعين مكرر )"
+    # instead of "المادة ..."), which the current parser can't number.
+    # Captured as tolerance; proper fix is a dedicated bis-parsing backlog item.
+    max_skipped_unknown: 2
     inferred_type_expected: law
     extracted_file: boe-labor-law.json
     boe_viewer_guid: "08381293-6388-48e2-8ad2-a9a700f2aa94"
@@ -88,6 +93,11 @@ in_force:
     ar_name_must_not_contain: ["اللائحة التنفيذية", "نائبنا العام"]
     expected_article_count: 94
     tolerance: 2
+    # W0.4: two naked-ordinal articles (Art 19 "التاسعة عشرة", Art 26
+    # "السادسة والعشرون") lack the "المادة" prefix the parser matches on.
+    # Same root cause as Labor Law bis; same tolerance until naked-ordinal
+    # parsing lands.
+    max_skipped_unknown: 2
     inferred_type_expected: law
     extracted_file: boe-commercial-court-law.json
     boe_viewer_guid: "38334008-3b70-4c6c-b3af-aba3016a8061"

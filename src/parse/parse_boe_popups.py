@@ -77,8 +77,10 @@ def _parse_ordinal_base(t: str) -> int | None:
     Shared helper for both plain and "بعد المائة" (after hundred) variants.
     Order matters: compound forms must be checked before pure-ordinal.
     """
-    # Compound tens+units: "الحادية والعشرون" (21..99)
-    m = re.search(r"المادة\s+(\S+)\s+و(\S+)", t)
+    # Compound tens+units: "الحادية والعشرون" (21..99).
+    # Also tolerate a stray space after و (BOE's Income Tax M/1 Art 61 shipped
+    # as "المادة الحادية و الستون" — extra whitespace cost us one article).
+    m = re.search(r"المادة\s+(\S+)\s+و\s*(\S+)", t)
     if m:
         g1 = _strip_trailing_punct(m.group(1))
         g2 = _strip_trailing_punct(m.group(2))
@@ -134,6 +136,33 @@ _DECREE_RE = re.compile(r"المرسوم\s+الملكي\s+رقم\s*\(?\s*(م/\s*
 # "\b" after an Arabic letter doesn't match (Arabic letters are word chars), so omit it.
 _DECREE_DATE_RE = re.compile(r"وتاريخ\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
 _EFFECTIVE_RE = re.compile(r"(?:ويعمل\s+بها\s+من\s+تاريخ|ويُعمل\s+بها\s+من\s+تاريخ)\s*(\d{3,4})\s*/\s*(\d{1,2})\s*/\s*(\d{1,2})")
+
+
+# W0.3: Arabic repeal verbs that identify a repealing (as opposed to
+# merely amending) amendment popup. If any of these appears in the popup
+# text, the amendment is tagged `kind: "repeal"` instead of "amendment".
+# Sources: standard Royal-Decree wording across BOE acts (verified on
+# Income Tax Law M/70 Chapter 10 repeal, Labor Law multiple arts).
+_AR_REPEAL_VERBS = (
+    "يلغى",       # "is repealed"
+    "تُلغى",     # feminine form
+    "تلغى",      # feminine form without tashkil
+    "ينسخ",      # "is abrogated"
+    "يستعاض عن",  # "is replaced by" (common ZATCA/BOE)
+    "ألغيت",      # past tense
+    "أُلغيت",     # past tense with tashkil
+    "ملغاة",      # "revoked" status
+)
+
+
+def _classify_amendment_kind(text_ar: str) -> str:
+    """Return "repeal" if the popup text uses repealing language, else "amendment"."""
+    if not text_ar:
+        return "amendment"
+    for verb in _AR_REPEAL_VERBS:
+        if verb in text_ar:
+            return "repeal"
+    return "amendment"
 
 
 def parse_amendment_text(text_ar: str) -> dict:
@@ -228,6 +257,11 @@ def parse_act(html_path: pathlib.Path, act_id: str, act_meta: dict) -> dict:
                     viewer_url = viewer_a.get("href") if viewer_a else None
                     meta = parse_amendment_text(text_ar)
                     amendments.append({
+                        # W0.1 unified amendment schema (source_kind + kind).
+                        # source_kind: "boe_popup" | "zatca_diff" | "manual_registry"
+                        # kind:        "amendment" | "repeal"
+                        "source_kind": "boe_popup",
+                        "kind": _classify_amendment_kind(text_ar),
                         "sequence": i,
                         "decree": meta["decree"],
                         "decree_date_hijri": meta["decree_date_hijri"],
@@ -387,6 +421,17 @@ PER_ACT_META = {
         "source_url": "https://laws.boe.gov.sa/",
         "parent_law_id": "sa-bankruptcy-law",
     },
+    # W0.2 / NZML-068: income-tax-law-boe was previously falling through to
+    # LABOR_LAW_META, writing Labor-Law metadata on top of an Income-Tax body.
+    "sa-income-tax-law-boe": {
+        "boe_guid": "23576008-1ce4-4685-ac3e-a9a700f2cb02",
+        "title_ar": "نظام ضريبة الدخل",
+        "title_en": "Income Tax Law (BOE snapshot)",
+        "royal_decree": "M/1",
+        "decree_date_hijri": "1425/01/15",
+        "snapshot_date": "2026-12-23",
+        "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/23576008-1ce4-4685-ac3e-a9a700f2cb02/1",
+    },
 }
 
 
@@ -402,7 +447,17 @@ def main() -> int:
         print(f"missing {html_path}", file=sys.stderr)
         return 2
 
-    meta = PER_ACT_META.get(args.act_id, LABOR_LAW_META)
+    # Fail-closed: previously defaulting to LABOR_LAW_META caused Income-Tax-Law
+    # to ship with Labor-Law metadata (header mislabel discovered in W0.2).
+    if args.act_id not in PER_ACT_META:
+        print(
+            f"ERROR: act_id {args.act_id!r} is not registered in PER_ACT_META. "
+            "Add it (boe_guid, title_ar/en, royal_decree, decree_date_hijri, "
+            "snapshot_date, source_url) before running the parser.",
+            file=sys.stderr,
+        )
+        return 2
+    meta = PER_ACT_META[args.act_id]
     data = parse_act(html_path, args.act_id, meta)
     out_path = pathlib.Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)

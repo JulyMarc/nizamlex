@@ -232,6 +232,46 @@ def validate_entry(act_id: str, meta: dict, section: str) -> ActCheck:
                 f"(parsed_articles={data.get('_parse_stats', {}).get('parsed_articles')})"
             )
 
+    # (W0.4) Article-sequence completeness gate. Would have caught the Income
+    # Tax M/1 case where the parser silently dropped Art 61 (Arabic ordinal
+    # with a stray space before و).
+    #
+    # Rules:
+    #   - FAIL if _parse_stats.skipped_unknown_number > max_skipped_unknown
+    #     (per-act override; default 0).
+    #   - WARN on gaps in the 1..max_number sequence not listed in
+    #     allowed_number_gaps (lets us accept legally-repealed ranges once
+    #     Phase 2A → BOE migration is formalised).
+    if section == "in_force":
+        stats = data.get("_parse_stats", {}) or {}
+        skipped = stats.get("skipped_unknown_number", 0)
+        max_skipped = meta.get("max_skipped_unknown", 0)
+        if skipped > max_skipped:
+            chk.fail(
+                f"parser skipped {skipped} article heading(s); "
+                f"max_skipped_unknown={max_skipped}. Fix the parser or raise "
+                "the per-act tolerance with a documented note."
+            )
+        # Sequence gap check — numeric article numbers only; bis/suffixed
+        # articles are tracked once we add parser support.
+        nums = sorted({a.get("number") for a in articles if isinstance(a.get("number"), int)})
+        allowed_gaps = {tuple(g) for g in meta.get("allowed_number_gaps", []) or []}
+        allowed_set: set[int] = set()
+        for a, b in allowed_gaps:
+            allowed_set.update(range(a, b + 1))
+        if nums:
+            missing = [i for i in range(nums[0], nums[-1] + 1) if i not in nums and i not in allowed_set]
+            if missing:
+                compact = (
+                    ",".join(str(x) for x in missing) if len(missing) <= 10
+                    else f"{missing[0]}..{missing[-1]} ({len(missing)} total)"
+                )
+                chk.warn(
+                    f"article-number gap(s) in 1..{nums[-1]}: [{compact}]. "
+                    "Add to allowed_number_gaps if these are legally repealed "
+                    "ranges; otherwise investigate parser or source."
+                )
+
     # inferred_type sanity
     expected_type = meta.get("inferred_type_expected")
     if expected_type and inferred != expected_type:

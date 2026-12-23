@@ -1080,6 +1080,17 @@ def render_article_page(
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        # W0.1: unified history block — no-op today (VAT Phase 1 articles ship
+        # without amendments[]), but wired so a future Wave 3 BOE re-ingest of
+        # VAT Law M/113 can show the per-article timeline without a render-site
+        # change. Act context passes M/113 so the "Original text — M/113" row
+        # renders correctly.
+        + _article_history_html(
+            art,
+            {"royal_decree": "M/113", "decree_date_hijri": act_meta.get("decree_date_hijri", "")},
+            lang,
+        )
+        + _boe_amendment_timeline_html(art.get("amendments") or [], lang)
         + related_decisions_inline(art.get("related_decisions", []), all_decisions, lang)
         + cite_block(lang, n, act_meta)
         + prev_next(lang, n, total)
@@ -2022,6 +2033,11 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        # W0.1: unified point-in-time history block for Phase 2A. Reads
+        # royal_decree + decree_date_hijri off the enriched act record; when
+        # act ships without them (ZATCA PDF origin), the block renders
+        # "Original text" without a decree label.
+        + _article_history_html(art, act, lang)
         + _boe_amendment_timeline_html(art.get("amendments") or [], lang)
         + related_decisions_inline(art.get("related_decisions") or [], all_decisions or {}, lang)
         + cite_html
@@ -2168,14 +2184,41 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
     the article has been in — from original enactment through each amendment
     to current — with Hijri + Gregorian dates and a note that the "current" text
     shown above is the latest consolidated state.
+
+    W0.1 unified shape: each amendment carries a `source_kind` discriminator
+    ("boe_popup" | "zatca_diff" | "manual_registry") and a `kind` ("amendment"
+    | "repeal"). When absent we default to ("boe_popup", "amendment") so pre-W0
+    data keeps rendering identically. The non-BOE kinds are dispatched to
+    separate renderers below because their legal-evidence shape differs.
     """
     amendments = article.get("amendments") or []
     if not amendments:
         return ""
+    # Split by source_kind; only "boe_popup" has the Royal-Decree timeline we
+    # can anchor to Hijri dates. The other kinds render as flat "change-record"
+    # lists with an explicit "not a Royal-Decree timeline" disclaimer.
+    boe_pop = [a for a in amendments if (a.get("source_kind") or "boe_popup") == "boe_popup"]
+    zatca_diff = [a for a in amendments if a.get("source_kind") == "zatca_diff"]
+    manual = [a for a in amendments if a.get("source_kind") == "manual_registry"]
+    blocks = []
+    if boe_pop:
+        blocks.append(_boe_popup_history_block(boe_pop, act, lang))
+    if zatca_diff:
+        blocks.append(_zatca_diff_history_block(zatca_diff, lang))
+    if manual:
+        blocks.append(_manual_registry_history_block(manual, lang))
+    return "".join(blocks)
+
+
+def _boe_popup_history_block(amendments: list[dict], act: dict, lang: str) -> str:
+    """Original NZML-050 timeline — only valid for amendments sourced from the
+    BOE popup (we have decree + Hijri date + text + viewer PDF)."""
     heading = t(lang, "Point-in-time history", "تسلسل حالات المادة")
 
-    # Starting state: act's original enactment
-    act_decree = act.get("royal_decree") or "M/51"
+    # Starting state: act's original enactment. The decree label is omitted
+    # rather than defaulted when the caller didn't supply one (Phase 1/2A acts
+    # may ship without a Royal-Decree reference at the render boundary).
+    act_decree = act.get("royal_decree") or ""
     original_hijri = act.get("decree_date_hijri") or ""
     original_greg = hijri_to_gregorian(original_hijri)
 
@@ -2192,7 +2235,10 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
 
     rows = []
     # First row: original enactment
-    orig_label = t(lang, f"Original text — {act_decree}", f"النص الأصلي — {esc(act_decree)}")
+    if act_decree:
+        orig_label = t(lang, f"Original text — {act_decree}", f"النص الأصلي — {esc(act_decree)}")
+    else:
+        orig_label = t(lang, "Original text", "النص الأصلي")
     orig_meta = ""
     if original_hijri:
         g = f" ({esc(original_greg)})" if original_greg else ""
@@ -2216,10 +2262,18 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
         if shown:
             g = f" ({esc(shown_greg)})" if shown_greg else ""
             meta_html = f'<span class="tl-date">{when_label}: <code>{esc(shown)}H</code>{g}</span>'
-        label = t(lang, f"Amended by {decree}", f"عُدِّلت بـ {decree}")
+        is_repeal = (am.get("kind") == "repeal")
+        if is_repeal:
+            label = t(lang, f"Repealed by {decree}", f"أُلغيت بـ {decree}")
+            marker = "✕"
+            row_cls = "tl-row tl-repealed"
+        else:
+            label = t(lang, f"Amended by {decree}", f"عُدِّلت بـ {decree}")
+            marker = "◆"
+            row_cls = "tl-row tl-amended"
         rows.append(
-            f'<li class="tl-row tl-amended">'
-            f'<span class="tl-marker">◆</span>'
+            f'<li class="{row_cls}">'
+            f'<span class="tl-marker">{marker}</span>'
             f'<div class="tl-body"><div class="tl-head">{label}</div>{meta_html}</div>'
             f'</li>'
         )
@@ -2244,6 +2298,109 @@ def _article_history_html(article: dict, act: dict, lang: str) -> str:
         f'<ul class="pit-timeline">{"".join(rows)}</ul>'
         f'<p class="pit-note">{note}</p>'
         f'</section>'
+    )
+
+
+def _zatca_diff_history_block(amendments: list[dict], lang: str) -> str:
+    """Flat change-record list for ZATCA-consolidated-edition before/after diffs
+    (VAT IR, 2017→2025 ZATCA republished editions).
+
+    Fable+Neon round 2 converged: these entries do NOT have Royal-Decree
+    identifiers or effective dates we can anchor in Hijri time, so we MUST
+    NOT render them as a chronological timeline. Label them "edition
+    comparison" / "change record", not "amendments", and disclaim the gap.
+    """
+    heading = t(lang, "Edition change records", "سجلات التغيير بين الإصدارات")
+    note = t(
+        lang,
+        "Textual comparisons extracted from ZATCA's consolidated-edition PDFs. "
+        "The issuing Board Resolution identifier and effective date are not "
+        "yet verified against the primary source — these are edition-level "
+        "diffs, not a Royal-Decree timeline.",
+        "مقارنات نصية مستخرجة من إصدارات هيئة الزكاة والضريبة والجمارك "
+        "الموحَّدة (PDF). لم يُتحقَّق بعد من رقم قرار مجلس الإدارة المُصدِر "
+        "ولا من تاريخ النفاذ من المصدر الأساسي — هذه فروقات بين إصدارات، "
+        "وليست تسلسلاً زمنياً للمراسيم الملكية.",
+    )
+    rows = []
+    for i, am in enumerate(amendments, 1):
+        page_start = am.get("page_start")
+        page_end = am.get("page_end")
+        page_meta = ""
+        if page_start:
+            prange = f"pp. {page_start}" + (f"–{page_end}" if page_end and page_end != page_start else "")
+            page_meta = f'<span class="cr-page">{esc(prange)}</span>'
+        decision_hint = esc(am.get("decision_id") or am.get("source_note") or "")
+        before = esc(am.get("before_ar") or "")
+        after = esc(am.get("after_ar") or am.get("text_ar") or "")
+        before_html = (
+            f'<div class="cr-before" lang="ar" dir="rtl" translate="no"><em>{t(lang, "Before", "قبل")}:</em> {before}</div>'
+            if before else ""
+        )
+        after_html = (
+            f'<div class="cr-after" lang="ar" dir="rtl" translate="no"><em>{t(lang, "After", "بعد")}:</em> {after}</div>'
+            if after else ""
+        )
+        hint_html = f'<p class="cr-hint">{decision_hint}</p>' if decision_hint else ""
+        rows.append(
+            f'<li class="cr-row">'
+            f'<div class="cr-head"><span class="cr-marker">⇆</span>'
+            f'<span class="cr-label">{t(lang, f"Change {i}", f"تغيير {i}")}</span>'
+            f"{page_meta}</div>"
+            f"{before_html}{after_html}{hint_html}"
+            "</li>"
+        )
+    return (
+        f'<section class="pit-history edition-diffs" id="history" aria-label="{heading}">'
+        f"<h3>{heading}</h3>"
+        f'<ul class="change-records">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        "</section>"
+    )
+
+
+def _manual_registry_history_block(amendments: list[dict], lang: str) -> str:
+    """Flat list from a hand-curated YAML registry (Wave 4 ZATCA-only acts:
+    E-invoicing, TP Bylaws, GSTC Rules). Each record carries a decision ID,
+    Hijri date, source URL and summary, but no popup Arabic text."""
+    heading = t(lang, "Change records", "سجل التغييرات")
+    note = t(
+        lang,
+        "Compiled from ZATCA / GSTC / MOJ decision indices. Each entry links "
+        "to its issuing resolution.",
+        "مجمَّع من فهارس قرارات هيئة الزكاة والضريبة والجمارك وهيئة فض "
+        "المنازعات الضريبية ووزارة العدل. كل مدخل مرتبط بالقرار المُصدِر.",
+    )
+    rows = []
+    for am in amendments:
+        decision_id = esc(am.get("decision_id") or "")
+        d_hijri = esc(am.get("date_hijri") or "")
+        d_greg = esc(am.get("date_gregorian") or "")
+        summary = esc(am.get("summary") or am.get("text_ar") or "")
+        src = am.get("source_url") or ""
+        link = f' <a class="cr-src" href="{esc(src)}" rel="noopener">{t(lang, "Source", "المصدر")}</a>' if src else ""
+        meta_bits = []
+        if decision_id:
+            meta_bits.append(f'<code>{decision_id}</code>')
+        if d_hijri:
+            g = f" ({d_greg})" if d_greg else ""
+            meta_bits.append(f'<span class="cr-date">{d_hijri}H{g}</span>')
+        meta_line = (
+            '<p class="cr-meta">' + '<span class="dot">·</span>'.join(meta_bits) + f"{link}</p>"
+            if meta_bits else (f'<p class="cr-meta">{link}</p>' if link else "")
+        )
+        rows.append(
+            f'<li class="cr-row">'
+            f"{meta_line}"
+            f'<p class="cr-summary">{summary}</p>'
+            "</li>"
+        )
+    return (
+        f'<section class="pit-history manual-registry" id="history" aria-label="{heading}">'
+        f"<h3>{heading}</h3>"
+        f'<ul class="change-records">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        "</section>"
     )
 
 
