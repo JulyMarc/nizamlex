@@ -1254,8 +1254,9 @@ def render_home(lang: str) -> str:
             [
                 ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
                 ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
-                ("Arbitration", "/en/sa/arbitration/", True, "Arbitration Law M/34"),
                 ("Bankruptcy", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50"),
+                ("Arbitration Law M/34", "#", False, "Under re-scrape with sanity gate"),
+                ("Commercial Court Law M/93", "#", False, "Under re-scrape with sanity gate"),
                 ("Companies Law", "#", False, "Coming after Labor GSC gate"),
                 ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
             ],
@@ -1280,8 +1281,9 @@ def render_home(lang: str) -> str:
             [
                 ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
                 ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
-                ("التحكيم", "/ar/sa/arbitration/", True, "نظام التحكيم م/34"),
                 ("الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50"),
+                ("نظام التحكيم م/34", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
+                ("نظام المحكمة التجارية م/93", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
                 ("الشركات", "#", False, "قريبًا"),
                 ("المعاملات المدنية", "#", False, "قريبًا"),
             ],
@@ -1520,13 +1522,22 @@ GROUPS = {
 
 # Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
 # Each entry: act_id → (enriched JSON file in data/extracted/, group, slug).
-# 2026-12-22 expansion wave 2: PDPL, Arbitration, Bankruptcy added.
+#
+# 2026-12-23 incident: Wave 2 (2026-12-22) also scraped two more acts under
+# the search queries "نظام التحكيم" and "نظام المحكمة التجارية", but
+# boe.gov.sa's first search hit returned (a) the Arbitration Implementing
+# Regulations (19 arts) instead of M/34 Law (58 arts) and (b) the 1931
+# Ottoman-era Commercial Code (633 arts, largely repealed) instead of M/93
+# Commercial Court Law (69 arts). Both acts were unpublished 2026-12-23
+# under the surgical-C plan (Fable + Neon review). Raw HTML + extracted
+# JSON preserved in git; renamed data/raw/boe/arbitration-ir and
+# data/raw/boe/commercial-code-1931. They stay out of BOE_ACTS until the
+# NZML-061 ingest sanity gate lands (acts_registry.yaml + preamble regex
+# + article-count tolerance + human sign-off).
 BOE_ACTS = {
     "sa-labor-law":           {"file": "boe-labor-law.json",                 "group": "labor",           "slug": "law"},
     "sa-pdpl":                {"file": "boe-personal-data-protection.json",  "group": "data-protection", "slug": "law"},
-    "sa-arbitration-law":     {"file": "boe-arbitration-law.json",           "group": "arbitration",     "slug": "law"},
     "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",            "group": "bankruptcy",      "slug": "law"},
-    "sa-commercial-court-law":{"file": "boe-commercial-court-law.json",      "group": "commercial-court","slug": "law"},
 }
 
 
