@@ -35,7 +35,7 @@ Summary first; full H3 blocks below for the critical-path items.
 | NZML-075 | State hygiene — commit last_release_file_count.json; sync MEMORY/BACKLOG to HEAD d1def91; smoke 6 label-corrected pages | high | todo | tiny | true |
 | NZML-076 | Fable round-5 review | — | done 2026-12-23 | — | — |
 | NZML-077 | Master Plan v2 drafted (docs/pit-pivot-master-plan-v2-2026-12-23.md) | — | done 2026-12-23 | — | — |
-| NZML-078 | Owner-queue extended — NZML-055 (OCI PAYG), NZML-034 (GSC request-indexing), NZML-006 (naliev 301), cf-write R2 scope expansion | critical | todo (owner) | tiny each | false |
+| NZML-078 | Owner-queue extended — NZML-055 ✅, NZML-034 ✅, NZML-006 ✅ (closed by deletion), cf-write R2 scope ❌ pending | critical | in_progress (1/4 left: R2 scope) | tiny | false |
 | NZML-079 | build.py refactor → src/render/{core,decisions,phase1_vat,phase2a,boe_consolidated,pit_viewer,router}.py; byte-identical dry-run; 41/41 tests green no test code changes | critical | todo | large | false |
 | NZML-080 | Data schema finalization in data/pit/ — provisions, GLOBAL instruments with effects[], amendment_events, redactions, act_successions, circular_bindings, decision_provision_bindings; transitional_note text; kind enum +royal_order/com_resolution/circular; CF file-count projection table in acceptance | critical | todo | medium | false |
 | NZML-081 | G6 review tool — static HTML + minimal Python HTTP server; Umm Al-Qura L / word-diff R; A/R/Space keyboard; writes SHA-256 + adjudications.yaml | critical | todo | medium | false |
@@ -261,7 +261,7 @@ notes: >
 | NZML-009 | Multi-URL tripwire (BOE/ZATCA/GSTC/MISA/HRSD daily cron). Owner has NZML-091 ritual as the PIT-specific equivalent; this one covers content changes outside PIT corpus. | low | todo | small | true |
 | NZML-020 | Decisions landing — client-side year + substring filter (>400 count). | low | todo | small | true |
 | NZML-022 | Custom 404 page. | low | todo | tiny | true |
-| NZML-006 | naliev.com 301 (owner) — **now in NZML-078 bundle**. | high | todo (owner) | small | false |
+| NZML-006 | naliev.com 301 (owner) — **CLOSED 2026-12-23**: target content `/studies/sa-tax/` deleted entirely (julymarc.github.io commit `7c6f559`, -1598 files). No redirect needed; old pages 404; canonical pointed to nizamlex. | — | done 2026-12-23 | — | — |
 | NZML-034 | GSC Request Indexing (owner) — **now in NZML-078 bundle; critical for NZML-092 signal**. | critical | todo (owner) | tiny | false |
 | NZML-055 | OCI PAYG (owner) — **now in NZML-078 bundle; non-skippable**. | critical | todo (owner) | tiny | false |
 

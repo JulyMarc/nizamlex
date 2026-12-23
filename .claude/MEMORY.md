@@ -1,9 +1,16 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 23:30 UTC, PIT Pivot v2 session):** HEAD = `d1def91`
-on main; branch clean except `data/last_release_file_count.json` +1 and
-new `docs/pit-pivot-master-plan-v2-2026-12-23.md`. Prod deploy status:
-`d1def91` likely not yet pushed — confirm via smoke.
+**Status (2026-12-23 ~23:50 UTC, PIT Pivot v2 + sa-tax dedup session):**
+HEAD = `54c4808` on main (ahead +0). Prod deploy of `d1def91` still
+pending owner "деплой nizamlex" call (label-correction + _DECREE_RE +
+M/41→M/169 все закоммичены, не задеплоены).
+
+**NZML-078 owner-queue progress**: NZML-055 OCI PAYG ✅, NZML-034 GSC
+Request Indexing ✅, NZML-006 naliev 301 ✅ closed-by-deletion
+(julymarc.github.io `7c6f559` removed `/studies/sa-tax/` entirely —
+owner decision 2026-12-23 to retire the sa-tax-ref public surface,
+nizamlex becomes only public host). **Остался только**: cf-write R2
+scope expansion (verified failing — `authentication error` on R2 API).
 
 **PIT Pivot v2 plan committed** after Fable round-5 critique (round-4
 Fable aborted at 2-line IOU; Neon round-4 full 247-line architectural
