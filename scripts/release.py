@@ -4,12 +4,13 @@ Required gate before declaring a UI/content change done. Invokes existing script
 does not re-implement them.
 
 Exit codes:
-  0 — gate + build + deploy + smoke all passed
+  0 — gates + build + deploy + smoke all passed
   1 — build failed
   2 — deploy failed
   3 — smoke failed
   4 — Telegram notify failed (release still counts as shipped)
   5 — ingest sanity gate failed (NZML-061; no --skip flag — fail-closed)
+  6 — build sanity gate failed (NZML-065; no --skip flag — fail-closed)
 """
 import argparse
 import datetime
@@ -24,6 +25,7 @@ BUILD = ROOT / "src" / "render" / "build.py"
 DEPLOY = ROOT / "scripts" / "deploy_pages.py"
 SMOKE = ROOT / "scripts" / "smoke.py"
 INGEST_GATE = ROOT / "src" / "validate" / "ingest_sanity.py"
+BUILD_GATE = ROOT / "src" / "validate" / "build_sanity.py"
 TG = pathlib.Path("/home/rumen/send_tg.py")
 
 
@@ -71,6 +73,15 @@ def main() -> int:
         if not args.no_tg:
             tg(f"❌ nizamlex release: BUILD failed at {started:%Y-%m-%d %H:%M}")
         return 1
+
+    # NZML-065 build sanity gate — fail-closed, between build and deploy.
+    # File-count ceiling + delta guard + link-rel-alternate targets + JSON-LD
+    # parse + json twin parse + isBasedOn URL well-formed.
+    rc, _ = run([str(PY_PROJECT), str(BUILD_GATE)], "build_sanity_gate")
+    if rc:
+        if not args.no_tg:
+            tg(f"❌ nizamlex release: BUILD GATE failed at {started:%Y-%m-%d %H:%M}")
+        return 6
 
     deploy_cmd = [str(PY_PROJECT), str(DEPLOY)]
     if args.dry_run:
