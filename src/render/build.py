@@ -35,6 +35,36 @@ BASE_URL = "https://nizamlex.com"
 VAT_LAW_ACT_ID = "sa-vat-law-m113"
 FRESHNESS_WARN_DAYS = 90  # NZML-040: warn if source_snapshot_date older than this
 
+# NZML-065 b.3: load the acts registry once at build time so every JSON-LD
+# block can bind `isBasedOn` to the pinned BOE viewer URL without
+# rediscovering the mapping. Missing act_ids (not yet in registry) emit
+# the block without `isBasedOn` rather than crashing — build warns.
+_REGISTRY_PATH = ROOT / "data" / "acts_registry.yaml"
+_ACTS_REGISTRY: dict[str, dict] = {}
+try:
+    import yaml as _yaml
+
+    _reg_data = _yaml.safe_load(_REGISTRY_PATH.read_text())
+    _ACTS_REGISTRY = (_reg_data or {}).get("in_force", {}) or {}
+except Exception as _reg_exc:  # pragma: no cover - build-time guard
+    print(f"[build warn] could not load acts registry: {_reg_exc}")
+
+
+def boe_viewer_url(act_id: str) -> str:
+    """Return the pinned BOE viewer URL for `act_id`, or empty string.
+
+    Used as the `isBasedOn` value in schema.org/Legislation JSON-LD —
+    BOE serves the consolidated post-amendment text that matches our
+    extracted body SHA-256, so it is the honest provenance pointer.
+    When the registry entry has no `boe_viewer_guid` yet (e.g. PDPL
+    served via SDAIA OTD, or Phase 2A ZATCA-only acts) the function
+    returns "" and the caller drops `isBasedOn` from the block."""
+    meta = _ACTS_REGISTRY.get(act_id) or {}
+    guid = (meta.get("boe_viewer_guid") or "").strip()
+    if not guid:
+        return ""
+    return f"https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/{guid}/1"
+
 # Loaded per-act source metadata (snapshot_date, pdf_sha256, amendments).
 # Shape: {"acts": {"<id>": {snapshot_date, pdf_sha256, pdf_source_url, amendments: [...]}}}
 SOURCES_REGISTRY: dict = {"acts": {}}
@@ -942,7 +972,8 @@ def render_article_page(
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
-        "legislationIdentifier": f"sa-vat-law-m113:{n}",
+        "@id": f"{BASE_URL}{path}",
+        "legislationIdentifier": f"SA:RD:M/113-1438H:Art-{n}",
         "name": f"Article {n}",
         "inLanguage": lang,
         "legislationJurisdiction": {"@type": "Country", "name": "Saudi Arabia", "identifier": "SA"},
@@ -950,10 +981,12 @@ def render_article_page(
         "url": f"{BASE_URL}{path}",
         "legislationType": "Article",
         "legislationDateVersion": art.get("effective_date"),
+        **({"isBasedOn": boe_viewer_url(VAT_LAW_ACT_ID)} if boe_viewer_url(VAT_LAW_ACT_ID) else {}),
         "isPartOf": {
             "@type": "Legislation",
             "name": "Value Added Tax Law (Royal Decree M/113)",
-            "identifier": "sa-vat-law-m113",
+            "legislationIdentifier": "SA:RD:M/113-1438H",
+            "url": f"{BASE_URL}/{lang}/sa/vat/law/",
         },
         "legislationPassedBy": {
             "@type": "GovernmentOrganization",
@@ -1075,7 +1108,8 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
-        "legislationIdentifier": "sa-vat-law-m113",
+        "@id": f"{BASE_URL}{path}",
+        "legislationIdentifier": "SA:RD:M/113-1438H",
         "name": "Value Added Tax Law (Royal Decree M/113)",
         "inLanguage": lang,
         "legislationJurisdiction": {"@type": "Country", "name": "Saudi Arabia", "identifier": "SA"},
@@ -1083,6 +1117,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         "url": f"{BASE_URL}{path}",
         "legislationType": "Statute",
         "legislationDateVersion": act_meta.get("version_date", "2020-07-01"),
+        **({"isBasedOn": boe_viewer_url(VAT_LAW_ACT_ID)} if boe_viewer_url(VAT_LAW_ACT_ID) else {}),
         "legislationPassedBy": {
             "@type": "GovernmentOrganization",
             "name": "Kingdom of Saudi Arabia",
@@ -1094,7 +1129,8 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         "hasPart": [
             {
                 "@type": "Legislation",
-                "legislationIdentifier": f"sa-vat-law-m113:{a['article_number']}",
+                "@id": f"{BASE_URL}/{lang}/sa/vat/law/article-{a['article_number']}/",
+                "legislationIdentifier": f"SA:RD:M/113-1438H:Art-{a['article_number']}",
                 "name": f"Article {a['article_number']}",
                 "url": f"{BASE_URL}/{lang}/sa/vat/law/article-{a['article_number']}/",
             }
@@ -1737,6 +1773,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
+        "@id": f"{BASE_URL}{path}",
         "legislationIdentifier": act["id"],
         "name": act["name_en"],
         "inLanguage": lang,
@@ -1745,10 +1782,12 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         "url": f"{BASE_URL}{path}",
         "legislationType": "Statute",
         "legislationDateVersion": act["effective_date"],
+        **({"isBasedOn": boe_viewer_url(act["id"])} if boe_viewer_url(act["id"]) else {}),
         "legislationResponsible": {
             "@type": "GovernmentOrganization",
             "name": "Zakat, Tax and Customs Authority (ZATCA)",
         },
+        "sdPublisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL},
     }
 
     return (
@@ -1870,6 +1909,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
+        "@id": f"{BASE_URL}{path}",
         "legislationIdentifier": f"{act['id']}:{k}",
         "name": title_short,
         "inLanguage": lang,
@@ -1878,15 +1918,18 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         "url": f"{BASE_URL}{path}",
         "legislationType": "Article",
         "legislationDateVersion": act["effective_date"],
+        **({"isBasedOn": boe_viewer_url(act["id"])} if boe_viewer_url(act["id"]) else {}),
         "isPartOf": {
             "@type": "Legislation",
+            "@id": f"{BASE_URL}/{lang}/sa/{act.get('group','')}/{act.get('slug','')}/",
             "name": act["name_en"],
-            "identifier": act["id"],
+            "legislationIdentifier": act["id"],
         },
         "legislationResponsible": {
             "@type": "GovernmentOrganization",
             "name": "Zakat, Tax and Customs Authority (ZATCA)",
         },
+        "sdPublisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL},
     }
 
     return (
@@ -2301,6 +2344,7 @@ def render_boe_act_page(enriched: dict, lang: str) -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
+        "@id": f"{BASE_URL}{path}",
         "legislationIdentifier": act.get("id"),
         "name": act.get("title_en"),
         "inLanguage": lang,
@@ -2309,6 +2353,13 @@ def render_boe_act_page(enriched: dict, lang: str) -> str:
         "url": f"{BASE_URL}{path}",
         "legislationType": "Statute",
         "legislationDateVersion": act.get("snapshot_date"),
+        "dateModified": act.get("snapshot_date"),
+        **({"isBasedOn": boe_viewer_url(act["id"])} if boe_viewer_url(act["id"]) else {}),
+        "legislationPassedBy": {
+            "@type": "GovernmentOrganization",
+            "name": "Kingdom of Saudi Arabia",
+        },
+        "sdPublisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL},
     }
 
     source_url = act.get("source_url") or ""
@@ -2373,14 +2424,28 @@ def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
-        "legislationIdentifier": f"{act.get('id')}:{n}",
+        "@id": f"{BASE_URL}{path}",
+        "legislationIdentifier": f"{act.get('id')}:Art-{n}",
         "name": f"{act.get('title_en')} — Article {n}",
         "inLanguage": lang,
         "legislationJurisdiction": {"@type": "Country", "name": "Saudi Arabia", "identifier": "SA"},
         "legislationLegalForce": "https://schema.org/InForce",
         "url": f"{BASE_URL}{path}",
-        "legislationType": "Statute",
+        "legislationType": "Article",
         "legislationDateVersion": act.get("snapshot_date"),
+        "dateModified": act.get("snapshot_date"),
+        **({"isBasedOn": boe_viewer_url(act.get("id"))} if boe_viewer_url(act.get("id")) else {}),
+        "isPartOf": {
+            "@type": "Legislation",
+            "@id": f"{BASE_URL}/{lang}/sa/{group}/{slug}/",
+            "name": act.get("title_en"),
+            "legislationIdentifier": act.get("id"),
+        },
+        "legislationPassedBy": {
+            "@type": "GovernmentOrganization",
+            "name": "Kingdom of Saudi Arabia",
+        },
+        "sdPublisher": {"@type": "Organization", "name": BRAND, "url": BASE_URL},
     }
     boe_act_meta = {"official_source": act.get("source_url") or ""}
 
