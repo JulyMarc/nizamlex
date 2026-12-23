@@ -1,31 +1,49 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 evening):** LIVE at https://nizamlex.com, deploy
-`0f78eaed.nizamlex.pages.dev`, commit `9cb7af7`, smoke 18/18. **3491 HTML
-pages** (dropped from ~4000 after two surgical C unpublishes). Covered:
-53-art VAT Law M/113 + Phase 2A (22 text-layer acts) + 543 verified GSTC
-decisions + **Labor Law M/51** (243 arts, EN complete) + **PDPL M/19**
-(43 arts, EN via SDAIA OTD).
+**Status (2026-12-23 late evening):** LIVE at https://nizamlex.com,
+latest deploy `c2ab466f.nizamlex.pages.dev`, commit `9687ec3`, smoke
+18/18. Act surface extended with 3 real Laws + updates page + JSON-LD
+fixes. Covered: 53-art VAT Law M/113 + Phase 2A (22 text-layer acts) +
+543 verified GSTC decisions + **Labor Law M/51** (243 arts, EN complete)
++ **PDPL M/19** (43 arts, EN via SDAIA OTD) + **Arbitration Law M/34**
+(58 arts) + **Bankruptcy Law M/50** (231 arts) + **Law of Commercial
+Courts M/93** (94/96 arts).
 
 **Day's shipped stack (owner-approved sequence c → a → b-059):**
 - **NZML-061 ingest sanity gate** — fail-closed on registry, wired into
   release.py before build, 25/25 tests green.
-- **NZML-053 (c) citation gate closed** — operative clause corrected
+- **(c) NZML-053 citation gate CLOSED** — operative clause corrected
   from (wrong) M/41 Art 7 to **M/169 Art 4 ¶2** (M/41 was repealed in
   2026 by Royal Decree M/169 of 14/08/1447 AH; within M/41 the exclusion
   was Art 4/1, not Art 7). SSOT entry in `data/acts_registry.yaml
   .references.copyright_exception_official_texts` carries verbatim AR
   text + SHA-256 + Umm Al-Qura primary-source URL. Policy doc renamed
   to `docs/decision-policy-m169.md`. 4 hardcoded M/41 strings in
-  build.py patched (about/methodology, decision-footer EN+AR, llms.txt).
-  CLAUDE.md gate block closed.
-- **In-progress: NZML-063 (a)** — re-scrape real M/34, M/50 Law, M/93
-  Law via Jeddah VM; order (post-review): Arbitration M/34 → Commercial
-  Courts M/93 → Bankruptcy M/50. Registry planned-entries ready.
-- **Pending: NZML-059 (b)** — static agent-citation layer (JSON-LD
-  complete + HTML provenance + sibling `.json`/`.md` twins + /llms.txt
-  update + AI-crawler reachability audit + IndexNow + CF 20k file
-  ceiling check + /changelog/ feed).
+  build.py patched. CLAUDE.md gate block closed.
+- **(a) NZML-063 re-scrape DONE** — three real Laws live via Jeddah VM:
+  Arbitration M/34 (58 arts, GUID `5535039e-...`), Bankruptcy M/50
+  (231 arts, GUID `68204119-...`), Commercial Courts M/93 (94 arts,
+  GUID `38334008-...`). Alt-GUIDs for Arbitration & Bankruptcy were the
+  second hits in Wave 2 search that the first-hit-wins scraper ignored;
+  M/93's real GUID was found via Google (Wave 2 query returned only the
+  1931 code). Parser `parse_boe_popups.py` title_ar fixed to the 2020
+  plural form. Registry `planned:` section now empty.
+- **(b) NZML-059 static agent layer, PARTIAL:**
+  - b.1 crawler reachability audit: robots.txt already allows all major
+    AI bots (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+    Google-Extended, Applebot, DuckAssistBot, etc.). No change needed.
+    CF Bot Fight Mode state not re-checked this session.
+  - b.2 corrections feed: `/updates/` expanded from 1-line launch stub
+    into a 7-entry reverse-chronological log, bilingual EN+AR,
+    including the full 2026-12-23 incident+restore write-up.
+  - b.3 JSON-LD Legislation fixes: `legislationJurisdiction` upgraded
+    from bare "SA" to a Country object, added `legislationLegalForce:
+    InForce`, renamed `publisher` → `sdPublisher` across all page
+    types. Still TODO in b.3: `isBasedOn` → pinned BOE viewer URL,
+    `@id` canonical, Hijri-including identifier, DigitalDocument for
+    decision pages.
+  - **Deferred: b.4 sibling `.json`/`.md` twins + llms.txt rewrite,
+    b.5 IndexNow + CF 20k file-ceiling check in release.py.**
 
 ## 2026-12-23 INCIDENT — 3 Wave 2 mislabels (NZML-INC1)
 
