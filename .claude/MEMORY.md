@@ -1,13 +1,12 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 late evening):** LIVE at https://nizamlex.com,
-latest deploy `c2ab466f.nizamlex.pages.dev`, commit `9687ec3`, smoke
-18/18. Act surface extended with 3 real Laws + updates page + JSON-LD
-fixes. Covered: 53-art VAT Law M/113 + Phase 2A (22 text-layer acts) +
-543 verified GSTC decisions + **Labor Law M/51** (243 arts, EN complete)
-+ **PDPL M/19** (43 arts, EN via SDAIA OTD) + **Arbitration Law M/34**
-(58 arts) + **Bankruptcy Law M/50** (231 arts) + **Law of Commercial
-Courts M/93** (94/96 arts).
+**Status (2026-12-23 end of day):** LIVE at https://nizamlex.com,
+latest deploy `b3b4a816.nizamlex.pages.dev`, commit `676da64`, 13
+successful releases today. ALL 5 BOE Laws now bilingual AR + EN on
+prod: Labor M/51 (243, Haiku batch NZML-043c), PDPL M/19 (43, SDAIA
+OTD), Arbitration M/34 (58, Haiku NZML-067), Bankruptcy M/50 (231,
+Haiku NZML-067), Commercial Courts M/93 (94, Haiku NZML-067). Plus
+53-art VAT Law M/113 + 22 Phase 2A acts + 543 verified GSTC decisions.
 
 **Day's shipped stack (owner-approved sequence c → a → b-059):**
 - **NZML-061 ingest sanity gate** — fail-closed on registry, wired into
