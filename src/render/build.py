@@ -1392,18 +1392,134 @@ def render_about(lang: str) -> str:
 def render_updates(lang: str) -> str:
     path = f"/{lang}/updates/"
     other_path = f'/{"ar" if lang == "en" else "en"}/updates/'
-    title = t(lang, "Updates", "التحديثات")
+    title = t(lang, "Updates & corrections", "التحديثات والتصحيحات")
     header_p = t(
         lang,
-        "Public changelog of content updates — new articles, editions, decisions, corrections.",
-        "سجل التغييرات العام لتحديثات المحتوى — مواد جديدة، إصدارات، قرارات، تصحيحات.",
+        "Public, reverse-chronological log of content updates and corrections. "
+        "When we unpublish a page because its identity was wrong, or re-scrape "
+        "an act, the entry lands here with specifics — no silent fixes.",
+        "سجل عام بترتيب زمني عكسي لتحديثات المحتوى وتصحيحاته. "
+        "عند سحب صفحة بسبب خطأ في الهوية أو إعادة سحب نص قانوني، "
+        "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
-    entry_date = "2026-12-20"
-    entry_body = t(
-        lang,
-        "<strong>Launch.</strong> VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC decision references. Arabic extracted from ZATCA official PDF via vision transcription; checked with automated BiDi linters and pdftotext numeric-diff.",
-        "<strong>الإطلاق.</strong> تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC ذات الصلة.",
-    )
+    entries = [
+        (
+            "2026-12-23",
+            t(lang, "Three commercial Laws restored after a Wave 2 mislabel incident",
+              "استعادة ثلاثة أنظمة تجارية بعد حادثة خطأ في الهوية في الموجة الثانية"),
+            t(
+                lang,
+                "On 2026-12-22 an automated scraper picked three wrong texts from the Bureau of Experts search "
+                "because it trusted the first hit without checking identity: the Arbitration Implementing Regulation "
+                "was served as the M/34 Law, the 1931 Ottoman-era Commercial Code was served as the M/93 Law, and "
+                "the Bankruptcy Implementing Regulation was served as the M/50 Law. The error was identified on "
+                "2026-12-23 while preparing the English translation layer for the Bankruptcy pages — the official "
+                "English PDF had 231 articles while our rendering had 98, exposing the identity mismatch. "
+                "All three paths were unpublished the same day. The real Laws were re-scraped from pinned BOE viewer "
+                "GUIDs after a fresh search, validated through a new fail-closed ingest sanity gate, and republished: "
+                "<a href=\"/en/sa/arbitration/law/\">Arbitration Law M/34</a> (58 articles), "
+                "<a href=\"/en/sa/bankruptcy/law/\">Bankruptcy Law M/50</a> (231 articles), "
+                "<a href=\"/en/sa/commercial-court/law/\">Law of Commercial Courts M/93</a> (94 articles). "
+                "The 1931 Code stays unpublished until we build a separate historical/repealed status model.",
+                "في 2026-12-22 اختار أداة سحب آلي ثلاثة نصوص خاطئة من بحث هيئة الخبراء لأنها اعتمدت على أول نتيجة "
+                "دون التحقق من الهوية: نُشرت اللائحة التنفيذية لنظام التحكيم على أنها نظام م/34، ونظام المحكمة التجارية 1931 "
+                "على أنه نظام م/93، واللائحة التنفيذية لنظام الإفلاس على أنها نظام م/50. تم اكتشاف الخطأ في 2026-12-23 "
+                "أثناء إعداد طبقة الترجمة الإنجليزية لصفحات الإفلاس — كان ملف PDF الإنجليزي الرسمي يحتوي على 231 مادة "
+                "بينما كان عرضنا يحتوي على 98. تم سحب الصفحات الثلاث في اليوم نفسه. "
+                "أُعيد سحب النصوص الصحيحة من هيئة الخبراء بمعرفات عارض مثبّتة بعد بحث جديد، وتم التحقق منها عبر بوّابة "
+                "سلامة الإدخال الجديدة، ثم أُعيد نشرها."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Copyright-law citation updated to Royal Decree M/169 Art 4 ¶2",
+              "تحديث الاستناد النظامي إلى المرسوم الملكي م/169 المادة الرابعة، الفقرة الثانية"),
+            t(
+                lang,
+                "The GSTC decisions republication policy page previously cited the repealed M/41 (2003) copyright law "
+                "as its legal basis, with the exclusion-clause article number unverified. The new governing instrument "
+                "is Royal Decree M/169 of 14/08/1447 AH (in force since 12 Aug 2026). The operative clause is Article 4 "
+                "Paragraph 2, which explicitly covers &quot;decisions and orders issued by administrative and "
+                "quasi-judicial committees&quot; — this names GSTC rulings outright, stronger than the M/41 wording. "
+                "The verbatim Arabic text is pinned by SHA-256 in our data registry so any change to the citation "
+                "flows through a single file, not sitewide search-and-replace. "
+                "<a href=\"https://www.uqn.gov.sa/details?p=28845\">Umm Al-Qura primary source</a>.",
+                "كانت صفحة سياسة إعادة نشر قرارات اللجان الضريبية تستند إلى قانون حقوق المؤلف الملغى م/41 (2003)، "
+                "دون التحقق من رقم المادة الاستثنائية. الأداة النظامية الحاكمة الآن هي المرسوم الملكي م/169 "
+                "بتاريخ 1447/08/14هـ (نافذ منذ 12 أغسطس 2026). البند التشغيلي هو المادة الرابعة، الفقرة الثانية، "
+                "والتي تغطي صراحةً &quot;القرارات والأوامر الصادرة من اللجان الإدارية وشبه القضائية&quot;."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Ingest sanity gate shipped",
+              "نشر بوّابة سلامة الإدخال"),
+            t(
+                lang,
+                "A fail-closed validator now stands between any new Bureau-of-Experts-sourced act and publish. "
+                "Every candidate must match a single-source-of-truth entry in <code>data/acts_registry.yaml</code>: "
+                "royal decree number, Hijri year, Arabic name hints, expected article count ±tolerance, "
+                "pinned viewer GUID, and inferred-type (Law / Implementing Regulation / historical). "
+                "The gate blocked zero shipments so far — the three post-incident restorations passed it. "
+                "No bypass flag, by design.",
+                "تم إضافة أداة تحقق تعمل بمبدأ الفشل الآمن قبل نشر أي نظام جديد مصدره هيئة الخبراء. "
+                "يجب أن يطابق كل نص مرشَّح إدخالاً واحداً مرجعياً في ملف السجل: رقم المرسوم الملكي، السنة الهجرية، "
+                "علامات الاسم العربي، العدد المتوقع للمواد مع هامش التفاوت، معرّف العارض المثبَّت، والنوع المستنتَج."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Personal Data Protection Law — English layer complete",
+              "نظام حماية البيانات الشخصية — اكتمال الطبقة الإنجليزية"),
+            t(
+                lang,
+                "All 43 PDPL (M/19) articles now carry the official Bureau of Experts / SDAIA English translation, "
+                "pulled from the SDAIA &quot;Personal Data English V2 (reviewed April 2023)&quot; PDF with per-article "
+                "provenance metadata. The machine-translation placeholder is removed.",
+                "جميع مواد نظام حماية البيانات الشخصية (م/19) البالغ عددها 43 مادة تحمل الآن الترجمة الإنجليزية "
+                "الرسمية الصادرة عن هيئة الخبراء / سدايا."),
+        ),
+        (
+            "2026-12-22",
+            t(lang, "Labor Law and nine additional acts added",
+              "إضافة نظام العمل وتسعة أنظمة أخرى"),
+            t(
+                lang,
+                "Labor Law M/51 (243 articles, consolidated through 2024) joined the corpus with per-article "
+                "amendment history and 83 Royal Decree gazette-scan galleries. Phase 2B added eight further acts "
+                "(VAT IR, CIT Law + IR, TP Bylaws, Excise Law + IR, Zakat Decree + IR; 481 articles total).",
+                "انضم نظام العمل م/51 (243 مادة، موحَّدة حتى 2024) إلى المجموعة مع تاريخ تعديل لكل مادة. "
+                "أضافت الموجة الثانية ب ثمانية أنظمة أخرى بإجمالي 481 مادة."),
+        ),
+        (
+            "2026-12-21",
+            t(lang, "GSTC decisions flipped to verbatim full-text",
+              "تحويل قرارات اللجان الضريبية إلى النص الكامل الحرفي"),
+            t(
+                lang,
+                "543 verified GSTC VAT decisions now carry the full verbatim Arabic text instead of short summaries, "
+                "with a per-page machine-translated English layer, PDPL redaction at source, and SHA-256 tamper-evidence "
+                "on the archived compendium PDF. 154 earlier decisions are retained in short-summary form.",
+                "543 قراراً معتمداً للجان ضريبة القيمة المضافة تحمل الآن النص العربي الكامل الحرفي بدلاً من الملخصات، "
+                "مع طبقة إنجليزية مترجمة آلياً لكل صفحة، ومعالجة بيانات شخصية عند المصدر، وتجزئة SHA-256 ضد العبث."),
+        ),
+        (
+            "2026-12-20",
+            t(lang, "Launch — VAT Law M/113 published",
+              "الإطلاق — نشر نظام ضريبة القيمة المضافة م/113"),
+            t(
+                lang,
+                "VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC "
+                "decision references. Arabic extracted from ZATCA official PDF via vision transcription; checked "
+                "with automated BiDi linters and pdftotext numeric-diff.",
+                "تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC."),
+        ),
+    ]
+    body = []
+    for date, heading, entry in entries:
+        body.append(
+            f'<section class="update-entry">'
+            f'<h2>{esc(date)} — {esc(heading)}</h2>'
+            f'<p>{entry}</p>'
+            f'</section>'
+        )
     return (
         head(title, lang, path)
         + "</head>\n<body>\n"
@@ -1413,8 +1529,7 @@ def render_updates(lang: str) -> str:
         + '<article class="article-page">'
         + f"<h1>{esc(title)}</h1>"
         + f"<p>{esc(header_p)}</p>"
-        + f"<h2>{entry_date}</h2>"
-        + f"<p>{entry_body}</p>"
+        + "\n".join(body)
         + "</article></div>"
         + footer_html(lang)
         + "</body></html>\n"
