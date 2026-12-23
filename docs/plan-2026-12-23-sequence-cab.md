@@ -202,6 +202,160 @@ Secondary: foreign-counsel SEO via rich snippets.
 5. Each step's own execution may surface new design questions — those
    run through Fable+Neon similarly before committing.
 
-## Review outcome
+## Review outcome (2026-12-23, Fable + Neon converged)
 
-(empty until Fable+Neon ran)
+Reports: `~/reports/nizamlex-plan-cab-2026-12-23/{fable,neon}.md`.
+
+### Critical factual correction (external WebSearch verified)
+
+Our policy doc `docs/decision-policy-m41.md` is anchored on a **repealed law**.
+
+- **M/41 (1424H / 2003)** — the Copyright Protection Law we cite — **has been
+  repealed**. Within M/41 itself the "official texts" exclusion was Article 4(1),
+  not Article 7 (Art 7 governed folklore).
+- The replacement is **Royal Decree M/169** (14/08/1447H = 2 Feb 2026, published
+  in Umm Al-Qura 13 Feb 2026, entered into force 12 Aug 2026, 180 days post-
+  publication; CoM Decision 560 of 08/08/1447H).
+- Under M/169, the exclusion sits in **Article 4(2)** and now explicitly covers
+  *"decisions and orders issued by administrative and quasi-judicial
+  committees"* — this strengthens the basis for republishing GSTC decisions.
+- Primary sources (verify verbatim before shipping):
+  - https://www.uqn.gov.sa/decisions-and-regulations/4000303 (royal decree)
+  - https://www.uqn.gov.sa/decisions-and-regulations/4001498 (implementing
+    regulations)
+- Secondary (triangulation): Trowers, Baker McKenzie, Mondaq, AO Shearman.
+
+### Convergence on step (c) M/41 → M/169
+
+- Rename `docs/decision-policy-m41.md` → `docs/decision-policy-m169.md`; keep
+  a short stub at the old filename pointing forward so any earlier external
+  reference still resolves.
+- Cite M/41 Art 4(1) only as repealed predecessor; governing clause is
+  **M/169 Art 4(2)**.
+- Verify the exact Arabic text + numbering on the Jeddah VM against both
+  boe.gov.sa and uqn.gov.sa before committing the final citation.
+- Add a note: the exemption covers the underlying decision text only, not
+  editorial headnotes/commentary that GSTC/MOJ may add in their compendium
+  — our rendering already ships the body only, no imported headnotes.
+- **Divergence resolved (citation-only, not full-act publication):** M/169
+  stays citation-only in the policy doc. Fable argued for publishing as
+  `/sa/ip/law/`; Neon argued citation-only. Citation-only is the smaller
+  reversible first step — if later we want the full act, nothing in this
+  decision blocks that.
+- GSTC full-text decisions **stay live** during the 14-day verification
+  window (both reviewers agreed). Reverting 543 URLs for a 2-day fix
+  causes unnecessary GSC churn.
+- **New single-source-of-truth for the citation** (Fable's key correction):
+  add a `references:` section to `data/acts_registry.yaml` containing one
+  entry for the copyright-exception clause (law RD, Hijri + Gregorian
+  dates, article number, exact AR text, unofficial EN, source URL, retrieved
+  timestamp, SHA-256 of AR text). Both the policy doc AND the b-059
+  JSON-LD/HTML provenance templates read from this one file — a change to
+  the citation changes one file, not thousands of pages.
+
+### Convergence on step (a) re-scrape
+
+- **New order (swap from draft):** **M/34 Arbitration (58 arts) → M/93
+  Commercial Courts (69) → M/50 Bankruptcy Law (231)**. Stress-test the
+  gate on the two small acts before the large one.
+- Identity check: **royal-decree number PLUS Hijri decree date PLUS exact
+  Arabic title** — not just the "نظام" vs "اللائحة" word check. RD numbers
+  collide across Hijri years (Neon). Extend `acts_registry.yaml` planned
+  entries with `decree_date_hijri` (already present on `in_force` entries;
+  propagate to `planned`).
+- Add an `amended_through` field to each registry entry so BOE viewer's
+  consolidated-vs-original-text choice is explicit.
+- Known-article substantive check: compare Art 1 + one signature
+  substantive article against an external law-firm summary before
+  promoting to in_force. Not just structural pass of the gate.
+- **IRs defer to NZML-063b** (follow-on): after the three Laws land,
+  re-scrape Arbitration IR and Bankruptcy IR fresh (NOT from the quarantined
+  JSONs), gate-validate them as IRs, publish under `/sa/{slug}/ir/` with
+  bidirectional link to the parent Law.
+- 1931 Commercial Code stays quarantined. Reopen only if we build an
+  explicit `legislationLegalForce: NotInForce` status model with `noindex`.
+- Post-restore: run `scripts/smoke.py` on each act's landing + 2 random
+  articles (EN + AR, desktop + mobile); CF cache purge; GSC URL Inspection
+  on the 3 hubs; `<lastmod>` refresh in sitemap.
+
+### Convergence on step (b-059) static layer
+
+JSON-LD corrections (merge both reviewers):
+
+- `legislationIdentifier` include Hijri year (`"SA:RD:M/51-1426H:Art-77"`)
+  to prevent RD-number collisions.
+- `legislationJurisdiction`: `{"@type":"Country","name":"Saudi Arabia","identifier":"SA"}`.
+- `datePublished` = statute's official publication date (NOT our snapshot);
+  `dateModified` = our snapshot_date.
+- Add `legislationLegalForce: https://schema.org/InForce` (or `NotInForce`)
+  — critical for agents filtering live vs repealed law.
+- Add `isBasedOn` (or `sameAs`): pinned boe.gov.sa viewer URL — binds our
+  page directly to the sovereign source (Fable: "важнейшее поле для AI-cite").
+- `sdPublisher` = nizamlex; do NOT set `publisher` (we are not the statute
+  author).
+- Add `@id` = canonical article URL.
+- For AR-authoritative/EN-unofficial, express the EN text as `workTranslation`
+  and keep `inLanguage: "ar"` on the top-level `Legislation` node, plus an
+  explicit `usageInfo` note.
+- GSTC decision pages: emit `@type: "DigitalDocument"` (not `"Legislation"`)
+  with `citation` linking the statutes cited.
+
+HTML provenance block:
+
+- **Closed by default** (omit `open` attribute), with a single-line
+  informative `<summary>` carrying the most important provenance signals.
+  Full `<dl>` only shows on expand.
+
+`.json`/`.md` twins:
+
+- **Sibling paths** (`.../article-77.json`, `.../article-77.md`) — the AI-
+  agent and curl convention.
+- Add `<link rel="alternate" type="application/json" href="…">` and the same
+  for `text/markdown` in every article page's `<head>`.
+- CF `_headers` serves `.json` as `application/json; charset=utf-8` and
+  `.md` as `text/markdown; charset=utf-8`.
+
+SHA-256:
+
+- Scope: canonicalised AR body only — `sha256(utf8(nfc(strip(body_ar))))`.
+- Recipe documented in `/llms.txt` (so agents can independently verify).
+
+`/llms.txt` additions:
+
+- **Per-act Markdown index files** (`/sa/labor/law.md` listing all article
+  numbers, titles, `.md` URLs) referenced from `/llms.txt` — gives agents
+  a clean 2-hop lookup.
+- **Copy-pasteable canonical citation template** (both reviewers flagged
+  this; LLMs reliably echo explicit citation formats).
+- **Coverage table** with snapshot dates and explicit non-coverage.
+- Hash-spec documentation for the AR body SHA-256.
+
+### Blind spots to absorb (new scope added to the sequence)
+
+1. **AI crawler reachability audit** (prerequisite for b-059 to move the
+   KPI): verify `robots.txt` and CF Bot Fight Mode explicitly allow
+   `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`,
+   `PerplexityBot`, `Googlebot`. Done during step (b-059).
+2. **IndexNow wired into `release.py`** — direct discovery feed for Bing
+   (which backs ChatGPT Search and Perplexity). Done during step (b-059).
+3. **AI-cite measurement protocol**: a fixed probe-prompt suite run across
+   ChatGPT/Perplexity/Claude monthly, plus CF bot-traffic log analysis on
+   `.json`/`.md` fetches. Without this, b-059 is unfalsifiable. Shipped as
+   part of (b-059) deliverable.
+4. **Machine-readable corrections feed** (`/changelog.json` + visible
+   `/changelog/`) — direct lesson from the 2026-12-23 incident. Each
+   surgical-C/restore becomes a public dated entry. Done during (a) for
+   the three re-scraped acts, extended during (b-059) to a feed.
+5. **CF Pages 20 000-file deploy ceiling check**: current 3 491 HTML +
+   ~360 restored articles + future scope ≈ 12 000+ files once twins land.
+   Add a count check to `scripts/release.py` (warn ≥15 000, fail ≥18 500).
+   Done at the start of (b-059).
+6. **Single-source-of-truth for the copyright citation** (Fable) —
+   implemented as a `references:` section in `data/acts_registry.yaml`
+   consumed by policy doc and JSON-LD/HTML templates (see step (c) above).
+
+### Execution gate
+
+Updated plan reviewed; begin step (c) with these amendments. No further
+Fable+Neon pre-execution review required unless a material new design
+question surfaces mid-step.
