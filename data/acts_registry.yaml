@@ -51,6 +51,21 @@ in_force:
         url: "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
     notes: "Live since NZML-047 OTD merge (2026-12-23). All 43 EN bodies from SDAIA PDF."
 
+  sa-arbitration-law:
+    royal_decree: "M/34"
+    hijri_year: 1433
+    ar_name_must_contain: ["نظام التحكيم"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية"]
+    expected_article_count: 58
+    tolerance: 0
+    inferred_type_expected: law
+    extracted_file: boe-arbitration-law.json
+    boe_viewer_guid: "5535039e-13da-43f6-8f53-a9a700f26485"
+    external_oracle:
+      - name: "WIPO Lex SA029 (Arbitration Law, 2012)"
+        url: "https://www.wipo.int/wipolex/en/text/544381"
+    notes: "Live since NZML-063 step 1 (2026-12-23). Re-scraped via Jeddah VM after 2026-12-23 mislabel incident; alt-GUID was the second hit in the original boe search that the Wave 2 scraper ignored. 58/58 articles parsed, Art 1 opens with 'هذا النظام' (not 'اللائحة'), closing article is a Law-style effective-date clause."
+
 # --- Quarantined (must stay out of BOE_ACTS) --------------------------------
 # These extracted JSONs exist on disk but are structurally NOT the acts their
 # `act.royal_decree` field claims. Validator confirms the mismatch stays true.
@@ -93,21 +108,6 @@ quarantined:
 # JSON. They must be re-scraped via Jeddah VM with pinned viewer GUID, then
 # promoted to in_force. Until then, build.py MUST NOT reference them.
 planned:
-
-  sa-arbitration-law:
-    royal_decree: "M/34"
-    hijri_year: 1433
-    ar_name_must_contain: ["نظام التحكيم"]
-    ar_name_must_not_contain: ["اللائحة التنفيذية"]
-    expected_article_count: 58
-    tolerance: 2
-    inferred_type_expected: law
-    boe_viewer_guid: ""   # pin after Jeddah VM scrape
-    external_oracle:
-      - name: "WIPO Lex SA029"
-        url: "https://www.wipo.int/wipolex/en/text/544381"
-      - name: "Bureau of Experts (search by RD M/34)"
-        url: "https://laws.boe.gov.sa/"
 
   sa-bankruptcy-law:
     royal_decree: "M/50"
