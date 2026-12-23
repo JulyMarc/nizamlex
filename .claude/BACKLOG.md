@@ -12,20 +12,139 @@ boe scraping to the other 14 archived acts until Labor pilot shows SEO traction
 
 | ID | Task | Priority | Status | Effort | Auto |
 |---|---|---|---|---|---|
+| NZML-061 | **Ingest sanity gate** (hard-coded pre-publish check). `acts_registry.yaml` with (royal_decree, hijri_year, ar/en name, expected_article_count±tolerance, pinned boe_viewer_guid, external_oracle URIs, status=in_force/repealed) + preamble regex extractor in `parse_boe_popups.py` + `src/validate/ingest_sanity.py` + `verified:true` human sign-off file + golden-set tests (arbitration_ir_as_law, 1931_as_m93 both must fail; labor must pass). Full spec: `docs/incident-2026-12-23-boe-mislabel.md`. **BLOCKS** any new boe-ingested act including re-scrape of real M/34 and M/93 and NZML-048. | high | todo | medium | partial |
+| NZML-062 | 11 empty-AR articles (10 in sa-excise-ir at nums 1-4, 8, 16-18, 49, 60; VAT IR art 32). EN populated from EN-only ZATCA amendments PDF; AR counterpart was not sourced. Either hand-reconstruct AR from ZATCA's AR source, or add a visible "AR counterpart pending" badge. Not mislabel — passive incompleteness. Surfaced by `scripts/audit_corpus_mislabel.py` on 2026-12-23. | low | todo | small | true |
 | NZML-006 | `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` (301). Verified not done: naliev root still 200, article URLs 404 — need actual 301. Owner-owned since it's naliev's DNS/host. | high | todo (owner) | small | false |
 | NZML-034 | GSC "URL Inspection → Request Indexing" on ~10-12 priority URLs (home EN+AR, VAT Law landing+art-1, Labor Law landing+art-1+art-77, disputes verified-decisions, 1-2 top decree galleries). Rate-limited ~10/day in the GSC UI. | high | todo (owner) | tiny | false |
 | NZML-053 | M/41 Saudi Copyright Law citation verification (Fable gate open since NZML-037 "verbatim decisions" claim). Not on boe under straightforward queries. Needs multi-source: WIPO Lex, Saudi Legal Portal, academic/BIICL citations, Umm Al-Qura archive. Deliverable: `docs/decision-policy-m41.md` citation footnote with primary source URL + extracted Art 4 text. | medium | todo | small | partial |
 | NZML-055 | OCI account → Pay As You Go ($1 budget alert) to exempt the Jeddah VM from 7-day idle reclamation while keeping Always Free at $0. Neon rec. 2 min in OCI UI. | medium | todo (owner) | tiny | false |
 | NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars; VAT article ↔ ZATCA implementing-reg article; CIT article ↔ ZATCA circulars. Qanoniah's selling point. Start with Labor (biggest non-KSA EN demand). Manual + LLM-assisted curation table, surfaced on article pages. | medium | todo | large | partial |
-| NZML-047 | OTD PDF ingestion. Fetch official EN translations from HRSD / MISA / SDAIA / ZATCA / Eisar mirrors (Neon web-research confirmed they exist). Parse per-article. Use as canonical EN base; Haiku translates only the delta for new amendments. Mark `Official OTD / Nizamlex amended translation` badges. Reduces NZML-052-style maintenance liability. | medium | todo | medium | true |
+| NZML-047 | OTD PDF ingestion for the 3 structurally-clean boe acts (PDPL/Bankruptcy; Labor already EN-complete). Also serves as oracle for NZML-061 gate. Haiku on amendment deltas only. Does NOT apply to Arbitration/CC — they wait for NZML-061-gated re-scrape of real M/34 and M/93. | medium | todo | medium | partial |
 | NZML-049 | Delegation links parser: scan article bodies for `تحدد اللائحة ...` / `يحدد النظام ...` style cross-references and link them to the implementing-reg article they point to. Cheap compliance-practitioner value. | low | todo | medium | true |
-| NZML-048 | Companies Law M/132 — second boe act after Labor's GSC gate (6-8 wk). Full NZML-043 pipeline (parse_boe_popups + render_boe_act_page). Gate: Labor shows non-branded non-KSA EN impressions; if not, pivot per Fable's "decisions > laws" moat ranking. | medium | blocked | medium | true |
+| NZML-048 | Companies Law M/132 — second boe act after Labor's GSC gate (6-8 wk). Full NZML-043 pipeline. Gate: Labor shows non-branded non-KSA EN impressions; if not, pivot per Fable's "decisions > laws" moat ranking. **Additionally blocked by NZML-061.** | medium | blocked | medium | true |
+| NZML-063 | Re-scrape real Arbitration Law M/34 (58 arts) + real Commercial Court Law M/93 (69 arts) via Jeddah VM with pinned boe_viewer_guid. Blocked by NZML-061. When done, publish under `/sa/arbitration/law/` and `/sa/commercial-court/law/` replacing the current "Under re-scrape with sanity gate" placeholders. Optionally also expose Arbitration IR at `/sa/arbitration/ir/` from the quarantined `data/raw/boe/arbitration-ir/` scrape. Do NOT auto-publish the 1931 Commercial Code — needs separate status-modelling discussion (historical / largely repealed section). | medium | blocked (NZML-061) | medium | partial |
 | NZML-050 | Point-in-time text viewer / diff. NZML-050 shipped the timeline; owner asked for "big B" which became NZML-052 (gazette scans). This slot is now the deeper step: OCR the gazette scans + render per-article pre-amendment text with diff viewer. Separately tracked as NZML-054. | — | superseded | — | — |
 | NZML-054 | OCR + English structured summary on decree gallery pages. Neon: remove `noindex` only after ≥250 words of EN summary per page. Pipeline: Haiku 4.5 vision on JPG scans → structured summary (decree, dates, articles amended, amendment class) → pre-amendment article-text reconstruction where possible. Estimated $5-8. Blocks SEO traction on decree URLs. | medium | blocked (GSC gate) | medium | true |
 | NZML-056 | Click tracking on "View gazette scan" and "boe viewer" links. If >5%/mo on Labor → trigger Tax-block expansion (CIT + VAT amendments, both small). Do NOT auto-trigger Commercial Court (210 amendments) — overreach per Neon. | low | blocked (GSC gate) | tiny | true |
 | NZML-009 | Multi-URL tripwire — extend `scripts/tripwire.py` + `data/tripwire_sources.json` to watch boe/ZATCA/GSTC/MISA/HRSD main entry pages for amendment events. Cheap daily cron on karab. Alerts via TG. | low | todo | small | true |
 | NZML-020 | Decisions landing: client-side year + substring filter. Count is already >400 (543 verified + 154 legacy), threshold passed. Pagefind or a small inline JS. | low | todo | small | true |
 | NZML-022 | Custom 404 page. | low | todo | tiny | true |
+
+## Ideas (owner 2026-12-22 — need Fable+Neon triangulation before execution)
+
+Raw ideas owner wants to work through with Fable + Neon in a separate session
+before committing engineering time. Do NOT silently start building these —
+each needs its own triangulation ping first (same pattern as the Path 1
+pivot). Priority stays `idea` until that validation lands.
+
+### NZML-057 — Article TOC summaries ("о чём эта статья")
+
+Owner wording (2026-12-22): «к статьям законов в оглавлении добавить краткие
+приписки о чём они, если это вообще возможно; понятно что законодатель это
+не предусмотрел и это наша самодеятельность, но может быть это упростит
+навигацию».
+
+What: beside every article number in a law's sticky-nav / contents tree,
+render a short (≤100-char) one-liner summary of what the article is about.
+Not statute-authored — our own editorial layer.
+
+Open questions for Fable+Neon:
+- Does this materially help foreign counsel navigate a 243-article Labor
+  Law, or is it clutter that fights the sticky-nav density?
+- How to generate: Haiku 4.5 one-shot per article? Fable only for the ~5
+  priority acts? Owner-written for a flagship few?
+- Do we visibly mark these as editorial / non-authoritative, or let
+  readers treat them as the article title?
+- Cost + maintenance: when an article is amended, does the summary
+  auto-regenerate? Does stale summary = bigger reputational risk than no
+  summary?
+- i18n: AR summaries side-by-side with the article title, or EN-only in
+  EN nav?
+
+### NZML-058 — Legal entity syntax highlighting ("code-editor-style colour layer")
+
+Owner wording: «в тексте предусмотреть какой-то дополнительный слой для
+визуального упрощения, например, цветовая (не навязчивая, слабым подсветом)
+дифференциация каких либо сущностей, например субъектов/объектов нормы,
+каких то действий или условий и т.д., аналогично тому как подсвечиваются спец
+слова в коде программном, надо ресёрч провести того что можно было бы из
+подсветки редакторов кода использовать или того как юридические тексты можно
+было бы подсвечивать, обогащать и делать удобными для чтения, это применимо
+к англ и араб текстам сразу, но чтобы это можно было включить и отключить
+при просмотре».
+
+What: an opt-in visual layer that colour-codes legal entities in the article
+body — subjects (employer / taxpayer / authority), objects (contract / tax
+period / sum), conditions ("if … then …"), temporal markers, penalty
+amounts, cross-references. Subtle, not neon.
+
+Open questions:
+- Prior art: law-journal typography, Westlaw/Lexis highlighters, Casemine
+  colour conventions, academic legal-text annotation research. What do
+  professionals actually find usable vs decorative?
+- NER pipeline: classical NER / spaCy Arabic / LLM structured extraction /
+  manually-written regex. Cost of running on 5000+ articles twice
+  (AR + EN).
+- Toggle UI: per-article? Per-session (localStorage)? URL query param?
+- Bidi issues in Arabic highlights — are span colours stable across RTL?
+- Does it actually help a foreign-counsel skim, or does it look
+  childish next to a Lexis document?
+- Regression risk: contrast on the dark theme we already run.
+
+### NZML-059 — Agent-ergonomic service layer ("make nizamlex good for AI agents")
+
+Owner wording: «если это ещё не предусмотрено, подумать как сервис сделать
+удобным для агентов, чтобы они не запутались в версиях, в нормах и т.д.,
+чтобы понимали куда и как».
+
+What: explicit affordances for LLM/agent consumers on top of what's already
+there (schema.org/Legislation, per-article permalinks, AR-first disclosures):
+- Machine-readable `/.well-known/nizamlex.json` with site capabilities,
+  current corpus version, canonical URL patterns.
+- `?format=json` on every article/decision URL returning the structured
+  record (body_ar, body_en, amendments[], related_decisions[]).
+- An MCP server exposing search / browse / cross-ref / point-in-time
+  queries.
+- Agent-focused docs on `/agents/` explaining how to disambiguate
+  versions, how `snapshot_date` works, what "unofficial MT" means.
+
+Open questions:
+- Who's the actual consumer — code-pipe agents building RAG, or end-user
+  AI assistants like Claude/ChatGPT responding to a KSA-law question?
+  Design priorities differ.
+- MCP vs REST vs just-well-marked-HTML: pick one and do it well, don't
+  half-ship all three.
+- Rate-limiting, attribution requirements, citation guidance if an agent
+  reproduces our MT.
+- Does MCP exposure improve our AI-cite rate (the actual KPI from
+  NZML-021 llms.txt)? Measurable or theatre?
+
+### NZML-060 — Legal calculators / outcome tools
+
+Owner wording: «возможно нужно сделать какие то калькуляторы или
+определяторы последствий при условии ввода исходных состояний, но тоже
+лучше сначала проанализировать востребованность подобного и сложность в
+реализации и поддержке».
+
+What: given input state (employment duration, salary, termination reason;
+or taxable supply value; or arbitration award size), compute statutory
+outcomes (end-of-service gratuity, VAT amount, enforcement fees, appeal
+deadlines).
+
+Open questions:
+- Legal exposure: calculator output *feels* authoritative, invites
+  reliance, trips the KSA Law of Legal Profession. Even with disclaimers
+  it is different from publishing statutory text.
+- Audience validation: do foreign HR / tax / compliance teams actually
+  want calculators from an independent reference, or do they already use
+  Big-4 / in-house tools they trust more?
+- Build cost: each calculator is ~weeks of work (rules, edge cases,
+  tests, bilingual UI). Maintenance when the statute changes.
+- Priority list: end-of-service gratuity (most-searched), VAT on supply
+  (narrow but high-intent), notice periods, excise rates — in what order?
+- Alternative shape: NOT calculators but interactive "what-article-
+  applies-to-you" decision trees that pass readers to the real statute
+  text we already host. Lower legal risk.
 
 ## Still-active workstreams
 

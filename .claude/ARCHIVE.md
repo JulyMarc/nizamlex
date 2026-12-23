@@ -6,6 +6,7 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 
 | ID | Task | Done |
 |---|---|---|
+| NZML-INC1 | **Incident 2026-12-23**: Wave 2 scraper returned Arbitration Implementing Regulations (19 arts) under "Arbitration Law M/34" label and the 1931 Ottoman Commercial Code (633 arts, largely repealed) under "Commercial Court Law M/93" label. Surgical C unpublish deployed (`0cea0a88`, commit `10e9f6a`), CF cache purged. 3693 HTML pages (was ~4000), 9/9 tests. Raw + extracted quarantined as `arbitration-ir/` and `commercial-code-1931/`. Corpus-wide audit confirmed no other mislabel on the remaining 19 acts (`~/reports/nizamlex-corpus-audit-2026-12-23/`). Postmortem: `docs/incident-2026-12-23-boe-mislabel.md`. DEVIATIONS logged. Followup: NZML-061 ingest sanity gate, NZML-063 re-scrape real M/34 + M/93. | 2026-12-23 |
 | NZML-007 | Owner registered `sc-domain:nizamlex.com` in GSC + granted service-account access. | 2026-12-20 |
 | NZML-008 | Initial sitemap submitted (270 URLs, 0 warnings). | 2026-12-20 |
 | NZML-012 | `docs/naming-and-reserved-words.md` KSA MCI reserved-word audit. | 2026-12-20 |
