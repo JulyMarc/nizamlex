@@ -359,3 +359,108 @@ SHA-256:
 Updated plan reviewed; begin step (c) with these amendments. No further
 Fable+Neon pre-execution review required unless a material new design
 question surfaces mid-step.
+
+---
+
+## NZML-065 scope + Fable+Neon validation outcome (2026-12-23 late)
+
+After (c), (a), and b.1..b.3 shipped, the remainder of NZML-059 lives
+in **NZML-065**: b.3 tail + b.4 twins + b.5 discovery + guardrails +
+KPI. Fable+Neon reviewed the plan (reports under
+`~/reports/nizamlex-nzml065-validation-2026-12-23/`). Converged
+corrections:
+
+### Pre-flight proven (not just planned)
+- **CF Pages Direct Upload auto-Content-Type works for `.json` and `.md`**.
+  Manual probe deploy 2026-12-23: `.json` → `application/json`, `.md` →
+  `text/markdown; charset=utf-8`. No `_headers` glob needed. Fable's
+  #1 concern cleared before implementation.
+- **CF Pages Direct Upload ignores dotfiles** (SPA fallback-served the
+  root `index.html` for `.content-type-probe.json`). Keep twin paths
+  non-hidden.
+
+### New execution order (converged)
+1. **b.5a first** — CF ceiling guard in `release.py`: **14 000 warn /
+   18 000 fail**, plus single-build delta guard (warn on +3 500 files).
+   Ship BEFORE b.4 doubles the file count.
+2. **b.3 tail** — build a shared Python helper that pulls
+   `boe_viewer_guid` from `data/acts_registry.yaml.in_force.<act_id>`
+   at build time. Use it in every top-level `Legislation` JSON-LD
+   block for `isBasedOn` (BOE viewer URL, since it's the actual
+   derivation source) and `@id`. Warn-but-emit when GUID is empty
+   (currently 5/27 acts have GUIDs; Fable flagged this gap).
+3. **b.4** — twins + ABSOLUTE `<link rel="alternate">` URLs +
+   `<details>` block + `/llms.txt` rewrite.
+4. **Post-build validator** — fail-closed check in release.py (after
+   build, before deploy): every `<link rel="alternate">` target
+   exists in `site/`, every `.json` twin parses, every JSON-LD block
+   parses, every `boe_viewer_guid` link is a valid `https://` URL.
+   This is the Fable+Neon #6-#blind-spot crosscut that prevents a
+   repeat of the 2026-12-23 silent-publish class of bug.
+5. **b.5b** — IndexNow diff-based (hash-based change detection; never
+   on cosmetic deploys), ONE deliberate bulk submission after
+   NZML-065 goes live. KPI probe suite.
+
+### Critical factual fixes to the plan text
+- **`datePublished` was mis-mapped**. `decree_date_hijri` is the royal-
+  decree **issuance/signature** date — this maps to
+  **`legislationDate`**. Umm Al-Qura **gazette publication date** is a
+  separate field we don't always have in the manifest; map that to
+  `datePublished` only when present. Do NOT approximate. `dateModified`
+  stays = `snapshot_date`.
+- **`<link rel="alternate">` MUST be absolute URLs**. Relative
+  `href="article-N.json"` inside `article-N/index.html` resolves to
+  `/article-N/article-N.json` and 404s on every page (Neon's #6).
+- **Decisions get their own `.json` schema**, NOT the law schema with
+  blank `royal_decree`/`article_number`. Decision pages' JSON-LD type
+  flips to `DigitalDocument` with `citation` array linking the
+  statutes applied.
+- **`isBasedOn` = BOE viewer URL** (Fable+Neon concur): BOE serves the
+  consolidated post-amendment text that matches our hash; Umm Al-Qura
+  publishes original + separate amendments. Mislabelling the source
+  there would break SHA-256 traceability.
+- **Hash recipe explicitly documents Arabic normalization**: NFC +
+  strip whitespace is baseline; Fable flagged that tashkeel/tatweel
+  handling must be explicit. Publish a 5-line reference snippet in
+  `/llms.txt` so agents can reproduce the hash.
+
+### Divergences resolved
+- **`.md` structure**: Neon wanted YAML frontmatter; Fable wanted plain
+  markdown. Compromise: **short machine-readable provenance HEADER
+  block** at top (3-4 lines, markdown-style, not YAML — carries URL,
+  act, article, snapshot, hash, license), body, short footer. Both
+  concerns satisfied: provenance in first 100 tokens (Neon RAG-chunk
+  argument) + `.md` stays a readable document not a JSON-in-disguise
+  (Fable).
+- **`<details>` summary content**: keep crisp (act name + snapshot +
+  AR-authoritative note); license token stays inside `<dl>` where
+  closed-but-indexed content lives. Both reviewers agreed closed
+  `<details>` IS indexed by crawlers; disagreement was cosmetic.
+- **Sitemap policy for twins**: HTML in sitemap only. `.json` and
+  `.md` discovered through `<link rel="alternate">` and `/llms.txt`.
+  Fable's "`.md` in sitemap" rejected — risk of markdown cannibalising
+  HTML search ranking is higher than discovery benefit.
+- **KPI probe method**: combine both approaches — 20–25 prompts/month
+  via search-enabled APIs (Perplexity Sonar, OpenAI/Anthropic web-
+  search tools) for reproducible series + 5 prompts/quarter via
+  **fresh logged-out** consumer chat UIs for ranking-drift sanity
+  check. Both logged in `data/kpi_ai_cite.jsonl`.
+
+### Blind spots absorbed
+- **Bilingual EN/AR twin multiplication**: emit ONE canonical twin
+  per logical article (bilingual JSON + bilingual MD), referenced
+  from both EN and AR HTML pages. Not two twins per logical article.
+  Explicit policy before codegen.
+- **Hash recipe underspec for Arabic**: publish normalization recipe
+  in `/llms.txt` with a 5-line Python snippet so agents can reproduce
+  the hash independently.
+- **Post-deploy smoke for twin fetchability**: extend `scripts/smoke.py`
+  with 3 random-sample twin checks (200 + Content-Type + AR UTF-8).
+
+### Single highest-leverage correction (from both reviewers, combined)
+Add the **post-build fail-closed validator** in `release.py` before
+anything else in b.3/b.4 lands. It catches the `<link rel="alternate">`
+404 bug, the JSON-LD escape bug, the missing `boe_viewer_guid` case,
+AND any future machine-layer regression — one 30-50 line validator
+pays for itself after a single prevented incident, and it's the exact
+pattern that worked for NZML-061 at the ingest side.
