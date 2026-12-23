@@ -1256,7 +1256,7 @@ def render_home(lang: str) -> str:
                 ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
                 ("Arbitration Law", "/en/sa/arbitration/", True, "Arbitration Law M/34 (58 articles, re-scraped after 2026-12-23 incident)"),
                 ("Bankruptcy Law", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50 (231 articles, re-scraped after 2026-12-23 incident)"),
-                ("Commercial Court Law M/93", "#", False, "Under re-scrape with sanity gate"),
+                ("Commercial Courts Law", "/en/sa/commercial-court/", True, "Law of Commercial Courts M/93 (94 articles, 2020)"),
                 ("Companies Law", "#", False, "Coming after Labor GSC gate"),
                 ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
             ],
@@ -1283,7 +1283,7 @@ def render_home(lang: str) -> str:
                 ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
                 ("نظام التحكيم", "/ar/sa/arbitration/", True, "نظام التحكيم م/34 (58 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
                 ("نظام الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50 (231 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
-                ("نظام المحكمة التجارية م/93", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
+                ("نظام المحاكم التجارية", "/ar/sa/commercial-court/", True, "نظام المحاكم التجارية م/93 (94 مادة، 2020)"),
                 ("الشركات", "#", False, "قريبًا"),
                 ("المعاملات المدنية", "#", False, "قريبًا"),
             ],
@@ -1517,7 +1517,7 @@ GROUPS = {
     "data-protection":  {"en": "Data Protection (PDPL)", "ar": "حماية البيانات الشخصية"},
     "arbitration":      {"en": "Arbitration", "ar": "التحكيم"},
     "bankruptcy":       {"en": "Bankruptcy", "ar": "الإفلاس"},
-    "commercial-court": {"en": "Commercial Court", "ar": "المحكمة التجارية"},
+    "commercial-court": {"en": "Commercial Courts", "ar": "المحاكم التجارية"},
 }
 
 # Path 1 pivot (NZML-043): acts ingested from boe.gov.sa via Jeddah VM.
@@ -1539,6 +1539,7 @@ BOE_ACTS = {
     "sa-pdpl":                {"file": "boe-personal-data-protection.json",  "group": "data-protection", "slug": "law"},
     "sa-arbitration-law":     {"file": "boe-arbitration-law.json",           "group": "arbitration",     "slug": "law"},
     "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",             "group": "bankruptcy",      "slug": "law"},
+    "sa-commercial-court-law": {"file": "boe-commercial-court-law.json",       "group": "commercial-court", "slug": "law"},
 }
 # 2026-12-23 second P0 discovery: sa-bankruptcy-law was ALSO the Implementing
 # Regulations (98 arts; manifest title_ar literally said

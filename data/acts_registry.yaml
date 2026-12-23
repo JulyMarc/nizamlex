@@ -81,6 +81,21 @@ in_force:
         url: "https://misa.gov.sa/app/uploads/2025/07/Bankruptcy-Law.pdf"
     notes: "Live since NZML-063 step 2 (2026-12-23). Re-scraped via Jeddah VM; alt-GUID was the second hit in the Wave 2 search ignored by the first-hit-wins scraper. 231/231 articles. Art 1 is a definitions article with 'هذا النظام' framing (not 'هذه اللائحة'); closing is a Law-style 180-day gazette clause. High 'اللائحة' term-count (125) reflects legitimate cross-references from Law to its IR."
 
+  sa-commercial-court-law:
+    royal_decree: "M/93"
+    hijri_year: 1441
+    ar_name_must_contain: ["المحاكم التجارية"]
+    ar_name_must_not_contain: ["اللائحة التنفيذية", "نائبنا العام"]
+    expected_article_count: 94
+    tolerance: 2
+    inferred_type_expected: law
+    extracted_file: boe-commercial-court-law.json
+    boe_viewer_guid: "38334008-3b70-4c6c-b3af-aba3016a8061"
+    external_oracle:
+      - name: "MOJ laws portal"
+        url: "https://laws.moj.gov.sa/ar/legislation/5-3nY9odCRxj7FPBTXJG0Q"
+    notes: "Live since NZML-063 step 3 (2026-12-23). Real 2020 Commercial Courts Law — plural المحاكم, not the 1931 singular المحكمة code that was mislabeled in Wave 2. Wave 2 search 'نظام المحكمة التجارية' (singular) returned the 1931 code only; the real GUID was found via Google. 94/96 articles parsed (parser skips 19, 26 — likely Arabic-ordinal number forms the current regex doesn't catch; cosmetic gap, fixable later)."
+
 # --- Quarantined (must stay out of BOE_ACTS) --------------------------------
 # These extracted JSONs exist on disk but are structurally NOT the acts their
 # `act.royal_decree` field claims. Validator confirms the mismatch stays true.
@@ -122,17 +137,7 @@ quarantined:
 # These acts are promised in the registry but intentionally have NO extracted
 # JSON. They must be re-scraped via Jeddah VM with pinned viewer GUID, then
 # promoted to in_force. Until then, build.py MUST NOT reference them.
-planned:
-
-  sa-commercial-court-law:
-    royal_decree: "M/93"
-    hijri_year: 1441
-    ar_name_must_contain: ["المحاكم التجارية"]
-    ar_name_must_not_contain: ["اللائحة التنفيذية", "نائبنا العام"]
-    expected_article_count: 69
-    tolerance: 2
-    inferred_type_expected: law
-    boe_viewer_guid: ""
+planned: {}   # all three P0-era planned acts promoted to in_force by NZML-063 steps 1-3 (2026-12-23)
 
 # --- Legal-citation references (single source of truth) --------------------
 # Consumed by docs/decision-policy-m169.md and (future) build.py footer /

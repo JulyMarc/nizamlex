@@ -358,11 +358,11 @@ PER_ACT_META = {
         "source_url": "https://laws.boe.gov.sa/",
     },
     "sa-commercial-court-law": {
-        "title_ar": "النظام التجاري (نظام المحكمة التجارية)",
-        "title_en": "Commercial Court Law",
+        "title_ar": "نظام المحاكم التجارية",
+        "title_en": "Law of Commercial Courts",
         "royal_decree": "M/93",
         "decree_date_hijri": "1441/08/15",
-        "snapshot_date": "2026-12-22",
+        "snapshot_date": "2026-12-23",
         "source_url": "https://laws.boe.gov.sa/",
     },
 }
