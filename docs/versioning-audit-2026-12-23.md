@@ -199,3 +199,178 @@ triangulation (consequential-plan gate, per project protocol). Each
 wave's per-act procedure gets the ingest sanity gate; each release gets
 the build sanity gate. Golden tests get added per act. No silent
 promotion.
+
+---
+
+## Review outcome (Fable + Neon, 2026-12-23 late)
+
+Reports: `~/reports/nizamlex-versioning-plan-2026-12-23/{fable,neon}.md`.
+Prompt + plan copy there. Executed a physical audit (article-number
+diff + raw HTML class inspection) during review to feed hard evidence
+back into the convergence.
+
+### Critical factual findings (evidence-verified)
+
+**Income Tax Law M/1 actually has 81 articles** (confirmed: BOE raw HTML
+contains `81 article_item divs`; our parser extracts 80, `skipped_unknown
+_number: 1`). Phase 2A `sa-cit-law` has 69. The arithmetic that makes
+sense of both: **81 total − 12 repealed (Arts 44-55, Chapter 10
+Natural-Gas Investment Tax, repealed by M/70 of 1439 AH) = 69**.
+
+- **ZATCA Phase 2A** publishes a post-M/70 consolidated snapshot: Arts
+  44-55 absent, 61 present → 69 articles.
+- **BOE** shows the pre-M/70 state: Arts 44-55 fully bodied as if live,
+  no `revoked-article` CSS class, no `ملغاة` Arabic repeal marker in
+  the raw HTML. BOE is **stale on M/70 integration**.
+- **Our parser** correctly extracts all 80 of 81 live article_item divs
+  from BOE; 1 is a legitimate parsing gap (likely Art 81 "Transitional
+  Provisions" with an unusual title form). Not a corpus-wide bug.
+
+**The "BOE scraper silently drops repealed-article markup" hypothesis
+(Neon #8) is NOT confirmed by inspection.** BOE doesn't use a
+`revoked-article` class or `ملغاة` text on Labor Law M/51 or Income Tax
+M/1 raw HTML. What BOE does with repeals is embed the repealing decree
+into the article's amendment popup (which our scraper DOES capture).
+The scraper's `revoked_articles: 0` across all Group A acts is honest
+for BOE — but it conflates "no repeal on BOE" with "no repeal legally".
+**The real bug is model-level, not scraper-level**: BOE is not the
+source of truth for repeal state; ZATCA + Umm Al-Qura are.
+
+### Reinterpretation of the plan
+
+1. **CIT = M/1** confirmed. Retire `sa-cit-law` (Phase 2A); promote
+   `sa-income-tax-law-boe` to canonical. Keep ZATCA PDF snapshot in
+   `data/archive/` (Fable) so we retain the post-M/70 consolidation
+   view until BOE catches up. Retain repealed Arts 44-55 as
+   `legislationLegalForce: NotInForce` addressable stubs so historical
+   GSTC tax disputes can still cite them.
+
+2. **Wave 1 first**, but preceded by **Wave 0 prerequisites** that
+   both reviewers flagged independently:
+   - **W0.1 Decouple `_article_history_html`** from
+     `render_boe_article_page`. Unify the shape across all three
+     renderers (Phase 1, Phase 2A, BOE) around one `amendments[]`
+     schema with a `source_kind` discriminator
+     (`boe_popup | zatca_diff | manual_registry`). Blocks (A)
+     Group B promotion, (B) Group C adapter, (D) Wave 4 YAML registry
+     — all three waves depend on this.
+   - **W0.2 Audit the 1 skipped article** in Income Tax M/1 (parser
+     fix) + **sanity-check Art 81 Transitional Provisions**.
+   - **W0.3 Scraper repeal-handling** — write unit test asserting that
+     a BOE act with popup-embedded repealing decrees produces
+     `source_kind=boe_popup` amendment records with `kind=repeal`
+     when the amendment popup text contains repealing language
+     (`يلغى`, `ينسخ`, `يستعاض عن`). This upgrades the current scraper
+     without changing BOE scrape surface.
+   - **W0.4 Article-sequence completeness gate** in `ingest_sanity.py`:
+     for every act, assert contiguous `1..N` (plus bis/ter `مكرر`)
+     and warn on any gap or `skipped_unknown_number > 0`. Would have
+     flagged Income Tax before promotion.
+
+3. **VAT IR adapter: option (A) refined** (both reviewers converged):
+   - Render under a visually distinct mode `source_kind: zatca_diff`,
+     explicitly NOT the Royal-Decree timeline UI.
+   - Label "Textual comparison from ZATCA consolidated edition
+     (pp. X–Y). Amending Board Resolution number and effective date
+     not yet verified against primary source."
+   - Haiku pass over `source_note` + PDF footnotes at `page_start/
+     page_end` to recover ZATCA Board Resolution references where they
+     exist inline. Cost <$1 (Fable + Neon converged).
+   - BOE re-ingest as upgrade when VAT IR appears on BOE with current
+     Board resolution popups. Likely NOT available (Neon #3 flags
+     ZATCA Board resolutions are unevenly indexed on BOE).
+
+4. **Wave 4 ZATCA-only acts policy:** (C) hybrid YAML registry with
+   fail-closed shape `{decision_id, date_hijri, date_gregorian,
+   source_url, uqn_issue?, summary, affected_articles[]}`. Empty
+   registry = automatic fallback to (A) disclaimer.
+   - **Reclassify GSTC Rules out of Wave 4** (Neon #4): they're
+     published under Royal Order 26040 (1441 AH) / 25711 (1445 AH),
+     not Governor/Minister decisions. Move to Wave 3-track; model
+     26040 → 25711 via the `historical-codes` supersession pattern
+     (NZML-064).
+   - E-Invoicing + TP Bylaws stay Wave 4. **TP Bylaws underwent a
+     major 2023 overhaul** extending TP to Zakat payers — manual
+     registry carries high value here.
+
+5. **Wave 3 execution split** (Neon #5):
+   - **3A Royal Decree Laws** (high BOE confidence): VAT Law M/113 →
+     Excise Law M/86 → **RETT Law** (verify whether we have 2020 A/84
+     or 2025 M/84 — **Neon Trap #1**) → Zakat Decree M/40.
+   - **3B Implementing Regulations** (medium/high BOE risk;
+     15-min-per-act probe then degrade to Wave 4 if absent): CIT IR,
+     Excise IR, RETT IR, **Zakat IR** (verify MR 1007 2024 vs MR 2216
+     2019 — **Neon Trap #2**).
+   - Before promoting VAT Law M/113 via BOE: **do NOT display two
+     timelines**. Reconcile with existing `edition_history` field or
+     drop it.
+
+6. **BOE load-bearing risk mitigations** (both reviewers converged):
+   - **Cold-storage raw HTML + GUID + sha256 + fetched_at_utc** per
+     ingest. Already partial (we keep `data/raw/boe/<slug>/`); add
+     explicit sha256 of ar.html + en.html + manifest.json archive
+     (tarball checkpoint per release).
+   - **Portal-independent legal key** per act: `(royal_decree_or_
+     resolution_id, hijri_date, uqn_issue_no)`. Allows re-anchoring
+     to MOJ / Umm Al-Qura / ZATCA if BOE breaks or GUID changes.
+   - **`verified_at` + `source_as_of` stamp** on every act page.
+
+7. **Verification protocol — 5 new gates to add** (Neon converged +
+   Fable converged):
+   - (G1) **Article sequence completeness**: assert contiguous
+     `1..N` plus bis/ter; warn on gaps or `skipped_unknown_number > 0`.
+   - (G2) **Decree-register reconciliation**: each act carries a pre-
+     compiled list of known amending decrees from Umm Al-Qura /
+     ZATCA / WIPO; assert every known decree appears at least once
+     in `amendments[]`. Catches BOE staleness (self-consistency with
+     BOE never catches a stale BOE page).
+   - (G3) **Chronology + body integrity**: monotonic dates, valid
+     Hijri↔Gregorian conversion, `historical.text_ar != current.body_ar`
+     (catches copy-paste scraper bugs), latest amendment aligns with
+     current consolidated body.
+   - (G4) **AR↔EN legal-fidelity parity**: numeric/date/percentage/
+     decree-number parity between AR body and EN translation; dropped-
+     negation check (`لا يجوز`, `غير خاضع`, `ملغاة`).
+   - (G5) **Golden tests upgraded to 3 fixtures per act**: one
+     amended article, one repealed article (if present) or multi-
+     amended, one unamended (confirms no phantom history).
+     Migration regression gate for Phase 2A → BOE retire: 0 broken
+     internal links, 0 orphaned GSTC cross-refs, 301 coverage on all
+     retired URLs.
+
+### Divergences resolved
+
+- **"Phase 2A parser is bugged"** (Fable #8, Neon #1 caveat): **Not
+  confirmed by inspection.** The 69 vs 81 gap is ZATCA editorial
+  (post-M/70). Phase 2A gets 1-43, 56-60, 62-81 cleanly with no
+  internal gaps outside the 44-55 and 61 zones. Phase 2A doesn't need
+  a parser fix for Income Tax.
+- **"Scraper silently drops `ملغاة`"** (Neon #8 top correction):
+  **Not confirmed**. BOE doesn't use `ملغاة` or `revoked-article`
+  markup on the acts we audited. The gap is at a higher level (BOE is
+  stale vs ZATCA for M/70 integration); the scraper is faithful to
+  BOE. Mitigation is G2 decree-register reconciliation.
+- **Neon's "81 − 12 = 69" model** is the correct legal reading;
+  Fable's "parser bug" hypothesis is now downgraded to "parser gap
+  on 1 article in Income Tax, not a corpus-wide issue".
+
+### Top correction before Wave 1 (converged)
+
+Both reviewers converge on **do Wave 0 before Wave 1**:
+`unify _article_history_html` + `article-sequence completeness gate` +
+`decree-register reconciliation` + `scraper repeal-popup unit test`.
+After Wave 0, Wave 1 runs through the new validators from day one and
+every subsequent wave inherits them. This is the exact pattern that
+NZML-061 + NZML-065 b.5a validator chain now implements — Wave 0 adds
+the version-specific layer.
+
+### What still needs owner decision
+
+1. **Wave 0 execution now or in new session?** It's bounded (~2-3
+   hours), proven pattern, but non-trivial scope. Recommend new
+   session with a fresh head given this session's volume.
+2. **RETT Trap #1** verification — which RETT Law do we actually have?
+   2020 A/84 Regulations or 2025 M/84 Law?
+3. **Zakat IR Trap #2** — MR 1007 (2024) or MR 2216 (2019)?
+4. **GCC VAT banner** approved by owner and shipped this session ✓
+   (commit `af4dbd8`).
