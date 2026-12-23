@@ -555,7 +555,26 @@ JS_V = _asset_hash(APP_JS)
 THEME_V = _asset_hash(THEME_JS)
 
 
-def head(title: str, lang: str, path: str, description: str = "", noindex: bool = False) -> str:
+def canonical_twin_urls(path: str) -> tuple[str, str]:
+    """Return absolute (json_url, md_url) for the canonical EN-tree twin
+    corresponding to an article or decision `path` (NZML-065 b.4).
+
+    One canonical bilingual twin per logical article/decision; both EN
+    and AR HTML pages point at the SAME EN-tree twin URL via
+    <link rel="alternate">. Trailing slash is dropped and `.json` / `.md`
+    appended. Caller must only invoke for paths where a twin exists —
+    emitting `<link rel="alternate">` to a 404 target is exactly the
+    class of bug build_sanity.py now blocks."""
+    # Canonicalize to EN tree regardless of caller's lang.
+    if path.startswith("/ar/"):
+        en_path = "/en/" + path[4:]
+    else:
+        en_path = path
+    base = en_path.rstrip("/")
+    return (f"{BASE_URL}{base}.json", f"{BASE_URL}{base}.md")
+
+
+def head(title: str, lang: str, path: str, description: str = "", noindex: bool = False, twins: bool = False) -> str:
     desc = esc(description or TAG)
     canonical = f"{BASE_URL}{path}"
     noindex_meta = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
@@ -572,6 +591,12 @@ def head(title: str, lang: str, path: str, description: str = "", noindex: bool 
             f'<link rel="alternate" hreflang="en" href="{BASE_URL}{alt}">'
             f'<link rel="alternate" hreflang="ar" href="{BASE_URL}{path}">'
             f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}{alt}">'
+        )
+    if twins:
+        twin_json, twin_md = canonical_twin_urls(path)
+        hreflangs += (
+            f'<link rel="alternate" type="application/json" href="{twin_json}">'
+            f'<link rel="alternate" type="text/markdown" href="{twin_md}">'
         )
     dir_attr = "rtl" if lang == "ar" else "ltr"
     return (
@@ -1000,7 +1025,7 @@ def render_article_page(
     }
 
     return (
-        head(title_short, lang, path, desc)
+        head(title_short, lang, path, desc, twins=True)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
@@ -1703,10 +1728,16 @@ BOE_ACTS = {
 
 
 def _p2a_article_url(lang: str, group: str, act_slug: str, art_key) -> str:
-    """URL for a Phase 2A article permalink. art_key is int or 'annex1'/'annex2'."""
-    if isinstance(art_key, str) and not art_key.isdigit() and art_key.startswith("annex"):
-        return f"/{lang}/sa/{group}/{act_slug}/{art_key}/"
-    return f"/{lang}/sa/{group}/{act_slug}/article-{art_key}/"
+    """URL for a Phase 2A article permalink.
+
+    Rule matches the disk-write loop (NZML-066 fix 2026-12-23): numeric
+    article keys get the `article-` prefix (`/article-5/`); non-numeric
+    keys (`36bis`, `annex1`, `cm-res-100`) stay verbatim. Before this
+    fix, bis-style keys had HTML on disk at `/36bis/` but canonical URL
+    `/article-36bis/` — hreflang 404'd on every such page."""
+    key_str = str(art_key)
+    sub = f"article-{key_str}" if key_str.isdigit() else key_str
+    return f"/{lang}/sa/{group}/{act_slug}/{sub}/"
 
 
 def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | None = None) -> str:
@@ -1933,7 +1964,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
     }
 
     return (
-        head(title_short, lang, path, desc)
+        head(title_short, lang, path, desc, twins=True)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
@@ -2450,7 +2481,7 @@ def render_boe_article_page(article: dict, enriched: dict, lang: str) -> str:
     boe_act_meta = {"official_source": act.get("source_url") or ""}
 
     return (
-        head(title_short, lang, path, desc)
+        head(title_short, lang, path, desc, twins=True)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
@@ -2784,7 +2815,7 @@ def render_verified_decision(d: dict, lang: str) -> str:
     }
 
     return (
-        head(title, lang, path, principle[:160] or summary_en[:160])
+        head(title, lang, path, principle[:160] or summary_en[:160], twins=True)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
@@ -2918,6 +2949,208 @@ def write(path: Path, content: str) -> None:
     path.write_text(content)
 
 
+# --- NZML-065 b.4: sibling .json/.md twins ----------------------------------
+# One canonical bilingual twin pair per logical article/decision, stored
+# under the EN tree. Both EN and AR HTML pages point to the SAME EN-tree
+# twin URLs via <link rel="alternate">. Twin paths derive from the
+# directory-style HTML path: `.../article-77/` → `.../article-77.json`
+# and `.../article-77.md` (sibling to the directory, Fable+Neon converged
+# on the sibling convention — `curl $URL.md` is the dominant AI-agent
+# pattern). Content-Type is auto-served by Cloudflare Pages
+# (application/json and text/markdown; charset=utf-8); verified with a
+# probe deploy before b.4 implementation.
+import hashlib as _hashlib
+import unicodedata as _unicodedata
+
+
+def _ar_body_sha256(body_ar: str) -> str:
+    """Canonicalise Arabic body for hashing: NFC + strip whitespace.
+    Recipe: `sha256(utf8(nfc(strip(body_ar))))`. Published in /llms.txt
+    so agents can independently verify."""
+    nfc = _unicodedata.normalize("NFC", body_ar or "").strip()
+    return _hashlib.sha256(nfc.encode("utf-8")).hexdigest()
+
+
+def _twin_disk_paths(en_lang_path: str) -> tuple[Path, Path]:
+    """Convert an EN-tree HTML path (e.g. '/en/sa/labor/law/article-77/')
+    into (json_file, md_file) under SITE."""
+    rel = en_lang_path.strip("/")
+    return SITE / f"{rel}.json", SITE / f"{rel}.md"
+
+
+def write_article_twins(
+    *,
+    en_lang_path: str,
+    act_id: str,
+    act_name_en: str,
+    act_name_ar: str,
+    royal_decree: str,
+    decree_hijri: str,
+    article_number,
+    title_ar: str,
+    title_en: str,
+    body_ar: str,
+    body_en: str,
+    body_en_source: dict | None,
+    amendments: list | None,
+    snapshot_date: str,
+    legislation_identifier: str,
+    group: str,
+    slug: str,
+) -> None:
+    """Write `.json` + `.md` bilingual twins for one logical article."""
+    json_path, md_path = _twin_disk_paths(en_lang_path)
+    canonical_url = f"{BASE_URL}{en_lang_path}"
+    primary = boe_viewer_url(act_id) or ""
+    sha = _ar_body_sha256(body_ar)
+    citation = (
+        f"{act_name_en} (Royal Decree No. {royal_decree} of {decree_hijri}H), "
+        f"Art. {article_number} — {canonical_url}"
+    )
+    rec = {
+        "schema_version": "1.0",
+        "url": canonical_url,
+        "legislation_identifier": legislation_identifier,
+        "act_id": act_id,
+        "act_name_en": act_name_en,
+        "act_name_ar": act_name_ar,
+        "royal_decree": royal_decree,
+        "decree_date_hijri": decree_hijri,
+        "article_number": article_number,
+        "title_ar": title_ar or "",
+        "title_en": title_en or "",
+        "body_ar": body_ar or "",
+        "body_en": body_en or "",
+        "body_en_source": body_en_source or None,
+        "amendments": amendments or [],
+        "legal_force": "InForce",
+        "authoritative_language": "ar",
+        "snapshot_date": snapshot_date,
+        "provenance": {
+            "primary_source_url": primary,
+            "ar_body_sha256": sha,
+            "hash_recipe": "sha256(utf8(nfc(strip(body_ar))))",
+        },
+        "canonical_citation": citation,
+        "license_url": f"{BASE_URL}/en/about/#license",
+        "license_notice": (
+            "Not copyrightable per KSA Copyright Law M/169 Art 4 ¶2 "
+            "(official texts of legislative, administrative and judicial "
+            "nature, including administrative and quasi-judicial committee "
+            "decisions). See /en/about/#license."
+        ),
+    }
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Markdown twin: short structured header block (not YAML — Fable's
+    # position) + body sections + footer. First ~100 tokens carry
+    # provenance (Neon's RAG-chunking concern).
+    md_lines = [
+        f"# {act_name_en} — Article {article_number}",
+        "",
+        f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
+        f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
+    ]
+    if primary:
+        md_lines.append(f"> **Primary source:** <{primary}>")
+    md_lines += [
+        f"> **SHA-256 of AR body:** `{sha}` · Recipe: `sha256(utf8(nfc(strip(body_ar))))`",
+        f"> **Citation:** {citation}",
+        f"> **License:** Not copyrightable per KSA M/169 Art 4 ¶2 — see {BASE_URL}/en/about/#license",
+        "",
+    ]
+    md_lines += [f"**Arabic — {act_name_ar} — المادة {article_number}**", ""]
+    md_lines += [body_ar or "*(no body)*", "", "---", ""]
+    if body_en:
+        md_lines += [f"**English (unofficial translation)**", "", body_en, ""]
+    md_lines += [
+        "---",
+        "",
+        "*NizamLex unofficial reference. Arabic original prevails on discrepancy.*",
+    ]
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+
+def write_decision_twins(
+    *,
+    en_lang_path: str,
+    decision_id: str,
+    title: str,
+    date: str,
+    body_ar: str,
+    body_en: str,
+    statutes_cited: list | None,
+    source_url: str,
+    source_sha256: str,
+    snapshot_date: str,
+) -> None:
+    """Write `.json` + `.md` twins for one GSTC decision (DigitalDocument
+    shape, NOT Legislation — decisions are tribunal rulings)."""
+    json_path, md_path = _twin_disk_paths(en_lang_path)
+    canonical_url = f"{BASE_URL}{en_lang_path}"
+    ar_sha = _ar_body_sha256(body_ar)
+    citation = (
+        f"GSTC decision {decision_id} ({date or 'n.d.'}) — {canonical_url}"
+    )
+    rec = {
+        "schema_version": "1.0",
+        "type": "DigitalDocument",
+        "url": canonical_url,
+        "decision_id": decision_id,
+        "title": title,
+        "decision_date": date or None,
+        "tribunal": "General Secretariat of Zakat, Tax and Customs Committees (GSTC)",
+        "body_ar": body_ar or "",
+        "body_en": body_en or "",
+        "statutes_cited": statutes_cited or [],
+        "snapshot_date": snapshot_date,
+        "authoritative_language": "ar",
+        "provenance": {
+            "primary_source_url": source_url,
+            "primary_source_sha256": source_sha256,
+            "ar_body_sha256": ar_sha,
+            "hash_recipe": "sha256(utf8(nfc(strip(body_ar))))",
+        },
+        "canonical_citation": citation,
+        "license_url": f"{BASE_URL}/en/about/#license",
+        "license_notice": (
+            "Reproduced under KSA Copyright Law M/169 Art 4 ¶2 "
+            "(decisions and orders of administrative and quasi-judicial "
+            "committees). PDPL-redacted at source. See /en/about/#license."
+        ),
+    }
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    md_lines = [
+        f"# GSTC decision {decision_id}",
+        "",
+        f"> **Date:** {date or 'n.d.'} · **Tribunal:** GSTC",
+        f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
+    ]
+    if source_url:
+        md_lines.append(f"> **Primary source:** <{source_url}>")
+    if source_sha256:
+        md_lines.append(f"> **Compendium SHA-256:** `{source_sha256}`")
+    md_lines += [
+        f"> **Citation:** {citation}",
+        f"> **License:** Reproduced under KSA M/169 Art 4 ¶2. PDPL-redacted at source.",
+        "",
+    ]
+    md_lines += ["**Arabic — النص الكامل**", "", body_ar or "*(no body)*", ""]
+    if body_en:
+        md_lines += ["---", "", "**English (unofficial translation)**", "", body_en, ""]
+    md_lines += [
+        "---",
+        "",
+        "*NizamLex unofficial reference. Arabic original prevails on discrepancy.*",
+    ]
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+
 def main() -> None:
     data = json.loads(ENRICHED.read_text())
     decisions = json.loads(DECISIONS.read_text())
@@ -2958,6 +3191,27 @@ def main() -> None:
                 SITE / lang / "sa" / "vat" / "law" / f"article-{n}" / "index.html",
                 render_article_page(art, lang, total, decisions, act_meta),
             )
+        # NZML-065 b.4: bilingual twin pair, once per logical article,
+        # canonical under EN tree (both EN and AR HTML point here).
+        write_article_twins(
+            en_lang_path=f"/en/sa/vat/law/article-{n}/",
+            act_id=VAT_LAW_ACT_ID,
+            act_name_en="Value Added Tax Law",
+            act_name_ar="نظام ضريبة القيمة المضافة",
+            royal_decree="M/113",
+            decree_hijri="1438",
+            article_number=n,
+            title_ar=art.get("title_ar") or "",
+            title_en=art.get("title_en") or "",
+            body_ar=art.get("body_ar") or "",
+            body_en=art.get("body_en") or "",
+            body_en_source=art.get("body_en_source"),
+            amendments=art.get("amendments"),
+            snapshot_date=act_meta.get("version_date") or "2026-12-22",
+            legislation_identifier=f"SA:RD:M/113-1438H:Art-{n}",
+            group="vat",
+            slug="law",
+        )
 
     # Decisions moved from /sa/vat/decisions/ to /sa/disputes/decisions/ (2026-12-21)
     # Old URLs 301 → new via Zone Redirect Rule in CF (ruleset separate).
@@ -3000,6 +3254,29 @@ def main() -> None:
                     SITE / lang / "sa" / group / slug / sub / "index.html",
                     render_phase2a_article_page(a, enriched, lang, decisions),
                 )
+        # NZML-065 b.4: one twin pair per logical article (outside lang loop).
+        for a in enriched["articles"]:
+            k = a["article_key"]
+            sub = f"article-{k}" if (isinstance(a["article_number"], int) or k.isdigit()) else k
+            write_article_twins(
+                en_lang_path=f"/en/sa/{group}/{slug}/{sub}/",
+                act_id=act["id"],
+                act_name_en=act.get("name_en") or act["id"],
+                act_name_ar=act.get("name_ar") or "",
+                royal_decree=act.get("royal_decree") or "",
+                decree_hijri=act.get("decree_date_hijri") or "",
+                article_number=a.get("article_number") or k,
+                title_ar=a.get("title_ar") or "",
+                title_en=a.get("title_en") or "",
+                body_ar=a.get("body_ar") or "",
+                body_en=a.get("body_en") or "",
+                body_en_source=a.get("body_en_source"),
+                amendments=a.get("amendments"),
+                snapshot_date=act.get("effective_date") or "2026-12-22",
+                legislation_identifier=f"{act['id']}:Art-{k}",
+                group=group,
+                slug=slug,
+            )
 
     # NZML-043: boe-ingested acts (Labor Law first). Each act is a JSON emitted
     # by src/parse/parse_boe_popups.py; we render a single-page view + per-article
@@ -3026,6 +3303,34 @@ def main() -> None:
                     SITE / lang / "sa" / group / slug / f"article-{a['number']}" / "index.html",
                     render_boe_article_page(a, enriched, lang),
                 )
+        # NZML-065 b.4: one twin pair per logical article (outside lang loop).
+        act = enriched["act"]
+        for a in enriched["articles"]:
+            n = a["number"]
+            rd = act.get("royal_decree") or ""
+            decree_h = act.get("decree_date_hijri") or ""
+            hijri_year = decree_h.split("/")[0] if decree_h else ""
+            write_article_twins(
+                en_lang_path=f"/en/sa/{group}/{slug}/article-{n}/",
+                act_id=act_id,
+                act_name_en=act.get("title_en") or act_id,
+                act_name_ar=act.get("title_ar") or "",
+                royal_decree=rd,
+                decree_hijri=decree_h,
+                article_number=n,
+                title_ar=a.get("title_ar") or "",
+                title_en=a.get("title_en") or "",
+                body_ar=a.get("body_ar") or "",
+                body_en=a.get("body_en") or "",
+                body_en_source=a.get("body_en_source"),
+                amendments=a.get("amendments"),
+                snapshot_date=act.get("snapshot_date") or "2026-12-23",
+                legislation_identifier=(
+                    f"SA:RD:{rd}-{hijri_year}H:Art-{n}" if rd and hijri_year else f"{act_id}:Art-{n}"
+                ),
+                group=group,
+                slug=slug,
+            )
     # Group landings for boe-ingested groups. labor has a richer landing with tile;
     # others use the generic helper.
     labor_enriched = boe_enriched.get("sa-labor-law")
@@ -3128,6 +3433,21 @@ def main() -> None:
                     SITE / lang / "sa" / "disputes" / "verified-decisions" / d["id"] / "index.html",
                     render_verified_decision(d, lang),
                 )
+        # NZML-065 b.4: one twin pair per logical decision (outside lang loop).
+        for d in verified_dec:
+            did = d["id"]
+            write_decision_twins(
+                en_lang_path=f"/en/sa/disputes/verified-decisions/{did}/",
+                decision_id=did,
+                title=d.get("title") or d.get("principle") or did,
+                date=d.get("date") or "",
+                body_ar=d.get("body_ar") or d.get("full_text_ar") or "",
+                body_en=d.get("body_en") or "",
+                statutes_cited=d.get("related_articles") or [],
+                source_url=d.get("source_url") or "",
+                source_sha256=d.get("sha256") or "",
+                snapshot_date=d.get("snapshot_date") or "2026-12-22",
+            )
 
     # New group landings
     for lang in ("en", "ar"):
