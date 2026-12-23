@@ -717,6 +717,40 @@ def history_jump_button(lang: str) -> str:
     )
 
 
+def special_act_banner(lang: str, act_id: str) -> str:
+    """Per-act notice banner for acts whose amendment-history model differs
+    from the standard per-article timeline (NZML-068 audit).
+
+    GCC VAT Framework Agreement (`gcc-vat-agreement`) is a multilateral
+    treaty of six Gulf states. Amendments require a GCC Council decision,
+    not a single state — per-article amendment timeline doesn't apply
+    by design. Banner points readers at the GCC Secretariat as the
+    authoritative version-history source.
+    """
+    if act_id == "gcc-vat-agreement":
+        return (
+            '<aside class="act-notice" role="note">'
+            + t(
+                lang,
+                '<strong>Multilateral treaty.</strong> This is the GCC Unified VAT Agreement '
+                '(2017), a treaty between six Gulf Cooperation Council states — Saudi Arabia, '
+                'UAE, Bahrain, Kuwait, Oman, Qatar. Amendments require a GCC Council decision, '
+                'not a single state; per-article amendment history as shown on other acts does '
+                'not apply here by design. For the authoritative treaty version, consult the '
+                '<a href="https://www.gcc-sg.org/" rel="noopener">GCC Secretariat General</a>.',
+                '<strong>اتفاقية متعددة الأطراف.</strong> هذه الاتفاقية الموحدة لضريبة القيمة '
+                'المضافة لدول مجلس التعاون الخليجي (2017)، وهي معاهدة بين ست دول خليجية — '
+                'المملكة العربية السعودية والإمارات والبحرين والكويت وعمان وقطر. تتطلب تعديلاتها '
+                'قراراً من المجلس الأعلى لمجلس التعاون الخليجي، لا من دولة منفردة؛ لذلك لا ينطبق '
+                'عليها جدول التعديلات لكل مادة المعروض على الأنظمة الأخرى من حيث التصميم. للاطلاع '
+                'على النص الرسمي للاتفاقية، راجع <a href="https://www.gcc-sg.org/" rel="noopener">'
+                'الأمانة العامة لمجلس التعاون الخليجي</a>.',
+            )
+            + '</aside>'
+        )
+    return ""
+
+
 def consolidation_banner(lang: str, act_id: str) -> str:
     """NZML-040: visible act-level banner with consolidation, snapshot date, primary-source button.
 
@@ -1839,6 +1873,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         + nav_html
         + '<div class="law-body">'
         + f"<h1>{esc(title)}</h1>"
+        + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
@@ -1981,6 +2016,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
         + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
+        + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
         + translation_badge(lang)
