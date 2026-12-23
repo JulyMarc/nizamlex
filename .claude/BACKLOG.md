@@ -8,6 +8,22 @@ so the one-shot gazette-scan archive doesn't have to be redone. Do NOT expand
 boe scraping to the other 14 archived acts until Labor pilot shows SEO traction
 (Fable + Neon triangulation, 2026-12-22).
 
+## Current sequence (2026-12-23, owner-approved)
+
+Execute in order; each step gated on Fable+Neon review of its design:
+
+1. **(c) NZML-053** — close M/41 citation Fable-gate. Cheapest; removes
+   residual legal risk around full-text GSTC decisions.
+2. **(a) NZML-063** — re-scrape real M/34 / M/50 / M/93 via Jeddah VM;
+   ingest-gate validates; three acts return under their canonical paths.
+3. **(b) NZML-059** — static agent-citation layer (JSON-LD complete,
+   HTML provenance block, `.json`/`.md` twins, updated `/llms.txt`).
+   Biggest investment in the AI-cite KPI.
+
+Full design proposals + open questions in `docs/plan-2026-12-23-sequence-cab.md`.
+Reviews under `~/reports/nizamlex-plan-cab-2026-12-23/`. Execute each step
+only after its design clears triangulation.
+
 ## Open
 
 | ID | Task | Priority | Status | Effort | Auto |
@@ -15,13 +31,13 @@ boe scraping to the other 14 archived acts until Labor pilot shows SEO traction
 | NZML-062 | 11 empty-AR articles (10 in sa-excise-ir at nums 1-4, 8, 16-18, 49, 60; VAT IR art 32). EN populated from EN-only ZATCA amendments PDF; AR counterpart was not sourced. Either hand-reconstruct AR from ZATCA's AR source, or add a visible "AR counterpart pending" badge. Not mislabel — passive incompleteness. Surfaced by `scripts/audit_corpus_mislabel.py` on 2026-12-23. | low | todo | small | true |
 | NZML-006 | `naliev.com/studies/sa-tax/sa/sa-vat-law-m113/*` → `nizamlex.com/en/sa/vat/law/*` (301). Verified not done: naliev root still 200, article URLs 404 — need actual 301. Owner-owned since it's naliev's DNS/host. | high | todo (owner) | small | false |
 | NZML-034 | GSC "URL Inspection → Request Indexing" on ~10-12 priority URLs (home EN+AR, VAT Law landing+art-1, Labor Law landing+art-1+art-77, disputes verified-decisions, 1-2 top decree galleries). Rate-limited ~10/day in the GSC UI. | high | todo (owner) | tiny | false |
-| NZML-053 | M/41 Saudi Copyright Law citation verification (Fable gate open since NZML-037 "verbatim decisions" claim). Not on boe under straightforward queries. Needs multi-source: WIPO Lex, Saudi Legal Portal, academic/BIICL citations, Umm Al-Qura archive. Deliverable: `docs/decision-policy-m41.md` citation footnote with primary source URL + extracted Art 4 text. | medium | todo | small | partial |
+| NZML-053 | **Sequence step (c)** — M/41 Saudi Copyright Law citation verification (Fable gate open since NZML-037 "verbatim decisions" claim). Jeddah VM search by RD number "م/41", confirm 1424 H Copyright Law by preamble, extract exclusion-clause article (likely Art 7). Design + open questions in `docs/plan-2026-12-23-sequence-cab.md` § (c). Deliverable: `docs/decision-policy-m41.md` with article number + exact AR text + unofficial EN + primary source URL + SHA256 + two external oracles. | high | todo | small | partial |
 | NZML-055 | OCI account → Pay As You Go ($1 budget alert) to exempt the Jeddah VM from 7-day idle reclamation while keeping Always Free at $0. Neon rec. 2 min in OCI UI. | medium | todo (owner) | tiny | false |
 | NZML-046 | Cross-agency unification: Labor article ↔ HRSD circulars; VAT article ↔ ZATCA implementing-reg article; CIT article ↔ ZATCA circulars. Qanoniah's selling point. Start with Labor (biggest non-KSA EN demand). Manual + LLM-assisted curation table, surfaced on article pages. | medium | todo | large | partial |
 | NZML-047 | OTD PDF ingestion for the only structurally-clean boe act awaiting EN: **PDPL M/19** (SDAIA V2 April-2023 PDF with M/148 amendments, 43 articles, confirmed matching our AR). Bankruptcy pulled from this task after 2026-12-23 second mislabel discovery (goes to NZML-063 re-scrape instead). Labor already EN-complete. OTD count check served as oracle that caught Bankruptcy mislabel. | medium | todo | small | true |
 | NZML-049 | Delegation links parser: scan article bodies for `تحدد اللائحة ...` / `يحدد النظام ...` style cross-references and link them to the implementing-reg article they point to. Cheap compliance-practitioner value. | low | todo | medium | true |
 | NZML-048 | Companies Law M/132 — second boe act after Labor's GSC gate (6-8 wk). Full NZML-043 pipeline. Gate: Labor shows non-branded non-KSA EN impressions; if not, pivot per Fable's "decisions > laws" moat ranking. Must be registered in `data/acts_registry.yaml` under `planned` and promoted to `in_force` only after ingest-sanity gate passes. | medium | blocked (GSC gate) | medium | true |
-| NZML-063 | Re-scrape real Arbitration Law M/34 (58 arts) + real Bankruptcy Law M/50 (231 arts) + real Commercial Court Law M/93 (69 arts) via Jeddah VM with pinned boe_viewer_guid for each. Already registered under `planned` in `data/acts_registry.yaml` with expected counts + external oracles; ingest-sanity gate (NZML-061, shipped) validates each new extracted JSON before publish. When done, publish under `/sa/arbitration/law/`, `/sa/bankruptcy/law/`, `/sa/commercial-court/law/` replacing the current "Under re-scrape with sanity gate" placeholders. Optionally also expose Arbitration IR at `/sa/arbitration/ir/` and Bankruptcy IR at `/sa/bankruptcy/ir/` from the quarantined `data/raw/boe/arbitration-ir/` and `bankruptcy-ir/` scrapes. Do NOT auto-publish the 1931 Commercial Code — needs separate status-modelling discussion (historical / largely repealed section). | medium | todo | medium | partial |
+| NZML-063 | **Sequence step (a)** — Re-scrape real Arbitration Law M/34 (58 arts) + real Bankruptcy Law M/50 (231 arts) + real Commercial Court Law M/93 (69 arts) via Jeddah VM with pinned boe_viewer_guid for each. Registry entries already under `planned`; ingest-gate (NZML-061) validates each new extracted JSON before publish. Per-act procedure + IR/historical-codes open questions in `docs/plan-2026-12-23-sequence-cab.md` § (a). Do NOT auto-publish the 1931 Commercial Code — needs separate status-modelling discussion. | high | todo | medium | partial |
 | NZML-050 | Point-in-time text viewer / diff. NZML-050 shipped the timeline; owner asked for "big B" which became NZML-052 (gazette scans). This slot is now the deeper step: OCR the gazette scans + render per-article pre-amendment text with diff viewer. Separately tracked as NZML-054. | — | superseded | — | — |
 | NZML-054 | OCR + English structured summary on decree gallery pages. Neon: remove `noindex` only after ≥250 words of EN summary per page. Pipeline: Haiku 4.5 vision on JPG scans → structured summary (decree, dates, articles amended, amendment class) → pre-amendment article-text reconstruction where possible. Estimated $5-8. Blocks SEO traction on decree URLs. | medium | blocked (GSC gate) | medium | true |
 | NZML-056 | Click tracking on "View gazette scan" and "boe viewer" links. If >5%/mo on Labor → trigger Tax-block expansion (CIT + VAT amendments, both small). Do NOT auto-trigger Commercial Court (210 amendments) — overreach per Neon. | low | blocked (GSC gate) | tiny | true |
