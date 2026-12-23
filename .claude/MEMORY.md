@@ -1,15 +1,31 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 late):** LIVE at https://nizamlex.com, deploy
-`d6a0d746.nizamlex.pages.dev` (new ingest-gate commit not re-deployed —
-nothing in `site/` changed). **3491 HTML pages** (dropped from ~4000
-after two surgical C unpublishes). Covered: 53-art VAT Law M/113 + Phase 2A
-(22 text-layer acts) + 543 verified GSTC decisions (full-text AR + unofficial-MT
-EN via NZML-039 Haiku batch) + **Labor Law M/51** (243 arts, EN complete, per-art
-amendment history + 83 Royal Decree gazette-scan galleries) + **PDPL M/19** (43
-arts, EN complete via SDAIA OTD V2 April 2023, NZML-047 shipped 2026-12-23).
-**NZML-061 ingest sanity gate shipped same day** (fail-closed, wired into
-`scripts/release.py` before build, 25/25 tests green).
+**Status (2026-12-23 evening):** LIVE at https://nizamlex.com, deploy
+`0f78eaed.nizamlex.pages.dev`, commit `9cb7af7`, smoke 18/18. **3491 HTML
+pages** (dropped from ~4000 after two surgical C unpublishes). Covered:
+53-art VAT Law M/113 + Phase 2A (22 text-layer acts) + 543 verified GSTC
+decisions + **Labor Law M/51** (243 arts, EN complete) + **PDPL M/19**
+(43 arts, EN via SDAIA OTD).
+
+**Day's shipped stack (owner-approved sequence c → a → b-059):**
+- **NZML-061 ingest sanity gate** — fail-closed on registry, wired into
+  release.py before build, 25/25 tests green.
+- **NZML-053 (c) citation gate closed** — operative clause corrected
+  from (wrong) M/41 Art 7 to **M/169 Art 4 ¶2** (M/41 was repealed in
+  2026 by Royal Decree M/169 of 14/08/1447 AH; within M/41 the exclusion
+  was Art 4/1, not Art 7). SSOT entry in `data/acts_registry.yaml
+  .references.copyright_exception_official_texts` carries verbatim AR
+  text + SHA-256 + Umm Al-Qura primary-source URL. Policy doc renamed
+  to `docs/decision-policy-m169.md`. 4 hardcoded M/41 strings in
+  build.py patched (about/methodology, decision-footer EN+AR, llms.txt).
+  CLAUDE.md gate block closed.
+- **In-progress: NZML-063 (a)** — re-scrape real M/34, M/50 Law, M/93
+  Law via Jeddah VM; order (post-review): Arbitration M/34 → Commercial
+  Courts M/93 → Bankruptcy M/50. Registry planned-entries ready.
+- **Pending: NZML-059 (b)** — static agent-citation layer (JSON-LD
+  complete + HTML provenance + sibling `.json`/`.md` twins + /llms.txt
+  update + AI-crawler reachability audit + IndexNow + CF 20k file
+  ceiling check + /changelog/ feed).
 
 ## 2026-12-23 INCIDENT — 3 Wave 2 mislabels (NZML-INC1)
 

@@ -56,6 +56,12 @@ pivot). Priority stays `idea` until that validation lands.
 
 ### NZML-057 — Article TOC summaries ("о чём эта статья")
 
+**Triangulation verdict (Fable + Neon, 2026-12-22):** BUILD — second pick
+after NZML-059. Pilot on Labor + VAT only (≤50 chars, hash-coupled to
+body so stale summaries are visible). Status: Ideas; moves to Open after
+step (b) NZML-059 ships, if budget remains.
+
+
 Owner wording (2026-12-22): «к статьям законов в оглавлении добавить краткие
 приписки о чём они, если это вообще возможно; понятно что законодатель это
 не предусмотрел и это наша самодеятельность, но может быть это упростит
@@ -78,7 +84,14 @@ Open questions for Fable+Neon:
 - i18n: AR summaries side-by-side with the article title, or EN-only in
   EN nav?
 
-### NZML-058 — Legal entity syntax highlighting ("code-editor-style colour layer")
+### NZML-058 — Legal entity syntax highlighting ("code-editor-style colour layer") — KILLED
+
+**Triangulation verdict (Fable + Neon, 2026-12-22):** KILL — both reviewers
+independently rejected. Risks: looks like "IDE cosplay" next to Lexis,
+Bidi contrast issues on dark theme, NER pipeline cost on 5000+ bilingual
+articles, no evidence professionals want this. Do NOT revive without a
+new signal (e.g. user demand data from GSC/RUM after b-059 ships).
+
 
 Owner wording: «в тексте предусмотреть какой-то дополнительный слой для
 визуального упрощения, например, цветовая (не навязчивая, слабым подсветом)
@@ -108,7 +121,15 @@ Open questions:
   childish next to a Lexis document?
 - Regression risk: contrast on the dark theme we already run.
 
-### NZML-059 — Agent-ergonomic service layer ("make nizamlex good for AI agents")
+### NZML-059 — Agent-ergonomic service layer ("make nizamlex good for AI agents") — ADOPTED AS SEQUENCE STEP (b)
+
+**Triangulation verdict (Fable + Neon, 2026-12-22 + 2026-12-23):** TOP PICK,
+static-only slice (JSON-LD complete + HTML provenance block + sibling
+`.json`/`.md` twins + `/llms.txt` update; NO MCP, NO `?format=json`).
+Full design and open questions in `docs/plan-2026-12-23-sequence-cab.md`
+§ (b-059) Review outcome. Originally captured as idea below for context;
+authoritative scope now lives in the plan doc.
+
 
 Owner wording: «если это ещё не предусмотрено, подумать как сервис сделать
 удобным для агентов, чтобы они не запутались в версиях, в нормах и т.д.,
@@ -136,7 +157,15 @@ Open questions:
 - Does MCP exposure improve our AI-cite rate (the actual KPI from
   NZML-021 llms.txt)? Measurable or theatre?
 
-### NZML-060 — Legal calculators / outcome tools
+### NZML-060 — Legal calculators / outcome tools — DEFERRED / NEAR-KILLED
+
+**Triangulation verdict (Fable + Neon, 2026-12-22):** DEFER (Fable) /
+KILL (Neon). Both flagged: no clear "which calculator exactly" hypothesis;
+risk of edging into regulated advice (KSA Law of Legal Profession) without
+a licensed partner. Do NOT start without (a) an owner-written concrete
+calculator spec, (b) a fresh triangulation on advice-vs-reference
+boundary for that specific calculator.
+
 
 Owner wording: «возможно нужно сделать какие то калькуляторы или
 определяторы последствий при условии ввода исходных состояний, но тоже
