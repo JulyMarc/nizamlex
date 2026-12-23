@@ -1347,7 +1347,7 @@ def render_about(lang: str) -> str:
 <p><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Each article page and the full-law page link to the original source document on zatca.gov.sa.</p>
 <p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers directly (which commonly reorder RTL content), we render each page as an image and transcribe it with vision models. Extracted articles are checked with automated BiDi linters and a numeric-diff validator against the PDF text layer where available; there is no human legal review.</p>
 <p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
-<p><strong>GSTC decisions.</strong> We publish the full verbatim Arabic text of 543 GSTC VAT decisions under the KSA Copyright Law M/41 exclusion for administrative-committee decisions. Each page carries the compendium source link, SHA256 of the archived source, decision number, and date. Personal data is redacted upstream (PDPL). An unofficial machine-translated English version is being rolled out. 154 earlier decisions are retained as short-summary abstracts (older). Rollback rules are codified in the project policy.</p>
+<p><strong>GSTC decisions.</strong> We publish the full verbatim Arabic text of 543 GSTC VAT decisions under the KSA Copyright Law M/169 Article 4 &para;2 exclusion for "decisions and orders issued by administrative and quasi-judicial committees" (Royal Decree M/169 of 14/08/1447 AH, which replaced the repealed M/41 of 2003). Each page carries the compendium source link, SHA256 of the archived source, decision number, and date. Personal data is redacted upstream (PDPL). An unofficial machine-translated English version is being rolled out. 154 earlier decisions are retained as short-summary abstracts (older). Rollback rules are codified in the project policy.</p>
 <p><strong>Updates.</strong> We track amendments to published acts on a best-effort basis; changes are logged on the <a href="/en/updates/">Updates</a> page. For the authoritative current text, always consult the primary source (ZATCA, Bureau of Experts, or boe.gov.sa).</p>
 
 <h2 id="versioning">Versioning</h2>
@@ -2491,7 +2491,7 @@ def render_verified_decision(d: dict, lang: str) -> str:
     disp_crumb = t(lang, "Tax Disputes", "المنازعات الضريبية")
     verif_crumb = t(lang, "Verified decisions", "القرارات المعتمدة")
 
-    # Attribution block (every decision page carries this, per docs/decision-policy-m41.md).
+    # Attribution block (every decision page carries this, per docs/decision-policy-m169.md).
     attribution = (
         f'<p class="meta-line">'
         f'<span>{t(lang, "Source", "المصدر")}: '
@@ -2571,9 +2571,9 @@ def render_verified_decision(d: dict, lang: str) -> str:
     policy_link = t(lang, "Policy", "السياسة")
     rollback_note = t(
         lang,
-        "Reproduced under KSA Copyright Law M/41 exclusion for administrative-committee decisions. "
+        "Reproduced under KSA Copyright Law M/169 Art 4 ¶2 exclusion for decisions of administrative and quasi-judicial committees (Royal Decree M/169 of 14/08/1447 AH, replacing the repealed M/41). "
         "PDPL-redacted at source. Rollback triggers listed in the project policy. ",
-        "منشور وفقًا لاستثناء قانون حقوق المؤلف السعودي (م/41) لقرارات اللجان الإدارية. "
+        "منشور وفقًا لاستثناء قانون حقوق المؤلف السعودي (م/169) المادة الرابعة، الفقرة الثانية لقرارات اللجان الإدارية وشبه القضائية (المرسوم الملكي م/169 بتاريخ 1447/08/14هـ، المحل لنظام م/41). "
         "جرت معالجة البيانات الشخصية عند المصدر. محفزات التراجع في سياسة المشروع. ",
     )
 
@@ -3059,8 +3059,10 @@ def main() -> None:
         "- English translations are AI-assisted and not reviewed by a Saudi-licensed lawyer.",
         "  The Arabic version always prevails on any discrepancy.",
         "- GSTC decision pages: 543 decisions at /sa/disputes/verified-decisions/ carry",
-        "  the full verbatim Arabic text under KSA Copyright Law M/41 (administrative-committee",
-        "  exclusion) with compendium source link, SHA256 of the archived source, and attribution.",
+        "  the full verbatim Arabic text under KSA Copyright Law M/169 Art 4 ¶2",
+        "  (administrative and quasi-judicial committee exclusion; Royal Decree M/169 of",
+        "  14/08/1447 AH replaced the repealed M/41 of 2003) with compendium source link,",
+        "  SHA256 of the archived source, and attribution.",
         "  154 earlier decisions at /sa/disputes/decisions/ are short-summary abstracts (older).",
         "  English MT rollout in progress; Arabic original prevails on any discrepancy.",
         "",

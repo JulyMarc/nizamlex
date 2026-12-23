@@ -62,7 +62,10 @@ data/extracted/*.json  →  src/render/build.py  →  site/  →  scripts/releas
 ## GSTC decisions republication policy (NZML-037, 2026-12-21)
 Policy change: publish full verbatim AR text of GSTC decisions (previously
 summary + keywords only). Legal basis + full rules in
-`docs/decision-policy-m41.md`. Key points for agents:
+`docs/decision-policy-m169.md` (was `-m41` until 2026-12-23; M/41 was
+repealed in 2026 by M/169). Citation anchored in
+`data/acts_registry.yaml.references.copyright_exception_official_texts`
+as single source of truth. Key points for agents:
 - Full-text AR only from sources that passed sa-tax-ref's `pdpl_redactor.py`
   with residual-name count of 0 (`verified_vat_decisions.jsonl`).
 - EN body: unofficial machine translation only, with visible per-page notice.
@@ -77,10 +80,13 @@ summary + keywords only). Legal basis + full rules in
   content or compendium terms.
 - Rollback mechanism: replace full-text page with its short-summary
   counterpart, keep URL, log in Updates + ARCHIVE.md.
-- M/41 exact-article citation gate: `docs/decision-policy-m41.md` records
-  that the exclusion-clause article number was not independently re-verified
-  online when written (Fable gate). Confirm against boe.gov.sa before
-  marketing the "full text" as a feature.
+- Citation gate closed 2026-12-23: operative clause is **M/169 Art 4 ¶2**
+  (verbatim AR text + SHA-256 + Umm Al-Qura primary-source URL recorded in
+  `data/acts_registry.yaml.references.copyright_exception_official_texts`
+  and `docs/decision-policy-m169.md`). BOE direct re-verification via
+  Jeddah VM still pending (`pending_jeddah_confirmation: true` in YAML) —
+  not blocking, since Umm Al-Qura is the gazette of record and four
+  law-firm summaries triangulate on the substance.
 
 ## Publishing policy
 - Deploy from an interactive Claude session on explicit "деплой nizamlex" command — never from cron.

@@ -131,3 +131,64 @@ planned:
     tolerance: 2
     inferred_type_expected: law
     boe_viewer_guid: ""
+
+# --- Legal-citation references (single source of truth) --------------------
+# Consumed by docs/decision-policy-m169.md and (future) build.py footer /
+# JSON-LD templates. Changing the citation here changes every rendered page
+# through a single file — the lesson from the 2026-12-23 mislabel incident
+# applied to the citation layer as well.
+references:
+
+  copyright_exception_official_texts:
+    description: >
+      Legal basis for republishing verbatim text of KSA statutes, implementing
+      regulations, GSTC/BoE decisions and official translations on nizamlex.
+    governing_law:
+      short_name: "Saudi Copyright Law"
+      royal_decree: "M/169"
+      hijri_date: "1447/08/14"
+      gregorian_date: "2026-02-02"
+      gazette_publication: "Umm Al-Qura, 2026-02-13"
+      entered_into_force: "2026-08-12"   # 180 days after gazette publication
+      total_articles: 61
+      com_decision: "Council of Ministers Decision 560 of 1447/08/08"
+      issuing_authority: "King Salman bin Abdulaziz Al Saud"
+    operative_clause:
+      article: 4
+      paragraph: 2
+      citation_label: "Royal Decree No. M/169 of 14/08/1447 AH, Article 4 ¶2"
+      ar_text: "الأنظمة، واللوائح، والأحكام والأوامر القضائية، والقرارات والأوامر الصادرة من اللجان الإدارية وشبه القضائية، والقرارات الإدارية، والاتفاقيات الدولية، وسائر الوثائق الرسمية، والترجمة الرسمية لكل منها"
+      en_text_unofficial: "Laws, regulations, judicial rulings and orders, decisions and orders issued by administrative and quasi-judicial committees, administrative decisions, international agreements, official documents, and their official translations."
+      en_translation_source: "unofficial — nizamlex editorial"
+      scope_notes:
+        - "Explicitly covers administrative and quasi-judicial committee decisions — GSTC (General Secretariat of Zakat, Tax and Customs Committees) is such a committee."
+        - "Exemption applies to the underlying decision/statute text, not to editorial headnotes, commentary, or arrangement that a compendium publisher may claim. nizamlex renders only the decision/statute text, no imported headnotes."
+        - "Subject to the general proviso 'rules on circulation of these documents' (e.g. GSTC redaction rules, PDPL)."
+    repealed_predecessor:
+      short_name: "Saudi Copyright Protection Law (repealed)"
+      royal_decree: "M/41"
+      hijri_date: "1424/07/02"
+      gregorian_date: "2003-08-30"
+      operative_clause:
+        article: 4
+        paragraph: 1
+        note: "The equivalent 'official texts' exclusion in the repealed M/41 was Article 4(1), not Article 7 (Art 7 of M/41 governed folklore)."
+    primary_source_urls:
+      - name: "Umm Al-Qura — full law text"
+        url: "https://www.uqn.gov.sa/details?p=28845"
+      - name: "Umm Al-Qura — royal decree announcement"
+        url: "https://www.uqn.gov.sa/decisions-and-regulations/4000304"
+      - name: "Umm Al-Qura — implementing regulations"
+        url: "https://www.uqn.gov.sa/decisions-and-regulations/4001498"
+    secondary_source_urls:
+      - "https://www.bakermckenzie.com/en/insight/publications/2026/07/saudi-arabia-new-copyright-law-modernises-ksa-ip-framework"
+      - "https://www.trowers.com/insights/saudi-arabias-new-copyright-law-key-reforms-in-copyright-protection-and-enforcement"
+      - "https://www.aoshearman.com/en/insights/saudi-arabias-new-copyright-law-key-changes-and-implications"
+      - "https://cwbip.com/insights/news/2026/saudi-arabia-issues-new-copyright-law-key-provisions-and-practical-implications"
+    verification:
+      retrieved_at: "2026-12-23T09:30:00Z"
+      ar_text_sha256: "f92a39f44fb714542d14202c10105a1787ac16838d8092c9b5d8dec368e5a484"
+      ar_text_hash_recipe: "sha256(utf8(nfc(strip(body_ar))))"
+      verified_by: "nizamlex session 2026-12-23; three-source triangulation (Umm Al-Qura primary + four law-firm secondary summaries)"
+      pending_jeddah_confirmation: true   # boe.gov.sa direct verification deferred — not blocking the policy update
+
