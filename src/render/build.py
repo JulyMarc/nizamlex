@@ -1255,7 +1255,7 @@ def render_home(lang: str) -> str:
                 ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
                 ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
                 ("Arbitration Law", "/en/sa/arbitration/", True, "Arbitration Law M/34 (58 articles, re-scraped after 2026-12-23 incident)"),
-                ("Bankruptcy Law M/50", "#", False, "Under re-scrape with sanity gate"),
+                ("Bankruptcy Law", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50 (231 articles, re-scraped after 2026-12-23 incident)"),
                 ("Commercial Court Law M/93", "#", False, "Under re-scrape with sanity gate"),
                 ("Companies Law", "#", False, "Coming after Labor GSC gate"),
                 ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
@@ -1282,7 +1282,7 @@ def render_home(lang: str) -> str:
                 ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
                 ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
                 ("نظام التحكيم", "/ar/sa/arbitration/", True, "نظام التحكيم م/34 (58 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
-                ("نظام الإفلاس م/50", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
+                ("نظام الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50 (231 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
                 ("نظام المحكمة التجارية م/93", "#", False, "قيد إعادة الإدراج مع ضابط التحقق"),
                 ("الشركات", "#", False, "قريبًا"),
                 ("المعاملات المدنية", "#", False, "قريبًا"),
@@ -1538,6 +1538,7 @@ BOE_ACTS = {
     "sa-labor-law":           {"file": "boe-labor-law.json",                 "group": "labor",           "slug": "law"},
     "sa-pdpl":                {"file": "boe-personal-data-protection.json",  "group": "data-protection", "slug": "law"},
     "sa-arbitration-law":     {"file": "boe-arbitration-law.json",           "group": "arbitration",     "slug": "law"},
+    "sa-bankruptcy-law":      {"file": "boe-bankruptcy-law.json",             "group": "bankruptcy",      "slug": "law"},
 }
 # 2026-12-23 second P0 discovery: sa-bankruptcy-law was ALSO the Implementing
 # Regulations (98 arts; manifest title_ar literally said
