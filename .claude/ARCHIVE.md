@@ -7,6 +7,9 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 | ID | Task | Done |
 |---|---|---|
 | NZML-090 | VAT Law page with a date field, version lists on Arts 2 and 49, word diff; texts in static HTML, no R2; build stops on a bad signature. Live, deploy `59e0b223` | 2026-12-24 |
+| NZML-104 | GCC VAT Agreement: 79 versions signed (from 2018-01-01, Article 79(3); M/51 in Umm Al-Qura 4667), live in deploy `cab35446` | 2026-12-24 |
+| NZML-103 | E-Invoicing Regulation: text follows Umm Al-Qura 4860 p. 19, 7 versions signed, live in deploy `cab35446` | 2026-12-24 |
+| NZML-089 | VAT Law versions in article twins, `/en/sa/vat/law.json` and `.md`, llms.txt section; live in deploy `cab35446` | 2026-12-24 |
 | NZML-101 | Twins of acts without a Royal Decree no longer print "Royal Decree:  of H" | 2026-12-24 |
 | NZML-088 | All 55 VAT Law versions signed: 51 by the owner's batch code; Art 2 (both) by the agent on the owner's explicit instruction after Fable + Neon approved; Art 9 revoked and re-signed to restore two dashes. Gazette exception in `instruments.json`. Art 49 (both) signed by the agent on the owner's instruction after they confirmed the gazette date | 2026-12-24 |
 | NZML-085b | Pre-sign gate `scripts/presign_gate.py` CLEAR: 55 texts canonical, same hashes in Python, independent verifier and Node; full signing rehearsal in a temporary copy (51 batch + Art 2), one-letter change caught. Added batch approval, article number in the signed payload, block on signing a later version before a staged earlier one | 2026-12-24 |
