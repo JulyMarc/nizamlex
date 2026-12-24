@@ -69,6 +69,12 @@ SOURCES_REGISTRY: dict = {"acts": {}}
 if SOURCES_REGISTRY_PATH.exists():
     SOURCES_REGISTRY = json.loads(SOURCES_REGISTRY_PATH.read_text(encoding="utf-8"))
 
+BOE_VIEWER_PREFIX = "https://laws.boe.gov.sa"
+# Local archive of amendment PDFs + extracted pages fetched from boe-viewer
+# PDF-links; populated by scripts/boe_amendments_scrape.py (NZML-050 Option B).
+DECREES_RAW = ROOT / "data" / "raw" / "boe" / "amendments"
+
+
 GROUPS = {
     "vat":             {"en": "Value Added Tax", "ar": "ضريبة القيمة المضافة"},
     "rett":            {"en": "Real Estate Transaction Tax", "ar": "ضريبة التصرفات العقارية"},
@@ -1000,3 +1006,895 @@ def related_articles_inline(article_refs: list[dict], lang: str) -> str:
         f'<ul>{"".join(lines)}</ul>'
         f'</details>'
     )
+
+
+# ============================================================
+# NZML-079 step 5a: site chrome pages (home / about / updates)
+# ============================================================
+
+
+def render_home(lang: str) -> str:
+    path = f"/{lang}/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/'
+    hero_h = t(lang, "Saudi Law Reference", "المرجع النظامي السعودي")
+    hero_p = t(
+        lang,
+        "KSA statutes and GSTC decisions — Arabic originals with English translations, article-by-article, with per-article amendment history.",
+        "الأنظمة السعودية وقرارات لجان GSTC — نصوص عربية رسمية مع ترجمات إنجليزية، مادة بمادة، مع تاريخ التعديلات لكل مادة.",
+    )
+    # Hierarchical IA — group tiles by thematic area, not by one long flat list.
+    sections_en = [
+        (
+            "Tax Law",
+            "KSA tax statutes and the General Secretariat of Tax Committees (GSTC) corpus.",
+            [
+                ("VAT", "/en/sa/vat/", True, "VAT Law M/113 + Implementing Regs + GCC + E-invoicing"),
+                ("Income Tax & Transfer Pricing", "/en/sa/income-tax/", True, "Income Tax Law + IR + TP Bylaws"),
+                ("Real Estate Transaction Tax", "/en/sa/rett/", True, "RETT Law + Implementing Regulations"),
+                ("Zakat", "/en/sa/zakat/", True, "Royal Decree M/40 + Implementing Regulations"),
+                ("Excise Tax", "/en/sa/excise/", True, "Excise Tax Law + Implementing Regulations"),
+                ("Tax disputes", "/en/sa/disputes/", True, "GSTC rules and 543 verified decisions"),
+            ],
+        ),
+        (
+            "Employment & Commercial Law",
+            "Non-tax statutes for foreign businesses operating in KSA. Growing coverage — more acts as they are ingested from the Bureau of Experts.",
+            [
+                ("Labor & Employment", "/en/sa/labor/", True, "Labor Law M/51 (consolidated through M/44 2024)"),
+                ("Personal Data Protection (PDPL)", "/en/sa/data-protection/", True, "PDPL M/19 with per-article amendment history"),
+                ("Arbitration Law", "/en/sa/arbitration/", True, "Arbitration Law M/34 (58 articles, re-scraped after 2026-12-23 incident)"),
+                ("Bankruptcy Law", "/en/sa/bankruptcy/", True, "Bankruptcy Law M/50 (231 articles, re-scraped after 2026-12-23 incident)"),
+                ("Commercial Courts Law", "/en/sa/commercial-court/", True, "Law of Commercial Courts M/93 (94 articles, 2020)"),
+                ("Companies Law", "#", False, "Coming after Labor GSC gate"),
+                ("Civil Transactions Law", "#", False, "Coming after Labor GSC gate"),
+            ],
+        ),
+    ]
+    sections_ar = [
+        (
+            "القانون الضريبي",
+            "الأنظمة الضريبية السعودية وقرارات الأمانة العامة للجان الضريبية (GSTC).",
+            [
+                ("ضريبة القيمة المضافة", "/ar/sa/vat/", True, "النظام + اللائحة التنفيذية + الاتفاقية الخليجية + الفوترة الإلكترونية"),
+                ("ضريبة الدخل وتسعير المعاملات", "/ar/sa/income-tax/", True, "نظام ضريبة الدخل + اللائحة التنفيذية + تعليمات تسعير المعاملات"),
+                ("ضريبة التصرفات العقارية", "/ar/sa/rett/", True, "النظام + اللائحة التنفيذية"),
+                ("الزكاة", "/ar/sa/zakat/", True, "المرسوم الملكي م/40 + اللائحة التنفيذية"),
+                ("الضريبة الانتقائية", "/ar/sa/excise/", True, "النظام + اللائحة التنفيذية"),
+                ("المنازعات الضريبية", "/ar/sa/disputes/", True, "قواعد GSTC و543 قرارًا موثّقًا"),
+            ],
+        ),
+        (
+            "قانون العمل والقانون التجاري",
+            "الأنظمة غير الضريبية للأعمال الأجنبية العاملة في المملكة. التغطية تتوسّع تدريجيًا بإدراج أنظمة جديدة من هيئة الخبراء.",
+            [
+                ("العمل", "/ar/sa/labor/", True, "نظام العمل م/51 (موحَّد حتى م/44 2024)"),
+                ("حماية البيانات الشخصية (PDPL)", "/ar/sa/data-protection/", True, "نظام م/19 مع تاريخ التعديلات لكل مادة"),
+                ("نظام التحكيم", "/ar/sa/arbitration/", True, "نظام التحكيم م/34 (58 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
+                ("نظام الإفلاس", "/ar/sa/bankruptcy/", True, "نظام الإفلاس م/50 (231 مادة، أُعيد إدراجه بعد حادثة 2026-12-23)"),
+                ("نظام المحاكم التجارية", "/ar/sa/commercial-court/", True, "نظام المحاكم التجارية م/93 (94 مادة، 2020)"),
+                ("الشركات", "#", False, "قريبًا"),
+                ("المعاملات المدنية", "#", False, "قريبًا"),
+            ],
+        ),
+    ]
+    sections = sections_en if lang == "en" else sections_ar
+
+    html = []
+    for heading, blurb, tiles in sections:
+        items = []
+        for name, href, active, note in tiles:
+            if active:
+                items.append(
+                    f"<li>"
+                    f'<span class="name"><a href="{href}">{esc(name)}</a></span>'
+                    f'<span class="count">{esc(note)}</span>'
+                    "</li>"
+                )
+            else:
+                items.append(
+                    f'<li class="disabled">'
+                    f'<span class="name">{esc(name)}</span>'
+                    f'<span class="count">{esc(note)}</span>'
+                    "</li>"
+                )
+        html.append(
+            f'<section class="home-section">'
+            f'<h2>{esc(heading)}</h2>'
+            f'<p class="home-blurb">{esc(blurb)}</p>'
+            f'<ul class="act-list">{"".join(items)}</ul>'
+            f'</section>'
+        )
+    return (
+        head(hero_h, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<section class="hero">'
+        + f"<h1>{esc(hero_h)}</h1>"
+        + f"<p>{esc(hero_p)}</p>"
+        + "</section>"
+        + "".join(html)
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_about(lang: str) -> str:
+    path = f"/{lang}/about/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/about/'
+    if lang == "en":
+        title = "About NizamLex"
+        body = """
+<h1>About NizamLex</h1>
+<p><strong>NizamLex</strong> is an independent reference to Saudi tax law — laws, regulations, and decisions from the General Secretariat of Tax Committees (GSTC) — presented article-by-article in Arabic with English translations and cross-references to related committee decisions.</p>
+<p>We are not affiliated with ZATCA, GSTC, the Bureau of Experts, or any Saudi government authority. This site is a reference work; nothing here is legal or tax advice.</p>
+
+<h2 id="methodology">Methodology</h2>
+<p><strong>Sources.</strong> Arabic texts are extracted from official ZATCA PDF publications. Each article page and the full-law page link to the original source document on zatca.gov.sa.</p>
+<p><strong>Arabic extraction.</strong> Rather than parsing PDF text layers directly (which commonly reorder RTL content), we render each page as an image and transcribe it with vision models. Extracted articles are checked with automated BiDi linters and a numeric-diff validator against the PDF text layer where available; there is no human legal review.</p>
+<p><strong>English translations.</strong> AI-assisted, not reviewed by a Saudi-licensed lawyer. The official Arabic version always prevails in case of discrepancy.</p>
+<p><strong>GSTC decisions.</strong> We publish the full verbatim Arabic text of 543 GSTC VAT decisions under the KSA Copyright Law M/169 Article 4 &para;2 exclusion for "decisions and orders issued by administrative and quasi-judicial committees" (Royal Decree M/169 of 14/08/1447 AH, which replaced the repealed M/41 of 2003). Each page carries the compendium source link, SHA256 of the archived source, decision number, and date. Personal data is redacted upstream (PDPL). An unofficial machine-translated English version is being rolled out. 154 earlier decisions are retained as short-summary abstracts (older). Rollback rules are codified in the project policy.</p>
+<p><strong>Updates.</strong> We track amendments to published acts on a best-effort basis; changes are logged on the <a href="/en/updates/">Updates</a> page. For the authoritative current text, always consult the primary source (ZATCA, Bureau of Experts, or boe.gov.sa).</p>
+
+<h2 id="versioning">Versioning</h2>
+<p>Each page carries a "<em>Consolidated as of</em>" date. That date is the last point at which the article's text was last checked against the official ZATCA source — not an edition number. If an amendment is published after that date, the page is updated on a best-effort basis with no guaranteed timeframe, and the <a href="/en/updates/">Updates</a> log records what changed, from which source, and on which date. The site does not reconstruct historical versions of superseded text; for that, consult the ZATCA archive or Umm Al-Qura Gazette directly.</p>
+
+<h2>Disclaimers</h2>
+<p><strong>Not legal or tax advice.</strong> Information here is for reference only. Always consult a KSA-licensed tax advisor or ZATCA directly for specific situations.</p>
+<p><strong>Not current law.</strong> Although we track amendments, the official text at ZATCA or the Bureau of Experts is always authoritative.</p>
+<p><strong>No affiliation.</strong> NizamLex has no affiliation with any government body, Big-4 firm, or law firm.</p>
+"""
+    else:
+        title = "حول NizamLex"
+        body = """
+<h1>حول NizamLex</h1>
+<p><strong>NizamLex</strong> هو مرجع مستقل للقانون الضريبي السعودي — الأنظمة واللوائح وقرارات الأمانة العامة للجان الضريبية (GSTC) — معروضة مادة بمادة بالعربية مع ترجمات إنجليزية، مع إحالات إلى قرارات اللجان ذات الصلة.</p>
+<p>لا نرتبط بـ ZATCA أو GSTC أو هيئة الخبراء أو أي جهة حكومية سعودية. محتوانا مرجعي؛ لا شيء في هذا الموقع يشكل نصيحة قانونية أو ضريبية.</p>
+<h2 id="methodology">المنهجية</h2>
+<p><strong>المصادر.</strong> تستخرج النصوص العربية من منشورات ZATCA الرسمية بصيغة PDF. كل صفحة مادة والصفحة الكاملة للنظام تربط بوثيقة المصدر الأصلية على zatca.gov.sa.</p>
+<p><strong>الاستخراج العربي.</strong> بدلاً من تحليل طبقات النص في PDF مباشرة (التي غالبًا ما تعيد ترتيب محتوى RTL)، نعرض كل صفحة كصورة ونحولها إلى نص باستخدام نماذج الرؤية. تُفحص المواد المستخرجة بمدققات BiDi آلية ومطابقة رقمية مقابل طبقة النص في PDF حيثما توفرت، دون مراجعة قانونية بشرية.</p>
+<p><strong>الترجمات الإنجليزية.</strong> بمساعدة الذكاء الاصطناعي، وليست مراجعة من قبل محامٍ مرخص في المملكة العربية السعودية. النسخة العربية الرسمية تسود دائمًا في حالة التباين.</p>
+<p><strong>قرارات GSTC.</strong> ننشر النص العربي الكامل حرفيًا لـ 543 قرارًا لـ GSTC في مادة ضريبة القيمة المضافة، استنادًا إلى استثناء المادة 4 ¶2 من نظام حقوق المؤلف السعودي الصادر بالمرسوم الملكي م/169 بتاريخ 14/08/1447هـ (وقد حلّ محلّ نظام حقوق المؤلف السابق م/41 لعام 1424هـ). تحمل كل صفحة رابط المجموعة الأصلية، وبصمة SHA256 للمصدر المؤرشف، ورقم القرار وتاريخه. تُعالج البيانات الشخصية عند المصدر وفق نظام حماية البيانات الشخصية (PDPL). تجري حاليًا إضافة ترجمة إنجليزية غير رسمية بالذكاء الاصطناعي. ويحتفظ الموقع بـ 154 قرارًا أقدم على هيئة ملخصات قصيرة (نسخ مختصرة، أقدم). محفزات التراجع موثقة في سياسة المشروع.</p>
+<p><strong>التحديثات.</strong> نتابع التعديلات على الأنظمة المنشورة قدر الإمكان؛ تُسجَّل التغييرات في صفحة <a href="/ar/updates/">التحديثات</a>. للنص الرسمي النافذ، يُرجى دائمًا الرجوع إلى المصدر الأولي (هيئة الزكاة والضريبة والجمارك، هيئة الخبراء، أو boe.gov.sa).</p>
+<h2 id="versioning">إصدارات النص</h2>
+<p>تحمل كل صفحة تاريخ "<em>محدَّث حتى</em>". هذا التاريخ هو آخر نقطة جرى فيها التحقق من نص المادة مقابل المصدر الرسمي لـ ZATCA — وليس رقم إصدار. إذا صدر تعديل بعد هذا التاريخ، يتم تحديث الصفحة قدر الإمكان دون التزام بإطار زمني محدد، ويسجل سجل <a href="/ar/updates/">التحديثات</a> ما تغير ومن أي مصدر وفي أي تاريخ. لا يعيد الموقع بناء النسخ التاريخية للنصوص الملغاة؛ للرجوع إليها، انظر أرشيف ZATCA أو جريدة أم القرى مباشرة.</p>
+<h2>إخلاءات المسؤولية</h2>
+<p><strong>ليس نصيحة قانونية أو ضريبية.</strong> المعلومات هنا للمرجعية فقط. استشر دائمًا مستشارًا ضريبيًا مرخصًا في المملكة العربية السعودية أو ZATCA مباشرة.</p>
+<p><strong>ليس النص الحالي للقانون.</strong> على الرغم من تتبعنا للتعديلات، النص الرسمي في ZATCA أو هيئة الخبراء هو المرجع المعتمد دائمًا.</p>
+"""
+    return (
+        head(title, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + f'<article class="article-page">{body}</article>'
+        + "</div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+def render_updates(lang: str) -> str:
+    path = f"/{lang}/updates/"
+    other_path = f'/{"ar" if lang == "en" else "en"}/updates/'
+    title = t(lang, "Updates & corrections", "التحديثات والتصحيحات")
+    header_p = t(
+        lang,
+        "Public, reverse-chronological log of content updates and corrections. "
+        "When we unpublish a page because its identity was wrong, or re-scrape "
+        "an act, the entry lands here with specifics — no silent fixes.",
+        "سجل عام بترتيب زمني عكسي لتحديثات المحتوى وتصحيحاته. "
+        "عند سحب صفحة بسبب خطأ في الهوية أو إعادة سحب نص قانوني، "
+        "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
+    )
+    entries = [
+        (
+            "2026-12-23",
+            t(lang, "Three commercial Laws restored after a Wave 2 mislabel incident",
+              "استعادة ثلاثة أنظمة تجارية بعد حادثة خطأ في الهوية في الموجة الثانية"),
+            t(
+                lang,
+                "On 2026-12-22 an automated scraper picked three wrong texts from the Bureau of Experts search "
+                "because it trusted the first hit without checking identity: the Arbitration Implementing Regulation "
+                "was served as the M/34 Law, the 1931 Ottoman-era Commercial Code was served as the M/93 Law, and "
+                "the Bankruptcy Implementing Regulation was served as the M/50 Law. The error was identified on "
+                "2026-12-23 while preparing the English translation layer for the Bankruptcy pages — the official "
+                "English PDF had 231 articles while our rendering had 98, exposing the identity mismatch. "
+                "All three paths were unpublished the same day. The real Laws were re-scraped from pinned BOE viewer "
+                "GUIDs after a fresh search, validated through a new fail-closed ingest sanity gate, and republished: "
+                "<a href=\"/en/sa/arbitration/law/\">Arbitration Law M/34</a> (58 articles), "
+                "<a href=\"/en/sa/bankruptcy/law/\">Bankruptcy Law M/50</a> (231 articles), "
+                "<a href=\"/en/sa/commercial-court/law/\">Law of Commercial Courts M/93</a> (94 articles). "
+                "The 1931 Code stays unpublished until we build a separate historical/repealed status model.",
+                "في 2026-12-22 اختار أداة سحب آلي ثلاثة نصوص خاطئة من بحث هيئة الخبراء لأنها اعتمدت على أول نتيجة "
+                "دون التحقق من الهوية: نُشرت اللائحة التنفيذية لنظام التحكيم على أنها نظام م/34، ونظام المحكمة التجارية 1931 "
+                "على أنه نظام م/93، واللائحة التنفيذية لنظام الإفلاس على أنها نظام م/50. تم اكتشاف الخطأ في 2026-12-23 "
+                "أثناء إعداد طبقة الترجمة الإنجليزية لصفحات الإفلاس — كان ملف PDF الإنجليزي الرسمي يحتوي على 231 مادة "
+                "بينما كان عرضنا يحتوي على 98. تم سحب الصفحات الثلاث في اليوم نفسه. "
+                "أُعيد سحب النصوص الصحيحة من هيئة الخبراء بمعرفات عارض مثبّتة بعد بحث جديد، وتم التحقق منها عبر بوّابة "
+                "سلامة الإدخال الجديدة، ثم أُعيد نشرها."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Copyright-law citation updated to Royal Decree M/169 Art 4 ¶2",
+              "تحديث الاستناد النظامي إلى المرسوم الملكي م/169 المادة الرابعة، الفقرة الثانية"),
+            t(
+                lang,
+                "The GSTC decisions republication policy page previously cited the repealed M/41 (2003) copyright law "
+                "as its legal basis, with the exclusion-clause article number unverified. The new governing instrument "
+                "is Royal Decree M/169 of 14/08/1447 AH (in force since 12 Aug 2026). The operative clause is Article 4 "
+                "Paragraph 2, which explicitly covers &quot;decisions and orders issued by administrative and "
+                "quasi-judicial committees&quot; — this names GSTC rulings outright, stronger than the M/41 wording. "
+                "The verbatim Arabic text is pinned by SHA-256 in our data registry so any change to the citation "
+                "flows through a single file, not sitewide search-and-replace. "
+                "<a href=\"https://www.uqn.gov.sa/details?p=28845\">Umm Al-Qura primary source</a>.",
+                "كانت صفحة سياسة إعادة نشر قرارات اللجان الضريبية تستند إلى قانون حقوق المؤلف الملغى م/41 (2003)، "
+                "دون التحقق من رقم المادة الاستثنائية. الأداة النظامية الحاكمة الآن هي المرسوم الملكي م/169 "
+                "بتاريخ 1447/08/14هـ (نافذ منذ 12 أغسطس 2026). البند التشغيلي هو المادة الرابعة، الفقرة الثانية، "
+                "والتي تغطي صراحةً &quot;القرارات والأوامر الصادرة من اللجان الإدارية وشبه القضائية&quot;."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Ingest sanity gate shipped",
+              "نشر بوّابة سلامة الإدخال"),
+            t(
+                lang,
+                "A fail-closed validator now stands between any new Bureau-of-Experts-sourced act and publish. "
+                "Every candidate must match a single-source-of-truth entry in <code>data/acts_registry.yaml</code>: "
+                "royal decree number, Hijri year, Arabic name hints, expected article count ±tolerance, "
+                "pinned viewer GUID, and inferred-type (Law / Implementing Regulation / historical). "
+                "The gate blocked zero shipments so far — the three post-incident restorations passed it. "
+                "No bypass flag, by design.",
+                "تم إضافة أداة تحقق تعمل بمبدأ الفشل الآمن قبل نشر أي نظام جديد مصدره هيئة الخبراء. "
+                "يجب أن يطابق كل نص مرشَّح إدخالاً واحداً مرجعياً في ملف السجل: رقم المرسوم الملكي، السنة الهجرية، "
+                "علامات الاسم العربي، العدد المتوقع للمواد مع هامش التفاوت، معرّف العارض المثبَّت، والنوع المستنتَج."),
+        ),
+        (
+            "2026-12-23",
+            t(lang, "Personal Data Protection Law — English layer complete",
+              "نظام حماية البيانات الشخصية — اكتمال الطبقة الإنجليزية"),
+            t(
+                lang,
+                "All 43 PDPL (M/19) articles now carry the official Bureau of Experts / SDAIA English translation, "
+                "pulled from the SDAIA &quot;Personal Data English V2 (reviewed April 2023)&quot; PDF with per-article "
+                "provenance metadata. The machine-translation placeholder is removed.",
+                "جميع مواد نظام حماية البيانات الشخصية (م/19) البالغ عددها 43 مادة تحمل الآن الترجمة الإنجليزية "
+                "الرسمية الصادرة عن هيئة الخبراء / سدايا."),
+        ),
+        (
+            "2026-12-22",
+            t(lang, "Labor Law and nine additional acts added",
+              "إضافة نظام العمل وتسعة أنظمة أخرى"),
+            t(
+                lang,
+                "Labor Law M/51 (243 articles, consolidated through 2024) joined the corpus with per-article "
+                "amendment history and 83 Royal Decree gazette-scan galleries. Phase 2B added eight further acts "
+                "(VAT IR, CIT Law + IR, TP Bylaws, Excise Law + IR, Zakat Decree + IR; 481 articles total).",
+                "انضم نظام العمل م/51 (243 مادة، موحَّدة حتى 2024) إلى المجموعة مع تاريخ تعديل لكل مادة. "
+                "أضافت الموجة الثانية ب ثمانية أنظمة أخرى بإجمالي 481 مادة."),
+        ),
+        (
+            "2026-12-21",
+            t(lang, "GSTC decisions flipped to verbatim full-text",
+              "تحويل قرارات اللجان الضريبية إلى النص الكامل الحرفي"),
+            t(
+                lang,
+                "543 verified GSTC VAT decisions now carry the full verbatim Arabic text instead of short summaries, "
+                "with a per-page machine-translated English layer, PDPL redaction at source, and SHA-256 tamper-evidence "
+                "on the archived compendium PDF. 154 earlier decisions are retained in short-summary form.",
+                "543 قراراً معتمداً للجان ضريبة القيمة المضافة تحمل الآن النص العربي الكامل الحرفي بدلاً من الملخصات، "
+                "مع طبقة إنجليزية مترجمة آلياً لكل صفحة، ومعالجة بيانات شخصية عند المصدر، وتجزئة SHA-256 ضد العبث."),
+        ),
+        (
+            "2026-12-20",
+            t(lang, "Launch — VAT Law M/113 published",
+              "الإطلاق — نشر نظام ضريبة القيمة المضافة م/113"),
+            t(
+                lang,
+                "VAT Law (Royal Decree M/113) published — 53 articles with English translations, 213 related GSTC "
+                "decision references. Arabic extracted from ZATCA official PDF via vision transcription; checked "
+                "with automated BiDi linters and pdftotext numeric-diff.",
+                "تم نشر نظام ضريبة القيمة المضافة (م/113) — 53 مادة مع الترجمات الإنجليزية، 213 إشارة إلى قرارات GSTC."),
+        ),
+    ]
+    body = []
+    for date, heading, entry in entries:
+        body.append(
+            f'<section class="update-entry">'
+            f'<h2>{esc(date)} — {esc(heading)}</h2>'
+            f'<p>{entry}</p>'
+            f'</section>'
+        )
+    return (
+        head(title, lang, path)
+        + "</head>\n<body>\n"
+        + masthead(lang, other_path)
+        + '<div class="container">'
+        + disclaimer(lang)
+        + '<article class="article-page">'
+        + f"<h1>{esc(title)}</h1>"
+        + f"<p>{esc(header_p)}</p>"
+        + "\n".join(body)
+        + "</article></div>"
+        + footer_html(lang)
+        + "</body></html>\n"
+    )
+
+
+
+
+# ============================================================
+# NZML-079 step 5b: Hijri calendar + unified amendment-history
+# (shared by phase1_vat, phase2a, boe_consolidated renderers)
+# ============================================================
+
+
+def _article_history_html(article: dict, act: dict, lang: str) -> str:
+    """NZML-050 point-in-time: a compact chronological timeline of every state
+    the article has been in — from original enactment through each amendment
+    to current — with Hijri + Gregorian dates and a note that the "current" text
+    shown above is the latest consolidated state.
+
+    W0.1 unified shape: each amendment carries a `source_kind` discriminator
+    ("boe_popup" | "zatca_diff" | "manual_registry") and a `kind` ("amendment"
+    | "repeal"). When absent we default to ("boe_popup", "amendment") so pre-W0
+    data keeps rendering identically. The non-BOE kinds are dispatched to
+    separate renderers below because their legal-evidence shape differs.
+    """
+    amendments = article.get("amendments") or []
+    if not amendments:
+        return ""
+    # Split by source_kind; only "boe_popup" has the Royal-Decree timeline we
+    # can anchor to Hijri dates. The other kinds render as flat "change-record"
+    # lists with an explicit "not a Royal-Decree timeline" disclaimer.
+    boe_pop = [a for a in amendments if (a.get("source_kind") or "boe_popup") == "boe_popup"]
+    zatca_diff = [a for a in amendments if a.get("source_kind") == "zatca_diff"]
+    manual = [a for a in amendments if a.get("source_kind") == "manual_registry"]
+    blocks = []
+    if boe_pop:
+        blocks.append(_boe_popup_history_block(boe_pop, act, lang))
+    if zatca_diff:
+        blocks.append(_zatca_diff_history_block(zatca_diff, lang))
+    if manual:
+        blocks.append(_manual_registry_history_block(manual, lang))
+    return "".join(blocks)
+
+
+def _boe_popup_history_block(amendments: list[dict], act: dict, lang: str) -> str:
+    """Original NZML-050 timeline — only valid for amendments sourced from the
+    BOE popup (we have decree + Hijri date + text + viewer PDF)."""
+    heading = t(lang, "Point-in-time history", "تسلسل حالات المادة")
+
+    # Starting state: act's original enactment. The decree label is omitted
+    # rather than defaulted when the caller didn't supply one (Phase 1/2A acts
+    # may ship without a Royal-Decree reference at the render boundary).
+    act_decree = act.get("royal_decree") or ""
+    original_hijri = act.get("decree_date_hijri") or ""
+    original_greg = hijri_to_gregorian(original_hijri)
+
+    # Chronologically sort amendments by effective_date_hijri (fallback decree_date)
+    def _sort_key(am):
+        d = am.get("effective_date_hijri") or am.get("decree_date_hijri") or ""
+        try:
+            y, m, dd = (int(x) for x in d.split("/"))
+            return (y, m, dd)
+        except Exception:
+            return (0, 0, 0)
+
+    sorted_amends = sorted(amendments, key=_sort_key)
+
+    rows = []
+    # First row: original enactment
+    if act_decree:
+        orig_label = t(lang, f"Original text — {act_decree}", f"النص الأصلي — {esc(act_decree)}")
+    else:
+        orig_label = t(lang, "Original text", "النص الأصلي")
+    orig_meta = ""
+    if original_hijri:
+        g = f" ({esc(original_greg)})" if original_greg else ""
+        orig_meta = f'<span class="tl-date"><code>{esc(original_hijri)}H</code>{g}</span>'
+    rows.append(
+        f'<li class="tl-row tl-original">'
+        f'<span class="tl-marker">●</span>'
+        f'<div class="tl-body"><div class="tl-head">{orig_label}</div>{orig_meta}</div>'
+        f'</li>'
+    )
+
+    # One row per amendment
+    for i, am in enumerate(sorted_amends, 1):
+        decree = esc(normalize_decree(am.get("decree") or "", lang))
+        eff = am.get("effective_date_hijri")
+        iss = am.get("decree_date_hijri")
+        shown = eff or iss
+        shown_greg = hijri_to_gregorian(shown) if shown else ""
+        when_label = t(lang, "effective", "نافذ") if eff else t(lang, "issued", "صدر")
+        meta_html = ""
+        if shown:
+            g = f" ({esc(shown_greg)})" if shown_greg else ""
+            meta_html = f'<span class="tl-date">{when_label}: <code>{esc(shown)}H</code>{g}</span>'
+        is_repeal = (am.get("kind") == "repeal")
+        if is_repeal:
+            label = t(lang, f"Repealed by {decree}", f"أُلغيت بـ {decree}")
+            marker = "✕"
+            row_cls = "tl-row tl-repealed"
+        else:
+            label = t(lang, f"Amended by {decree}", f"عُدِّلت بـ {decree}")
+            marker = "◆"
+            row_cls = "tl-row tl-amended"
+        rows.append(
+            f'<li class="{row_cls}">'
+            f'<span class="tl-marker">{marker}</span>'
+            f'<div class="tl-body"><div class="tl-head">{label}</div>{meta_html}</div>'
+            f'</li>'
+        )
+
+    # Final row: current consolidated state
+    # Neutral label — BOE's body_ar is empirically as-enacted on several
+    # acts (Labor Art 75 pre-M/46, PDPL Art 5 pre-M/148) with amendments
+    # represented only via popups. Promising "consolidated" is inaccurate
+    # until the point-in-time pipeline lands per NZML-074 master plan.
+    current_label = t(
+        lang,
+        "Text shown above + amendments listed above",
+        "النص المعروض أعلاه + التعديلات المدرجة أعلاه",
+    )
+    rows.append(
+        f'<li class="tl-row tl-current">'
+        f'<span class="tl-marker">★</span>'
+        f'<div class="tl-body"><div class="tl-head">{current_label}</div></div>'
+        f'</li>'
+    )
+
+    note = t(
+        lang,
+        "Pre-amendment historical texts are archived in the original Royal Decrees (linked below in Amendments). Umm Al-Qura gazette is the primary source for any historical reconstruction.",
+        "النصوص التاريخية قبل كل تعديل محفوظة في المراسيم الملكية الأصلية (روابطها في قسم التعديلات أدناه). الجريدة الرسمية «أم القرى» هي المصدر الأساسي لأي إعادة بناء للنص التاريخي.",
+    )
+    return (
+        f'<section class="pit-history" id="history" aria-label="{heading}">'
+        f'<h3>{heading}</h3>'
+        f'<ul class="pit-timeline">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        f'</section>'
+    )
+
+
+def _zatca_diff_history_block(amendments: list[dict], lang: str) -> str:
+    """Flat change-record list for ZATCA-consolidated-edition before/after diffs
+    (VAT IR, 2017→2025 ZATCA republished editions).
+
+    Fable+Neon round 2 converged: these entries do NOT have Royal-Decree
+    identifiers or effective dates we can anchor in Hijri time, so we MUST
+    NOT render them as a chronological timeline. Label them "edition
+    comparison" / "change record", not "amendments", and disclaim the gap.
+    """
+    heading = t(lang, "Edition change records", "سجلات التغيير بين الإصدارات")
+    note = t(
+        lang,
+        "Textual comparisons extracted from ZATCA's consolidated-edition PDFs. "
+        "The issuing Board Resolution identifier and effective date are not "
+        "yet verified against the primary source — these are edition-level "
+        "diffs, not a Royal-Decree timeline.",
+        "مقارنات نصية مستخرجة من إصدارات هيئة الزكاة والضريبة والجمارك "
+        "الموحَّدة (PDF). لم يُتحقَّق بعد من رقم قرار مجلس الإدارة المُصدِر "
+        "ولا من تاريخ النفاذ من المصدر الأساسي — هذه فروقات بين إصدارات، "
+        "وليست تسلسلاً زمنياً للمراسيم الملكية.",
+    )
+    rows = []
+    for i, am in enumerate(amendments, 1):
+        page_start = am.get("page_start")
+        page_end = am.get("page_end")
+        page_meta = ""
+        if page_start:
+            prange = f"pp. {page_start}" + (f"–{page_end}" if page_end and page_end != page_start else "")
+            page_meta = f'<span class="cr-page">{esc(prange)}</span>'
+        decision_hint = esc(am.get("decision_id") or am.get("source_note") or "")
+        before = esc(am.get("before_ar") or "")
+        after = esc(am.get("after_ar") or am.get("text_ar") or "")
+        before_html = (
+            f'<div class="cr-before" lang="ar" dir="rtl" translate="no"><em>{t(lang, "Before", "قبل")}:</em> {before}</div>'
+            if before else ""
+        )
+        after_html = (
+            f'<div class="cr-after" lang="ar" dir="rtl" translate="no"><em>{t(lang, "After", "بعد")}:</em> {after}</div>'
+            if after else ""
+        )
+        hint_html = f'<p class="cr-hint">{decision_hint}</p>' if decision_hint else ""
+        rows.append(
+            f'<li class="cr-row">'
+            f'<div class="cr-head"><span class="cr-marker">⇆</span>'
+            f'<span class="cr-label">{t(lang, f"Change {i}", f"تغيير {i}")}</span>'
+            f"{page_meta}</div>"
+            f"{before_html}{after_html}{hint_html}"
+            "</li>"
+        )
+    return (
+        f'<section class="pit-history edition-diffs" id="history" aria-label="{heading}">'
+        f"<h3>{heading}</h3>"
+        f'<ul class="change-records">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        "</section>"
+    )
+
+
+def _manual_registry_history_block(amendments: list[dict], lang: str) -> str:
+    """Flat list from a hand-curated YAML registry (Wave 4 ZATCA-only acts:
+    E-invoicing, TP Bylaws, GSTC Rules). Each record carries a decision ID,
+    Hijri date, source URL and summary, but no popup Arabic text."""
+    heading = t(lang, "Change records", "سجل التغييرات")
+    note = t(
+        lang,
+        "Compiled from ZATCA / GSTC / MOJ decision indices. Each entry links "
+        "to its issuing resolution.",
+        "مجمَّع من فهارس قرارات هيئة الزكاة والضريبة والجمارك وهيئة فض "
+        "المنازعات الضريبية ووزارة العدل. كل مدخل مرتبط بالقرار المُصدِر.",
+    )
+    rows = []
+    for am in amendments:
+        decision_id = esc(am.get("decision_id") or "")
+        d_hijri = esc(am.get("date_hijri") or "")
+        d_greg = esc(am.get("date_gregorian") or "")
+        summary = esc(am.get("summary") or am.get("text_ar") or "")
+        src = am.get("source_url") or ""
+        link = f' <a class="cr-src" href="{esc(src)}" rel="noopener">{t(lang, "Source", "المصدر")}</a>' if src else ""
+        meta_bits = []
+        if decision_id:
+            meta_bits.append(f'<code>{decision_id}</code>')
+        if d_hijri:
+            g = f" ({d_greg})" if d_greg else ""
+            meta_bits.append(f'<span class="cr-date">{d_hijri}H{g}</span>')
+        meta_line = (
+            '<p class="cr-meta">' + '<span class="dot">·</span>'.join(meta_bits) + f"{link}</p>"
+            if meta_bits else (f'<p class="cr-meta">{link}</p>' if link else "")
+        )
+        rows.append(
+            f'<li class="cr-row">'
+            f"{meta_line}"
+            f'<p class="cr-summary">{summary}</p>'
+            "</li>"
+        )
+    return (
+        f'<section class="pit-history manual-registry" id="history" aria-label="{heading}">'
+        f"<h3>{heading}</h3>"
+        f'<ul class="change-records">{"".join(rows)}</ul>'
+        f'<p class="pit-note">{note}</p>'
+        "</section>"
+    )
+
+
+def hijri_to_gregorian(hijri_date: str) -> str:
+    """Convert a Hijri date "YYYY/MM/DD" to Gregorian "YYYY-MM-DD" (approximation).
+
+    Uses the standard Umm al-Qura linear approximation (±1-2 days). Good enough
+    to help a non-Arabic reader place an amendment in Gregorian time; the Hijri
+    original remains the authoritative representation.
+    """
+    try:
+        y, m, d = (int(x) for x in hijri_date.split("/"))
+    except Exception:
+        return ""
+    # Convert Hijri date to Julian day (Umm al-Qura linear formula)
+    # jd = int((11 * y + 3) / 30) + 354 * y + 30 * m - int((m - 1) / 2) + d + 1948440 - 385
+    try:
+        jd = (
+            int((11 * y + 3) / 30)
+            + 354 * y
+            + 30 * m
+            - int((m - 1) / 2)
+            + d
+            + 1948440
+            - 385
+        )
+        # Julian day → Gregorian
+        l = jd + 68569
+        n = (4 * l) // 146097
+        l = l - (146097 * n + 3) // 4
+        i = (4000 * (l + 1)) // 1461001
+        l = l - (1461 * i) // 4 + 31
+        j = (80 * l) // 2447
+        gd = l - (2447 * j) // 80
+        l = j // 11
+        gm = j + 2 - 12 * l
+        gy = 100 * (n - 49) + i + l
+        return f"{gy:04d}-{gm:02d}-{gd:02d}"
+    except Exception:
+        return ""
+
+
+
+
+# ============================================================
+# NZML-079 step 5c: filesystem writers (write + twin writers)
+# (shared across all renderers; main() orchestration uses these)
+# ============================================================
+
+
+def write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+
+
+# --- NZML-065 b.4: sibling .json/.md twins ----------------------------------
+# One canonical bilingual twin pair per logical article/decision, stored
+# under the EN tree. Both EN and AR HTML pages point to the SAME EN-tree
+# twin URLs via <link rel="alternate">. Twin paths derive from the
+# directory-style HTML path: `.../article-77/` → `.../article-77.json`
+# and `.../article-77.md` (sibling to the directory, Fable+Neon converged
+# on the sibling convention — `curl $URL.md` is the dominant AI-agent
+# pattern). Content-Type is auto-served by Cloudflare Pages
+# (application/json and text/markdown; charset=utf-8); verified with a
+# probe deploy before b.4 implementation.
+import hashlib as _hashlib
+import unicodedata as _unicodedata
+
+
+def _ar_body_sha256(body_ar: str) -> str:
+    """Canonicalise Arabic body for hashing: NFC + strip whitespace.
+    Recipe: `sha256(utf8(nfc(strip(body_ar))))`. Published in /llms.txt
+    so agents can independently verify."""
+    nfc = _unicodedata.normalize("NFC", body_ar or "").strip()
+    return _hashlib.sha256(nfc.encode("utf-8")).hexdigest()
+
+
+def _twin_disk_paths(en_lang_path: str) -> tuple[Path, Path]:
+    """Convert an EN-tree HTML path (e.g. '/en/sa/labor/law/article-77/')
+    into (json_file, md_file) under SITE."""
+    rel = en_lang_path.strip("/")
+    return SITE / f"{rel}.json", SITE / f"{rel}.md"
+
+
+def write_article_twins(
+    *,
+    en_lang_path: str,
+    act_id: str,
+    act_name_en: str,
+    act_name_ar: str,
+    royal_decree: str,
+    decree_hijri: str,
+    article_number,
+    title_ar: str,
+    title_en: str,
+    body_ar: str,
+    body_en: str,
+    body_en_source: dict | None,
+    amendments: list | None,
+    snapshot_date: str,
+    legislation_identifier: str,
+    group: str,
+    slug: str,
+) -> None:
+    """Write `.json` + `.md` bilingual twins for one logical article."""
+    json_path, md_path = _twin_disk_paths(en_lang_path)
+    canonical_url = f"{BASE_URL}{en_lang_path}"
+    primary = boe_viewer_url(act_id) or ""
+    sha = _ar_body_sha256(body_ar)
+    citation = (
+        f"{act_name_en} (Royal Decree No. {royal_decree} of {decree_hijri}H), "
+        f"Art. {article_number} — {canonical_url}"
+    )
+    rec = {
+        "schema_version": "1.0",
+        "url": canonical_url,
+        "legislation_identifier": legislation_identifier,
+        "act_id": act_id,
+        "act_name_en": act_name_en,
+        "act_name_ar": act_name_ar,
+        "royal_decree": royal_decree,
+        "decree_date_hijri": decree_hijri,
+        "article_number": article_number,
+        "title_ar": title_ar or "",
+        "title_en": title_en or "",
+        "body_ar": body_ar or "",
+        "body_en": body_en or "",
+        "body_en_source": body_en_source or None,
+        "amendments": amendments or [],
+        "legal_force": "InForce",
+        "authoritative_language": "ar",
+        "snapshot_date": snapshot_date,
+        "provenance": {
+            "primary_source_url": primary,
+            "ar_body_sha256": sha,
+            "hash_recipe": "sha256(utf8(nfc(strip(body_ar))))",
+        },
+        "canonical_citation": citation,
+        "license_url": f"{BASE_URL}/en/about/#license",
+        "license_notice": (
+            "Not copyrightable per KSA Copyright Law M/169 Art 4 ¶2 "
+            "(official texts of legislative, administrative and judicial "
+            "nature, including administrative and quasi-judicial committee "
+            "decisions). See /en/about/#license."
+        ),
+    }
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Markdown twin: short structured header block (not YAML — Fable's
+    # position) + body sections + footer. First ~100 tokens carry
+    # provenance (Neon's RAG-chunking concern).
+    md_lines = [
+        f"# {act_name_en} — Article {article_number}",
+        "",
+        f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
+        f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
+    ]
+    if primary:
+        md_lines.append(f"> **Primary source:** <{primary}>")
+    md_lines += [
+        f"> **SHA-256 of AR body:** `{sha}` · Recipe: `sha256(utf8(nfc(strip(body_ar))))`",
+        f"> **Citation:** {citation}",
+        f"> **License:** Not copyrightable per KSA M/169 Art 4 ¶2 — see {BASE_URL}/en/about/#license",
+        "",
+    ]
+    md_lines += [f"**Arabic — {act_name_ar} — المادة {article_number}**", ""]
+    md_lines += [body_ar or "*(no body)*", "", "---", ""]
+    if body_en:
+        md_lines += [f"**English (unofficial translation)**", "", body_en, ""]
+    md_lines += [
+        "---",
+        "",
+        "*NizamLex unofficial reference. Arabic original prevails on discrepancy.*",
+    ]
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+
+def write_decision_twins(
+    *,
+    en_lang_path: str,
+    decision_id: str,
+    title: str,
+    date: str,
+    body_ar: str,
+    body_en: str,
+    statutes_cited: list | None,
+    source_url: str,
+    source_sha256: str,
+    snapshot_date: str,
+) -> None:
+    """Write `.json` + `.md` twins for one GSTC decision (DigitalDocument
+    shape, NOT Legislation — decisions are tribunal rulings)."""
+    json_path, md_path = _twin_disk_paths(en_lang_path)
+    canonical_url = f"{BASE_URL}{en_lang_path}"
+    ar_sha = _ar_body_sha256(body_ar)
+    citation = (
+        f"GSTC decision {decision_id} ({date or 'n.d.'}) — {canonical_url}"
+    )
+    rec = {
+        "schema_version": "1.0",
+        "type": "DigitalDocument",
+        "url": canonical_url,
+        "decision_id": decision_id,
+        "title": title,
+        "decision_date": date or None,
+        "tribunal": "General Secretariat of Zakat, Tax and Customs Committees (GSTC)",
+        "body_ar": body_ar or "",
+        "body_en": body_en or "",
+        "statutes_cited": statutes_cited or [],
+        "snapshot_date": snapshot_date,
+        "authoritative_language": "ar",
+        "provenance": {
+            "primary_source_url": source_url,
+            "primary_source_sha256": source_sha256,
+            "ar_body_sha256": ar_sha,
+            "hash_recipe": "sha256(utf8(nfc(strip(body_ar))))",
+        },
+        "canonical_citation": citation,
+        "license_url": f"{BASE_URL}/en/about/#license",
+        "license_notice": (
+            "Reproduced under KSA Copyright Law M/169 Art 4 ¶2 "
+            "(decisions and orders of administrative and quasi-judicial "
+            "committees). PDPL-redacted at source. See /en/about/#license."
+        ),
+    }
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    md_lines = [
+        f"# GSTC decision {decision_id}",
+        "",
+        f"> **Date:** {date or 'n.d.'} · **Tribunal:** GSTC",
+        f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
+    ]
+    if source_url:
+        md_lines.append(f"> **Primary source:** <{source_url}>")
+    if source_sha256:
+        md_lines.append(f"> **Compendium SHA-256:** `{source_sha256}`")
+    md_lines += [
+        f"> **Citation:** {citation}",
+        f"> **License:** Reproduced under KSA M/169 Art 4 ¶2. PDPL-redacted at source.",
+        "",
+    ]
+    md_lines += ["**Arabic — النص الكامل**", "", body_ar or "*(no body)*", ""]
+    if body_en:
+        md_lines += ["---", "", "**English (unofficial translation)**", "", body_en, ""]
+    md_lines += [
+        "---",
+        "",
+        "*NizamLex unofficial reference. Arabic original prevails on discrepancy.*",
+    ]
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+
+
+
+# ============================================================
+# NZML-079 step 5d: BOE amendment timeline + status pill
+# (shared by phase1_vat, phase2a, boe_consolidated renderers)
+# ============================================================
+
+
+def _boe_amendment_timeline_html(amendments: list[dict], lang: str) -> str:
+    """Render per-article amendment pills + inline historic-text block.
+
+    Each amendment: decree M/X, Hijri decree date, Hijri effective date, text,
+    and a link back to the Umm Al-Qura PDF snapshot hosted by boe."""
+    if not amendments:
+        return ""
+    heading = t(lang, "Amendments", "التعديلات")
+    rows = []
+    for am in amendments:
+        decree = esc(normalize_decree(am.get("decree") or "", lang))
+        d_date = esc(am.get("decree_date_hijri") or "")
+        e_date = esc(am.get("effective_date_hijri") or "")
+        viewer = am.get("viewer_pdf_url") or ""
+        viewer_abs = f"{BOE_VIEWER_PREFIX}{viewer}" if viewer.startswith("/") else viewer
+        # Local gallery URL if we've archived this decree's JPG scans
+        local_gallery = ""
+        m = re.search(r"/Viewer/([a-f0-9-]+)", viewer)
+        if m:
+            local_gallery = _decree_viewer_url(m.group(1), lang)
+        text_ar = esc(am.get("text_ar") or "")
+        bits = []
+        if decree:
+            bits.append(f'<span class="am-decree">{decree}</span>')
+        if d_date:
+            greg = hijri_to_gregorian(d_date)
+            greg_html = f' <span class="am-gregorian">({esc(greg)})</span>' if greg else ""
+            bits.append(f'<span class="am-date">{t(lang, "issued", "صدر")}: <code>{d_date}H</code>{greg_html}</span>')
+        if e_date:
+            greg = hijri_to_gregorian(e_date)
+            greg_html = f' <span class="am-gregorian">({esc(greg)})</span>' if greg else ""
+            bits.append(f'<span class="am-date">{t(lang, "effective", "نافذ")}: <code>{e_date}H</code>{greg_html}</span>')
+        if local_gallery:
+            bits.append(f'<a class="am-pdf" href="{local_gallery}">{t(lang, "View gazette scan", "عرض المسح الرسمي")}</a>')
+        elif viewer_abs:
+            bits.append(f'<a class="am-pdf" href="{esc(viewer_abs)}" rel="noopener">{t(lang, "Source PDF", "ملف المصدر")}</a>')
+        meta_line = (
+            '<p class="am-meta">' + '<span class="dot">·</span>'.join(bits) + '</p>'
+            if bits else ""
+        )
+        rows.append(
+            f'<li class="am-row">'
+            f'{meta_line}'
+            f'<div class="am-text" lang="ar" dir="rtl" translate="no">{text_ar}</div>'
+            f'</li>'
+        )
+    return (
+        f'<details class="am-timeline" open>'
+        f'<summary>{heading} ({len(amendments)})</summary>'
+        f'<ul>{"".join(rows)}</ul>'
+        f'</details>'
+    )
+
+
+def _boe_status_pill(status: str, lang: str) -> str:
+    if status == "amended":
+        return f'<span class="status-pill amended">{t(lang, "Amended", "مُعدَّلة")}</span>'
+    if status == "revoked":
+        return f'<span class="status-pill revoked">{t(lang, "Revoked", "ملغاة")}</span>'
+    return ""
+
+
+
+
+def _decree_slug(viewer_guid: str) -> str:
+    """Short, URL-safe identifier for a Royal Decree gazette gallery."""
+    return viewer_guid[:12]
+
+
+def _decree_viewer_url(viewer_guid: str, lang: str) -> str:
+    return f"/{lang}/sa/royal-decrees/{_decree_slug(viewer_guid)}/"
