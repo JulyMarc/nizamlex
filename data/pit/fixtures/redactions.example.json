@@ -1,6 +1,5 @@
 {
-  "_comment": "ILLUSTRATIVE ONLY. The body_ar / body_en strings here are paraphrases, NOT verbatim ZATCA text. SHA-256 hashes are placeholders (all-a / all-b, not real). signed_at dates are placeholders. Real redactions enter the schema only through the NZML-081 G6 review tool with verbatim Umm Al-Qura text + genuine SHA-256 locks. Example purpose: show the 5%/15% boundary with contiguous effective dates (2020-06-30 → 2020-07-01) and a transitional_note that matches the schema's required-text constraint. Round-6 fixture-pedagogy fix.",
-
+  "_comment": "ILLUSTRATIVE ONLY. The body_ar / body_en strings here are paraphrases, NOT verbatim ZATCA text. body_ar has been NFKC-canonicalised via src/pit/signing.py; SHA-256 values are computed with the live recipe (nizamlex-redaction-v1), so this fixture round-trips through the full validator. Example purpose: show the 5%/15% boundary with contiguous effective dates (2020-06-30 → 2020-07-01) and a transitional_note that matches the schema's required-text constraint. Round-7 signing-pipeline fix.",
   "redactions": [
     {
       "redaction_id": "sa-vat-law:prov-002@2017-07-29",
@@ -9,15 +8,17 @@
       "effective_from_gregorian": "2017-07-29",
       "effective_to_hijri": "1441/11/09",
       "effective_to_gregorian": "2020-06-30",
-      "body_ar": "تُفرض ضريبة القيمة المضافة بنسبة (5%) على التوريد الخاضع للضريبة.",
+      "body_ar": "تُفرض ضريبة القيمة المضافة بنسبة (5%) على التوريد الخاضع للضريبة.\n",
       "body_en": "Value Added Tax is imposed at a rate of five percent (5%) on each taxable supply.",
       "body_en_source": "sa-tax-ref:enriched",
       "en_delta_summary": null,
-      "source_amendment_event_ids": ["ev-00041"],
+      "source_amendment_event_ids": [
+        "ev-00041"
+      ],
       "coverage_status": "verified",
       "has_transitional_rules": false,
       "transitional_note": "",
-      "sha256_signed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sha256_signed": "9ee82b5751f4de9ee0c9282feae4e8951096752353c0b29159ab574b38dc2536",
       "signed_at": "2027-01-15T10:30:00Z",
       "signed_by": "owner"
     },
@@ -28,15 +29,17 @@
       "effective_from_gregorian": "2020-07-01",
       "effective_to_hijri": null,
       "effective_to_gregorian": null,
-      "body_ar": "تُفرض ضريبة القيمة المضافة بنسبة (15%) على التوريد الخاضع للضريبة.",
+      "body_ar": "تُفرض ضريبة القيمة المضافة بنسبة (15%) على التوريد الخاضع للضريبة.\n",
       "body_en": "Value Added Tax is imposed at a rate of fifteen percent (15%) on each taxable supply.",
       "body_en_source": "sa-tax-ref:enriched",
       "en_delta_summary": null,
-      "source_amendment_event_ids": ["ev-00042"],
+      "source_amendment_event_ids": [
+        "ev-00042"
+      ],
       "coverage_status": "verified",
       "has_transitional_rules": true,
       "transitional_note": "Applies to supplies invoiced on or after 2020-07-01. Long-term contracts entered into before this date and invoiced before 2021-06-30 retain the 5% rate under RO A/638 transitional Article 4.",
-      "sha256_signed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sha256_signed": "fe1cc745a748f4083262760a358838612c616a20fd386cfc651a4a0fcc1c3de6",
       "signed_at": "2027-01-15T10:35:00Z",
       "signed_by": "owner"
     },
@@ -47,15 +50,17 @@
       "effective_from_gregorian": "2020-07-01",
       "effective_to_hijri": null,
       "effective_to_gregorian": null,
-      "body_ar": "النص العربي الموثق لسلة إيضاحية — ملاحظة: هذا مثال يوضح نموذج الملخص الدلتا الإنجليزي للنسخ التاريخية التي لا تحمل ترجمة إنجليزية كاملة (NZML-082 proviso 3).",
+      "body_ar": "النص العربي الموثق لسلة إيضاحية — ملاحظة: هذا مثال يوضح نموذج الملخص الدلتا الإنجليزي للنسخ التاريخية التي لا تحمل ترجمة إنجليزية كاملة (NZML-082 proviso 3).\n",
       "body_en": null,
       "body_en_source": null,
       "en_delta_summary": "Illustrative example of an historical redaction with body_en=null (delta-summary mode per NZML-082 Option C proviso 3). In production, 1-2 sentences describing what the amendment substantively changed for this provision.",
-      "source_amendment_event_ids": ["ev-00042"],
+      "source_amendment_event_ids": [
+        "ev-00042"
+      ],
       "coverage_status": "verified",
       "has_transitional_rules": false,
       "transitional_note": "",
-      "sha256_signed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sha256_signed": "b517c10e394a41d6275d95be297ce6a407bc21e56f37d55a6982d982f24152df",
       "signed_at": "2027-01-15T10:40:00Z",
       "signed_by": "owner"
     }

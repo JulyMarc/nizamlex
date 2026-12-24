@@ -65,6 +65,13 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from src.pit.signing import (
+    body_ar_is_canonical,
+    is_valid_timestamp,
+    signature_mismatch_reason,
+    verify_signature,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 PIT_DIR = ROOT / "data" / "pit"
 
@@ -180,6 +187,13 @@ def validate_amendment_event(ev: dict, errors: list[str]) -> None:
             errors.append(f"{where}: verified == true requires verified_by non-null")
         if not ev.get("verified_at"):
             errors.append(f"{where}: verified == true requires verified_at non-null")
+        # NZML-081 round-7 N3 / F13: strict timestamp format on verified_at.
+        va = ev.get("verified_at")
+        if va and not is_valid_timestamp(va):
+            errors.append(
+                f"{where}: verified_at `{va}` must match %Y-%m-%dT%H:%M:%SZ "
+                "(UTC, seconds precision, literal Z)"
+            )
     # Pedagogy / mis-training guard (NZML-080 round-6 H2 fix): ONLY inspect
     # the enacting clause *before* the opening quote `«`. Real whole-article
     # rewrites routinely reference `الفقرة` *inside* the replacement body.
@@ -254,6 +268,36 @@ def validate_redaction(r: dict, errors: list[str]) -> None:
             errors.append(f"{where}: sha256_signed present but signed_at is null/missing")
         if not r.get("signed_by"):
             errors.append(f"{where}: sha256_signed present but signed_by is null/missing")
+        # NZML-081 round-7 N3 / F13: strict timestamp format on signed_at.
+        sa = r.get("signed_at")
+        if sa and not is_valid_timestamp(sa):
+            errors.append(
+                f"{where}: signed_at `{sa}` must match %Y-%m-%dT%H:%M:%SZ "
+                "(UTC, seconds precision, literal Z)"
+            )
+        # NZML-081 round-7 F3 / Fable principle: body_ar must be stored in
+        # its canonical form. If verifier re-normalises, the on-disk bytes
+        # drift from what the hash covers.
+        body_ar = r.get("body_ar") or ""
+        if body_ar and not body_ar_is_canonical(body_ar):
+            errors.append(
+                f"{where}: signed redaction body_ar is not in canonical form "
+                "(run canonicalise_body_ar before signing; see src/pit/signing.py)"
+            )
+        # NZML-081 round-7 N3: source_amendment_event_ids stored sorted + unique
+        # so writer order never leaks into the hash.
+        src_ids = r.get("source_amendment_event_ids") or []
+        if list(src_ids) != sorted(set(src_ids)):
+            errors.append(
+                f"{where}: source_amendment_event_ids must be stored sorted "
+                f"ascending and unique (got {src_ids})"
+            )
+        # NZML-081 round-7 N3: signed redaction must actually verify.
+        # (Catches recipe drift + any direct body_ar mutation that slipped past
+        # the canonical-form check, such as whitespace that happens to round-trip.)
+        if not verify_signature(r):
+            reason = signature_mismatch_reason(r) or "unknown"
+            errors.append(f"{where}: signature verification failed — {reason}")
 
 
 def validate_monotonic_redactions(redactions: list[dict], errors: list[str]) -> None:
