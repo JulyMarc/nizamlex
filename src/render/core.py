@@ -792,14 +792,14 @@ def consolidation_banner(lang: str, act_id: str) -> str:
     if amendments:
         parts = []
         for a in amendments:
-            label = a.get("decree") or ""
+            label = t(lang, a.get("decree") or "", a.get("decree_ar") or a.get("decree") or "")
             yr = a.get("year")
-            note = a.get("note") or ""
+            note = t(lang, a.get("note") or "", a.get("note_ar") or a.get("note") or "")
             bit = f"{label}" + (f" ({yr})" if yr else "")
             if note:
                 bit += f" — {esc(note)}"
             parts.append(bit)
-        amd_text = "; ".join(parts)
+        amd_text = t(lang, "; ", "؛ ").join(parts)
         amd_line = t(
             lang,
             f"Consolidated text reflecting amendments: {amd_text}.",
@@ -808,8 +808,8 @@ def consolidation_banner(lang: str, act_id: str) -> str:
     else:
         amd_line = t(
             lang,
-            "Consolidated text; no post-enactment amendments known at snapshot time.",
-            "نص موحَّد؛ لا توجد تعديلات لاحقة معلومة وقت أخذ النسخة.",
+            "Consolidated text; the list of amendments is being verified.",
+            "نص موحَّد؛ قائمة التعديلات قيد التحقق.",
         )
 
     snap_label = t(lang, "Source snapshot", "تاريخ النسخة من المصدر")
@@ -1191,6 +1191,25 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-24",
+            t(lang, "Amendment notices corrected on the VAT Law and other acts",
+              "تصحيح بيانات التعديلات في نظام ضريبة القيمة المضافة وأنظمة أخرى"),
+            t(
+                lang,
+                "The notice on VAT Law pages named Royal Decree M/26 (2024) as an amendment. We found no source for "
+                "that and removed it. The consolidated ZATCA text and the Bureau of Experts list two amendments: "
+                "Royal Decree M/52 (Article 49) and Royal Order A/638 (Article 2, standard rate from 5% to 15%). "
+                "Separately, pages of 14 acts, including the Income Tax Law and the Excise Tax Law, said that no "
+                "later amendments were known. That was wrong for at least those two laws, so the notice now says the "
+                "list is being verified. The text of the articles has not changed.",
+                "ذكر البيان الظاهر في صفحات نظام ضريبة القيمة المضافة المرسوم الملكي م/26 (2024) بوصفه تعديلًا للنظام. "
+                "لم نجد مصدرًا يؤيد ذلك فحذفناه. ويبيّن النص الموحَّد لدى هيئة الزكاة والضريبة والجمارك وموقع هيئة الخبراء "
+                "تعديلين: المرسوم الملكي م/52 (المادة 49) والأمر الملكي أ/638 (المادة 2، رفع النسبة الأساسية من 5% إلى 15%). "
+                "كما ذكرت صفحات 14 وثيقة، منها نظام ضريبة الدخل ونظام الضريبة الانتقائية، أنه لا توجد تعديلات لاحقة معلومة، "
+                "وهذا غير صحيح بالنسبة إلى هذين النظامين على الأقل، لذا يوضح البيان الآن أن القائمة قيد التحقق. "
+                "لم يتغير نص المواد."),
+        ),
         (
             "2026-12-23",
             t(lang, "Three commercial Laws restored after a Wave 2 mislabel incident",

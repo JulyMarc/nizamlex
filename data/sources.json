@@ -10,7 +10,8 @@
       "snapshot_date": "2026-12-20",
       "last_verified_by": "NZML-018 numeric-diff 53/53 clean",
       "amendments": [
-        {"decree": "M/26", "year": 2024, "note": "Editorial corrections; Art 53 royal order numbers updated"}
+        {"decree": "Royal Decree M/52", "decree_ar": "المرسوم الملكي م/52", "year": 2019, "note": "Art 49 (objections to Authority decisions)", "note_ar": "تعديل المادة 49 (الاعتراض على قرارات الهيئة)"},
+        {"decree": "Royal Order A/638", "decree_ar": "الأمر الملكي أ/638", "year": 2020, "note": "Art 2 (standard rate raised from 5% to 15%, effective 1 July 2020)", "note_ar": "تعديل المادة 2 (رفع النسبة الأساسية من 5% إلى 15% اعتبارًا من 1 يوليو 2020)"}
       ]
     },
     "gcc-vat-agreement": {
