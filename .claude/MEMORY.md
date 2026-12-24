@@ -1,8 +1,8 @@
 # MEMORY — nizamlex.com
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
-Code HEAD = `bd524cf` on main (pushed). d1def91 deployed to prod as
-`b5d8febd.nizamlex.pages.dev` earlier today.
+Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as
+`2ad9cc40.nizamlex.pages.dev` on 2026-12-24.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
 080 + 082). **NZML-081 code-complete** (v2 design `b630c2d` +
@@ -35,8 +35,11 @@ URL token strip. +3 regression tests. **218/218 green.**
 instruments (M/113, M/52, A/638); M/26 excluded. M/113 commences 2018-01-01,
 not 2017-07-29. Calendar rows and fixtures corrected in `e79fa20`. **227/227 green.**
 
-**Site fix committed (`bd524cf`), NOT deployed (NZML-094):** M/26 notice → M/52 +
-A/638; neutral text on 14 acts. Awaits owner go for `scripts/release.py`.
+**Site fix live (NZML-094):** M/26 notice → M/52 + A/638; neutral text on 14 acts.
+
+**Short path for VAT (owner 2026-12-24, plan v2 top section):** VAT Law = 55
+versions from the saved BOE page, no gazette OCR. Next: NZML-084a + 086.
+**Found the same day: VAT IR on prod is the October 2021 text (NZML-097, critical).**
 
 **NZML-087a shipped (commit `37ac65a`):** `data/pit/act_prefix_map.json` +
 validator check active. `VA-` is a forum, not a tax (27 of 100 are RETT/excise);

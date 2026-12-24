@@ -5,6 +5,65 @@ _Authored 2026-12-23 evening, after Fable round-5 critique of v1
 v1 (`pit-pivot-master-plan-2026-12-23.md`) stays as historical anchor.
 This v2 is the authoritative plan going into BACKLOG._
 
+## Short path (owner decision 2026-12-24) — overrides the sections below for VAT
+
+**Why:** NZML-083 found that only 2 of the 53 VAT Law articles were ever
+amended: Art 49 (M/52) and Art 2 (A/638). The BOE page saved in
+`data/raw/boe/vat-law/ar.html` holds the old and new text of both. The scan/OCR
+pipeline was designed for acts with many amendments and is not needed here.
+
+### Pathfinder 1a — VAT Law: 55 versions
+
+| Articles | Versions | Text source |
+|---|---|---|
+| 51 unamended | 1 each, from 2018-01-01 | BOE, compared with ZATCA |
+| Art 2 | until 2020-06-30; from 2020-07-01 | BOE old + new text |
+| Art 49 | before and after M/52 | BOE old + new text |
+
+1. Script parses the BOE page and compares all 53 current texts with ZATCA.
+   Differences beyond spelling go to the owner (NZML-086).
+2. Build events and versions from it (NZML-084a).
+3. Owner reviews Arts 2 and 49 in the NZML-081 tool. The 51 unamended articles
+   are approved as one batch on the comparison report (NZML-088). Batch approval
+   is not supported by the tool yet.
+4. Viewer, binding pilot, checkpoint: unchanged (NZML-090, 087p, 089, 092).
+
+- **Gazette:** checked by hand, 3 issues. Only the M/52 effective date depends on
+  it (2020-01-10 is provisional). Until checked, the page must label that date
+  as provisional. It does not block the build.
+- **Dropped for 1a:** NZML-085 (OCR extraction), G3 dual-engine OCR, the Jeddah
+  VM scan campaign. **Kept:** G2, G4, G5, owner sign-off, recipe freeze (085b).
+- **Rate history:** the old Art 2 states no 5% rate; it refers to the GCC
+  agreement. Show the rate history together with that agreement, never as a
+  quote from the old Art 2.
+
+### Pathfinder 1b — VAT Implementing Regulations: no gazette OCR either
+
+ZATCA's consolidated PDF carries an official before/after annex, and `sa-tax-ref`
+has already extracted it. Measured 2026-12-24:
+
+| Item | Result |
+|---|---|
+| Articles in current text | 82; 48 have annex pairs, 34 have none |
+| Before/after pairs | 181 |
+| Pairs reversed by the existing script | 156; 25 not placed |
+| Articles with every pair reversed | 34 of 48 |
+| Pairs with a confirmed resolution | 35; page footnotes give one candidate for 75, several for 86, none for 20 |
+| Full earlier text usable as a control | October 2021 edition, 79 articles |
+
+Reversal uses fuzzy matching, so "reversed" does not mean verified. The remaining
+work is **dating the pairs** and placing the 25, not finding text. Steps:
+
+1. Put the current text on the site (NZML-097). Production shows October 2021.
+2. Date pairs using page footnotes, their position relative to the October 2021
+   text, and the ZATCA guide to the 2024 amendments (NZML-098).
+3. Rebuild the October 2021 text by reversal and compare it with the real one.
+   This measures the error rate before anything is signed.
+4. Undated pairs are shown as "date not established", not guessed.
+
+Most effective dates of the 12 editions are the resolution date used as a
+stand-in; they must be labelled that way. Order after the checkpoint is unchanged.
+
 ## Relationship to v1
 
 v1's architectural spine survived Fable+Neon round-4+5 unchanged:
@@ -49,8 +108,8 @@ Phase 1 task (NZML-047 SDAIA sync) without running G1-G6.
 ## Pathfinder decision
 
 - **Pathfinder #1 (ships live PIT): VAT Law M/113 only** — 53 articles,
-  3-4 instruments (M/113 1438H, M/52 1441H, A/638 1441H Royal Order for
-  5%→15%, M/26 1445H). Clean ZATCA consolidation oracle. Direct link
+  3 instruments (M/113 1438H, M/52 1441H, A/638 1441H Royal Order for
+  5%→15%; M/26 removed 2026-12-24, no evidence). Clean ZATCA consolidation oracle. Direct link
   to the 543 verified GSTC VAT decisions corpus (the main moat).
 - **Pathfinder #2 dropped.** PDPL AR/EN contradiction fixed via NZML-047
   (SDAIA V2 PDF resync), not via G1-G6 pipeline. Rationale: Fable round-5
