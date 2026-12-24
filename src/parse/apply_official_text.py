@@ -15,7 +15,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # act -> {article: (letters only in the raw extraction, letters only in the corrected text)}
 EXPECTED: dict[str, dict[str, tuple[str, str]]] = {
-    "sa-einvoicing-reg": {},
+    # Text of the gazette (Umm Al-Qura 4860, page 19); ZATCA's PDF has slips in case endings and hamzas.
+    "sa-einvoicing-reg": {
+        "1": ("ايي", "إوو"),
+        "2": ("", "ا"),
+        "4": ("ااوو", "إإيي"),
+        "5": ("", "ااا"),
+        "6": ("ان", "إإلى"),
+        "7": ("ي", "و"),
+    },
     "gcc-vat-agreement": {
         "16": ("القسم الثاني الحالات الخاصة", ""),  # heading of the next section
         "69": ("والمنظمات الدولية والهيئات والبعثات الدبلوماسية", ""),  # second line of the title
@@ -24,7 +32,7 @@ EXPECTED: dict[str, dict[str, tuple[str, str]]] = {
                "دولة الإمارات العربية المتحدة مملكة البحرين المملكة العربية السعودية سلطنة عمان دولة قطر دولة الكويت", ""),
     },
 }
-TITLES = {"gcc-vat-agreement": {
+TITLES = {"sa-einvoicing-reg": {"3": "المادة 3: الأشخاص الخاضعون للائحة"}, "gcc-vat-agreement": {
     "69": "المادة 69: استرداد الضريبة للحكومات الأجنبية والمنظمات الدولية والهيئات والبعثات الدبلوماسية"}}
 # Saudi Arabia applies the Agreement from the day its own VAT Law took effect (Article 79(3)).
 EFFECTIVE = {"gcc-vat-agreement": "2018-01-01"}
