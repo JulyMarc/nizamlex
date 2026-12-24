@@ -51,10 +51,9 @@ class TestVersions(unittest.TestCase):
         old = next(r for r in self.data["redactions"] if r["redaction_id"] == "sa-vat-law:prov-002@2018-01-01")
         self.assertNotRegex(old["body_ar"], r"\d|%")
 
-    def test_article_49_is_not_offered_for_signing(self):
-        proposed = [p.name for p in (build_vat_law.OUT / "staging" / "proposed").glob("*.json")]
-        self.assertEqual(len(proposed), 53)
-        self.assertFalse([p for p in proposed if p.startswith("prov-049")])
+    def test_every_version_is_signed(self):
+        versions = load_versions(list(self.site.values()))
+        self.assertEqual([v["redaction_id"] for vs in versions.values() for v in vs if not v["signed"]], [])
 
     def test_pages_show_the_right_date(self):
         expected = {1: ("1 January 2018", '"2018-01-01"'), 2: ("1 July 2020", '"2020-07-01"'),
@@ -79,8 +78,10 @@ class TestVersions(unittest.TestCase):
         versions = load_versions(list(self.site.values()))
         for n in (2, 49):
             page = render_article_page(self.site[n], "en", 53, {}, {}, versions[n])
-            unsigned = any(not v["signed"] for v in versions[n])
-            self.assertEqual(page.count("We have not finished our review"), int(unsigned))
+            self.assertNotIn("We have not finished our review", page)
+            draft = [{**v, "signed": False} for v in versions[n]]
+            page = render_article_page(self.site[n], "en", 53, {}, {}, draft)
+            self.assertEqual(page.count("We have not finished our review"), 1)
         self.assertNotIn('id="versions"', render_article_page(self.site[1], "en", 53, {}, {}, versions[1]))
 
     def test_site_text_that_differs_from_the_version_stops_the_build(self):

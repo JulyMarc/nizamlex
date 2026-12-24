@@ -2,9 +2,7 @@
 BOE/ZATCA comparison report (NZML-086).
 
 55 versions: 51 articles x 1, Articles 2 and 49 x 2. Output is unsigned input for
-scripts/review_server.py; only the owner signs. Both versions of Article 49 go to
-staging/held/, which the review tool does not read, until the owner
-asks for them to be signed. Their boundary date (M/52, 10 January 2020) is confirmed.
+scripts/review_server.py; only the owner signs.
 """
 import json
 import sys
@@ -21,7 +19,6 @@ PIT = ROOT / "data" / "pit"
 OUT = PIT / "sa-vat-law"
 SITE_DATA = ROOT / "data" / "extracted" / "vat-law-m113.enriched.json"
 AMENDING = {2: ("ev-00054", "RO-A638-1441"), 49: ("ev-00055", "RD-M52-1441")}
-HELD = {49}
 OLD_SUMMARY = {
     2: "Original text: the Tax is imposed on imports and supplies under the GCC Agreement, the Law and the "
        "Regulations. It states no rate of its own. Royal Order A/638 replaced the article: this sentence became paragraph 1, "
@@ -110,7 +107,7 @@ def report(rows) -> str:
               "- **Article 49 (text before M/52).** BOE prints «من تاريخ العل به», an evident misprint for «العلم به» "
               "(from the date of learning of it). ZATCA does not publish the old text, so it is kept as printed.",
               "- **Article 49 date.** M/52 was published on 10 January 2020 (gazette issue 4813, checked by the "
-              "owner). Both versions wait for the owner's signature.",
+              "owner).",
               "- **Corrected in our data before this comparison:** wrong words in Articles 3, 15, 22 and 48; chapter "
               "headings and footnote marks that had been left at the end of article texts; a truncated footnote in the "
               "English of Article 49.", ""]
@@ -145,17 +142,13 @@ def main() -> int:
         text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2) + "\n"
         path.write_text(text, encoding="utf-8")
 
-    held = {f"sa-vat-law:prov-{n:03d}" for n in HELD}
     write(PIT / "provisions.json", {"provisions": data["provisions"]})
     write(OUT / "amendment_events.json",
-          {"amendment_events": [e for e in data["amendment_events"] if e["provision_id"] not in held]})
-    write(OUT / "staging" / "held" / "amendment_events.json",
-          {"amendment_events": [e for e in data["amendment_events"] if e["provision_id"] in held]})
+          {"amendment_events": data["amendment_events"]})
     for r in data["redactions"]:
         if r["redaction_id"] in signed:
             continue
-        folder = "held" if r["provision_id"] in held else "proposed"
-        write(OUT / "staging" / folder / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
+        write(OUT / "staging" / "proposed" / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
     write(OUT / "comparison-boe-zatca.md", report(data["rows"]))
     print(f"{len(data['redactions'])} versions, {len(data['amendment_events'])} events")
     return 0

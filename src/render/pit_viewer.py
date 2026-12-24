@@ -70,8 +70,8 @@ def load_versions(articles: list[dict], pit_dir: Path = PIT_DIR) -> dict[int, li
     act = pit_dir / "sa-vat-law"
     instruments = {i["instrument_id"]: i for i in
                    json.loads((pit_dir / "instruments.json").read_text(encoding="utf-8"))["instruments"]}
-    events = {e["event_id"]: e for f in (act / "amendment_events.json", act / "staging" / "held" / "amendment_events.json")
-              if f.exists() for e in json.loads(f.read_text(encoding="utf-8"))["amendment_events"]}
+    events = {e["event_id"]: e for e in
+              json.loads((act / "amendment_events.json").read_text(encoding="utf-8"))["amendment_events"]}
     found: dict[str, dict] = {}
     for path in [*(act / "redactions").rglob("prov-*.json"), *(act / "staging").rglob("prov-*.json")]:
         r = json.loads(path.read_text(encoding="utf-8"))
