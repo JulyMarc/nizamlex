@@ -1,4 +1,6 @@
 {
+  "_comment": "ILLUSTRATIVE ONLY. The body_ar / body_en strings here are paraphrases, NOT verbatim ZATCA text. SHA-256 hashes are placeholders (all-a / all-b, not real). signed_at dates are placeholders. Real redactions enter the schema only through the NZML-081 G6 review tool with verbatim Umm Al-Qura text + genuine SHA-256 locks. Example purpose: show the 5%/15% boundary with contiguous effective dates (2020-06-30 → 2020-07-01) and a transitional_note that matches the schema's required-text constraint. Round-6 fixture-pedagogy fix.",
+
   "redactions": [
     {
       "redaction_id": "sa-vat-law:prov-002@2017-07-29",

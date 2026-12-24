@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nizamlex.com/schema/pit/amendment_events.schema.json",
   "title": "PIT amendment_events — immutable ledger",
-  "description": "Once recorded, never rewritten. Pairs with redactions (which are materialized snapshots).",
+  "description": "Once recorded, never rewritten. Pairs with redactions (which are materialized snapshots). Events carry extraction provenance (NZML-080 round-6 §5): Haiku-proposed events live here with verified=false until G6 sign-off promotes them to verified=true with an owner signature. Wrong extractions never become 'immutable by policy' because unverified events are not treated as canonical until signed.",
   "type": "object",
-  "required": ["event_id", "instrument_id", "provision_id", "operation"],
+  "required": ["event_id", "instrument_id", "provision_id", "operation", "extraction_method", "verified"],
   "properties": {
     "event_id": { "type": "string", "pattern": "^ev-[0-9]{5,}$" },
     "instrument_id": { "type": "string" },
@@ -12,9 +12,34 @@
     "operation": { "type": "string", "enum": ["replace", "insert", "delete", "renumber"] },
     "amended_scope": {
       "type": "string",
-      "description": "whole | para:<letter> | def:<term> | subsection:<path>",
+      "description": "whole | para:<letter_or_number> | def:<term> | subsection:<path>. Must agree with quoted_amendment_text_ar (e.g. 'para:1' when the quote says الفقرة (1)).",
       "default": "whole"
     },
-    "quoted_amendment_text_ar": { "type": "string" }
-  }
+    "quoted_amendment_text_ar": { "type": "string" },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["haiku_v1", "sonnet_v1", "opus_v1", "manual", "pdftotext_v1"],
+      "description": "How the structured event was produced. Haiku/Sonnet/Opus = vision extraction at that model tier; pdftotext_v1 = text-layer + regex fallback for modern PDFs; manual = owner-authored."
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "False = Haiku-proposed, awaiting G6 review. True = owner-signed via the NZML-081 review tool. Verified=false events do not promote into canonical redactions."
+    },
+    "verified_by": { "type": ["string", "null"], "default": null },
+    "verified_at": { "type": ["string", "null"], "format": "date-time", "default": null }
+  },
+  "allOf": [
+    {
+      "description": "verified == true requires verified_by + verified_at non-null (mirror of sha256_signed / signed_at / signed_by coupling on redactions).",
+      "if": { "properties": { "verified": { "const": true } }, "required": ["verified"] },
+      "then": {
+        "properties": {
+          "verified_by": { "type": "string", "minLength": 1 },
+          "verified_at": { "type": "string", "minLength": 1 }
+        },
+        "required": ["verified_by", "verified_at"]
+      }
+    }
+  ]
 }

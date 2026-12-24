@@ -68,6 +68,11 @@
       "description": "A/638 Royal Order (VAT 5%→15%) must be royal_order; if someone marks it royal_decree the enum rejects — fail-closed",
       "if": { "properties": { "decree_number": { "const": "A/638" } }, "required": ["decree_number"] },
       "then": { "properties": { "kind": { "const": "royal_order" } } }
+    },
+    {
+      "description": "is_landmark_en == true requires landmark_reason non-empty (NZML-080 round-6 N10). Documented symmetry with validator.",
+      "if": { "properties": { "is_landmark_en": { "const": true } }, "required": ["is_landmark_en"] },
+      "then": { "properties": { "landmark_reason": { "type": "string", "minLength": 1 } }, "required": ["landmark_reason"] }
     }
   ]
 }

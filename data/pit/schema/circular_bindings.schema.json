@@ -13,5 +13,9 @@
     "summary_en": { "type": "string" },
     "summary_ar": { "type": "string" },
     "source_url": { "type": "string", "format": "uri" }
-  }
+  },
+  "anyOf": [
+    { "properties": { "summary_en": { "type": "string", "minLength": 1 } }, "required": ["summary_en"] },
+    { "properties": { "summary_ar": { "type": "string", "minLength": 1 } }, "required": ["summary_ar"] }
+  ]
 }

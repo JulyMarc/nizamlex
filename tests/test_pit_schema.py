@@ -5,7 +5,6 @@ Master Plan v2 §Data model v2.
 """
 from __future__ import annotations
 
-import copy
 import json
 import sys
 import unittest
@@ -455,6 +454,302 @@ class TestBoundaryCrossingBinding(unittest.TestCase):
         errors = []
         ps.validate_binding(b, errors)
         self.assertEqual(errors, [], f"boundary-crossing binding should pass; got {errors}")
+
+
+class TestRound6Fixes(unittest.TestCase):
+    """Round-6 (Fable) findings N2-N10 + §5 amendment_events provenance."""
+
+    # --- N2: provision + act_succession validators ---
+
+    def test_provision_id_prefix_must_match_act_id(self):
+        p = {"provision_id": "sa-vat-law:prov-002", "act_id": "sa-cit-law", "display_number": "2"}
+        errors = []
+        ps.validate_provision(p, errors)
+        self.assertTrue(any("prefix" in e and "sa-vat-law" in e for e in errors), errors)
+
+    def test_act_succession_self_fails(self):
+        s = {"predecessor_act_id": "sa-x", "successor_act_id": "sa-x",
+             "effective_from_gregorian": "2025-01-01"}
+        errors = []
+        ps.validate_act_succession(s, errors)
+        self.assertTrue(any("self-succession" in e for e in errors), errors)
+
+    def test_act_succession_missing_date(self):
+        s = {"predecessor_act_id": "sa-a", "successor_act_id": "sa-b"}
+        errors = []
+        ps.validate_act_succession(s, errors)
+        self.assertTrue(any("effective_from_gregorian" in e for e in errors), errors)
+
+    def test_act_succession_bad_date_format(self):
+        s = {"predecessor_act_id": "sa-a", "successor_act_id": "sa-b",
+             "effective_from_gregorian": "January 2025"}
+        errors = []
+        ps.validate_act_succession(s, errors)
+        self.assertTrue(any("ISO-8601" in e for e in errors), errors)
+
+    # --- N3: ID uniqueness ---
+
+    def test_duplicate_binding_id_detected(self):
+        data = {"decision_provision_bindings": [
+            {"binding_id": "bind-00001", "decision_id": "a", "target_act": "sa-x",
+             "target_status": "act_only", "target_provision_ids": [],
+             "applicable_redaction_ids": [], "disputed_period_start": None,
+             "disputed_period_end": None, "binding_confidence": "med",
+             "binding_method": "manual", "case_class": "procedural",
+             "target_instrument": None, "validated": False, "validated_by": None},
+            {"binding_id": "bind-00001", "decision_id": "b", "target_act": "sa-x",
+             "target_status": "act_only", "target_provision_ids": [],
+             "applicable_redaction_ids": [], "disputed_period_start": None,
+             "disputed_period_end": None, "binding_confidence": "med",
+             "binding_method": "manual", "case_class": "procedural",
+             "target_instrument": None, "validated": False, "validated_by": None},
+        ]}
+        errors, _ = ps.validate_bundle(data)
+        self.assertTrue(any("duplicate binding_id" in e for e in errors), errors)
+
+    # --- N4: binding consistency a-e ---
+
+    def _base_binding(self) -> dict:
+        return {
+            "binding_id": "bind-99999",
+            "decision_id": "d",
+            "target_act": "sa-vat-law",
+            "target_status": "act_only",
+            "target_provision_ids": [],
+            "target_instrument": None,
+            "disputed_period_start": None,
+            "disputed_period_end": None,
+            "applicable_redaction_ids": [],
+            "binding_confidence": "high",
+            "binding_method": "manual",
+            "validated": True,
+            "validated_by": "owner",
+            "case_class": "procedural",
+        }
+
+    def test_n4a_act_only_with_provision_ids_fails(self):
+        b = self._base_binding()
+        b["target_provision_ids"] = ["sa-vat-law:prov-002"]  # contradiction
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(any("act_only" in e and "target_provision_ids" in e for e in errors), errors)
+
+    def test_n4a_act_only_with_redactions_fails(self):
+        b = self._base_binding()
+        b["case_class"] = "substantive"
+        b["applicable_redaction_ids"] = ["sa-vat-law:prov-002@2020-07-01"]
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(any("act_only" in e and "applicable_redaction_ids" in e for e in errors), errors)
+
+    def test_n4b_pending_1b_with_redactions_fails(self):
+        b = self._base_binding()
+        b["target_status"] = "pending_1b"
+        b["target_instrument"] = "BR-24-02-12-1445"
+        b["case_class"] = "substantive"
+        b["disputed_period_start"] = "2023-01-01"
+        b["disputed_period_end"] = "2023-12-31"
+        b["applicable_redaction_ids"] = ["sa-vat-ir:prov-040@2023-01-01"]  # contradiction
+        b["binding_confidence"] = "med"
+        b["binding_method"] = "regex_v1"
+        b["validated"] = False
+        b["validated_by"] = None
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(any("pending_1b" in e and "applicable_redaction_ids" in e for e in errors), errors)
+
+    def test_n4c_redaction_wrong_provision_prefix_fails(self):
+        """applicable_redaction_id's provision prefix must appear in
+        target_provision_ids (automated mis-binding guard)."""
+        b = self._base_binding()
+        b["target_status"] = "resolved"
+        b["target_provision_ids"] = ["sa-vat-law:prov-002"]
+        b["case_class"] = "substantive"
+        b["disputed_period_start"] = "2020-01-01"
+        b["disputed_period_end"] = "2020-12-31"
+        # redaction bound to a DIFFERENT provision
+        b["applicable_redaction_ids"] = ["sa-vat-law:prov-033@2020-07-01"]
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(
+            any("sa-vat-law:prov-033" in e and "not in target_provision_ids" in e for e in errors),
+            errors,
+        )
+
+    def test_n4d_target_act_prefix_mismatch_fails(self):
+        b = self._base_binding()
+        b["target_status"] = "resolved"
+        b["target_act"] = "sa-vat-law"
+        b["target_provision_ids"] = ["sa-cit-law:prov-067"]  # wrong act prefix
+        b["case_class"] = "substantive"
+        b["disputed_period_start"] = "2020-01-01"
+        b["disputed_period_end"] = "2020-12-31"
+        b["applicable_redaction_ids"] = ["sa-cit-law:prov-067@2020-01-01"]
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(
+            any("target_provision_id" in e and "does not match target_act" in e for e in errors),
+            errors,
+        )
+
+    def test_n4e_period_end_before_start_fails(self):
+        b = self._base_binding()
+        b["target_status"] = "resolved"
+        b["target_provision_ids"] = ["sa-vat-law:prov-002"]
+        b["case_class"] = "substantive"
+        b["disputed_period_start"] = "2020-12-31"
+        b["disputed_period_end"] = "2020-01-01"  # reversed
+        b["applicable_redaction_ids"] = ["sa-vat-law:prov-002@2020-07-01"]
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(any("disputed_period_end" in e and "before" in e for e in errors), errors)
+
+    # --- N5: gap_unreconstructed may carry empty body_ar ---
+
+    def test_n5_gap_unreconstructed_accepts_empty_body_ar(self):
+        r = {
+            "redaction_id": "sa-vat-law:prov-002@2017-07-29",
+            "provision_id": "sa-vat-law:prov-002",
+            "effective_from_gregorian": "2017-07-29",
+            "effective_to_gregorian": None,
+            "body_ar": "",  # empty is OK for gap_unreconstructed
+            "body_en": None,
+            "coverage_status": "gap_unreconstructed",
+        }
+        errors = []
+        ps.validate_redaction(r, errors)
+        self.assertFalse(
+            any("body_ar" in e for e in errors),
+            f"gap_unreconstructed should accept empty body_ar; got {errors}",
+        )
+
+    # --- N6: signature-field coupling ---
+
+    def test_n6_signed_without_signed_at_fails(self):
+        r = {
+            "redaction_id": "sa-vat-law:prov-002@2020-07-01",
+            "provision_id": "sa-vat-law:prov-002",
+            "effective_from_gregorian": "2020-07-01",
+            "body_ar": "النص",
+            "body_en": "text",
+            "coverage_status": "verified",
+            "sha256_signed": "a" * 64,
+            "signed_at": None,
+            "signed_by": None,
+        }
+        errors = []
+        ps.validate_redaction(r, errors)
+        self.assertTrue(any("signed_at" in e for e in errors), errors)
+        self.assertTrue(any("signed_by" in e for e in errors), errors)
+
+    def test_n6_sha256_uppercase_fails(self):
+        r = {
+            "redaction_id": "sa-vat-law:prov-002@2020-07-01",
+            "provision_id": "sa-vat-law:prov-002",
+            "effective_from_gregorian": "2020-07-01",
+            "body_ar": "النص",
+            "body_en": "text",
+            "coverage_status": "verified",
+            "sha256_signed": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "signed_at": "2027-01-15T10:30:00Z",
+            "signed_by": "owner",
+        }
+        errors = []
+        ps.validate_redaction(r, errors)
+        self.assertTrue(any("sha256_signed" in e and "lowercase" in e for e in errors), errors)
+
+    # --- N7: empty-string dates in circular ---
+
+    def test_n7_empty_string_effective_from_fails(self):
+        c = {
+            "circular_id": "Z-1",
+            "provision_id": "sa-vat-law:prov-033",
+            "effective_from": "",
+            "summary_en": "x",
+        }
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertTrue(any("empty string" in e for e in errors), errors)
+
+    # --- N8: redaction_id composition ---
+
+    def test_n8_redaction_id_composition_mismatch_fails(self):
+        r = {
+            "redaction_id": "sa-vat-law:prov-033@2020-07-01",  # different provision
+            "provision_id": "sa-vat-law:prov-002",
+            "effective_from_gregorian": "2020-07-01",
+            "body_ar": "النص",
+            "body_en": "text",
+            "coverage_status": "verified",
+        }
+        errors = []
+        ps.validate_redaction(r, errors)
+        self.assertTrue(
+            any("does not match provision_id@effective_from" in e for e in errors),
+            errors,
+        )
+
+    def test_n8_bad_date_format_fails(self):
+        r = {
+            "redaction_id": "sa-vat-law:prov-002@July 1 2020",
+            "provision_id": "sa-vat-law:prov-002",
+            "effective_from_gregorian": "July 1 2020",  # not ISO
+            "body_ar": "النص",
+            "body_en": "text",
+            "coverage_status": "verified",
+        }
+        errors = []
+        ps.validate_redaction(r, errors)
+        self.assertTrue(any("ISO-8601" in e for e in errors), errors)
+
+    # --- amendment_events provenance (§5) ---
+
+    def test_amendment_event_verified_requires_verified_by(self):
+        ev = {
+            "event_id": "ev-00099",
+            "instrument_id": "RD-M1-1425",
+            "provision_id": "sa-cit-law:prov-002",
+            "operation": "replace",
+            "extraction_method": "haiku_v1",
+            "verified": True,  # claims verified
+            "verified_by": None,  # but no signer
+            "verified_at": None,
+        }
+        errors = []
+        ps.validate_amendment_event(ev, errors)
+        self.assertTrue(any("verified_by" in e for e in errors), errors)
+        self.assertTrue(any("verified_at" in e for e in errors), errors)
+
+    def test_amendment_event_bad_extraction_method(self):
+        ev = {
+            "event_id": "ev-00099",
+            "instrument_id": "RD-M1-1425",
+            "provision_id": "sa-cit-law:prov-002",
+            "operation": "replace",
+            "extraction_method": "gpt4_vision",  # not in enum
+            "verified": False,
+        }
+        errors = []
+        ps.validate_amendment_event(ev, errors)
+        self.assertTrue(any("extraction_method" in e and "not in" in e for e in errors), errors)
+
+    def test_amendment_event_scope_whole_with_para_quote_fails(self):
+        """fixture pedagogy guard: amended_scope='whole' but quote mentions الفقرة."""
+        ev = {
+            "event_id": "ev-00099",
+            "instrument_id": "RO-A638-1441",
+            "provision_id": "sa-vat-law:prov-002",
+            "operation": "replace",
+            "amended_scope": "whole",  # WRONG given quoted text
+            "quoted_amendment_text_ar": "تُستبدل في المادة (الثانية) الفقرة (1) بالنص الآتي: «...»",
+            "extraction_method": "manual",
+            "verified": True,
+            "verified_by": "owner",
+            "verified_at": "2027-01-15T10:30:00Z",
+        }
+        errors = []
+        ps.validate_amendment_event(ev, errors)
+        self.assertTrue(any("amended_scope" in e and "الفقرة" in e for e in errors), errors)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@
     "effective_from_gregorian": { "type": "string", "format": "date" },
     "effective_to_hijri": { "type": ["string", "null"] },
     "effective_to_gregorian": { "type": ["string", "null"], "format": "date" },
-    "body_ar": { "type": "string", "minLength": 1 },
+    "body_ar": { "type": "string", "description": "Verified redaction requires non-empty body_ar (allOf below); gap_unreconstructed may carry empty text (that is the abstention mode)." },
     "body_en": { "type": ["string", "null"] },
     "en_delta_summary": { "type": ["string", "null"], "description": "Required when body_en is null and coverage_status == verified (NZML-082 Option C)." },
     "source_amendment_event_ids": { "type": "array", "items": { "type": "string" } },
@@ -49,6 +49,22 @@
         "required": ["coverage_status"]
       },
       "then": { "properties": { "en_delta_summary": { "type": "string", "minLength": 1 } } }
+    },
+    {
+      "description": "coverage_status == verified requires non-empty body_ar. gap_unreconstructed is the one coverage_status that legally has an empty body_ar (the gap-banner abstention mode) — NZML-080 round-6 N5.",
+      "if": { "properties": { "coverage_status": { "const": "verified" } }, "required": ["coverage_status"] },
+      "then": { "properties": { "body_ar": { "minLength": 1 } } }
+    },
+    {
+      "description": "sha256_signed non-null requires signed_at + signed_by non-null (NZML-080 round-6 N6).",
+      "if": { "properties": { "sha256_signed": { "type": "string" } }, "required": ["sha256_signed"] },
+      "then": {
+        "properties": {
+          "signed_at": { "type": "string" },
+          "signed_by": { "type": "string", "minLength": 1 }
+        },
+        "required": ["signed_at", "signed_by"]
+      }
     }
   ]
 }

@@ -80,13 +80,23 @@ Key by permanent opaque `provision_id`, not by `article_number`.
 Numbers change with renumbering (bis articles, etc.); `provision_id`
 doesn't.
 
-### amendment_events (immutable ledger)
+### amendment_events (ledger with provenance)
 
-One row per `(instrument_id, provision_id, operation)`. Immutable:
-once recorded, never rewritten. Fields: `event_id`, `instrument_id`,
-`provision_id`, `operation` (replace | insert | delete | renumber),
-`amended_scope` (whole | para:a | def:worker | ...),
-`quoted_amendment_text_ar` (verbatim Umm Al-Qura quote).
+One row per `(instrument_id, provision_id, operation)`. Fields:
+`event_id`, `instrument_id`, `provision_id`, `operation` (replace |
+insert | delete | renumber), `amended_scope` (whole | para:1 |
+def:worker | ...), `quoted_amendment_text_ar` (verbatim Umm Al-Qura
+quote), plus provenance (NZML-080 round-6 §5):
+
+- `extraction_method` — `haiku_v1 | sonnet_v1 | opus_v1 | manual | pdftotext_v1`.
+- `verified` — `false` for Haiku/Sonnet-proposed, `true` only after
+  G6 review sign-off via NZML-081 tool. **Verified=false events do not
+  promote into canonical redactions.**
+- `verified_by` / `verified_at` — required when `verified: true`.
+
+This distinction between proposed-and-unverified vs owner-signed is
+critical: without it, Haiku extractions written into an "immutable
+ledger" by policy would make wrong extractions permanent.
 
 ### redactions (materialized snapshots)
 
@@ -150,7 +160,14 @@ redactions in force during the disputed tax period. Fields:
 (V/VT/VA/VD committee + decision-number pattern), NOT from body text.
 Every VAT decision jurisdictionally recites "نظام ضريبة الدخل" (Income
 Tax Law) in its preamble — body-regex matching misroutes **all** VAT
-decisions to CIT. Fail-closed in validator.
+decisions to CIT.
+
+**Enforcement status**: the prefix→target_act map is **deferred to
+NZML-087p pilot** which will populate `data/pit/act_prefix_map.json`
+from the 543-decision corpus (hardcoding prefixes in the validator
+before the map is verified would be brittle). Until the map exists
+the validator does NOT reject prefix mismatches — NZML-087p operators
+must apply the rule manually when writing binding fixtures.
 
 ## Hijri↔Gregorian
 
@@ -187,13 +204,26 @@ Cloudflare R2 via a Worker edge proxy (preserves same-origin
 `<link rel="alternate">` requirement from AI-cite layer per NZML-089)
 so HTML stays on Pages and twins don't consume Pages file budget.
 
-## Append-only invariants (enforced by validator)
+## Append-only invariants
 
-1. **Monotonic `effective_from`** per `provision_id` — no reorderings.
-2. **No unintended overlap** between adjacent redactions.
-3. **Signed redactions are immutable** — if `sha256_signed` is present
-   in HEAD and changes in a commit, validator fails CI.
-4. **Instrument effects don't contradict act redactions** — if
-   `instrument.effects[].act_id == X` and `act X` has no redaction
-   anchored to this instrument, validator warns.
-5. **kind enum** closed — unknown kinds fail-close (catches schema drift).
+**Enforced by validator (`src/validate/pit_schema.py`)**:
+1. **Monotonic `effective_from`** per `provision_id` — strictly
+   increasing, no reorderings.
+2. **No unintended overlap or gap** between adjacent redactions
+   (`effective_to_gregorian` of row N must equal
+   `effective_from_gregorian` of row N+1 − 1 day).
+3. **kind enum closed** — unknown instrument kinds fail-close.
+4. **ID uniqueness** per entity list (NZML-080 round-6 N3).
+5. **Signature-field coupling** — `sha256_signed` non-null implies
+   `signed_at` + `signed_by` non-null (NZML-080 round-6 N6).
+
+**Enforced OUTSIDE validator** (git / CI / convention):
+6. **Signed redactions are immutable** — git commit-hook concern.
+   Planned pre-commit hook or CI step must diff `sha256_signed` fields
+   between HEAD and the pending commit and reject any change. Until
+   that hook ships, immutability is enforced by convention (see
+   Master Plan v2 §Validation §G6).
+7. **Instrument effects ↔ redaction cross-check** (warn-level) —
+   deferred (NZML-080 round-6 gap 5). Will warn when
+   `instrument.effects[].act_id == X` but no redaction anchored to the
+   instrument on act X. Noise-sensitive until real data populates.

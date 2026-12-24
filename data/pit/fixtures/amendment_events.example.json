@@ -1,12 +1,30 @@
 {
+  "_comment": "Two events: (1) a paragraph-level replace by RO A/638 (the 5%→15% hike — amended_scope: para:1 matches the quoted الفقرة (1) text; NZML-080 round-6 fixture fix); (2) a renumber event paired with the prov-079bis provision to show how display_number_history evolves. Both carry extraction_method + verified provenance — Haiku-proposed events ship with verified=false and only promote to verified=true via the NZML-081 G6 review tool.",
+
   "amendment_events": [
     {
       "event_id": "ev-00042",
       "instrument_id": "RO-A638-1441",
       "provision_id": "sa-vat-law:prov-002",
       "operation": "replace",
+      "amended_scope": "para:1",
+      "quoted_amendment_text_ar": "تُستبدل في المادة (الثانية) من النظام الفقرة (1) بالنص الآتي: «… النسبة الموحدة لضريبة القيمة المضافة (15%) …»",
+      "extraction_method": "manual",
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2027-01-15T10:30:00Z"
+    },
+    {
+      "event_id": "ev-00043",
+      "instrument_id": "RD-M44-1446",
+      "provision_id": "sa-labor-law:prov-079bis",
+      "operation": "renumber",
       "amended_scope": "whole",
-      "quoted_amendment_text_ar": "تُستبدل في المادة (الثانية) من النظام الفقرة (1) بالنص الآتي: «… النسبة الموحدة لضريبة القيمة المضافة (15%) …»"
+      "quoted_amendment_text_ar": "تُضاف إلى نظام العمل مادة جديدة برقم (79 مكرر) بالنص الآتي: «...»",
+      "extraction_method": "haiku_v1",
+      "verified": false,
+      "verified_by": null,
+      "verified_at": null
     }
   ]
 }

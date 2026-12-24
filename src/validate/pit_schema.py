@@ -6,37 +6,67 @@ at zero). The JSON Schema files under data/pit/schema/ remain
 authoritative documentation; this module enforces the subset the
 production build cares about.
 
-Invariants:
+Invariants enforced at validator level:
   1. Required fields present per entity.
   2. Enum values valid (kind / operation / coverage_status /
      target_status / binding_confidence / binding_method / case_class).
-  3. Monotonic effective_from per provision_id (strictly increasing).
-  4. No unintended overlap between adjacent redactions of the same
-     provision.
-  5. has_transitional_rules == true implies transitional_note is
-     non-empty text.
-  6. When body_en is null and coverage_status == "verified",
+  3. ID uniqueness per entity list (NZML-080 round-6 N3).
+  4. Monotonic effective_from per provision_id (strictly increasing).
+  5. No unintended overlap or gap between adjacent redactions.
+  6. has_transitional_rules == true implies transitional_note non-empty.
+  7. coverage_status == "verified" implies body_ar non-empty;
+     gap_unreconstructed may carry empty body_ar (NZML-080 round-6 N5).
+  8. When body_en is null and coverage_status == "verified",
      en_delta_summary must be non-empty (NZML-082 Option C proviso 3).
-  7. Procedural decisions carry no tax period and no redaction binding.
-  8. Low-confidence bindings must be target_status == "act_only".
-  9. Royal Order A/638 (VAT 5%→15%) must have kind == "royal_order".
-  10. Signed redactions are immutable — sha256_signed changes between
-      HEAD and working tree fail the validator.
+  9. Procedural decisions carry no tax period and no redaction binding.
+  10. Low-confidence bindings must be target_status == "act_only".
+  11. Royal Order A/638 (VAT 5%→15%) must have kind == "royal_order".
+  12. target_status == "pending_1b" requires non-null target_instrument.
+  13. resolved + substantive + period_defined requires non-empty
+      applicable_redaction_ids.
+  14. sha256_signed non-null implies signed_at + signed_by non-null
+      (NZML-080 round-6 N6).
+  15. redaction_id must compose as `<provision_id>@<effective_from>`
+      (NZML-080 round-6 N8).
+  16. Binding redaction/provision prefix consistency (NZML-080 round-6 N4c).
+  17. target_act must be a prefix of target_provision_ids members
+      (NZML-080 round-6 N4d).
+  18. disputed_period_end >= disputed_period_start when both set
+      (NZML-080 round-6 N4e).
+  19. provision_id prefix must match act_id (NZML-080 round-6 N2).
+  20. act_succession predecessor_act_id != successor_act_id (N2).
+  21. is_landmark_en == true implies landmark_reason non-empty.
 
-Validator returns (errors, warnings). CI integration planned in
-scripts/release.py (NZML-090 landing).
+Invariants enforced OUTSIDE validator level (git / CI / design):
+  - Signed-redaction immutability is a git commit-hook concern, NOT
+    this validator's job. A planned pre-commit hook or CI step must
+    diff `sha256_signed` fields between HEAD and the pending commit and
+    reject any change. Until that hook ships it is enforced by
+    convention (see docs/pit-pivot-master-plan-v2-2026-12-23.md
+    §Validation §G6).
+  - Act-resolution for decision bindings (prefix-driven, per Master
+    Plan v2 §decision_provision_bindings) is a data-driven check that
+    requires `data/pit/act_prefix_map.json` first. Current validator
+    reports NO error on prefix→target_act mismatch; the map is
+    deferred to NZML-087p so the first real pilot can populate it from
+    the 543-decision corpus rather than hardcoding.
+  - Instrument-effects↔redaction cross-check ("every effect on act X
+    has at least one redaction attributed to its instrument") is a
+    WARN-level check deferred (NZML-080 round-6 gap 5) until real
+    data accumulates — warns on empty data would be noise.
+
+CI integration planned in scripts/release.py (NZML-090 landing).
 """
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 PIT_DIR = ROOT / "data" / "pit"
-
-_DATE_RE = None  # lazy — datetime is already imported below
 
 
 INSTRUMENT_KINDS = {
@@ -92,12 +122,38 @@ def validate_instrument(ins: dict, errors: list[str]) -> None:
         errors.append(f"{where}: is_landmark_en == true requires landmark_reason text")
 
 
+EXTRACTION_METHODS = {"haiku_v1", "sonnet_v1", "opus_v1", "manual", "pdftotext_v1"}
+
+
 def validate_amendment_event(ev: dict, errors: list[str]) -> None:
     where = f"amendment_event {ev.get('event_id', '<?>')}"
-    _check_required(ev, ["event_id", "instrument_id", "provision_id", "operation"], where, errors)
+    _check_required(
+        ev,
+        ["event_id", "instrument_id", "provision_id", "operation", "extraction_method", "verified"],
+        where,
+        errors,
+    )
     if ev.get("operation") not in EVENT_OPERATIONS:
         errors.append(
             f"{where}: operation `{ev.get('operation')}` not in {sorted(EVENT_OPERATIONS)}"
+        )
+    em = ev.get("extraction_method")
+    if em is not None and em not in EXTRACTION_METHODS:
+        errors.append(f"{where}: extraction_method `{em}` not in {sorted(EXTRACTION_METHODS)}")
+    # verified == true requires verified_by + verified_at (NZML-080 round-6 §5).
+    if ev.get("verified"):
+        if not ev.get("verified_by"):
+            errors.append(f"{where}: verified == true requires verified_by non-null")
+        if not ev.get("verified_at"):
+            errors.append(f"{where}: verified == true requires verified_at non-null")
+    # Pedagogy / mis-training guard: amended_scope should not be `whole` if
+    # the quoted text mentions a specific paragraph `الفقرة (…)`.
+    scope = ev.get("amended_scope") or "whole"
+    quoted = ev.get("quoted_amendment_text_ar") or ""
+    if scope == "whole" and "الفقرة" in quoted:
+        errors.append(
+            f"{where}: amended_scope == 'whole' but quoted_amendment_text_ar mentions الفقرة — "
+            "scope must be `para:<N>` to agree with the quote (NZML-080 round-6 fixture pedagogy)"
         )
 
 
@@ -123,9 +179,38 @@ def validate_redaction(r: dict, errors: list[str]) -> None:
         errors.append(
             f"{where}: has_transitional_rules == true requires transitional_note text, not just the bool flag"
         )
-    # body_ar must be non-empty for verified redactions.
+    # body_ar non-empty is required only when coverage_status == verified
+    # (NZML-080 round-6 N5: gap_unreconstructed may carry empty body_ar —
+    # that is the whole point of the gap-banner abstention mode).
     if cov == "verified" and not (r.get("body_ar") or "").strip():
         errors.append(f"{where}: verified redaction requires non-empty body_ar")
+    # Date format sanity (N8): effective_from_gregorian must be parseable.
+    ef = r.get("effective_from_gregorian")
+    if ef:
+        try:
+            date.fromisoformat(ef)
+        except (ValueError, TypeError):
+            errors.append(f"{where}: effective_from_gregorian `{ef}` is not ISO-8601 date")
+    # redaction_id composition (N8): must equal `<provision_id>@<effective_from_gregorian>`.
+    rid = r.get("redaction_id") or ""
+    pid = r.get("provision_id") or ""
+    if rid and pid and ef and rid != f"{pid}@{ef}":
+        errors.append(
+            f"{where}: redaction_id `{rid}` does not match provision_id@effective_from "
+            f"(`{pid}@{ef}`) — the per-act derived-view path depends on this composition"
+        )
+    # Signature-field coupling (N6): sha256_signed non-null ⇒ signed_at + signed_by non-null.
+    sig = r.get("sha256_signed")
+    if sig:
+        # Hash format (lowercase hex of length 64).
+        if not re.match(r"^[a-f0-9]{64}$", sig):
+            errors.append(
+                f"{where}: sha256_signed `{sig[:16]}…` must be 64-char lowercase hex"
+            )
+        if not r.get("signed_at"):
+            errors.append(f"{where}: sha256_signed present but signed_at is null/missing")
+        if not r.get("signed_by"):
+            errors.append(f"{where}: sha256_signed present but signed_by is null/missing")
 
 
 def validate_monotonic_redactions(redactions: list[dict], errors: list[str]) -> None:
@@ -168,17 +253,90 @@ def validate_monotonic_redactions(redactions: list[dict], errors: list[str]) -> 
                     "has null effective_to_gregorian but is not the last in sequence"
                 )
             elif cur_to is not None:
+                # NZML-080 round-6 N9 fix: split date parses so errors blame
+                # the correct record rather than always citing cur.
                 try:
                     cur_to_d = date.fromisoformat(cur_to)
-                    nxt_from_d = date.fromisoformat(nxt_from)
-                    if (nxt_from_d - cur_to_d).days != 1:
-                        errors.append(
-                            f"provision `{pid}`: gap or overlap between "
-                            f"{cur['redaction_id']} (…{cur_to}) and "
-                            f"{nxt['redaction_id']} ({nxt_from}…) — expected contiguous"
-                        )
                 except ValueError:
-                    errors.append(f"provision `{pid}`: unparseable date in {cur['redaction_id']}")
+                    errors.append(
+                        f"provision `{pid}`: unparseable effective_to_gregorian "
+                        f"`{cur_to}` in {cur['redaction_id']}"
+                    )
+                    continue
+                try:
+                    nxt_from_d = date.fromisoformat(nxt_from)
+                except ValueError:
+                    errors.append(
+                        f"provision `{pid}`: unparseable effective_from_gregorian "
+                        f"`{nxt_from}` in {nxt['redaction_id']}"
+                    )
+                    continue
+                if (nxt_from_d - cur_to_d).days != 1:
+                    errors.append(
+                        f"provision `{pid}`: gap or overlap between "
+                        f"{cur['redaction_id']} (…{cur_to}) and "
+                        f"{nxt['redaction_id']} ({nxt_from}…) — expected contiguous"
+                    )
+
+
+def validate_provision(p: dict, errors: list[str]) -> None:
+    """NZML-080 round-6 N2 fix: provisions were loaded but never validated."""
+    where = f"provision {p.get('provision_id', '<?>')}"
+    _check_required(p, ["provision_id", "act_id", "display_number"], where, errors)
+    # Convention: provision_id = "<act_id>:prov-<N>" — prefix must match act_id.
+    pid = p.get("provision_id") or ""
+    aid = p.get("act_id") or ""
+    if ":" in pid:
+        prefix = pid.split(":", 1)[0]
+        if aid and prefix != aid:
+            errors.append(
+                f"{where}: provision_id prefix `{prefix}` does not match act_id `{aid}`"
+            )
+
+
+def validate_act_succession(s: dict, errors: list[str]) -> None:
+    """NZML-080 round-6 N2 fix: act_successions were loaded but never validated."""
+    pred = s.get("predecessor_act_id") or ""
+    succ = s.get("successor_act_id") or ""
+    where = f"act_succession {pred}->{succ}"
+    _check_required(
+        s, ["predecessor_act_id", "successor_act_id", "effective_from_gregorian"], where, errors
+    )
+    if pred and succ and pred == succ:
+        errors.append(f"{where}: predecessor_act_id == successor_act_id (self-succession is not valid)")
+    ef = s.get("effective_from_gregorian")
+    if ef:
+        try:
+            date.fromisoformat(ef)
+        except (ValueError, TypeError):
+            errors.append(f"{where}: effective_from_gregorian `{ef}` is not ISO-8601 date")
+    # article_correspondence sanity — old != new per row
+    for i, row in enumerate(s.get("article_correspondence") or []):
+        old = row.get("old_provision_id")
+        new = row.get("new_provision_id")
+        if old and new and old == new:
+            errors.append(f"{where}.article_correspondence[{i}]: old == new ({old})")
+
+
+def _check_unique(items: list[dict], key: str, where_prefix: str, errors: list[str]) -> None:
+    """NZML-080 round-6 N3 fix: generic uniqueness check per entity.
+
+    Duplicate ids would allow an append-only ledger to be effectively
+    rewritten (`ev-00042` with different content than before). The
+    monotonic-redactions check already catches duplicate (provision_id,
+    effective_from) pairs; this catches the rest.
+    """
+    seen: dict[str, int] = {}
+    for i, item in enumerate(items):
+        k = item.get(key)
+        if not k:
+            continue
+        if k in seen:
+            errors.append(
+                f"{where_prefix}[{i}]: duplicate {key} `{k}` (also at index {seen[k]})"
+            )
+        else:
+            seen[k] = i
 
 
 def validate_circular_binding(c: dict, errors: list[str]) -> None:
@@ -189,21 +347,26 @@ def validate_circular_binding(c: dict, errors: list[str]) -> None:
     here."""
     where = f"circular_binding {c.get('circular_id', '<?>')}"
     _check_required(c, ["circular_id", "provision_id", "effective_from"], where, errors)
-    # effective_from format sanity
+    # effective_from format sanity — reject empty string explicitly (N7).
     ef = c.get("effective_from")
-    if ef:
-        try:
-            date.fromisoformat(ef)
-        except (ValueError, TypeError):
-            errors.append(f"{where}: effective_from `{ef}` is not ISO-8601 date")
-    # effective_to, when set, must be >= effective_from
+    if ef is not None:
+        if not ef:
+            errors.append(f"{where}: effective_from is an empty string")
+        else:
+            try:
+                date.fromisoformat(ef)
+            except (ValueError, TypeError):
+                errors.append(f"{where}: effective_from `{ef}` is not ISO-8601 date")
+    # effective_to, when set, must be >= effective_from.
     et = c.get("effective_to")
-    if et:
+    if et is not None and et != "":
         try:
             if ef and date.fromisoformat(et) < date.fromisoformat(ef):
                 errors.append(f"{where}: effective_to `{et}` before effective_from `{ef}`")
         except (ValueError, TypeError):
             errors.append(f"{where}: effective_to `{et}` is not ISO-8601 date")
+    elif et == "":
+        errors.append(f"{where}: effective_to is an empty string (use null or omit)")
     # A circular that explains nothing (no summary EN AND no summary AR) is
     # useless for downstream consumers (UI + AI-cite).
     if not (c.get("summary_en") or "").strip() and not (c.get("summary_ar") or "").strip():
@@ -279,6 +442,62 @@ def validate_binding(b: dict, errors: list[str]) -> None:
             "applicable_redaction_ids. Downgrade to 'pending_1b' (missing IR redactions) "
             "or 'act_only' (low-confidence) if no redaction attribution is available."
         )
+    # NZML-080 round-6 N4a: act_only means no provision/redaction binding —
+    # the schema's own description says so. High-confidence act_only with
+    # populated lists is contradictory.
+    if b.get("target_status") == "act_only":
+        if b.get("target_provision_ids"):
+            errors.append(f"{where}: target_status == 'act_only' requires empty target_provision_ids")
+        if b.get("applicable_redaction_ids"):
+            errors.append(f"{where}: target_status == 'act_only' requires empty applicable_redaction_ids")
+    # NZML-080 round-6 N4b: pending_1b means the IR redactions don't exist
+    # yet — can't attribute to redactions we haven't built.
+    if b.get("target_status") == "pending_1b" and b.get("applicable_redaction_ids"):
+        errors.append(
+            f"{where}: target_status == 'pending_1b' requires empty applicable_redaction_ids "
+            "(IR redactions are not yet built in Phase 1b)"
+        )
+    # NZML-080 round-6 N4c: applicable_redaction_ids must bind only to
+    # provisions listed in target_provision_ids. `redaction_id` composes as
+    # `<provision_id>@<date>` (see README + validate_redaction); split on `@`
+    # and verify prefix ∈ target_provision_ids. This is a direct automated-
+    # misbinding guard, same risk-class as round-5 §Q6.2.
+    tgt_provs = set(b.get("target_provision_ids") or [])
+    for rid in b.get("applicable_redaction_ids") or []:
+        if "@" not in rid:
+            errors.append(
+                f"{where}: applicable_redaction_id `{rid}` is not in composed form `<provision_id>@<date>`"
+            )
+            continue
+        rid_prov = rid.split("@", 1)[0]
+        if tgt_provs and rid_prov not in tgt_provs:
+            errors.append(
+                f"{where}: applicable_redaction_id `{rid}` binds provision `{rid_prov}` "
+                f"not in target_provision_ids {sorted(tgt_provs)}"
+            )
+    # NZML-080 round-6 N4d: target_provision_ids prefix (before ':') must match
+    # target_act. E.g. target_act == 'sa-vat-law' + provision `sa-cit-law:...`
+    # is a misbinding.
+    tgt_act = b.get("target_act") or ""
+    for pid in b.get("target_provision_ids") or []:
+        if ":" not in pid:
+            continue
+        prefix = pid.split(":", 1)[0]
+        if tgt_act and prefix != tgt_act:
+            errors.append(
+                f"{where}: target_provision_id `{pid}` prefix does not match target_act `{tgt_act}`"
+            )
+    # NZML-080 round-6 N4e: disputed_period_end >= disputed_period_start.
+    dps = b.get("disputed_period_start")
+    dpe = b.get("disputed_period_end")
+    if dps and dpe:
+        try:
+            if date.fromisoformat(dpe) < date.fromisoformat(dps):
+                errors.append(
+                    f"{where}: disputed_period_end `{dpe}` is before disputed_period_start `{dps}`"
+                )
+        except (ValueError, TypeError):
+            errors.append(f"{where}: unparseable disputed_period dates (`{dps}` / `{dpe}`)")
 
 
 def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
@@ -292,26 +511,46 @@ def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
 
-    for ins in data.get("instruments") or []:
+    instruments = data.get("instruments") or []
+    for ins in instruments:
         validate_instrument(ins, errors)
+    _check_unique(instruments, "instrument_id", "instruments", errors)
 
-    for ev in data.get("amendment_events") or []:
+    events = data.get("amendment_events") or []
+    for ev in events:
         validate_amendment_event(ev, errors)
+    _check_unique(events, "event_id", "amendment_events", errors)
+
+    provisions = data.get("provisions") or []
+    for p in provisions:
+        validate_provision(p, errors)
+    _check_unique(provisions, "provision_id", "provisions", errors)
 
     redactions = data.get("redactions") or []
     for r in redactions:
         validate_redaction(r, errors)
+    _check_unique(redactions, "redaction_id", "redactions", errors)
     validate_monotonic_redactions(redactions, errors)
 
-    for c in data.get("circular_bindings") or []:
+    successions = data.get("act_successions") or []
+    for s in successions:
+        validate_act_succession(s, errors)
+
+    circulars = data.get("circular_bindings") or []
+    for c in circulars:
         validate_circular_binding(c, errors)
+    _check_unique(circulars, "circular_id", "circular_bindings", errors)
 
-    for b in data.get("decision_provision_bindings") or []:
+    bindings = data.get("decision_provision_bindings") or []
+    for b in bindings:
         validate_binding(b, errors)
+    _check_unique(bindings, "binding_id", "decision_provision_bindings", errors)
 
-    # Cross-reference check: every instrument.effects[].act_id should have
-    # at least one redaction attributed to it somewhere (warn-level, not fail —
-    # the data may be incomplete during build-out).
+    # Cross-reference warn: redaction references a provision_id that is not
+    # declared in the provisions registry. This is NOT the deferred gap-5
+    # "instrument-effects↔redaction" check (see module docstring); it's the
+    # narrower "provision must exist before a redaction attributes to it"
+    # anchor, useful during build-out.
     all_prov_ids = {p.get("provision_id") for p in data.get("provisions") or [] if p.get("provision_id")}
     for r in redactions:
         pid = r.get("provision_id")
@@ -333,6 +572,10 @@ def load_fixtures() -> dict[str, Any]:
         with p.open() as f:
             data = json.load(f)
         for k, v in data.items():
+            # NZML-080 round-6 N11 fix: skip documentation keys ("_comment"
+            # etc.) that fixture authors use to annotate pedagogy.
+            if k.startswith("_"):
+                continue
             out.setdefault(k, []).extend(v if isinstance(v, list) else [v])
     return out
 

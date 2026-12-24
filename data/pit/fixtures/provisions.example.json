@@ -1,4 +1,6 @@
 {
+  "_comment": "display_number_history convention (NZML-080 round-6 N4 schema clarification): stores PRIOR display numbers only, not the current one. prov-002 has no history because it has always been '2'; prov-079bis has an empty history because the 'مكرر' insertion was its first number (the renumber event in amendment_events.example.json demonstrates the promotion). When a future amendment renumbers a provision, push the OLD display_number + the effective_from of the NEW number into history.",
+
   "provisions": [
     {
       "provision_id": "sa-vat-law:prov-002",
@@ -16,9 +18,7 @@
       "provision_id": "sa-labor-law:prov-079bis",
       "act_id": "sa-labor-law",
       "display_number": "79 مكرر",
-      "display_number_history": [
-        {"display_number": "79 مكرر", "effective_from": "2024-07-01"}
-      ]
+      "display_number_history": []
     }
   ]
 }
