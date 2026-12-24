@@ -5,14 +5,14 @@
       "kind": "royal_decree",
       "decree_number": "M/113",
       "hijri_date": "1438/11/02",
-      "gregorian_date": "2017-07-29",
+      "gregorian_date": "2017-07-25",
       "gazette": {
-        "uqn_issue_no": 4694,
-        "pub_date_hijri": "1438/11/09",
-        "pub_date_gregorian": "2017-08-04"
+        "uqn_issue_no": 4681,
+        "pub_date_hijri": "1438/11/05",
+        "pub_date_gregorian": "2017-07-28"
       },
-      "effective_from_hijri": "1438/11/02",
-      "effective_from_gregorian": "2017-07-29",
+      "effective_from_hijri": "1439/04/14",
+      "effective_from_gregorian": "2018-01-01",
       "effective_to": {"hijri": null, "gregorian": null},
       "is_retroactive": false,
       "applicability_note": "",
@@ -32,8 +32,8 @@
       "instrument_id": "RO-A638-1441",
       "kind": "royal_order",
       "decree_number": "A/638",
-      "hijri_date": "1441/10/02",
-      "gregorian_date": "2020-05-25",
+      "hijri_date": "1441/10/15",
+      "gregorian_date": "2020-06-07",
       "gazette": {
         "uqn_issue_no": null,
         "pub_date_hijri": null,
@@ -50,7 +50,7 @@
         {
           "act_id": "sa-vat-law",
           "kind": "amends",
-          "provision_ids": ["sa-vat-law:prov-002", "sa-vat-law:prov-033"]
+          "provision_ids": ["sa-vat-law:prov-002"]
         }
       ],
       "is_landmark_en": true,
@@ -67,7 +67,7 @@
         "pub_date_hijri": null,
         "pub_date_gregorian": null
       },
-      "effective_from_hijri": "1446/08/19",
+      "effective_from_hijri": "1446/08/20",
       "effective_from_gregorian": "2025-02-19",
       "effective_to": {"hijri": null, "gregorian": null},
       "is_retroactive": false,

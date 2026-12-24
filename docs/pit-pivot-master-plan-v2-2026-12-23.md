@@ -127,13 +127,13 @@ kind: royal_decree | royal_order | com_resolution | ministerial_resolution
       | board_resolution | governor_decision | circular
 decree_number: "M/113" | "A/638" | "6-02-21"
 hijri_date: "1438/11/02"
-gregorian_date: "2017-07-29"
+gregorian_date: "2017-07-25"
 gazette:
-  uqn_issue_no: 4694
-  pub_date_hijri: "1438/11/09"
-  pub_date_gregorian: "2017-08-04"
-effective_from_hijri: "1438/11/02"
-effective_from_gregorian: "2017-07-29"
+  uqn_issue_no: 4681
+  pub_date_hijri: "1438/11/05"
+  pub_date_gregorian: "2017-07-28"
+effective_from_hijri: "1439/04/14"
+effective_from_gregorian: "2018-01-01"
 effective_to:               # usually null; set for sunsetted instruments
   hijri: null
   gregorian: null

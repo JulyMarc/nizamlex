@@ -12,7 +12,7 @@
       "disputed_period_start": "2019-01-01",
       "disputed_period_end": "2021-06-30",
       "applicable_redaction_ids": [
-        "sa-vat-law:prov-002@2017-07-29",
+        "sa-vat-law:prov-002@2018-01-01",
         "sa-vat-law:prov-002@2020-07-01"
       ],
       "binding_confidence": "high",

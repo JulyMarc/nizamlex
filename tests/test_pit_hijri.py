@@ -18,7 +18,7 @@ class TestHijriLookup(unittest.TestCase):
         hijri.reset_cache()
 
     def test_seeded_mapping_m113(self) -> None:
-        self.assertEqual(hijri.lookup("1438/11/02"), "2017-07-29")
+        self.assertEqual(hijri.lookup("1438/11/02"), "2017-07-25")
 
     def test_seeded_mapping_a638(self) -> None:
         self.assertEqual(hijri.lookup("1441/11/10"), "2020-07-01")
@@ -61,7 +61,7 @@ class TestInstrumentValidatorGate(unittest.TestCase):
     def test_mismatched_gregorian_fails(self) -> None:
         ins = self._base_instrument()
         ins["effective_from_hijri"] = "1438/11/02"
-        ins["effective_from_gregorian"] = "2017-07-25"  # wrong — table says 2017-07-29
+        ins["effective_from_gregorian"] = "2017-07-29"  # table says 2017-07-25
         errs: list[str] = []
         validate_instrument(ins, errs)
         self.assertTrue(any("disagrees with" in e for e in errs),
@@ -70,7 +70,7 @@ class TestInstrumentValidatorGate(unittest.TestCase):
     def test_matching_gregorian_passes(self) -> None:
         ins = self._base_instrument()
         ins["effective_from_hijri"] = "1438/11/02"
-        ins["effective_from_gregorian"] = "2017-07-29"
+        ins["effective_from_gregorian"] = "2017-07-25"
         errs: list[str] = []
         validate_instrument(ins, errs)
         hijri_errors = [e for e in errs if "uqn_hijri_gregorian" in e or "disagrees" in e]
@@ -80,7 +80,7 @@ class TestInstrumentValidatorGate(unittest.TestCase):
         """If the owner hasn't set a Hijri date, the gate doesn't fire."""
         ins = self._base_instrument()
         ins["effective_from_hijri"] = None
-        ins["effective_from_gregorian"] = "2017-07-29"
+        ins["effective_from_gregorian"] = "2017-07-25"
         errs: list[str] = []
         validate_instrument(ins, errs)
         self.assertEqual([e for e in errs if "uqn_hijri" in e], [])

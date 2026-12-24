@@ -68,7 +68,7 @@
       "verification": {
         "status": "needs_uqn_confirmation",
         "open_points": [
-          "Gazette issue and date come from secondary databases (EastLaws, Qanoniah), seen in search results only.",
+          "Gazette issue and date are reported by PwC (2017) and EastLaws, both seen in search results only.",
           "ZATCA's VAT Law page gives publication as 1438/11/04, not 1438/11/05.",
           "BOE shows 1440/03/21 (2018-11-29) as publication date; inconsistent with 2018-01-01 commencement, not used."
         ]
@@ -95,6 +95,12 @@
           "url": "https://globaltaxnews.ey.com/news/2018-6091-saudi-arabia-establishes-appeal-committees-and-procedures",
           "access": "opened",
           "supports": "Date 2-11-1438 = 25 July 2017; amends CIT Arts 66 and 67"
+        },
+        {
+          "publisher": "PwC",
+          "url": "https://www.pwc.com/m1/en/tax/documents/2017/ksa-the-vat-law-has-been-published.pdf",
+          "access": "search_snippet",
+          "supports": "UQN issue 4681 of 28 July 2017; in force from 1/1/2018"
         },
         {
           "publisher": "EastLaws",

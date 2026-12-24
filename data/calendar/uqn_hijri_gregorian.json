@@ -15,20 +15,18 @@
   "mappings": [
     {
       "hijri": "1438/11/02",
-      "gregorian": "2017-07-29",
+      "gregorian": "2017-07-25",
       "provenance": {
         "kind": "needs_uqn_confirmation",
-        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080)",
-        "note": "Royal Decree M/113 signing date. Widely cited in ZATCA publications as 2017-07-29 CE. Replace this provenance with the exact UQN Issue number + publication date during NZML-083 execution via Jeddah VM (pending_jeddah_confirmation = true pattern)."
+        "note": "Royal Decree M/113 signing date (not its effective date). BOE VAT Law page: '1438/11/02 الموافق 25/07/2017'; also EY alert 2018-6091. Corrected 2026-12-24 from an unsourced 2017-07-29."
       }
     },
     {
-      "hijri": "1438/11/09",
-      "gregorian": "2017-08-04",
+      "hijri": "1438/11/05",
+      "gregorian": "2017-07-28",
       "provenance": {
         "kind": "needs_uqn_confirmation",
-        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080)",
-        "note": "Umm Al-Qura Issue 4694 publication date for M/113 (gazette.pub_date_gregorian in instruments fixture)."
+        "note": "M/113 gazette publication, UQN issue 4681: PwC 2017 alert, EastLaws. ZATCA's VAT Law page says 1438/11/04. Replaced 2026-12-24 an unsourced row 1438/11/09 = 2017-08-04 (issue 4694)."
       }
     },
     {
@@ -40,12 +38,11 @@
       }
     },
     {
-      "hijri": "1446/08/19",
+      "hijri": "1446/08/20",
       "gregorian": "2025-02-19",
       "provenance": {
         "kind": "needs_uqn_confirmation",
-        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080) — ev-00043 Labor insert article 79 مكرر pedagogy example",
-        "note": "Seeded to unblock the pedagogy fixture. Any real sa-labor-law instrument registered during NZML-083 must replace this with primary-source UQN citation."
+        "note": "Labor Law amendments (M/44) effective date, announced by HRSD as 20 Sha'ban 1446 = 19 February 2025. Corrected 2026-12-24 from 1446/08/19."
       }
     },
     {

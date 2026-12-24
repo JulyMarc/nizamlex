@@ -164,7 +164,7 @@ class TestMonotonicity(unittest.TestCase):
             {
                 "redaction_id": "p@2017",
                 "provision_id": "p",
-                "effective_from_gregorian": "2017-07-29",
+                "effective_from_gregorian": "2018-01-01",
                 "effective_to_gregorian": "2020-06-30",
             },
             {
@@ -184,7 +184,7 @@ class TestMonotonicity(unittest.TestCase):
             {
                 "redaction_id": "p@2017",
                 "provision_id": "p",
-                "effective_from_gregorian": "2017-07-29",
+                "effective_from_gregorian": "2018-01-01",
                 "effective_to_gregorian": "2020-06-29",  # one day gap: 06-30 unaccounted
             },
             {
@@ -203,7 +203,7 @@ class TestMonotonicity(unittest.TestCase):
             {
                 "redaction_id": "p@2017",
                 "provision_id": "p",
-                "effective_from_gregorian": "2017-07-29",
+                "effective_from_gregorian": "2018-01-01",
                 "effective_to_gregorian": None,  # null in middle — WRONG
             },
             {
@@ -229,7 +229,7 @@ class TestBindingInvariants(unittest.TestCase):
             "target_instrument": None,
             "disputed_period_start": "2019-01-01",
             "disputed_period_end": "2021-06-30",
-            "applicable_redaction_ids": ["sa-vat-law:prov-002@2017-07-29"],
+            "applicable_redaction_ids": ["sa-vat-law:prov-002@2018-01-01"],
             "binding_confidence": "high",
             "binding_method": "manual",
             "validated": True,
@@ -442,7 +442,7 @@ class TestBoundaryCrossingBinding(unittest.TestCase):
             "disputed_period_start": "2019-01-01",
             "disputed_period_end": "2021-06-30",
             "applicable_redaction_ids": [
-                "sa-vat-law:prov-002@2017-07-29",
+                "sa-vat-law:prov-002@2018-01-01",
                 "sa-vat-law:prov-002@2020-07-01",
             ],
             "binding_confidence": "high",
@@ -608,9 +608,9 @@ class TestRound6Fixes(unittest.TestCase):
 
     def test_n5_gap_unreconstructed_accepts_empty_body_ar(self):
         r = {
-            "redaction_id": "sa-vat-law:prov-002@2017-07-29",
+            "redaction_id": "sa-vat-law:prov-002@2018-01-01",
             "provision_id": "sa-vat-law:prov-002",
-            "effective_from_gregorian": "2017-07-29",
+            "effective_from_gregorian": "2018-01-01",
             "effective_to_gregorian": None,
             "body_ar": "",  # empty is OK for gap_unreconstructed
             "body_en": None,

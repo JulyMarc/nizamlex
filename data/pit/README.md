@@ -196,8 +196,7 @@ redactions in force during the disputed tax period. Fields:
 Each entry has `sources` (what each source supports and how it was accessed)
 and `verification`. While `status` is `needs_uqn_confirmation`, do not sign
 redactions that depend on its `open_points`. Files under `fixtures/` are
-illustrative: their M/113 and A/638 dates and articles are wrong, so never
-copy from them.
+illustrative (paraphrased bodies, invented IDs), so never copy from them.
 
 ## Act resolution for decisions
 
