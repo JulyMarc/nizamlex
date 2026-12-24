@@ -1,14 +1,54 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-24 evening, NZML-081 design phase DONE):**
-HEAD = `fd89873` on main (pushed; d1def91 deployed to prod as
+**Status (2026-12-24 night, NZML-081 step 1 implemented):**
+HEAD = `8959335` on main (pushed). d1def91 deployed to prod as
 `b5d8febd.nizamlex.pages.dev` earlier today — label-correction +
-_DECREE_RE + M/41→M/169 now live). NZML-081 v2 design doc landed
-(`docs/nzml-081-g6-review-tool-design.md`, 721 lines, uncommitted
-pending end-of-session commit) after round-7 Fable+Neon triangulation.
+_DECREE_RE + M/41→M/169 live.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
-080 + 082). **NZML-081 design DONE**; implementation is next session.
+080 + 082). **NZML-081 design DONE (b630c2d) + step 1 shipped (8959335)**.
+Implementation ~20% complete; remaining steps for next session(s).
+
+**NZML-081 step 1 (shipped 8959335)**:
+- `src/pit/signing.py` — single-source crypto module: canonicalise_body_ar
+  (NFKC + Tatweel/BOM/ZWSP/bidi strip), canonicalise_body_en (NFC),
+  format_timestamp (strict %Y-%m-%dT%H:%M:%SZ), extract_signed_fields,
+  canonical_json, compute_signature, verify_signature,
+  signature_mismatch_reason, body_ar_is_canonical, scan_for_joiners
+  (flags ZWJ/ZWNJ not strips), enumerate_signed_fields +
+  enumerate_excluded_fields (doc surface). RECIPE_VERSION =
+  "nizamlex-redaction-v1".
+- Validator extension (`src/validate/pit_schema.py`): strict timestamp
+  regex on signed_at/verified_at; body_ar_is_canonical round-trip check
+  on signed redactions; source_amendment_event_ids sorted+unique check;
+  live signature verification (`verify_signature`) on every signed
+  redaction (catches recipe drift + body_ar mutations that preserve
+  bytes but fail hash).
+- `tests/test_pit_signing.py` — 83 tests: AR canonicalisation (NFKC fold
+  of lam-alef U+FEFB → لا; Tatweel strip; BOM/ZWSP/bidi strip; ZWJ/ZWNJ
+  preserved; idempotence), EN canonicalisation, timestamp strict,
+  extract_signed_fields (required/defaults/sort/dedup/_recipe
+  injection), canonical_json (sort/no-ws/UTF-8), signature determinism,
+  verify (happy/missing/null/mismatch-reason), EXCLUDED-field
+  invariance ×8 (effective_to, body_en, body_en_source,
+  en_delta_summary, hijri variants, last_verified_*, extras),
+  INCLUDED-field sensitivity ×12 (any change invalidates;
+  source_id reorder/dup does NOT), pinned known-vector regression.
+- Fixture refresh: `data/pit/fixtures/redactions.example.json` —
+  placeholder hashes (all-a/all-b/all-c) replaced with real signatures
+  via live recipe; _comment updated to reflect round-7 fix.
+- **99 → 182 tests green**; validator CLI exits clean (1 pre-existing
+  registry warning, GATE CLEAR).
+
+**NZML-081 remaining impl** (for next session(s)):
+- JSONL migration (schema docs + fixtures) — tiny
+- `scripts/review_server.py` (ThreadingHTTPServer + CSRF token +
+  threading.Lock + write-ahead journal + startup reconciliation +
+  routes) — medium (~600-800 lines)
+- Static `scripts/review_amendment.html` + vanilla JS — medium (~400 lines)
+- `tests/independent_verifier.py` + 9 smoke scenarios — small
+- `scripts/revoke_adjudication.py` — tiny
+- Build-time hash gate in `src/render/pit_viewer.py` — tiny
 
 **NZML-081 round-7 triangulation** (2026-12-24 afternoon):
 - Fable (claude-fable-5) — 18 findings, $2.46, focus: UX/keyboard/diff/stdlib
