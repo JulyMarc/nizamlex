@@ -91,13 +91,18 @@
     },
     "sa-vat-ir": {
       "act_name_en": "VAT Implementing Regulations",
-      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
       "pdf_local_path": "data/raw/zatca/vat_ir_ar.pdf",
-      "pdf_sha256": "",
-      "snapshot_date": "2026-12-22",
-      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
+      "pdf_sha256": "6edf0cb12d4b0736fd534f1e68074a19e6cce49cc8354c706aac6a27f22dc5d8",
+      "snapshot_date": "2026-12-24",
+      "last_verified_by": "NZML-097: parsed from the ZATCA PDF, tenth edition (April 2025)",
       "amendments": [
-        {"decree": "ZATCA 2024 editorial package", "year": 2024, "note": "48 of 82 articles amended; full before/after on per-article pages"}
+        {
+          "decree": "11 ZATCA Board resolutions, from No. 17-4-2 (28 December 2017) to No. 24-06-01 (19 November 2024)",
+          "decree_ar": "11 قرارًا لمجلس إدارة الهيئة، من القرار رقم (17-4-2) بتاريخ 28 ديسمبر 2017م إلى القرار رقم (24-06-01) بتاريخ 19 نوفمبر 2024م",
+          "note": "as listed in the tenth edition of the Regulations, April 2025",
+          "note_ar": "كما وردت في النسخة العاشرة من اللائحة، أبريل 2025م"
+        }
       ]
     },
     "sa-cit-law": {

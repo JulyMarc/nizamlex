@@ -1193,6 +1193,25 @@ def render_updates(lang: str) -> str:
     entries = [
         (
             "2026-12-24",
+            t(lang, "VAT Implementing Regulations: outdated text replaced",
+              "اللائحة التنفيذية لنظام ضريبة القيمة المضافة: استبدال نص قديم"),
+            t(
+                lang,
+                "Our pages said the text reflected the 2024 amendments, but about 40 of the 82 articles differed from the "
+                "current text, mostly because they still showed the October 2021 version, and the Arabic text of "
+                "Article 32 was missing. All 82 articles now follow the tenth edition "
+                "published by ZATCA (April 2025), which includes the amendments up to Board Resolution No. 24-06-01 of "
+                "19 November 2024. The largest changes are in Articles 17, 32, 47, 53, 70 and 73. The "
+                "English is a new machine translation of the current Arabic. If you relied on these pages before this "
+                "date, please check the article again.",
+                "ذكرت صفحاتنا أن النص يعكس تعديلات عام 2024، غير أن نحو 40 مادة من أصل 82 كانت تختلف عن النص الحالي، وأغلبها لأنها كانت تعرض نص أكتوبر 2021، وكان النص "
+                "العربي للمادة 32 غير موجود. تعرض المواد الـ82 جميعها الآن نص النسخة العاشرة الصادرة عن هيئة الزكاة "
+                "والضريبة والجمارك (أبريل 2025)، وهي تشمل التعديلات حتى قرار مجلس الإدارة رقم (24-06-01) بتاريخ 19 "
+                "نوفمبر 2024. وأكبر التغييرات في المواد 17 و32 و47 و53 و70 و73. أما النص الإنجليزي فهو ترجمة "
+                "آلية جديدة للنص العربي الحالي. إذا اعتمدت على هذه الصفحات قبل هذا التاريخ فيُرجى مراجعة المادة من جديد."),
+        ),
+        (
+            "2026-12-24",
             t(lang, "Amendment notices corrected on the VAT Law and other acts",
               "تصحيح بيانات التعديلات في نظام ضريبة القيمة المضافة وأنظمة أخرى"),
             t(
