@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-016@2018-01-01",
+  "provision_id": "sa-vat-law:prov-016",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1 - تستحق الضريبة عند الاستيراد إلى المملكة، وفقاً للأحكام المنصوص عليها في الاتفاقية.\n2 - في حالة تعليق الضريبة على استيراد السلع وفقاً لنظام (قانون) الجمارك الموحد، فيجب على المستورد تقديم تأمين يغطي قيمة الضريبة، وفقاً لما تحدده اللائحة.\n",
+  "body_en": "1. The Tax shall become due on import into the Kingdom, in accordance with the provisions set out in the Agreement.\n2. Where the Tax on the import of goods is suspended in accordance with the Unified Customs Law, the importer must provide a guarantee covering the value of the Tax, as specified by the Regulations.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00016"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

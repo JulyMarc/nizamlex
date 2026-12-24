@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-003@2018-01-01",
+  "provision_id": "sa-vat-law:prov-003",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يكون الخاضع للضريبة ملزماً بالتسجيل تبعاً لأنشطته الاقتصادية التي يمارسها في المملكة، وذلك بما يتوافق مع الأحكام المنصوص عليها في الاتفاقية.\n2 - للشخص الذي يمارس نشاطاً اقتصادياً وهو غير ملزم بالتسجيل وفقاً للأحكام المنصوص عليها في الاتفاقية؛ التسجيل بشكل اختياري، شريطة أن يستوفي الشروط والضوابط المنصوص عليها في اللائحة.\n3 - تصدر الهيئة شهادة تسجيل لكل شخص مسجل، وتحدد اللائحة البيانات الواجب تضمينها في الشهادة.\n4 - تنشئ الهيئة سجلاً يحتوي على البيانات ذات الصلة بكل شخص مسجل.\n5 - تحدد اللائحة ما يأتي:\nأ - الشروط والضوابط والإجراءات اللازمة للتسجيل، والمهل المحددة له، وحالات رفض طلب التسجيل، وآليات إبلاغ المسجل بالقرارات الصادرة عن الهيئة في هذا الشأن.\nب - الشروط والضوابط اللازمة لاستثناء الخاضع للضريبة، الذي يقوم فقط بتوريدات خاضعة للضريبة بنسبة الصفر بالمائة، من وجوب التسجيل.\n",
+  "body_en": "1. A Taxable Person shall be obliged to register according to the economic activities it carries out in the Kingdom, in line with the provisions set out in the Agreement.\n2. A person who carries out an economic activity and is not obliged to register under the provisions set out in the Agreement may register voluntarily, provided that it meets the conditions and requirements set out in the Regulations.\n3. The Authority shall issue a registration certificate to each registered person, and the Regulations shall specify the particulars that must be included in the certificate.\n4. The Authority shall establish a register containing the data relating to each registered person.\n5. The Regulations shall specify the following:\na) The conditions, requirements and procedures necessary for registration, the time limits for it, the cases in which a registration application is rejected, and the means of notifying the registered person of the Authority's decisions in this regard.\nb) The conditions and requirements necessary to exempt from registration a Taxable Person who makes only taxable supplies at the zero rate.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00003"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

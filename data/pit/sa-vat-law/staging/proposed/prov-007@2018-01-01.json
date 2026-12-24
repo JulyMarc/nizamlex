@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-007@2018-01-01",
+  "provision_id": "sa-vat-law:prov-007",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة الشروط والضوابط المتعلقة بنقل الخاضع للضريبة سلعاً تشكل جزءاً من أصوله من المملكة إلى أي دولة عضو أو العكس.\n",
+  "body_en": "The Regulations shall specify the conditions and requirements relating to the transfer by a Taxable Person of goods forming part of its assets from the Kingdom to any Member State, or vice versa.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00007"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

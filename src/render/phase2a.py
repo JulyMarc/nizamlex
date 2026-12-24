@@ -346,7 +346,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
         + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
-        + special_act_banner(lang, act["id"])
+        + special_act_banner(lang, act["id"], k)
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition"))
         + translation_badge(lang)

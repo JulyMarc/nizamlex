@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-022@2018-01-01",
+  "provision_id": "sa-vat-law:prov-022",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة ما يأتي:\n1 - شروط وضوابط خصم الضريبة، وطرق احتساب نسبة الخصم، وشروط اعتبار قيمة ضريبة المدخلات غير القابلة للخصم على أنها تعادل صفراً.\n2 - ضريبة المدخلات التي تم تحملها لغير غايات النشاط الاقتصادي.\n3 - الشروط والضوابط اللازمة لإثبات الخاضع للضريبة خسارة السلع الموردة له، أو تلفها، أو سرقتها.\n4 - الفترة الزمنية التي تخول الخاضع للضريبة حق خصم ضريبة المدخلات عن الخدمات التي تلقاها قبل تاريخ التسجيل.\n5 - شروط وضوابط خصم ضريبة المدخلات على الأصول الرأسمالية وفقاً للقيمة الدفترية الصافية للأصول بتاريخ التسجيل.\n6 - وسائل إثبات الخاضع للضريبة لقيمة الضريبة المستحقة في حال عدم توافر الفاتورة الضريبية، أو عدم استيفائها للشروط المنصوص عليها في الاتفاقية والنظام واللائحة.\n",
+  "body_en": "The Regulations shall specify the following:\n1. The conditions and requirements for deducting the Tax, the methods of calculating the deduction ratio, and the conditions for treating the amount of non-deductible input tax as equal to zero.\n2. Input tax incurred for purposes other than the economic activity.\n3. The conditions and requirements necessary for a Taxable Person to prove the loss, damage or theft of goods supplied to it.\n4. The time period that entitles a Taxable Person to deduct input tax on services it received before the date of registration.\n5. The conditions and requirements for deducting input tax on capital assets according to the net book value of the assets at the date of registration.\n6. The means by which a Taxable Person proves the amount of Tax due where a Tax Invoice is not available or does not meet the conditions set out in the Agreement, the Law and the Regulations.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00022"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

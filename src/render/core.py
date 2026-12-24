@@ -741,38 +741,70 @@ def history_jump_button(lang: str) -> str:
     )
 
 
-def special_act_banner(lang: str, act_id: str) -> str:
-    """Per-act notice banner for acts whose amendment-history model differs
-    from the standard per-article timeline (NZML-068 audit).
+# Articles of the GCC VAT Agreement changed by the 2026 amendments (Royal Decree M/280,
+# gazette issue 5162 of 5 June 2026), with what the new text says.
+GCC_2026_AMENDMENTS = {
+    "12": ("Paragraph 4 is replaced: how tax is settled or recovered between states when goods are later shown to "
+           "have moved to another member state, including an option to tax them at that state's entry points and "
+           "refund the tax paid in the state of supply.",
+           "استُبدلت الفقرة 4: كيفية تسوية الضريبة أو استردادها بين الدول إذا ثبت لاحقًا انتقال السلع إلى دولة عضو أخرى، "
+           "مع إمكان فرض الضريبة في منافذ الدخول لتلك الدولة ورد الضريبة المدفوعة في دولة التوريد."),
+    "13": ("The article is replaced: the SAR 10,000 rule stays, and the Ministerial Committee may approve other "
+           "settlement rules, including tax at the entry point with a refund of the tax paid in the state of supply.",
+           "استُبدلت المادة: يبقى حد عشرة آلاف ريال، ويجوز للجنة الوزارية إقرار أحكام أخرى للتسوية، منها فرض الضريبة في "
+           "منفذ الدخول مع رد الضريبة المدفوعة في دولة التوريد."),
+    "25": ("Paragraph 1 is replaced: each member state applies the basic rate set by its own law, which may not be "
+           "below 5%. The text below still shows a single 5% rate.",
+           "استُبدلت الفقرة 1: تطبق كل دولة عضو النسبة الأساسية بحسب نظامها المحلي على ألا تقل عن 5%. ولا يزال النص أدناه "
+           "يعرض نسبة موحدة قدرها 5%."),
+    "64": ("The article is replaced: import tax is still paid at the first point of entry and passed on to the state "
+           "of destination; the Ministerial Committee may approve other rules, including tax at the entry points of "
+           "the other member state with a refund of the tax already paid. Deferral through the tax return stays.",
+           "استُبدلت المادة: تظل ضريبة الاستيراد تُسدد في منفذ الدخول الأول وتُحوّل إلى دولة المقصد، ويجوز للجنة الوزارية إقرار "
+           "أحكام أخرى، منها فرض الضريبة في منافذ دخول الدولة العضو الأخرى مع رد الضريبة المدفوعة. ويبقى تأجيل السداد عبر "
+           "الإقرار الضريبي."),
+    "71": ("Paragraph 4 is replaced: the tax authorities of the states between which the supplies took place may "
+           "access information on them. The new text no longer limits this to supplies between registered taxable persons.",
+           "استُبدلت الفقرة 4: للجهات الضريبية في الدول التي تمت بينها التوريدات البينية الوصول إلى المعلومات المتعلقة بها، "
+           "ولم يعد النص الجديد يقصر ذلك على التوريدات بين خاضعين للضريبة مسجلين."),
+}
 
-    GCC VAT Framework Agreement (`gcc-vat-agreement`) is a multilateral
-    treaty of six Gulf states. Amendments require a GCC Council decision,
-    not a single state — per-article amendment timeline doesn't apply
-    by design. Banner points readers at the GCC Secretariat as the
-    authoritative version-history source.
+
+def special_act_banner(lang: str, act_id: str, article_key: str | None = None) -> str:
+    """Notice for the GCC VAT Agreement: the text shown is the 2017 one, and Saudi
+    Arabia approved amendments to five articles in 2026 (NZML-099). Under Article 78
+    an amendment enters into force by the Article 79 procedure (deposit of the second
+    ratification); no source found confirms that this has happened.
     """
-    if act_id == "gcc-vat-agreement":
-        return (
-            '<aside class="act-notice" role="note">'
-            + t(
-                lang,
-                '<strong>Multilateral treaty.</strong> This is the GCC Unified VAT Agreement '
-                '(2017), a treaty between six Gulf Cooperation Council states — Saudi Arabia, '
-                'UAE, Bahrain, Kuwait, Oman, Qatar. Amendments require a GCC Council decision, '
-                'not a single state; per-article amendment history as shown on other acts does '
-                'not apply here by design. For the authoritative treaty version, consult the '
-                '<a href="https://www.gcc-sg.org/" rel="noopener">GCC Secretariat General</a>.',
-                '<strong>اتفاقية متعددة الأطراف.</strong> هذه الاتفاقية الموحدة لضريبة القيمة '
-                'المضافة لدول مجلس التعاون الخليجي (2017)، وهي معاهدة بين ست دول خليجية — '
-                'المملكة العربية السعودية والإمارات والبحرين والكويت وعمان وقطر. تتطلب تعديلاتها '
-                'قراراً من المجلس الأعلى لمجلس التعاون الخليجي، لا من دولة منفردة؛ لذلك لا ينطبق '
-                'عليها جدول التعديلات لكل مادة المعروض على الأنظمة الأخرى من حيث التصميم. للاطلاع '
-                'على النص الرسمي للاتفاقية، راجع <a href="https://www.gcc-sg.org/" rel="noopener">'
-                'الأمانة العامة لمجلس التعاون الخليجي</a>.',
-            )
-            + '</aside>'
-        )
-    return ""
+    if act_id != "gcc-vat-agreement":
+        return ""
+    status = t(
+        lang,
+        "Saudi Arabia approved the amendments by Royal Decree M/280 of 8/12/1447H (25 May 2026), published on 5 June "
+        "2026. Under Articles 78 and 79 of the Agreement they take effect once a second member state deposits its "
+        "ratification, and we found no confirmation of that as of 24 December 2026.",
+        "وافقت المملكة على التعديلات بالمرسوم الملكي م/280 وتاريخ 8/12/1447هـ (25 مايو 2026)، ونُشرت في 5 يونيو 2026. "
+        "ووفقًا للمادتين 78 و79 من الاتفاقية تنفذ التعديلات عند إيداع وثيقة تصديق الدولة الثانية. وحتى 24 ديسمبر 2026 لم "
+        "نجد ما يؤكد ذلك.",
+    )
+    source = (
+        '<a href="https://arabic.decreesa.com/p/516204/" rel="noopener">'
+        + t(lang, "Arabic text of the decree (unofficial copy)", "نص المرسوم (نسخة غير رسمية)") + "</a>"
+    )
+    if article_key in GCC_2026_AMENDMENTS:
+        en, ar = GCC_2026_AMENDMENTS[article_key]
+        body = (t(lang, "<strong>Amendments to this article were approved in 2026; the text below is the original.</strong> What changes: ",
+                  "<strong>أُقرّت تعديلات على هذه المادة في عام 2026، والنص أدناه هو النص الأصلي.</strong> ما يتغير: ")
+                + esc(t(lang, en, ar)) + " " + status + " " + source + ".")
+    else:
+        links = t(lang, ", ", "، ").join(
+            f'<a href="/{lang}/sa/vat/gcc/article-{k}/">{k}</a>' for k in GCC_2026_AMENDMENTS)
+        body = (t(lang,
+                  "<strong>Treaty between six Gulf states, original text.</strong> The 2026 amendments to Articles "
+                  f"{links} are not included in the text below. ",
+                  "<strong>اتفاقية بين ست دول خليجية، بنصها الأصلي.</strong> لا يتضمن النص أدناه تعديلات عام 2026 على "
+                  f"المواد {links}. ") + status + " " + source + ".")
+    return f'<aside class="act-notice" role="note">{body}</aside>'
 
 
 def consolidation_banner(lang: str, act_id: str) -> str:
@@ -789,7 +821,9 @@ def consolidation_banner(lang: str, act_id: str) -> str:
     amendments = info.get("amendments") or []
 
     amd_line = ""
-    if amendments:
+    if info.get("status_note"):
+        amd_line = esc(info["status_note"][lang])
+    elif amendments:
         parts = []
         for a in amendments:
             label = t(lang, a.get("decree") or "", a.get("decree_ar") or a.get("decree") or "")
@@ -863,9 +897,9 @@ def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = ""
     )
 
 
-def cite_block(lang: str, n: int, act_meta: dict) -> str:
+def cite_block(lang: str, n: int, version_label: dict) -> str:
     if lang == "ar":
-        ar_cite = f'المادة ({n}) من نظام ضريبة القيمة المضافة الصادر بالمرسوم الملكي رقم م/113 بتاريخ 2 صفر 1438هـ'
+        ar_cite = f'المادة ({n}) من نظام ضريبة القيمة المضافة الصادر بالمرسوم الملكي رقم م/113 بتاريخ 2 ذو القعدة 1438هـ ({version_label["ar"]})'
         return (
             f'<div class="cite-block"><h3>الاستشهاد</h3>'
             f'<div class="cite-text">{ar_cite}.</div></div>'
@@ -873,7 +907,7 @@ def cite_block(lang: str, n: int, act_meta: dict) -> str:
     url = f"{BASE_URL}/en/sa/vat/law/article-{n}/"
     cite = (
         f"Value Added Tax Law (Royal Decree M/113), art. {n}, "
-        f"Kingdom of Saudi Arabia (consolidated as of {act_meta.get('version_date', '2020-07-01')}). "
+        f"Kingdom of Saudi Arabia ({version_label['en'][0].lower() + version_label['en'][1:]}). "
         f'NizamLex, {url}'
     )
     return (
@@ -1191,6 +1225,28 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-24",
+            t(lang, "GCC VAT Agreement, VAT Law and e-invoicing: notices, dates and text corrected",
+              "الاتفاقية الموحدة ونظام ضريبة القيمة المضافة والفوترة الإلكترونية: تصحيح التنبيهات والتواريخ والنصوص"),
+            t(
+                lang,
+                "GCC VAT Agreement: Articles 12, 13, 25, 64 and 71 now say that Saudi Arabia approved amendments to "
+                "them in 2026 (Royal Decree M/280). Our notice had said that amendment history did not apply. The "
+                "text shown is still the original. VAT Law: every article page gave 1 July 2020 as its date. Only "
+                "Article 2 changed then; Article 49 changed in January 2020 and the other 51 articles have not "
+                "changed since 1 January 2018. We compared all 53 Arabic texts with the Bureau of Experts and ZATCA "
+                "texts and corrected wrong words in Articles 3, 15, 22 and 48, and removed chapter headings and "
+                "footnote marks left at the end of some articles. E-Invoicing Resolution: the text is the May 2023 "
+                "version; our pages gave other dates.",
+                "الاتفاقية الموحدة: توضح صفحات المواد 12 و13 و25 و64 و71 الآن أن المملكة وافقت على تعديلها في عام 2026 "
+                "(المرسوم الملكي م/280)، وكان تنبيهنا السابق يذكر أن سجل التعديلات لا ينطبق. ولا يزال النص المعروض هو النص "
+                "الأصلي. نظام ضريبة القيمة المضافة: كانت جميع صفحات المواد تذكر تاريخ 1 يوليو 2020، بينما لم تتغير في ذلك "
+                "التاريخ إلا المادة 2، وتغيرت المادة 49 في يناير 2020، ولم تتغير المواد الـ51 الأخرى منذ 1 يناير 2018. وقارنا "
+                "النصوص العربية للمواد الـ53 بنصي هيئة الخبراء وهيئة الزكاة والضريبة والجمارك، وصححنا كلمات خاطئة في المواد 3 "
+                "و15 و22 و48، وحذفنا عناوين فصول وعلامات حواشٍ بقيت في نهاية بعض المواد. القرار الإداري للفوترة الإلكترونية: "
+                "النص المعروض هو نسخة مايو 2023، وكانت صفحاتنا تذكر تواريخ أخرى."),
+        ),
         (
             "2026-12-24",
             t(lang, "VAT Implementing Regulations: outdated text replaced",
@@ -1727,6 +1783,7 @@ def write_article_twins(
     group: str,
     slug: str,
     edition: dict | None = None,
+    text_status: str | None = None,
 ) -> None:
     """Write `.json` + `.md` bilingual twins for one logical article."""
     json_path, md_path = _twin_disk_paths(en_lang_path)
@@ -1758,6 +1815,7 @@ def write_article_twins(
         "body_en_source": body_en_source or None,
         "amendments": amendments or [],
         "legal_force": "InForce",
+        **({"text_status": text_status} if text_status else {}),
         "authoritative_language": "ar",
         "snapshot_date": snapshot_date,
         "provenance": {
@@ -1786,6 +1844,8 @@ def write_article_twins(
         f"> **Edition:** {edition['en']}" if edition else f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
         f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
     ]
+    if text_status:
+        md_lines.append(f"> **Text status:** {text_status}")
     if primary:
         md_lines.append(f"> **Primary source:** <{primary}>")
     md_lines += [

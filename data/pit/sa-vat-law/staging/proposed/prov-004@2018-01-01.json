@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-004@2018-01-01",
+  "provision_id": "sa-vat-law:prov-004",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- تحدد اللائحة الضوابط والشروط التي يمكن بموجبها تسجيل مجموعة ضريبية، أو تعديل تسجيلها، أو إلغائه.\n2 - يعامل أعضاء المجموعة الضريبية كشخص واحد خاضع للضريبة.\n3 - يكون جميع أعضاء المجموعة الضريبية مسؤولين - منفردين ومتضامنين - عن الالتزامات الضريبية الخاصة بتلك المجموعة، والناشئة خلال فترة عضويتهم فيها.\n",
+  "body_en": "1. The Regulations shall specify the requirements and conditions under which a tax group may be registered, or its registration amended or cancelled.\n2. The members of the tax group shall be treated as a single Taxable Person.\n3. All members of the tax group shall be liable - individually and jointly - for the tax obligations of that group arising during the period of their membership in it.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00004"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -38,7 +38,10 @@ not 2017-07-29. Calendar rows and fixtures corrected in `e79fa20`. **227/227 gre
 **Site fix live (NZML-094):** M/26 notice → M/52 + A/638; neutral text on 14 acts.
 
 **Short path for VAT (owner 2026-12-24, plan v2 top section):** VAT Law = 55
-versions from the saved BOE page, no gazette OCR. Next: NZML-084a + 086.
+versions from the saved BOE page, no gazette OCR. NZML-084a, 086, 095, 099 done
+2026-12-24, **committed but not deployed; owner must approve the release**. Data fix: `src/parse/apply_vat_law_corrections.py`;
+versions: `src/pit/build_vat_law.py` (refuses to overwrite reviewed records). Next: 085b, then owner review 088.
+E-invoicing: Regulation never amended as far as found; the Resolution text is the May 2023 version (Decision 63631).
 **NZML-097 live (`fe5e2c3`, deploy `c4fa67a9`):** VAT IR follows the ZATCA tenth edition (April 2025), AR + EN;
 Fable and Neon approved. Amendment extracts are hidden until NZML-098 dates and verifies them.
 Rebuild data: `src/parse/apply_vat_ir_tenth_edition.py` (English in `data/translations/`, tracked).

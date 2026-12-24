@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-027@2018-01-01",
+  "provision_id": "sa-vat-law:prov-027",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1 - تحدد اللائحة مدد وشروط وضوابط سداد الضريبة الصافية المستحقة السداد من قبل الخاضع للضريبة.\n2 - للهيئة أن تسمح للخاضع للضريبة بتغيير فترته الضريبية بموجب طلب يقدمه إلى الهيئة، وفقاً للشروط والضوابط التي تحددها اللائحة.\n3 - للهيئة - بقرار مسبب - إلزام الخاضع للضريبة بتغيير فترته الضريبية.\n4 - على الهيئة إبلاغ الخاضع للضريبة بأي تغيير يطرأ على فترته الضريبية، وفقاً للمواعيد والوسائل التي تحددها اللائحة.\n",
+  "body_en": "1. The Regulations shall specify the periods, conditions and requirements for payment by a Taxable Person to the Authority of the net Tax payable.\n2. The Authority may allow a Taxable Person to change its tax period upon a request submitted to the Authority, in accordance with the conditions and requirements specified by the Regulations.\n3. The Authority may - by a reasoned decision - require a Taxable Person to change its tax period.\n4. The Authority must notify the Taxable Person of any change to its tax period, in accordance with the dates and means specified by the Regulations.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00027"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -77,7 +77,7 @@ ACTS: dict[str, dict] = {
         "slug": "einvoicing-res",
         "expected_arts": 11,
         "official_source": "https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx",
-        "effective_date": "2023-01-01",
+        "effective_date": "2023-05-26",  # Governor Decision 63631, gazette issue 4983
     },
     "sa-gstc-rules": {
         "pdf": SA_TAX_REF / "data/raw/zatca/gstc_working_rules_ar.pdf",

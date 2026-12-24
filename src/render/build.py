@@ -186,6 +186,7 @@ def main() -> None:
             amendments=art.get("amendments"),
             snapshot_date=act_meta.get("version_date") or "2026-12-22",
             legislation_identifier=f"SA:RD:M/113-1438H:Art-{n}",
+            text_status=art["version_label"]["en"],
             group="vat",
             slug="law",
         )
@@ -250,6 +251,7 @@ def main() -> None:
                 body_en_source=a.get("body_en_source"),
                 amendments=a.get("amendments"),
                 snapshot_date=act.get("effective_date") or "2026-12-22",
+                text_status=re.sub(r"<[^>]+>", "", special_act_banner("en", act["id"], k)),
                 legislation_identifier=f"{act['id']}:Art-{k}",
                 group=group,
                 slug=slug,

@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-049@2018-01-01",
+  "provision_id": "sa-vat-law:prov-049",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-01-09",
+  "body_ar": "يجوز لمن صدر ضده قرار بالعقوبة التظلم منه أمام الجهة القضائية المختصة خلال ثلاثين يوماً من تاريخ العل به، وإلا عُدّ نهائياً غير قابل للطعن أمام أي جهة قضائية أخرى.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Original text: a person penalised by a decision could appeal to the competent judicial body within thirty days, after which the decision became final. Royal Decree M/52 replaced this with objection under the rules of the tax committees.",
+  "source_amendment_event_ids": [
+    "ev-00049"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

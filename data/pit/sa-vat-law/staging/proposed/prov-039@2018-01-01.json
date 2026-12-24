@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-039@2018-01-01",
+  "provision_id": "sa-vat-law:prov-039",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعد ما يأتي تهرباً ضريبياً:\n1 - تقديم مستندات أو إقرارات أو سجلات أو معلومات غير صحيحة أو مزورة أو مصطنعة بقصد التهرب من تأدية الضريبة المستحقة، أو تخفيض قيمتها، أو استردادها دون وجه حق، ويقع على عاتق الخاضع للضريبة عبء إثبات انتفاء القصد.\n2 - إدخال أو محاولة إدخال سلع أو خدمات إلى المملكة أو إخراجها أو محاولة إخراجها منها؛ بالمخالفة للأنظمة السارية، دون سداد الضريبة كلياً أو جزئياً، أو بالمخالفة لأحكام المنع والتقييد المنصوص عليها في النظام أو أي نظام آخر.\n",
+  "body_en": "The following is considered tax evasion:\n1. Submitting incorrect, forged or fabricated documents, returns, records or information with the intent to evade payment of the Tax due, reduce its amount, or recover it without right; the burden of proving the absence of intent rests on the Taxable Person.\n2. Bringing in or attempting to bring in goods or services into the Kingdom, or taking them out or attempting to take them out of it, in violation of the laws in force, without paying the Tax in whole or in part, or in violation of the provisions on prohibition and restriction set out in the Law or any other law.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00039"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

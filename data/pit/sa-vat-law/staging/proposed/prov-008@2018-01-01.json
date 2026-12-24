@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-008@2018-01-01",
+  "provision_id": "sa-vat-law:prov-008",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة المعاملات التي يكون فيها توريد السلع والخدمات خارج نطاق الضريبة.\n",
+  "body_en": "The Regulations shall specify the transactions in which the supply of goods and services is outside the scope of the Tax.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00008"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

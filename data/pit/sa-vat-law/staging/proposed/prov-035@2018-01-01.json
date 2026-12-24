@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-035@2018-01-01",
+  "provision_id": "sa-vat-law:prov-035",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1 - على موظفي الهيئة وجميع العاملين لديها أو لمصلحتها المحافظة على سرية المعلومات الضريبية التي تلقوها بحكم عملهم، ولا يجوز لهم الكشف عن تلك المعلومات إلا في الحالات المنصوص عليها في اللائحة، ووفقاً للضوابط والشروط التي تحددها، وذلك دون إخلال بالأنظمة السارية في المملكة.\n2 - على كل من يتلقى المعلومات - وفقاً للفقرة (1) من هذه المادة - استخدامها فقط للأغراض التي منح بموجبها حق الاطلاع عليها، وعليه المحافظة على سرية هذه المعلومات وفقاً للفقرة (1) من هذه المادة.\n3 - باستثناء الحالات المنصوص عليها في اللائحة، لا يجوز للشخص الذي تلقى واطلع على المعلومات الضريبية إعادة الإفصاح عنها لأي شخص آخر، وعليه إعادة المستندات المتعلقة بهذه المعلومات إلى الهيئة.\n",
+  "body_en": "1. The employees of the Authority and all those working for it or on its behalf must maintain the confidentiality of the tax information they received by virtue of their work, and may not disclose that information except in the cases set out in the Regulations and in accordance with the requirements and conditions it specifies, without prejudice to the laws in force in the Kingdom.\n2. Any person who receives information - in accordance with Paragraph (1) of this Article - shall use it only for the purposes for which the right of access to it was granted, and must maintain the confidentiality of this information in accordance with Paragraph (1) of this Article.\n3. Except in the cases set out in the Regulations, a person who received and accessed tax information may not re-disclose it to any other person, and must return the documents relating to this information to the Authority.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00035"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

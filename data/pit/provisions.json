@@ -1,0 +1,322 @@
+{
+  "provisions": [
+    {
+      "provision_id": "sa-vat-law:prov-001",
+      "act_id": "sa-vat-law",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-002",
+      "act_id": "sa-vat-law",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-003",
+      "act_id": "sa-vat-law",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-004",
+      "act_id": "sa-vat-law",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-005",
+      "act_id": "sa-vat-law",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-006",
+      "act_id": "sa-vat-law",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-007",
+      "act_id": "sa-vat-law",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-008",
+      "act_id": "sa-vat-law",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-009",
+      "act_id": "sa-vat-law",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-010",
+      "act_id": "sa-vat-law",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-011",
+      "act_id": "sa-vat-law",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-012",
+      "act_id": "sa-vat-law",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-013",
+      "act_id": "sa-vat-law",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-014",
+      "act_id": "sa-vat-law",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-015",
+      "act_id": "sa-vat-law",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-016",
+      "act_id": "sa-vat-law",
+      "display_number": "16",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-017",
+      "act_id": "sa-vat-law",
+      "display_number": "17",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-018",
+      "act_id": "sa-vat-law",
+      "display_number": "18",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-019",
+      "act_id": "sa-vat-law",
+      "display_number": "19",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-020",
+      "act_id": "sa-vat-law",
+      "display_number": "20",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-021",
+      "act_id": "sa-vat-law",
+      "display_number": "21",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-022",
+      "act_id": "sa-vat-law",
+      "display_number": "22",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-023",
+      "act_id": "sa-vat-law",
+      "display_number": "23",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-024",
+      "act_id": "sa-vat-law",
+      "display_number": "24",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-025",
+      "act_id": "sa-vat-law",
+      "display_number": "25",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-026",
+      "act_id": "sa-vat-law",
+      "display_number": "26",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-027",
+      "act_id": "sa-vat-law",
+      "display_number": "27",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-028",
+      "act_id": "sa-vat-law",
+      "display_number": "28",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-029",
+      "act_id": "sa-vat-law",
+      "display_number": "29",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-030",
+      "act_id": "sa-vat-law",
+      "display_number": "30",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-031",
+      "act_id": "sa-vat-law",
+      "display_number": "31",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-032",
+      "act_id": "sa-vat-law",
+      "display_number": "32",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-033",
+      "act_id": "sa-vat-law",
+      "display_number": "33",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-034",
+      "act_id": "sa-vat-law",
+      "display_number": "34",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-035",
+      "act_id": "sa-vat-law",
+      "display_number": "35",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-036",
+      "act_id": "sa-vat-law",
+      "display_number": "36",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-037",
+      "act_id": "sa-vat-law",
+      "display_number": "37",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-038",
+      "act_id": "sa-vat-law",
+      "display_number": "38",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-039",
+      "act_id": "sa-vat-law",
+      "display_number": "39",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-040",
+      "act_id": "sa-vat-law",
+      "display_number": "40",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-041",
+      "act_id": "sa-vat-law",
+      "display_number": "41",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-042",
+      "act_id": "sa-vat-law",
+      "display_number": "42",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-043",
+      "act_id": "sa-vat-law",
+      "display_number": "43",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-044",
+      "act_id": "sa-vat-law",
+      "display_number": "44",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-045",
+      "act_id": "sa-vat-law",
+      "display_number": "45",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-046",
+      "act_id": "sa-vat-law",
+      "display_number": "46",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-047",
+      "act_id": "sa-vat-law",
+      "display_number": "47",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-048",
+      "act_id": "sa-vat-law",
+      "display_number": "48",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-049",
+      "act_id": "sa-vat-law",
+      "display_number": "49",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-050",
+      "act_id": "sa-vat-law",
+      "display_number": "50",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-051",
+      "act_id": "sa-vat-law",
+      "display_number": "51",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-052",
+      "act_id": "sa-vat-law",
+      "display_number": "52",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-053",
+      "act_id": "sa-vat-law",
+      "display_number": "53",
+      "display_number_history": []
+    }
+  ]
+}

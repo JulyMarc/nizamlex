@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-052@2018-01-01",
+  "provision_id": "sa-vat-law:prov-052",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يصدر مجلس إدارة الهيئة اللائحة خلال ثلاثين يوماً من تاريخ صدور النظام، ويعمل بها من تاريخ نفاذه. ويصدر كذلك القرارات والتعليمات اللازمة لتنفيذ أحكام النظام واللائحة.\n",
+  "body_en": "The Board of Directors of the Authority shall issue the Regulations within thirty days from the date of issuance of the Law, and they shall be in force from the date of its entry into force.\nIt shall also issue the decisions and instructions necessary to implement the provisions of the Law and the Regulations.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00052"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-034@2018-01-01",
+  "provision_id": "sa-vat-law:prov-034",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة شروط وضوابط السماح للخاضع للضريبة بطلب استرداد الضريبة الصافية القابلة للخصم أو الاسترداد، أو ترحيلها لفترات ضريبية قادمة.\n",
+  "body_en": "The Regulations shall specify the conditions and requirements for allowing a Taxable Person to request a refund of the net deductible or refundable Tax, or to carry it forward to future tax periods.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00034"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -91,7 +91,7 @@ def render_article_page(
         "legislationLegalForce": "https://schema.org/InForce",
         "url": f"{BASE_URL}{path}",
         "legislationType": "Article",
-        "legislationDateVersion": art.get("effective_date"),
+        "legislationDateVersion": art["effective_date"],
         **({"isBasedOn": boe_viewer_url(VAT_LAW_ACT_ID)} if boe_viewer_url(VAT_LAW_ACT_ID) else {}),
         "isPartOf": {
             "@type": "Legislation",
@@ -128,7 +128,7 @@ def render_article_page(
         + f"<h1>{esc(title_short)}</h1>"
         + f'<p class="chapter-line">{esc(chapter_line)}</p>'
         + consolidation_banner(lang, VAT_LAW_ACT_ID)
-        + source_meta_line(lang, act_meta, art.get("effective_date", ""), "M/113")
+        + source_meta_line(lang, act_meta, "", "M/113", edition=art["version_label"])
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
@@ -144,7 +144,7 @@ def render_article_page(
         )
         + _boe_amendment_timeline_html(art.get("amendments") or [], lang)
         + related_decisions_inline(art.get("related_decisions", []), all_decisions, lang)
-        + cite_block(lang, n, act_meta)
+        + cite_block(lang, n, art["version_label"])
         + prev_next(lang, n, total)
         + "</article></div>"
         + footer_html(lang)

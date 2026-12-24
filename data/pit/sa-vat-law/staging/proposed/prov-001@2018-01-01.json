@@ -1,0 +1,21 @@
+{
+  "redaction_id": "sa-vat-law:prov-001@2018-01-01",
+  "provision_id": "sa-vat-law:prov-001",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يُقصد بالألفاظ والعبارات الآتية - أينما وردت في النظام - المعاني المبينة أمام كل منها، ما لم يقتضِ السياق خلاف ذلك:\nالهيئة:\nالهيئة العامة للزكاة والدخل.\nالنظام:\nنظام ضريبة القيمة المضافة.\nالاتفاقية:\nالاتفاقية الموحدة لضريبة القيمة المضافة لدول مجلس التعاون لدول الخليج العربية.\nالمملكة:\nإقليم المملكة العربية السعودية، ويشمل ذلك المناطق الواقعة خارج المياه الإقليمية التي تمارس المملكة العربية السعودية على مياهها وقاع بحرها والطبقات الواقعة تحت التربة والموارد الطبيعية حقوق السيادة والولاية بمقتضى نظامها والقانون الدولي.\nاللائحة:\nأي لائحة تنفيذية للنظام.\nمجلس الإدارة:\nمجلس إدارة الهيئة.\nضريبة المخرجات:\nالضريبة المستحقة والمفروضة على أي توريد خاضع للضريبة لسلع أو خدمات، يقوم به شخص خاضع للضريبة.\nالفاتورة الضريبية:\nفاتورة يتم إصدارها في شأن توريدات خاضعة للضريبة، وفقاً للمتطلبات المنصوص عليها في النظام واللائحة.\n2 - فيما عدا ما نصت عليه الفقرة (1) من هذه المادة، تكون للألفاظ والعبارات الواردة في النظام المعاني المحددة لها في الاتفاقية.\n",
+  "body_en": "1. The following words and phrases, wherever they appear in the Law, shall have the meanings set out opposite each of them, unless the context requires otherwise:\nAuthority: The General Authority of Zakat and Tax.\nLaw: The Value Added Tax Law.\nAgreement: The Unified Agreement for Value Added Tax of the Cooperation Council for the Arab States of the Gulf.\nKingdom: The territory of the Kingdom of Saudi Arabia, including the areas beyond its territorial waters over whose waters, seabed, subsoil strata and natural resources the Kingdom of Saudi Arabia exercises sovereign rights and jurisdiction under its laws and international law.\nRegulations: Any implementing regulations of the Law.\nBoard of Directors: The Board of Directors of the Authority.\nOutput Tax: The Tax due and imposed on any taxable supply of goods or services made by a Taxable Person.\nTax Invoice: An invoice issued in respect of taxable supplies, in accordance with the requirements set out in the Law and the Regulations.\n2. Except as provided in Paragraph (1) of this Article, the words and phrases used in the Law shall have the meanings specified for them in the Agreement.",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00001"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

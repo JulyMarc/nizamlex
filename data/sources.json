@@ -21,7 +21,11 @@
       "pdf_sha256": "851458ec660bd3fced016c96ef572cce0b57da12d5eb0737c10d252ecb797158",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship, pdftotext ↔ sa-tax-ref cross-check",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Original text of the Agreement as published by ZATCA; the 2026 amendments are not included.",
+        "ar": "النص الأصلي للاتفاقية كما نشرته هيئة الزكاة والضريبة والجمارك، ولا يتضمن تعديلات عام 2026."
+      }
     },
     "sa-einvoicing-reg": {
       "act_name_en": "Saudi E-Invoicing Regulation",
@@ -30,7 +34,11 @@
       "pdf_sha256": "aa62800dc6fa5c152e298649730e21ce12766f667011f989ca8c4e312127d7a1",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Text issued by Board Resolution 2-6-20 of 4/4/1442H; we found no amendments to it as of 24 December 2026.",
+        "ar": "النص الصادر بقرار مجلس الإدارة رقم 2-6-20 وتاريخ 4/4/1442هـ، ولم نجد تعديلات عليه حتى 24 ديسمبر 2026."
+      }
     },
     "sa-einvoicing-res": {
       "act_name_en": "Saudi E-Invoicing Resolution (2023)",
@@ -39,7 +47,22 @@
       "pdf_sha256": "eb03f37ebabd7a4f50f6f142e79c34f56a1c7ef798f24ad53f5ddafb9e970f20",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [
+        {
+          "decree": "Governor Decision 62738",
+          "decree_ar": "قرار المحافظ رقم 62738",
+          "year": 2022,
+          "note": "replaced the text first issued by Decision 19821 of 2021",
+          "note_ar": "حلّ محل النص الصادر بالقرار رقم 19821 لعام 2021"
+        },
+        {
+          "decree": "Governor Decision 63631",
+          "decree_ar": "قرار المحافظ رقم 63631",
+          "year": 2023,
+          "note": "invoice data fields in the annexes; clauses 1 to 9 unchanged",
+          "note_ar": "حقول بيانات الفاتورة في الملحقين، دون تغيير في البنود من 1 إلى 9"
+        }
+      ]
     },
     "sa-gstc-rules": {
       "act_name_en": "GSTC Working Rules",
