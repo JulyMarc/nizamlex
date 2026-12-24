@@ -131,7 +131,8 @@ def main() -> int:
     signed = {}
     for path in (OUT / "redactions").glob("*/*.json"):
         record = json.loads(path.read_text(encoding="utf-8"))
-        signed[record["redaction_id"]] = record["body_ar"]
+        if record["sha256_signed"]:
+            signed[record["redaction_id"]] = record["body_ar"]
     drift = [r["redaction_id"] for r in data["redactions"] if signed.get(r["redaction_id"], r["body_ar"]) != r["body_ar"]]
     drift += [e["event_id"] for e in data["amendment_events"] if e["event_id"] in reviewed
               and e["quoted_amendment_text_ar"] != reviewed[e["event_id"]]["quoted_amendment_text_ar"]]

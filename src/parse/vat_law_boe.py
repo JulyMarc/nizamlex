@@ -37,7 +37,9 @@ def _checked(path: Path, sha256: str) -> bytes:
 
 def _text(node) -> str:
     """Element text with one paragraph per line."""
-    lines = (re.sub(r"\s+", " ", x).strip() for x in node.get_text("\n").split("\n"))
+    # BOE types a lone tatweel as a dash (Article 9); as a tatweel it would be stripped before signing.
+    text = re.sub(r"(?<=\s)\u0640(?=\s)", "-", node.get_text("\n"))
+    lines = (re.sub(r"\s+", " ", x).strip() for x in text.split("\n"))
     return "\n".join(x for x in lines if x)
 
 

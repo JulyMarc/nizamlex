@@ -194,7 +194,7 @@ redactions in force during the disputed tax period. Fields:
 `instruments.json` holds the three instruments behind the VAT Law text
 (M/113, M/52, A/638). `_excluded` records what was checked and left out.
 Each entry has `sources` (what each source supports and how it was accessed)
-and `verification`. While `status` is `needs_uqn_confirmation`, do not sign
+and `verification`. While `status` is `needs_uqn_confirmation`, do not sign (except as listed in `_signing_exceptions`)
 redactions that depend on its `open_points`. Files under `fixtures/` are
 illustrative (paraphrased bodies, invented IDs), so never copy from them.
 

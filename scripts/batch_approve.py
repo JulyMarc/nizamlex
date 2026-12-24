@@ -51,7 +51,7 @@ def approve(cfg: rs.ServerConfig, state: rs.SessionState, httpd_lock, batch, inf
             manager._commit_locked(rs.PendingCommit(
                 event_id=event_id, event_snapshot=dict(event),
                 event_hash_at_enqueue=rs._event_canonical_hash(event), proposed_sha256_at_enqueue=sha,
-                reason=None, created_at=time.time(), source_uqn_pdf_sha256=None, batch=info))
+                reason=None, created_at=time.time(), source_uqn_pdf_sha256=None, evidence={"batch": info}))
         if state.failed_commits:
             raise SystemExit(f"stopped at {event_id}: {state.failed_commits[-1]['error']}")
 

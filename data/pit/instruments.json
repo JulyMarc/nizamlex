@@ -1,6 +1,17 @@
 {
   "_schema_version": 1,
-  "_comment": "Global registry of amending instruments (NZML-083). Scope: instruments that enact or amend the text of VAT Law M/113, checked 2026-12-24. No entry has been checked against the Umm Al-Qura gazette itself: NZML-084 must clear every verification.open_points before redactions are signed.",
+  "_comment": "Global registry of amending instruments (NZML-083). Scope: instruments that enact or amend the text of VAT Law M/113, checked 2026-12-24. No entry has been checked against the Umm Al-Qura gazette itself: NZML-084 must clear every verification.open_points before redactions are signed, except as listed in _signing_exceptions.",
+  "_signing_exceptions": [
+    {
+      "decided_by": "owner",
+      "decided_on": "2026-12-24",
+      "act_id": "sa-vat-law",
+      "covers": "Article 2 (both versions) and the 51 articles that were never amended",
+      "does_not_cover": "Article 49: its boundary date depends on the gazette date of M/52",
+      "reason": "Text agrees in BOE and ZATCA (one letter in Article 2 differs). The dates 2018-01-01 and 2020-07-01 do not depend on the day of gazette publication. Fable and Neon rated the risk for Article 2 as low.",
+      "note": "The 51 articles were signed on 2026-12-24 before this exception was written down."
+    }
+  ],
   "_excluded": [
     {
       "instrument": "M/26 (1445H)",

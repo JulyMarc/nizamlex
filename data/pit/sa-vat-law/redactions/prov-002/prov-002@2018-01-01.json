@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-002@2018-01-01",
+  "provision_id": "sa-vat-law:prov-002",
+  "display_number": "2",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-06-30",
+  "body_ar": "تفرض الضريبة على استيراد وتوريد السلع والخدمات، وفقاً للأحكام المنصوص عليها في الاتفاقية والنظام واللائحة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Original text: the Tax is imposed on imports and supplies under the GCC Agreement, the Law and the Regulations. It states no rate of its own. Royal Order A/638 replaced the article: this sentence became paragraph 1, opening with \"Without prejudice to Paragraph (2)\", and a new paragraph 2 set the 15% standard rate.",
+  "source_amendment_event_ids": [
+    "ev-00002"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "830bb25c8f998061bd702373b92a324160205389145b00f954294f3aae917715",
+  "signed_at": "2026-12-24T21:04:11Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

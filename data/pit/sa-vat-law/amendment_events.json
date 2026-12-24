@@ -20,9 +20,9 @@
       "amended_scope": "whole",
       "quoted_amendment_text_ar": "«تفرض الضريبة على استيراد وتوريد السلع والخدمات، وفقاً للأحكام المنصوص عليها في الاتفاقية والنظام واللائحة.»",
       "extraction_method": "manual",
-      "verified": false,
-      "verified_by": null,
-      "verified_at": null
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2026-12-24T21:04:11Z"
     },
     {
       "event_id": "ev-00054",
@@ -32,9 +32,9 @@
       "amended_scope": "whole",
       "quoted_amendment_text_ar": "- عُدلت هذه المادة وذلك بموجب الأمر الملكي رقم (أ/638) وتاريخ 1441/10/15هـ، لتكون بالنص الآتي: «1. دون إخلال بما ورد في الفقرة (2) من هذه المادة، تفرض الضريبة على استيراد وتوريد السلع والخدمات، وفقاً للأحكام المنصوص عليها في الاتفاقية والنظام واللائحة.\n\n2. تطبق الضريبة بنسبة أساسية قدرها (15%) من قيمة التوريد أو الاستيراد، مالم يرد نص للإعفاء أو فرض نسبة الصفر - بناءً على أحكام النظام واللائحة - على التوريد ذاته.»",
       "extraction_method": "manual",
-      "verified": false,
-      "verified_by": null,
-      "verified_at": null,
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2026-12-24T21:04:11Z",
       "source_note": "The words before the quotation marks are BOE's amendment note, not the wording of the order. The quoted text is ZATCA's consolidated text (PDF sha256 383a7e04f909, page 3). BOE's note gives the same text with one letter less: «نص الإعفاء» for «نص للإعفاء». The order itself has not been seen."
     },
     {
@@ -115,11 +115,11 @@
       "provision_id": "sa-vat-law:prov-009",
       "operation": "enact",
       "amended_scope": "whole",
-      "quoted_amendment_text_ar": "«في حال قيام الخاضع للضريبة ـ باسمه الخاص ـ بتوريد أو تلقي سلع أو خدمات نيابةً عن شخص آخر، فإنه يعامل - لأغراض تطبيق النظام واللائحة - باعتباره قد قام بتوريد أو تلقي تلك السلع أو الخدمات لنفسه.»",
+      "quoted_amendment_text_ar": "«في حال قيام الخاضع للضريبة - باسمه الخاص - بتوريد أو تلقي سلع أو خدمات نيابةً عن شخص آخر، فإنه يعامل - لأغراض تطبيق النظام واللائحة - باعتباره قد قام بتوريد أو تلقي تلك السلع أو الخدمات لنفسه.»",
       "extraction_method": "manual",
       "verified": true,
       "verified_by": "owner",
-      "verified_at": "2026-12-24T20:43:24Z"
+      "verified_at": "2026-12-24T21:04:11Z"
     },
     {
       "event_id": "ev-00010",

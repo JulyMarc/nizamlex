@@ -102,7 +102,7 @@ class PendingCommit:
     created_at: float
     source_uqn_pdf_sha256: str | None
     timer: threading.Timer | None = None
-    batch: dict | None = None  # what the owner approved, when part of a batch
+    evidence: dict | None = None  # extra ledger payload: batch report or delegated approval
 
 
 @dataclass
@@ -1106,7 +1106,7 @@ class DeferredCommitManager:
                 decision="approve",
                 reason=None,
                 artifact_sha256=_event_canonical_hash(event),
-                payload={"event_id": pc.event_id, **({"batch": pc.batch} if pc.batch else {})},
+                payload={"event_id": pc.event_id, **(pc.evidence or {})},
                 source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
             )
         ]
