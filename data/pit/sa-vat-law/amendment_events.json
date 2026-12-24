@@ -30,11 +30,12 @@
       "provision_id": "sa-vat-law:prov-002",
       "operation": "replace",
       "amended_scope": "whole",
-      "quoted_amendment_text_ar": "- عُدلت هذه المادة وذلك بموجب الأمر الملكي رقم (أ/638) وتاريخ 1441/10/15هـ، لتكون بالنص الآتي: «دون إخلال بما ورد في الفقرة (2) من هذه المادة، تفرض الضريبة على استيراد وتوريد السلع والخدمات، وفقاً للأحكام المنصوص عليها في الاتفاقية والنظام واللائحة.\nتطبق الضريبة بنسبة أساسية قدرها (15%) من قيمة التوريد أو الاستيراد، مالم يرد نص الإعفاء أو فرض نسبة الصفر - بناءً على أحكام النظام واللائحة - على التوريد ذاته.»",
+      "quoted_amendment_text_ar": "- عُدلت هذه المادة وذلك بموجب الأمر الملكي رقم (أ/638) وتاريخ 1441/10/15هـ، لتكون بالنص الآتي: «1. دون إخلال بما ورد في الفقرة (2) من هذه المادة، تفرض الضريبة على استيراد وتوريد السلع والخدمات، وفقاً للأحكام المنصوص عليها في الاتفاقية والنظام واللائحة.\n\n2. تطبق الضريبة بنسبة أساسية قدرها (15%) من قيمة التوريد أو الاستيراد، مالم يرد نص للإعفاء أو فرض نسبة الصفر - بناءً على أحكام النظام واللائحة - على التوريد ذاته.»",
       "extraction_method": "manual",
       "verified": false,
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "source_note": "The words before the quotation marks are BOE's amendment note, not the wording of the order. The quoted text is ZATCA's consolidated text (PDF sha256 383a7e04f909, page 3). BOE's note gives the same text with one letter less: «نص الإعفاء» for «نص للإعفاء». The order itself has not been seen."
     },
     {
       "event_id": "ev-00003",

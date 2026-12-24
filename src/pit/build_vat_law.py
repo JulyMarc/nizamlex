@@ -24,10 +24,18 @@ AMENDING = {2: ("ev-00054", "RO-A638-1441"), 49: ("ev-00055", "RD-M52-1441")}
 HELD = {49}
 OLD_SUMMARY = {
     2: "Original text: the Tax is imposed on imports and supplies under the GCC Agreement, the Law and the "
-       "Regulations. It states no rate of its own. Royal Order A/638 added the 15% standard rate as paragraph 2.",
+       "Regulations. It states no rate of its own. Royal Order A/638 replaced the article: this sentence became paragraph 1, "
+       "opening with \"Without prejudice to Paragraph (2)\", and a new paragraph 2 set the 15% standard rate.",
     49: "Original text: a person penalised by a decision could appeal to the competent judicial body within thirty "
         "days, after which the decision became final. Royal Decree M/52 replaced this with objection under the "
         "rules of the tax committees.",
+}
+
+
+SOURCE_NOTE = {
+    2: "The words before the quotation marks are BOE's amendment note, not the wording of the order. The quoted text is "
+       "ZATCA's consolidated text (PDF sha256 383a7e04f909, page 3). BOE's note gives the same text with one letter "
+       "less: «نص الإعفاء» for «نص للإعفاء». The order itself has not been seen.",
 }
 
 
@@ -72,10 +80,12 @@ def build() -> dict:
             boundary = date.fromisoformat(ins[instrument_id]["effective_from_gregorian"])
             version(pid, "RD-M113-1438", f"ev-{n:05d}", source["original"], None, OLD_SUMMARY[n],
                     (boundary - timedelta(days=1)).isoformat())
-            event(event_id, instrument_id, pid, "replace",
-                  f"{source['note'].split('بالنص الآتي:')[0]}بالنص الآتي: «{source['amended']}»")
             # BOE misprints one letter in the amended Article 2; ZATCA's reading is used.
             current = site[n]["body_ar"] if n == 2 else source["amended"]
+            event(event_id, instrument_id, pid, "replace",
+                  f"{source['note'].split('بالنص الآتي:')[0]}بالنص الآتي: «{current}»")
+            if n in SOURCE_NOTE:
+                events[-1]["source_note"] = SOURCE_NOTE[n]
             version(pid, instrument_id, event_id, current, site[n]["body_en"], None, None)
         else:
             current = source["original"]
@@ -114,10 +124,20 @@ def main() -> int:
         raise SystemExit("\n".join(errors) or "expected 55 versions")
     if any(a == "differs" and n != 2 or b == "differs" for n, a, b in data["rows"]):
         raise SystemExit("unexpected difference between the sources")
-    if any((OUT / "redactions").glob("*/*.json")) or (
-            (OUT / "amendment_events.json").exists()
-            and any(e["verified"] for e in json.loads((OUT / "amendment_events.json").read_text())["amendment_events"])):
-        raise SystemExit("reviewed records exist: this builder must not overwrite them")
+    # Reviewed records are never rewritten; stop if the sources no longer give the same text.
+    events_path = OUT / "amendment_events.json"
+    on_disk = json.loads(events_path.read_text(encoding="utf-8"))["amendment_events"] if events_path.exists() else []
+    reviewed = {e["event_id"]: e for e in on_disk if e["verified"]}
+    signed = {}
+    for path in (OUT / "redactions").glob("*/*.json"):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        signed[record["redaction_id"]] = record["body_ar"]
+    drift = [r["redaction_id"] for r in data["redactions"] if signed.get(r["redaction_id"], r["body_ar"]) != r["body_ar"]]
+    drift += [e["event_id"] for e in data["amendment_events"] if e["event_id"] in reviewed
+              and e["quoted_amendment_text_ar"] != reviewed[e["event_id"]]["quoted_amendment_text_ar"]]
+    if drift:
+        raise SystemExit(f"rebuilt text differs from reviewed records: {drift}")
+    data["amendment_events"] = [reviewed.get(e["event_id"], e) for e in data["amendment_events"]]
 
     def write(path, value):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -131,6 +151,8 @@ def main() -> int:
     write(OUT / "staging" / "held" / "amendment_events.json",
           {"amendment_events": [e for e in data["amendment_events"] if e["provision_id"] in held]})
     for r in data["redactions"]:
+        if r["redaction_id"] in signed:
+            continue
         folder = "held" if r["provision_id"] in held else "proposed"
         write(OUT / "staging" / folder / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
     write(OUT / "comparison-boe-zatca.md", report(data["rows"]))

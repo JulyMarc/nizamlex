@@ -42,7 +42,8 @@ versions from the saved BOE page, no gazette OCR. NZML-084a, 086, 095, 099 done
 2026-12-24, **committed but not deployed; owner must approve the release**. Data fix: `src/parse/apply_vat_law_corrections.py`;
 versions: `src/pit/build_vat_law.py` (refuses to overwrite reviewed records). NZML-085b gate CLEAR
 (`scripts/presign_gate.py`; re-run after any change to versions or recipe). 51 articles signed
-2026-12-24 (NZML-088, batch); Art 2 awaits the owner in the review page (tmux `nzml-review`, port 7181).
+2026-12-24 (NZML-088, batch); Art 2 approved by Fable + Neon, not signed: owner decision on the
+gazette rule pending (see NZML-088). Review page stopped.
 E-invoicing: Regulation never amended as far as found; the Resolution text is the May 2023 version (Decision 63631).
 **NZML-097 live (`fe5e2c3`, deploy `c4fa67a9`):** VAT IR follows the ZATCA tenth edition (April 2025), AR + EN;
 Fable and Neon approved. Amendment extracts are hidden until NZML-098 dates and verifies them.
