@@ -1,7 +1,7 @@
 # MEMORY — nizamlex.com
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
-Code HEAD = `37ac65a` on main (pushed). d1def91 deployed to prod as
+Code HEAD = `5c8507f` on main (pushed). d1def91 deployed to prod as
 `b5d8febd.nizamlex.pages.dev` earlier today.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
@@ -31,10 +31,15 @@ N8 lockfile O_EXCL, N10 U+2028/U+2029 strip, N11 socket timeout, N12
 adjudications allOf gaps, N13 fsync_dir, N14 compare_digest bytes +
 URL token strip. +3 regression tests. **218/218 green.**
 
+**NZML-083 registry shipped (commit `5c8507f`), UQN leg open:** three
+instruments (M/113, M/52, A/638); M/26 excluded. M/113 commences 2018-01-01,
+not 2017-07-29. Known wrong calendar row 1438/11/02 (should be 2017-07-25)
+left as is pending owner decision / NZML-084. **227/227 green.**
+
 **NZML-087a shipped (commit `37ac65a`):** `data/pit/act_prefix_map.json` +
 validator check active. `VA-` is a forum, not a tax (27 of 100 are RETT/excise);
 `V-246688-2024` is RETT despite its ID. Chamber prefixes audited on 2020-2021
-only; 2025-2026 chambers also issue RETT. **223/223 green.** Next: NZML-083.
+only; 2025-2026 chambers also issue RETT. 223/223 green.
 
 **NZML-083a shipped (commit `3f1a4d1`):**
 Hijri→Gregorian precondition file + hijri.py lookup + validator hard
