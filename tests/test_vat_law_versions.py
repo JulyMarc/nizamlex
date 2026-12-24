@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT / "src" / d) for d in ("parse", "pit", "render")]
 import build_vat_law  # noqa: E402
 import vat_law_boe as law  # noqa: E402
 from phase1_vat import render_article_page, render_law_page  # noqa: E402
-from pit_viewer import load_versions  # noqa: E402
+from pit_viewer import load_versions, twin_versions  # noqa: E402
 
 
 class TestCompare(unittest.TestCase):
@@ -83,6 +83,16 @@ class TestVersions(unittest.TestCase):
             page = render_article_page(self.site[n], "en", 53, {}, {}, draft)
             self.assertEqual(page.count("We have not finished our review"), 1)
         self.assertNotIn('id="versions"', render_article_page(self.site[1], "en", 53, {}, {}, versions[1]))
+
+    def test_twins_carry_every_version(self):
+        for n, versions in load_versions(list(self.site.values())).items():
+            twin = twin_versions(versions)
+            self.assertEqual([v["in_force_to"] for v in twin][0], None)
+            self.assertEqual(sum(v["is_current"] for v in twin), 1)
+            self.assertEqual(len(twin), 2 if n in (2, 49) else 1)
+            for newer, older in zip(twin, twin[1:]):
+                self.assertLess(older["in_force_to"], newer["in_force_from"])
+            self.assertNotIn("<", "".join(v.get("note_en", "") for v in twin))
 
     def test_site_text_that_differs_from_the_version_stops_the_build(self):
         changed = {**self.site[2], "body_ar": self.site[2]["body_ar"].replace("15%", "5%")}

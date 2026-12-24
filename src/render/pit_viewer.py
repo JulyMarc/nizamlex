@@ -7,6 +7,7 @@ APP_JS only shows or hides what is already there. No bundle or storage is needed
 - load_versions(articles): versions from data/pit; stops the build if the site text
   and the current version differ.
 - law_date_picker / earlier_version_html: full-law page.
+- twin_versions / write_law_twins: the same versions as JSON and Markdown (NZML-089).
 - article_versions_html: version list, earlier text and word diff on article pages.
 - pit_build_gate(pit_dir): signature and foreign-key gate, exit code 7.
 
@@ -33,7 +34,7 @@ from src.pit.signing import (  # noqa: E402
 )
 
 sys.path.insert(0, str(_THIS.parent))
-from core import bidi_safe, esc, t  # noqa: E402
+from core import BASE_URL, SITE, _ar_body_sha256, bidi_safe, esc, t, version_md_lines, write  # noqa: E402
 
 PIT_DIR = _REPO / "data" / "pit"
 CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
@@ -204,6 +205,60 @@ def article_versions_html(versions: list[dict], lang: str) -> str:
                          f'<p class="pit-note">{t(lang, "Underlined: added.", "ما تحته خط: مضاف.")}{t(lang, " Struck through: removed.", " المشطوب: محذوف.") if "<del>" in diff else ""}</p>')
     return (f'<section class="pit-history" id="versions"><h3>{t(lang, "Versions of this article", "نُسخ هذه المادة")}</h3>'
             f'<ul class="pit-timeline">{"".join(rows)}</ul>{"".join(texts)}</section>')
+
+
+def twin_versions(versions: list[dict]) -> list[dict]:
+    """Machine-readable version list for the article twins (NZML-089)."""
+    out = []
+    for v in versions:
+        note = NOTES.get((v["display_number"], v["effective_from_gregorian"]))
+        body = v["body_ar"].strip()
+        out.append({
+            "in_force_from": v["effective_from_gregorian"],
+            "in_force_to": v["effective_to_gregorian"],
+            "is_current": v["effective_to_gregorian"] is None,
+            "instrument_en": _instrument(v, "en"),
+            "instrument_ar": _instrument(v, "ar"),
+            "body_ar": body,
+            "ar_body_sha256": _ar_body_sha256(body),
+            **({"summary_en": v["en_delta_summary"]} if v["en_delta_summary"] else {}),
+            **({"note_en": re.sub(r'<a href="([^"]+)">(.*?)</a>', rf"\2 ({BASE_URL}\1)", note[0])} if note else {}),
+            "source_url": v["instrument"]["source_url"],
+            "reviewed": v["signed"],
+        })
+        if "note_en" in out[-1]:
+            out[-1]["note_en"] = re.sub(r"<[^>]+>", "", out[-1]["note_en"])
+    return out
+
+
+def write_law_twins(articles: list[dict], versions: dict[int, list[dict]]) -> None:
+    """Whole VAT Law with every version of every article: /en/sa/vat/law.json and .md."""
+    url = f"{BASE_URL}/en/sa/vat/law/"
+    how = ("To read the Law as of a date, take for each article the version with in_force_from <= date and "
+           "in_force_to >= date (null means still in force). The Law took effect on 2018-01-01.")
+    items = [{"article_number": a["article_number"], "url": f"{url}article-{a['article_number']}/",
+              "body_en_current": a["body_en"], "versions": twin_versions(versions[int(a["article_number"])])}
+             for a in articles]
+    changed = [i for i in items if len(i["versions"]) > 1]
+    write(SITE / "en/sa/vat/law.json", json.dumps({
+        "schema_version": "1.0", "url": url, "act_name_en": "Value Added Tax Law", "act_name_ar": "نظام ضريبة القيمة المضافة",
+        "royal_decree": "M/113", "authoritative_language": "ar", "amendments_checked_on": CHECKED_ON, "how_to_use": how,
+        "articles_changed": [i["article_number"] for i in changed], "license_url": f"{BASE_URL}/en/about/#license",
+        "articles": items}, ensure_ascii=False, indent=2))
+    lines = ["# Saudi Value Added Tax Law (Royal Decree M/113): full text with earlier versions", "",
+             f"> **Page:** <{url}> · **Authoritative language:** Arabic",
+             f"> **Amendments checked on:** {CHECKED_ON}",
+             f"> **Changed since 2018-01-01:** {len(changed)} of {len(items)} articles: "
+             + ", ".join(f"Article {i['article_number']} (from {i['versions'][0]['in_force_from']})" for i in changed),
+             "> English is an unofficial translation of the current text. The Arabic original prevails.", ""]
+    for i in items:
+        current = i["versions"][0]
+        lines += [f"## Article {i['article_number']}", "",
+                  f"In force since {current['in_force_from']} ({current['instrument_en']}). <{i['url']}>", "",
+                  current["body_ar"], "", i["body_en_current"], ""]
+        if len(i["versions"]) > 1:
+            lines += version_md_lines(i["versions"])
+    write(SITE / "en/sa/vat/law.md", "\n".join(lines) + "\n")
 
 
 EXIT_SIG_FAILURE = 7

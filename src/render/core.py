@@ -1847,6 +1847,21 @@ def _twin_disk_paths(en_lang_path: str) -> tuple[Path, Path]:
     return SITE / f"{rel}.json", SITE / f"{rel}.md"
 
 
+def version_md_lines(versions: list[dict]) -> list[str]:
+    """Markdown for the `versions` list of a twin; the current text is not repeated."""
+    lines = []
+    for v in versions:
+        period = f"since {v['in_force_from']}" if v["is_current"] else f"{v['in_force_from']} to {v['in_force_to']}"
+        lines.append(f"- In force {period}: {'current text' if v['is_current'] else 'earlier text'}, {v['instrument_en']}")
+    lines.append("")
+    for v in versions:
+        if v["is_current"]:
+            continue
+        lines += [f"**Arabic text in force {v['in_force_from']} to {v['in_force_to']}**", "", v["body_ar"], ""]
+        lines += [text + "\n" for text in (v.get("summary_en"), v.get("note_en")) if text]
+    return lines
+
+
 def write_article_twins(
     *,
     en_lang_path: str,
@@ -1868,6 +1883,7 @@ def write_article_twins(
     slug: str,
     edition: dict | None = None,
     text_status: str | None = None,
+    versions: list[dict] | None = None,
 ) -> None:
     """Write `.json` + `.md` bilingual twins for one logical article."""
     json_path, md_path = _twin_disk_paths(en_lang_path)
@@ -1898,6 +1914,7 @@ def write_article_twins(
         "body_en": body_en or "",
         "body_en_source": body_en_source or None,
         "amendments": amendments or [],
+        **({"versions": versions} if versions else {}),
         "legal_force": "InForce",
         **({"text_status": text_status} if text_status else {}),
         "authoritative_language": "ar",
@@ -1942,6 +1959,8 @@ def write_article_twins(
     md_lines += [body_ar or "*(no body)*", "", "---", ""]
     if body_en:
         md_lines += [f"**English (unofficial translation)**", "", body_en, ""]
+    if versions:
+        md_lines += ["---", "", "**Versions of this article**", "", *version_md_lines(versions)]
     md_lines += [
         "---",
         "",

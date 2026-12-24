@@ -100,7 +100,7 @@ from decisions import (
     render_group_landing_disputes,
 )
 # NZML-079 step 5: VAT Law M/113 Phase 1 legacy renderers.
-from pit_viewer import EXIT_SIG_FAILURE, PIT_DIR, load_versions, pit_build_gate
+from pit_viewer import EXIT_SIG_FAILURE, PIT_DIR, load_versions, pit_build_gate, twin_versions, write_law_twins
 from phase1_vat import (
     render_article_page,
     render_law_page,
@@ -165,6 +165,7 @@ def main() -> None:
             render_law_page(articles, lang, act_meta, decisions, versions),
         )
 
+    write_law_twins(articles, versions)
     for art in articles:
         n = art["article_number"]
         for lang in ("en", "ar"):
@@ -187,6 +188,7 @@ def main() -> None:
             body_ar=art.get("body_ar") or "",
             body_en=art.get("body_en") or "",
             body_en_source=art.get("body_en_source"),
+            versions=twin_versions(versions[int(n)]),
             amendments=art.get("amendments"),
             snapshot_date=act_meta.get("version_date") or "2026-12-22",
             legislation_identifier=f"SA:RD:M/113-1438H:Art-{n}",
@@ -579,6 +581,15 @@ def main() -> None:
         "Each article has a permalink (e.g. https://nizamlex.com/en/sa/vat/law/article-1/).",
         "Full-law single-page view with anchors is at /{lang}/sa/vat/law/.",
         "schema.org/Legislation markup is embedded in each page.",
+        "",
+        "## VAT Law as of a date",
+        "",
+        "Every version of every VAT Law article, with the dates it was in force. Only Articles 2 and 49 have",
+        "changed since 1 January 2018. The Arabic text was compared with the Bureau of Experts and ZATCA texts.",
+        "",
+        f"- {BASE_URL}/en/sa/vat/law.md (Markdown), {BASE_URL}/en/sa/vat/law.json (JSON)",
+        f"- One article: {BASE_URL}/en/sa/vat/law/article-2.md or .json",
+        f"- Page for readers: {BASE_URL}/en/sa/vat/law/?date=2019-05-01",
         "",
         "## Pages (phase 1 — VAT Law M/113)",
         "",

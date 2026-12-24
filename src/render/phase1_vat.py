@@ -266,7 +266,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
     }
 
     return (
-        head(title, lang, path, desc)
+        head(title, lang, path, desc, twins=True)
         + f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         + "</head>\n<body>\n"
         + masthead(lang, other_path)
