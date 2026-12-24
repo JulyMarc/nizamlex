@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/adjudications.schema.json",
+  "title": "PIT adjudications — append-only review ledger (one line = one record)",
+  "description": "Describes a single line of data/pit/adjudications.jsonl. The file is append-only JSONL with polymorphic envelope: NZML-081 writes amendment_event_verify / redaction_sign / event_reject / revocation / skip records; NZML-087p will add decision_binding records without schema migration. Written exclusively by the G6 review tool (scripts/review_server.py) and the revocation CLI (scripts/revoke_adjudication.py). Hand-editing is forbidden; recovery via docs/g6-adjudication-recovery.md only.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "adjudication_id",
+    "record_type",
+    "subject_id",
+    "act_id",
+    "timestamp",
+    "reviewer",
+    "decision",
+    "reason",
+    "evidence",
+    "artifact_sha256",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Bump requires a documented migration; parsers must refuse unknown versions."
+    },
+    "adjudication_id": {
+      "type": "string",
+      "pattern": "^adj-[0-9]{8}$",
+      "description": "Monotonic per-file counter, zero-padded to 8 digits."
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "amendment_event_verify",
+        "redaction_sign",
+        "event_reject",
+        "revocation",
+        "decision_binding",
+        "skip"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "description": "event_id (ev-NNNNN), redaction_id (<provision_id>@<date>), or binding_id — identifies what this record acts on."
+    },
+    "act_id": {
+      "type": "string",
+      "description": "Owning act. Redundant with subject_id when derivable, but materialised for cheap grep + future sharding."
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "Strict UTC, second precision. Enforced by src/pit/signing.py::is_valid_timestamp."
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human identifier; 'owner' for the sole sign-off in v1."
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["approve", "reject", "skip", "revoke"]
+    },
+    "reason": {
+      "type": ["string", "null"],
+      "description": "Mandatory when decision=reject (>=10 chars). ASCII control chars stripped on input (JSONL-injection guard). Null for approve/skip; revocation reason lives in payload.rationale."
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source_uqn_pdf_sha256", "base_git_commit", "sig_version"],
+      "additionalProperties": false,
+      "properties": {
+        "source_uqn_pdf_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the gazette scan the reviewer saw. Null only when source_scan_available=false (NZML-084 placeholder path)."
+        },
+        "base_git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "git HEAD of the nizamlex repo at the moment of the write. Pins the fixture state the reviewer saw."
+        },
+        "sig_version": {
+          "type": "string",
+          "const": "nizamlex-redaction-v1",
+          "description": "Must match src/pit/signing.py::RECIPE_VERSION. Bump = migration event."
+        }
+      }
+    },
+    "artifact_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "For redaction_sign: the sha256_signed of the signed redaction. For amendment_event_verify/event_reject/revocation: SHA-256 of the canonical JSON of the amendment_event being adjudicated (reproducibility anchor). Null for skip + decision_binding (v2)."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Record-type-specific. See §3.5 of docs/nzml-081-g6-review-tool-design.md. Allowed shapes: amendment_event_verify {event_id}, redaction_sign {redaction_id, source_amendment_event_ids}, event_reject {event_id, suggested_fix?}, revocation {target_sha256_signed, target_adjudication_id, rationale}, skip {event_id}, decision_binding (v2 shape, NZML-087p)."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision": { "const": "reject" } } },
+      "then": {
+        "properties": {
+          "reason": { "type": "string", "minLength": 10 }
+        },
+        "required": ["reason"]
+      }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "redaction_sign" } } },
+      "then": {
+        "properties": {
+          "decision": { "const": "approve" },
+          "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "revocation" } } },
+      "then": {
+        "properties": {
+          "decision": { "const": "revoke" }
+        }
+      }
+    }
+  ]
+}

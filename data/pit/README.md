@@ -16,7 +16,8 @@ data/pit/
 │   ├── redactions.schema.json
 │   ├── act_successions.schema.json
 │   ├── circular_bindings.schema.json
-│   └── decision_provision_bindings.schema.json
+│   ├── decision_provision_bindings.schema.json
+│   └── adjudications.schema.json          — one line of adjudications.jsonl
 ├── fixtures/             — minimal valid examples for each entity
 │   ├── instruments.example.json
 │   ├── provisions.example.json
@@ -24,7 +25,8 @@ data/pit/
 │   ├── redactions.example.json
 │   ├── act_successions.example.json
 │   ├── circular_bindings.example.json
-│   └── decision_provision_bindings.example.json
+│   ├── decision_provision_bindings.example.json
+│   └── adjudications.example.jsonl        — 7 lines covering every record_type
 ├── acts.json             — canonical act_id registry (NZML-080 round-6 C2 fix)
 ├── instruments.json      — GLOBAL registry (cross-act), populated by NZML-083 G1
 ├── provisions.json       — opaque provision_id registry (populated by NZML-083)
@@ -32,6 +34,9 @@ data/pit/
 ├── act_successions.json  — whole-act replacements
 ├── circular_bindings.json — ZATCA circulars (NZML-083 1b)
 ├── decision_provision_bindings.json — main moat, NZML-087p pilot subset
+├── adjudications.jsonl   — G6 review ledger, append-only; created lazily
+│                             on first write by scripts/review_server.py.
+│                             Polymorphic envelope (§3.5 of design doc).
 └── <act_id>/             — per-act derived views
     └── redactions/       — one JSON per redaction, named WITHOUT the
                               `<act_id>:` prefix (just `prov-002@2020-07-01.json`)
@@ -140,6 +145,29 @@ the G2 convergence gate (which asserts final redaction = regulator
 consolidation text). Fields: `circular_id`, `provision_id`,
 `effective_from`, `effective_to`, `summary_en` / `summary_ar`,
 `source_url`.
+
+### adjudications (NEW — G6 review ledger, NZML-081)
+
+Append-only JSONL. One line = one reviewer action (verify an
+amendment_event, sign a redaction, reject, revoke, skip). Polymorphic
+envelope keyed on `record_type` so NZML-087p `decision_binding` records
+plug in without a schema migration.
+
+Written exclusively by:
+- `scripts/review_server.py` (events + redactions)
+- `scripts/revoke_adjudication.py` (revocations)
+
+NEVER hand-edited. Recovery: `docs/g6-adjudication-recovery.md`.
+
+Key fields: `schema_version` (always 1), `adjudication_id`
+(`adj-NNNNNNNN`), `record_type`, `subject_id`, `timestamp` (strict
+`%Y-%m-%dT%H:%M:%SZ`), `reviewer`, `decision`, `reason` (required ≥10
+chars when `decision=reject`; ASCII controls stripped), `evidence`
+(`source_uqn_pdf_sha256` + `base_git_commit` + `sig_version`),
+`artifact_sha256` (canonical hash of what was signed/verified),
+`payload` (record-type-specific).
+
+Sharding: single file v1. Re-evaluate at >10k entries (~5 years).
 
 ### decision_provision_bindings (NEW in v2 — the main moat)
 

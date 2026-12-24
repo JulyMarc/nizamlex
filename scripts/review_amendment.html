@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="review-token" content="__REVIEW_TOKEN__">
+  <meta name="act-id" content="__ACT_ID__">
+  <title>NZML-081 · G6 review · __ACT_ID__</title>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --panel: #171b22;
+      --panel-2: #212630;
+      --fg: #e4e6eb;
+      --muted: #8b8f9a;
+      --accent: #4ab3ff;
+      --good: #4caf50;
+      --warn: #ffb74d;
+      --bad: #ef5350;
+      --highlight-digit: rgba(255,235,59,0.35);
+      --highlight-date: rgba(255,152,0,0.30);
+      --highlight-pct: rgba(233,30,99,0.30);
+      --highlight-decree: rgba(156,39,176,0.30);
+    }
+    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--fg);
+                 font-family: system-ui, -apple-system, sans-serif; font-size: 14px; }
+    body { display: flex; flex-direction: column; height: 100vh; }
+    #status {
+      background: var(--panel); padding: 8px 14px; display: flex; gap: 20px;
+      border-bottom: 1px solid #2b303c; align-items: center; flex-wrap: wrap;
+    }
+    #status .chip { color: var(--muted); font-size: 13px; }
+    #status .chip strong { color: var(--fg); font-weight: 600; }
+    #status .readonly { color: var(--bad); font-weight: 600; }
+    .panes { display: flex; flex: 1; overflow: hidden; }
+    .pane { flex: 1; overflow: auto; padding: 16px 22px; }
+    #left { background: var(--panel); border-right: 1px solid #2b303c; }
+    #right { background: var(--bg); }
+    h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px 0; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .arabic { direction: rtl; font-family: Amiri, "Noto Naskh Arabic", serif; font-size: 18px; line-height: 2.1; white-space: pre-wrap; }
+    .card { background: var(--panel-2); padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+    .badge.haiku_v1 { background: rgba(255,152,0,0.25); color: #ffcc80; }
+    .badge.sonnet_v1 { background: rgba(76,175,80,0.25); color: #a5d6a7; }
+    .badge.opus_v1 { background: rgba(123,104,238,0.25); color: #b39ddb; }
+    .badge.pdftotext_v1 { background: rgba(74,179,255,0.25); color: #90caf9; }
+    .badge.manual { background: rgba(140,140,140,0.25); color: #c7c7c7; }
+    .meta { color: var(--muted); font-size: 12px; }
+    .meta code { color: var(--fg); background: var(--panel-2); padding: 1px 6px; border-radius: 3px; }
+    .diff-line { margin-bottom: 6px; padding: 6px 10px; border-radius: 4px; }
+    .diff-line.equal { background: transparent; }
+    .diff-line.insert { background: rgba(76,175,80,0.14); border-left: 3px solid var(--good); }
+    .diff-line.delete { background: rgba(239,83,80,0.14); border-left: 3px solid var(--bad); text-decoration: line-through; opacity: 0.7; }
+    .diff-line.replace { background: rgba(255,183,77,0.12); border-left: 3px solid var(--warn); }
+    .tok-ins { color: #a5d6a7; font-weight: 600; }
+    .tok-del { color: #ef9a9a; text-decoration: line-through; }
+    .hl-digit { background: var(--highlight-digit); border-radius: 2px; padding: 0 2px; }
+    .hl-date  { background: var(--highlight-date);  border-radius: 2px; padding: 0 2px; }
+    .hl-pct   { background: var(--highlight-pct);   border-radius: 2px; padding: 0 2px; }
+    .hl-decree { background: var(--highlight-decree); border-radius: 2px; padding: 0 2px; }
+    .hl-repeal { border-bottom: 2px solid #ff5252; }
+    #decisionbar {
+      position: sticky; bottom: 0; background: var(--panel); border-top: 1px solid #2b303c;
+      padding: 10px 14px; display: flex; gap: 14px; align-items: center;
+    }
+    .btn { background: var(--panel-2); color: var(--fg); border: 1px solid #343a46; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .btn.approve { background: rgba(76,175,80,0.2); border-color: var(--good); color: #c8e6c9; }
+    .btn.reject  { background: rgba(239,83,80,0.2); border-color: var(--bad); color: #ffcdd2; }
+    .btn.skip    { background: rgba(255,183,77,0.15); border-color: var(--warn); color: #ffe0b2; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .kbd { background: #222; color: #ccc; padding: 2px 6px; border-radius: 3px; font-size: 11px; font-family: monospace; margin-right: 4px; }
+    #toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--panel-2);
+      color: var(--fg); padding: 12px 18px; border-radius: 6px; border: 1px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5); display: none; max-width: 320px;
+    }
+    #toast .countdown { color: var(--accent); font-weight: 700; margin-left: 4px; }
+    #toast .u-hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    #reject-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
+                    align-items: center; justify-content: center; }
+    #reject-modal .modal-body { background: var(--panel); padding: 20px; border-radius: 8px; width: 500px; }
+    #reject-modal textarea { width: 100%; box-sizing: border-box; height: 100px; background: var(--bg);
+                             color: var(--fg); border: 1px solid #343a46; border-radius: 4px; padding: 8px;
+                             font-family: inherit; font-size: 14px; }
+    .done { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div id="status">
+    <span class="chip">act <strong id="s-act">__ACT_ID__</strong></span>
+    <span class="chip">approved <strong id="s-approved">0</strong></span>
+    <span class="chip">rejected <strong id="s-rejected">0</strong></span>
+    <span class="chip">skipped <strong id="s-skipped">0</strong></span>
+    <span class="chip">pending <strong id="s-pending">0</strong></span>
+    <span class="chip">remaining <strong id="s-remaining">?</strong></span>
+    <span class="chip" style="margin-left:auto;">commit <code id="s-commit">—</code></span>
+    <span id="s-readonly" class="readonly" style="display:none;">READ-ONLY (validator dirty)</span>
+  </div>
+
+  <div class="panes" id="work">
+    <div class="pane" id="left">
+      <h2>Source scan · UQN</h2>
+      <div class="card" id="source-card">
+        <div class="meta">Left pane shows the Umm Al-Qura scan supplied by NZML-085. Preview is best-effort; the gazette PDF remains authoritative.</div>
+        <div id="source-detail" class="meta" style="margin-top:8px;">(no event loaded)</div>
+      </div>
+    </div>
+    <div class="pane" id="right">
+      <h2>Event + diff</h2>
+      <div id="header-card" class="card">—</div>
+      <h2>Prior redaction (if any)</h2>
+      <div id="prior-card" class="card arabic">—</div>
+      <h2>Proposed redaction</h2>
+      <div id="proposed-card" class="card arabic">—</div>
+      <h2>Diff vs prior</h2>
+      <div id="diff-card" class="card arabic">—</div>
+    </div>
+  </div>
+
+  <div id="decisionbar">
+    <button class="btn approve" id="btn-a"><span class="kbd">A</span>Approve</button>
+    <button class="btn reject"  id="btn-r"><span class="kbd">R</span>Reject</button>
+    <button class="btn skip"    id="btn-n"><span class="kbd">N</span>Next (skip)</button>
+    <span class="meta" style="margin-left:auto;">
+      <span class="kbd">U</span>undo &nbsp;
+      <span class="kbd">?</span>help
+    </span>
+  </div>
+
+  <div id="toast">
+    <div id="toast-msg"></div>
+    <div class="u-hint">press <span class="kbd">U</span> to undo</div>
+  </div>
+
+  <div id="reject-modal">
+    <div class="modal-body">
+      <h2 style="margin-top:0;">Reject · reason required (≥10 chars)</h2>
+      <textarea id="reject-reason" placeholder="Why this event is wrong (visible in adjudications.jsonl)"></textarea>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn" id="reject-cancel">Cancel</button>
+        <button class="btn reject" id="reject-submit">Submit reject</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const TOKEN = document.querySelector('meta[name="review-token"]').getAttribute("content");
+const ACT   = document.querySelector('meta[name="act-id"]').getAttribute("content");
+
+let currentEvent = null;       // the full payload from /api/event or /api/next
+let pendingTimer = null;       // active countdown timer id
+let pendingEventId = null;     // event currently in deferred-commit window
+let pendingCountdown = 0;
+let modalOpen = false;
+
+const $ = (id) => document.getElementById(id);
+
+async function api(method, path, body) {
+  const headers = {"X-Review-Token": TOKEN};
+  const opts = {method, headers};
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(body);
+  }
+  const resp = await fetch(path, opts);
+  let data = null;
+  try { data = await resp.json(); } catch(e) { /* ignore */ }
+  return {status: resp.status, data};
+}
+
+async function refreshState() {
+  const {status, data} = await api("GET", "/api/state");
+  if (status !== 200 || !data) return;
+  $("s-approved").textContent = data.counts.approved;
+  $("s-rejected").textContent = data.counts.rejected;
+  $("s-skipped").textContent  = data.counts.skipped;
+  $("s-pending").textContent  = data.counts.pending;
+  $("s-remaining").textContent = data.counts.unverified_events;
+  $("s-commit").textContent   = (data.git_commit || "").slice(0, 10);
+  if (data.readonly) {
+    $("s-readonly").style.display = "inline";
+    disableDecisions(true);
+  } else {
+    $("s-readonly").style.display = "none";
+    disableDecisions(false);
+  }
+}
+
+function disableDecisions(flag) {
+  $("btn-a").disabled = flag;
+  $("btn-r").disabled = flag;
+  $("btn-n").disabled = flag;
+}
+
+async function loadNext() {
+  const {status, data} = await api("GET", "/api/next");
+  if (status !== 200 || !data) return;
+  if (data.done) {
+    showDone();
+    return;
+  }
+  currentEvent = data;
+  renderEvent(data);
+}
+
+function showDone() {
+  currentEvent = null;
+  $("work").innerHTML = '<div class="done">No unverified events remaining for <strong>' + ACT + '</strong>.<br>git add data/pit/ &amp;&amp; git commit when ready.</div>';
+}
+
+function renderEvent(payload) {
+  const ev = payload.event;
+  const prop = payload.proposed_redaction;
+  const prior = payload.prior_redaction;
+  const diff = payload.diff_blocks || [];
+
+  // Header
+  const header = `
+    <div><strong>${escapeHtml(ev.event_id)}</strong>
+      · <span class="badge ${escapeHtml(ev.extraction_method)}">${escapeHtml(ev.extraction_method)}</span>
+      · op=<code>${escapeHtml(ev.operation)}</code>
+      · scope=<code>${escapeHtml(ev.amended_scope || "whole")}</code>
+    </div>
+    <div class="meta" style="margin-top:6px;">
+      instrument <code>${escapeHtml(ev.instrument_id)}</code>
+      · provision <code>${escapeHtml(ev.provision_id)}</code>
+      ${ev.uqn_page_number ? "· UQN page " + ev.uqn_page_number : ""}
+    </div>
+    <div class="arabic" style="margin-top:10px; font-size:16px;">${highlight(escapeHtml(ev.quoted_amendment_text_ar || ""))}</div>
+  `;
+  $("header-card").innerHTML = header;
+
+  // Source detail
+  const srcLines = [
+    `event_sha256 <code>${(payload.event_sha256 || "").slice(0,16)}…</code>`,
+    `proposed_redaction_sha256 <code>${(payload.proposed_redaction_sha256 || "").slice(0,16) || "—"}</code>`,
+    prop && prop.effective_from_gregorian ? `effective_from <code>${escapeHtml(prop.effective_from_gregorian)}</code>` : "",
+    prop && prop.source_amendment_event_ids ? `source events <code>${escapeHtml(prop.source_amendment_event_ids.join(", "))}</code>` : "",
+  ].filter(Boolean);
+  $("source-detail").innerHTML = srcLines.join("<br>");
+
+  $("prior-card").innerHTML = prior ? highlight(escapeHtml(prior.body_ar || "")) : "<span class='meta'>(no prior redaction — this is R_0)</span>";
+  $("proposed-card").innerHTML = prop ? highlight(escapeHtml(prop.body_ar || "")) : "<span class='meta'>(no proposed redaction staged yet — reject or skip)</span>";
+
+  // Diff
+  if (diff.length === 0) {
+    $("diff-card").innerHTML = "<span class='meta'>(no body-level diff)</span>";
+  } else {
+    $("diff-card").innerHTML = renderDiff(diff);
+  }
+}
+
+function renderDiff(blocks) {
+  const parts = [];
+  for (const b of blocks) {
+    const op = b.op;
+    const aText = (b.a || []).join(" ");
+    const bText = (b.b || []).join(" ");
+    if (op === "equal") {
+      parts.push(`<span>${highlight(escapeHtml(aText))}</span> `);
+    } else if (op === "insert") {
+      parts.push(`<span class="tok-ins">${highlight(escapeHtml(bText))}</span> `);
+    } else if (op === "delete") {
+      parts.push(`<span class="tok-del">${highlight(escapeHtml(aText))}</span> `);
+    } else if (op === "replace") {
+      parts.push(`<span class="tok-del">${highlight(escapeHtml(aText))}</span>`);
+      parts.push(`<span class="tok-ins"> → ${highlight(escapeHtml(bText))}</span> `);
+    }
+  }
+  return `<div class="diff-line replace">${parts.join("")}</div>`;
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// Highlight regexes (§6.5); applied to escaped HTML — no tag-breaking.
+const HL_DIGIT  = /[0-9٠-٩۰-۹]+/g;
+const HL_DATE   = /\d{1,4}[\/\-]\d{1,2}[\/\-]\d{1,4}/g;
+const HL_PCT    = /(\d+|[٠-٩]+|[۰-۹]+)\s*(%|٪)|خمسة\s+بالمائة|في\s+المائة|بالمئة/g;
+const HL_DECREE = /(M|م|A|أ)\s*\/\s*(\d+|[٠-٩]+)/g;
+const HL_REPEAL = /\b(لا|غير|إلا|دون|ملغاة|يُحذف|يحذف|لن|ليس|باستثناء|يلغى|تلغى)\b/g;
+
+function highlight(s) {
+  // IMPORTANT: text is already HTML-escaped. We wrap matches in spans.
+  s = s.replace(HL_DATE,   (m) => `<span class="hl-date">${m}</span>`);
+  s = s.replace(HL_PCT,    (m) => `<span class="hl-pct">${m}</span>`);
+  s = s.replace(HL_DIGIT,  (m) => /class=/.test(m) ? m : `<span class="hl-digit">${m}</span>`);
+  s = s.replace(HL_DECREE, (m) => `<span class="hl-decree">${m}</span>`);
+  s = s.replace(HL_REPEAL, (m) => `<span class="hl-repeal">${m}</span>`);
+  return s;
+}
+
+// --- Decisions ---
+
+async function approve() {
+  if (!currentEvent || pendingEventId) return;
+  const ev = currentEvent.event;
+  const body = {
+    event_id: ev.event_id,
+    decision: "approve",
+    event_sha256: currentEvent.event_sha256,
+  };
+  const {status, data} = await api("POST", "/api/adjudicate", body);
+  if (status === 200 && data && data.ok) {
+    pendingEventId = ev.event_id;
+    startToast(ev.event_id);
+    loadNext();   // move to next event immediately
+  } else {
+    alert("approve rejected: " + (data && data.error || status));
+  }
+}
+
+function startToast(eventId) {
+  pendingCountdown = 3;
+  $("toast-msg").textContent = `Signed ${eventId} — undo in ${pendingCountdown}s`;
+  $("toast").style.display = "block";
+  pendingTimer = setInterval(async () => {
+    pendingCountdown -= 1;
+    if (pendingCountdown <= 0) {
+      stopToast();
+      await refreshState();
+    } else {
+      $("toast-msg").textContent = `Signed ${eventId} — undo in ${pendingCountdown}s`;
+    }
+  }, 1000);
+}
+
+function stopToast() {
+  if (pendingTimer) clearInterval(pendingTimer);
+  pendingTimer = null;
+  pendingEventId = null;
+  $("toast").style.display = "none";
+}
+
+async function undoPending() {
+  if (!pendingEventId) return;
+  const id = pendingEventId;
+  stopToast();
+  const {status, data} = await api("POST", "/api/undo", {event_id: id});
+  if (status !== 200) {
+    alert("undo failed: " + (data && data.error));
+  }
+  await refreshState();
+  await loadNext();
+}
+
+async function reject(reason) {
+  if (!currentEvent) return;
+  const ev = currentEvent.event;
+  const body = {
+    event_id: ev.event_id,
+    decision: "reject",
+    reason,
+    event_sha256: currentEvent.event_sha256,
+  };
+  const {status, data} = await api("POST", "/api/adjudicate", body);
+  if (status !== 200) {
+    alert("reject failed: " + (data && data.error));
+    return;
+  }
+  await refreshState();
+  await loadNext();
+}
+
+async function skip() {
+  if (!currentEvent) return;
+  const ev = currentEvent.event;
+  const body = {
+    event_id: ev.event_id,
+    decision: "skip",
+    event_sha256: currentEvent.event_sha256,
+  };
+  const {status, data} = await api("POST", "/api/adjudicate", body);
+  if (status !== 200) {
+    alert("skip failed: " + (data && data.error));
+    return;
+  }
+  await refreshState();
+  await loadNext();
+}
+
+// --- UI wiring ---
+
+$("btn-a").addEventListener("click", approve);
+$("btn-r").addEventListener("click", openRejectModal);
+$("btn-n").addEventListener("click", skip);
+
+function openRejectModal() {
+  modalOpen = true;
+  $("reject-modal").style.display = "flex";
+  $("reject-reason").value = "";
+  $("reject-reason").focus();
+}
+function closeRejectModal() { modalOpen = false; $("reject-modal").style.display = "none"; }
+
+$("reject-cancel").addEventListener("click", closeRejectModal);
+$("reject-submit").addEventListener("click", () => {
+  const reason = $("reject-reason").value.trim();
+  if (reason.length < 10) {
+    alert("reason must be at least 10 characters");
+    return;
+  }
+  closeRejectModal();
+  reject(reason);
+});
+
+// Keyboard: Space is intentionally unbound (F11).
+document.addEventListener("keydown", (e) => {
+  if (modalOpen) {
+    if (e.key === "Escape") closeRejectModal();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  switch (e.key) {
+    case "a": case "A": e.preventDefault(); approve(); break;
+    case "r": case "R": e.preventDefault(); openRejectModal(); break;
+    case "n": case "N": e.preventDefault(); skip(); break;
+    case "u": case "U": e.preventDefault(); undoPending(); break;
+    case "?":           e.preventDefault(); alert("Keys:\n  A — approve (3s undo)\n  R — reject (reason required)\n  N — next (skip)\n  U — undo pending\n  Esc — close dialog"); break;
+  }
+});
+
+// Flush on unload (best-effort).
+window.addEventListener("beforeunload", () => { stopToast(); });
+
+// Bootstrap.
+refreshState().then(loadNext);
+setInterval(refreshState, 5000);
+</script>
+</body>
+</html>
