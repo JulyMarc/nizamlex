@@ -357,9 +357,9 @@
       "hijri_date": "1438/05/03",
       "gregorian_date": "2017-01-31",
       "gazette": {
-        "uqn_issue_no": null,
-        "pub_date_hijri": null,
-        "pub_date_gregorian": null
+        "uqn_issue_no": 4667,
+        "pub_date_hijri": "1438/07/24",
+        "pub_date_gregorian": "2017-04-21"
       },
       "effective_from_hijri": "1439/04/14",
       "effective_from_gregorian": "2018-01-01",
@@ -379,13 +379,12 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "Gazette issue and date of M/51 not found."
-        ],
+        "status": "gazette_date_confirmed",
+        "open_points": [],
         "notes": [
           "gregorian_date is a conversion of 1438/05/03.",
-          "SPA forbids automated access; its report was seen in search results only and can be opened by the owner."
+          "SPA forbids automated access; its report was seen in search results only and can be opened by the owner.",
+          "Gazette details supplied by the owner on 2026-12-24 and confirmed by ZATCA's page (issue and Hijri date) and Lexis Middle East (issue, 21 April 2017, page 10); issue 4667 also fits the weekly count to issue 4681 of 28 July 2017."
         ]
       },
       "sources": [
@@ -414,6 +413,18 @@
           "url": "https://www.spa.gov.sa/w411918",
           "access": "search_snippet",
           "supports": "GCC Secretariat, 23 May 2017: in force after the UAE, the second state, deposited its ratification"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/VATUnifiedAgreement.aspx",
+          "access": "opened",
+          "supports": "Royal Decree M/51 of 3/5/1438H; published in Umm Al-Qura issue 4667 of 24/7/1438H"
+        },
+        {
+          "publisher": "Lexis Middle East",
+          "url": "https://www.lexismiddleeast.com/law/SaudiArabia/CabinetDecision_257_1438/ar",
+          "access": "search_snippet",
+          "supports": "Cabinet Decision 257 of 1438H, Umm Al-Qura issue 4667, 21 April 2017, page 10"
         }
       ]
     }
