@@ -180,6 +180,7 @@ INSTRUMENT_EFFECTIVE_BASES = {
     "pub_plus_180_days",
     "fiscal_year_start",
     "retroactive",
+    "local_law_commencement",  # a treaty that applies once the state's own law is in force
 }
 
 

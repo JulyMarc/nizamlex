@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-075@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-075",
+  "display_number": "75",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تختص اللجنة الوزارية بالنظر في المسائل المتعلقة بتطبيق وتفسير هذه الاتفاقية وتكون قراراتها ملزمة للدول الأعضاء.\n",
+  "body_en": "The Ministerial Committee shall be competent to consider matters relating to the application and interpretation of this Agreement, and its decisions shall be binding on the Member States.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11075"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

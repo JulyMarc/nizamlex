@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-071@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-071",
+  "display_number": "71",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. على كل دولة عضو استحداث نظام خدمة الكتروني لغايات الامتثال بالمتطلبات المتعلقة بالضريبة و على الأمانة العامة لمجلس التعاون لدول الخليج العربية اتخاذ التدابير اللازمة لإنشاء مركز معلومات ضريبي وتشغيل موقع او نظام الكتروني مركزي لمتابعة المعلومات المتعلقة بالتوريدات البينية وتبادل هذه المعلومات بين الجهات الضريبية المختصة في الدول الأعضاء، على أن يتضمن الموقع أو النظام الالكتروني التابع لمركز المعلومات الضريبي على الأقل على المعلومات الآتية:\nأ. رقم التعريف الضريبي لكل من المورد والعميل،\nب. رقم الفاتورة الضريبية وتاريخها،\nج. وصف المعاملة،\nد. مقابل المعاملة.\n2. في حال تطابق المعلومات المسجلة من قبل كل من المورد والعميل، يمنح كل منهما رقم تأكيد يجب الاحتفاظ به لغايات التدقيق من قبل الجهة الضريبية المختصة والتأكد من تطابق هذه المعلومات مع تلك المقدمة في الاقرارات الضريبية وغيرها من المعلومات ذات الصلة المقدمة عملا بأحكام هذه الاتفاقية.\n3. يجب أن يكون النظام موثوق وآمن ولا يسمح للمورد أو العميل الوصول إلى أي بيانات غير تلك المتاح له الاطلاع عليها.\n4. يحق للجهة الضريبية المختصة في كل دولة عضو الوصول إلى المعلومات المتعلقة بالتوريدات البينية التي تمت بين خاضعين للضريبة مسجلين لغايات الضريبة.\n5. يتيح النظام متابعة اثبات انتقال السلع إلى بلد المقصد النهائي\n",
+  "body_en": "1. Each Member State shall establish an electronic service system for the purposes of complying with Tax-related requirements, and the General Secretariat of the Cooperation Council for the Arab States of the Gulf shall take the necessary measures to establish a tax information center and to operate a central website or electronic system to follow up information relating to intra-GCC supplies and to exchange this information among the competent tax authorities in the Member States, provided that the website or electronic system of the tax information center contains at least the following information:\na) The tax identification number of each of the supplier and the customer;\nb) The number and date of the tax invoice;\nc) A description of the transaction;\nd) The consideration for the transaction.\n2. Where the information recorded by the supplier and by the customer matches, each of them shall be given a confirmation number, which must be retained for audit purposes by the competent tax authority and to verify that this information matches that provided in the tax returns and other relevant information submitted under the provisions of this Agreement.\n3. The system must be reliable and secure, and must not allow the supplier or customer to access any data other than that which it is permitted to view.\n4. The competent tax authority in each Member State is entitled to access information relating to intra-GCC supplies made between Taxable Persons registered for Tax purposes.\n5. The system shall allow follow-up of proof of the movement of goods to the country of final destination.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11071"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

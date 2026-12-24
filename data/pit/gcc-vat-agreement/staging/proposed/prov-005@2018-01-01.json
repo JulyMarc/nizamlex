@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-005@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-005",
+  "display_number": "5",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يقصد بتوريد السلع نقل ملكية هذه السلع أو حق التصرف بها كمالك.\n2. يشمل توريد السلع المعاملات الآتية:\nأ- التنازل عن حيازة السلع بموجب اتفاق يقضي بنقل ملكية هذه السلع أو إمكانية نقلها بتاريخ لاحق لتاريخ الاتفاق أقصاه تاريخ سداد المقابل كلياً،\nب- منح حقوق عينية متفرعة عن الملكية تعطي حق استخدام عقارات،\nج- نقل ملكية السلع بمقابل بصورة قسرية عملاً بقرار صادر عن السلطات العامة أو بأي قانون نافذ.\n",
+  "body_en": "1. Supply of goods means the transfer of ownership of those goods or of the right to dispose of them as an owner.\n2. The supply of goods includes the following transactions:\na) Handing over possession of goods under an agreement providing for the transfer of ownership of those goods, or the possibility of transferring it, at a date after the date of the agreement, no later than the date of full payment of the consideration;\nb) Granting real rights derived from ownership that give the right to use real property;\nc) Transfer of ownership of goods for consideration compulsorily, pursuant to a decision issued by the public authorities or any law in force.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11005"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

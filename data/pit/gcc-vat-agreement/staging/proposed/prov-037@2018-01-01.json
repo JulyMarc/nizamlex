@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-037@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-037",
+  "display_number": "37",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لكل دولة عضو أن تحدد الشروط والضوابط اللازمة لفرض الضريبة على توريد السلع المستعملة من قبل الخاضع للضريبة، على أساس هامش الربح.\n",
+  "body_en": "Each Member State may determine the conditions and controls necessary for imposing the Tax on the supply of used goods by a Taxable Person, on the basis of the profit margin.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11037"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

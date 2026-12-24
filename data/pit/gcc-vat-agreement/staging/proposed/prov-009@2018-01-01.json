@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-009@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-009",
+  "display_number": "9",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. في حال تلقى الخاضع للضريبة في دولة عضو سلع أو خدمات خاضعة للضريبة من شخص مقيم في دولة عضو أخرى، يعد وكأنه قام بتوريد هذه السلع أو الخدمات لنفسه، ويخضع هذا التوريد للضريبة وذلك وفقاً لآلية الاحتساب العكسي.\n2. في حال تلقى الخاضع للضريبة المقيم في دولة عضو خدمات من شخص غير مقيم في إقليم دول مجلس التعاون، يعد وكأنه قام بتوريد هذه الخدمات لنفسه، ويخضع هذا التوريد للضريبة وذلك وفقاً لآلية الاحتساب العكسي.\n",
+  "body_en": "1. Where a Taxable Person in a Member State receives taxable goods or services from a person resident in another Member State, he is treated as having supplied those goods or services to himself, and this supply is subject to the Tax in accordance with the Reverse Charge.\n2. Where a Taxable Person resident in a Member State receives services from a person non-resident in the GCC Territory, he is treated as having supplied those services to himself, and this supply is subject to the Tax in accordance with the Reverse Charge.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11009"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

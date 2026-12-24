@@ -130,7 +130,7 @@ from boe_consolidated import (
 
 
 # Acts whose text never changed: one version per article in data/pit (docs/pit-vat-group-plan-2026-12-24.md).
-PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg",)
+PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg", "gcc-vat-agreement")
 
 
 def main() -> None:
@@ -227,7 +227,7 @@ def main() -> None:
             enriched = phase2a_enriched[act_id]
             act_versions = load_versions(enriched["articles"], act_id)
             enriched["act"]["version_label"] = {
-                lang: version_label(next(iter(act_versions.values())), lang) for lang in ("en", "ar")}
+                lang: version_label(next(iter(act_versions.values())), lang, act_id) for lang in ("en", "ar")}
             for a in enriched["articles"]:
                 a["versions"] = twin_versions(act_versions[int(a["article_number"])])
 

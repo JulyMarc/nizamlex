@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-028@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-028",
+  "display_number": "28",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تكون قيمة السلع المستوردة هي القيمة الجمركية المحددة وفقاً لنظام (قانون) الجمارك الموحد مضافاً إليها الضرائب الانتقائية و الرسوم الجمركية و أي اعباء اخرى، دون ضريبة القيمة المضافة.\n2. بالنسبة للسلع المصدرة مؤقتاً إلى خارج إقليم دول المجلس لإكمال تصنيعها أو تصليحها في الخارج، تخضع هذه السلع للضريبة عند إعادة استيرادها على قيمة الزيادة التي طرأت عليها وفقاً لما هو منصوص عليه في نظام (قانون) الجمارك الموحد.\n",
+  "body_en": "1. The value of imported goods is the customs value determined in accordance with the Unified Customs Law, plus excise taxes, customs duties and any other charges, excluding Value Added Tax.\n2. As for goods temporarily exported outside the GCC Territory to complete their manufacture or repair abroad, these goods are subject to the Tax upon re-import on the value of the increase that has occurred to them, as provided for in the Unified Customs Law.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11028"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

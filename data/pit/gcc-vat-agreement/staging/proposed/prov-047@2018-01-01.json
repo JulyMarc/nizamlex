@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-047@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-047",
+  "display_number": "47",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. على الخاضع للضريبة تعديل قيمة ضريبة المدخلات التي خصمها عند تلقي السلع أو الخدمات الموردة له متى زادت أو نقصت عن قيمة ضريبة المدخلات المتاح له خصمها، إثر تغيير في عوامل تحديد الضريبة القابلة للخصم، بما فيها:\nأ- إلغاء معاملة التوريد أو رفضها،\nب- تخفيض مقابل التوريد بتاريخ لاحق لتاريخ التوريد،\nج- عدم سداد مقابل التوريد، جزئياً أو كلياً وفق البند (3) من المادة (27) من هذه الاتفاقية،\nد- تغيير استخدام الأصول الرأسمالية.\n2. لا يلزم الخاضع للضريبة تعديل ضريبة المدخلات في إحدى الحالتين الآتيتين:\nأ- إثبات الخاضع للضريبة خسارة السلع الموردة له، أو تلفها أو سرقتها، وفقا للشروط والضوابط المعمول بها في كل دولة عضو،\nب- استخدام الخاضع للضريبة السلع الموردة له كعينات أو هدايا ذات قيمة زهيدة وفقاً لما هو محدد في الفقرة (د) من البند الأول من المادة (8) من هذه الاتفاقية.\n",
+  "body_en": "1. A Taxable Person shall adjust the amount of input tax it deducted upon receipt of the goods or services supplied to it, whenever that amount has increased or decreased relative to the amount of input tax it is entitled to deduct, following a change in the factors that determine the deductible Tax, including:\na) Cancellation or rejection of the supply transaction;\nb) Reduction of the consideration for the supply at a date later than the date of supply;\nc) Non-payment of the consideration for the supply, in whole or in part, in accordance with Clause (3) of Article (27) of this Agreement;\nd) Change in the use of capital assets.\n2. A Taxable Person is not required to adjust input tax in either of the following two cases:\na) Where the Taxable Person proves the loss, damage or theft of the goods supplied to it, in accordance with the conditions and controls applicable in each Member State;\nb) Where the Taxable Person uses the goods supplied to it as samples or gifts of insignificant value, as specified in Paragraph (d) of Clause 1 of Article (8) of this Agreement.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11047"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

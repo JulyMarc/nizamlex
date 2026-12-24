@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-013@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-013",
+  "display_number": "13",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يحق لكل دولة عضو مطالبة الدولة العضو الأخرى عن الضريبة المسددة اذا تجاوزت قيمة التوريد مبلغ عشرة الاف ريال سعودي أو ما يعادلها من عملات دول المجلس للأفراد و غير المسجلين، وتسوية الضريبة وفقاً لآلية التحويل الآلي المباشر للرسوم الجمركية المطبقة في إطار الاتحاد الجمركي بدول مجلس التعاون، ويحق للجنة الوزارية اقتراح أية آليات أخرى.\nكما يحق للدولة العضو فرض الضريبة على هذه التوريدات في منافذ الدخول لهذه الدولة العضو في حالة عدم تقديم ما يثبت سداد الضريبة في الدولة العضو الأخرى\n",
+  "body_en": "Each Member State is entitled to claim from the other Member State the Tax paid if the value of the supply exceeds ten thousand Saudi riyals or its equivalent in the currencies of the GCC States, for individuals and unregistered persons, and to settle the Tax in accordance with the direct automatic transfer mechanism for customs duties applied within the framework of the Customs Union of the GCC States; the Ministerial Committee is entitled to propose any other mechanisms.\nA Member State is also entitled to impose the Tax on these supplies at its ports of entry in the event that no proof is provided that the Tax has been paid in the other Member State.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11013"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

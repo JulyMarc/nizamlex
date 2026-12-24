@@ -27,7 +27,7 @@
     },
     {
       "instrument": "M/280 (1447/12/08)",
-      "reason": "Approves amendments to the GCC Unified VAT Agreement, not the VAT Law. Register when gcc-vat-agreement enters PIT."
+      "reason": "Approves amendments to Articles 12, 13, 25, 64 and 71 of the GCC Unified VAT Agreement, not the VAT Law. Not registered: they take effect on the second ratification (Articles 78 and 79) and no source confirms it as of 2026-12-24."
     }
   ],
   "instruments": [
@@ -339,6 +339,73 @@
           "access": "cached",
           "path": "sa-tax-ref:data/raw/zatca/einvoicing_reg_en.pdf",
           "supports": "English text; cover date 4 December 2020"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RD-M51-1438",
+      "kind": "royal_decree",
+      "decree_number": "M/51",
+      "hijri_date": "1438/05/03",
+      "gregorian_date": "2017-01-31",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1439/04/14",
+      "effective_from_gregorian": "2018-01-01",
+      "effective_from_basis": "local_law_commencement",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Approves the GCC Unified VAT Agreement signed on 27 November 2016. The Agreement entered into force between the states when the second ratification (UAE) was deposited; the GCC Secretariat announced this on 23 May 2017, the day of the deposit itself was not found. Under Article 79(3) a state is outside the scope of the Agreement until its own law is in force, so for Saudi Arabia it applies from 1 January 2018, the start of the VAT Law M/113.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/VAT%20Final%2030%20Nov%202016(updated).pdf",
+      "effects": [
+        {
+          "act_id": "gcc-vat-agreement",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "Gazette issue and date of M/51 not found."
+        ],
+        "notes": [
+          "gregorian_date is a conversion of 1438/05/03.",
+          "SPA forbids automated access; its report was seen in search results only and can be opened by the owner."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/VAT%20Final%2030%20Nov%202016(updated).pdf",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/gcc_vat_agreement_ar.pdf",
+          "sha256": "851458ec660bd3fced016c96ef572cce0b57da12d5eb0737c10d252ecb797158",
+          "supports": "Arabic text; signature date; Article 79"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/decisions-and-regulations/4001102",
+          "access": "search_snippet",
+          "supports": "M/280 names the Agreement as approved by Royal Decree M/51 of 3/5/1438H"
+        },
+        {
+          "publisher": "KUNA",
+          "url": "https://www.kuna.net.kw/ArticleDetails.aspx?id=2681314&language=ar",
+          "access": "opened",
+          "supports": "Headline of 31 December 2017: the Agreement takes effect tomorrow in Saudi Arabia and the UAE"
+        },
+        {
+          "publisher": "SPA",
+          "url": "https://www.spa.gov.sa/w411918",
+          "access": "search_snippet",
+          "supports": "GCC Secretariat, 23 May 2017: in force after the UAE, the second state, deposited its ratification"
         }
       ]
     }

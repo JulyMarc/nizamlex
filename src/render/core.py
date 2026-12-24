@@ -171,6 +171,7 @@ STYLE_CSS = """
   --text: #1a1a1a;
   --muted: #6b6b6b;
   --accent: #1e5fbf;
+  --warn: #a86a00;
 }
 * { box-sizing: border-box; }
 html { color-scheme: dark light; scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -258,7 +259,7 @@ a:hover { text-decoration: underline; }
 .pit-timeline:before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
 [dir="rtl"] .pit-timeline:before { left: auto; right: 7px; }
 .tl-row { display: flex; gap: 10px; margin: 0 0 8px; position: relative; }
-.tl-marker { color: var(--accent); font-size: 14px; line-height: 1; z-index: 1; padding: 0 2px; background: var(--bg); min-width: 14px; text-align: center; }
+.tl-marker { align-self: flex-start; color: var(--accent); font-size: 14px; line-height: 1; z-index: 1; padding: 0 2px; background: var(--bg); min-width: 14px; text-align: center; }
 .tl-current .tl-marker { color: var(--accent); font-size: 16px; }
 .tl-body { flex: 1; font-size: 14px; }
 .tl-head { font-weight: 500; }
@@ -541,15 +542,19 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
     var input = asof.querySelector('input');
     var status = asof.querySelector('.asof-status');
     var lang = document.documentElement.lang;
-    var now = new Date();
-    var today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var other = document.querySelector('.lang-switch');
+    var checked = asof.dataset.checked;
+    var isDate = function (iso) {
+      var d = /^\\d{4}-\\d{2}-\\d{2}$/.test(iso) ? new Date(iso + 'T00:00:00Z') : new Date(NaN);
+      return !isNaN(d) && d.toISOString().slice(0, 10) === iso;
+    };
     var name = function (iso) {
       return new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : 'en-GB',
         { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     };
     var show = function (iso) {
-      var valid = /^\\d{4}-\\d{2}-\\d{2}$/.test(iso) && !isNaN(Date.parse(iso));
-      var past = valid && iso >= asof.dataset.start && iso <= today;
+      var valid = isDate(iso);
+      var past = valid && iso >= asof.dataset.start && iso <= checked;
       var changed = [];
       document.querySelectorAll('.article-inline').forEach(function (art) {
         var old = null;
@@ -557,15 +562,18 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
           var hit = past && iso >= d.dataset.from && iso <= d.dataset.to;
           d.open = hit;
           d.classList.toggle('in-force', hit);
+          var summary = d.querySelector('summary');
+          d.dataset.earlier = d.dataset.earlier || summary.textContent;
+          summary.textContent = hit ? d.dataset.label : d.dataset.earlier;
           if (hit) old = d;
         });
         var body = art.querySelector('.body');
         if (body) body.hidden = !!old;
         if (old) changed.push(art);
       });
-      status.textContent = '';
+      status.textContent = iso ? asof.dataset.invalid : '';
       if (valid) {
-        var key = iso > today ? 'future' : iso < asof.dataset.start ? 'before' : changed.length ? 'past' : 'same';
+        var key = iso > checked ? 'future' : iso < asof.dataset.start ? 'before' : changed.length ? 'past' : 'same';
         status.textContent = asof.dataset[key].replace('{d}', name(iso));
         changed.forEach(function (art, i) {
           if (i) status.append(lang === 'ar' ? '، ' : ', ');
@@ -579,13 +587,19 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
       var url = new URL(location.href);
       if (valid) url.searchParams.set('date', iso); else url.searchParams.delete('date');
       history.replaceState(null, '', url);
+      var twin = new URL(other.href);
+      twin.search = url.search;
+      other.href = twin;
     };
-    input.max = today;
-    input.addEventListener('change', function () { show(input.value); });
-    asof.querySelector('.asof-reset').addEventListener('click', function () { input.value = ''; show(''); });
+    input.addEventListener('change', function () { show(input.value || (input.validity.badInput ? 'invalid' : '')); });
+    // The text in force on the chosen day stays open: the current text is hidden then.
+    document.querySelectorAll('.earlier > summary').forEach(function (s) {
+      s.addEventListener('click', function (e) { if (s.parentNode.classList.contains('in-force')) e.preventDefault(); });
+    });
+    asof.querySelector('.asof-reset').addEventListener('click', function () { input.value = ''; show(''); status.textContent = asof.dataset.current; });
     asof.querySelector('.asof-row').hidden = false;
     var asked = new URLSearchParams(location.search).get('date');
-    if (asked) { input.value = asked; show(input.value); }
+    if (asked) { if (isDate(asked)) input.value = asked; show(asked); }
   }
 
   // Scrollspy for the full-law page nav
@@ -741,13 +755,13 @@ def disclaimer(lang: str) -> str:
     )
 
 
-def translation_badge(lang: str) -> str:
+def translation_badge(lang: str, ar_url: str = "#ar") -> str:
     if lang != "en":
         return ""
     return (
         '<p class="translation-badge">'
         "English rendering below is an unofficial translation prepared by this site. "
-        'The <a href="#ar">official Arabic text</a> prevails on any discrepancy.</p>'
+        f'The <a href="{ar_url}">official Arabic text</a> prevails on any discrepancy.</p>'
     )
 
 
@@ -972,7 +986,7 @@ def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = ""
 
 def cite_block(lang: str, n: int, version_label: dict) -> str:
     if lang == "ar":
-        ar_cite = f'المادة ({n}) من نظام ضريبة القيمة المضافة الصادر بالمرسوم الملكي رقم م/113 بتاريخ 2 ذو القعدة 1438هـ ({version_label["ar"]})'
+        ar_cite = f'المادة ({n}) من نظام ضريبة القيمة المضافة الصادر بالمرسوم الملكي رقم م/113 بتاريخ 2 ذي القعدة 1438هـ ({version_label["ar"]})'
         return (
             f'<div class="cite-block"><h3>الاستشهاد</h3>'
             f'<div class="cite-text">{ar_cite}.</div></div>'

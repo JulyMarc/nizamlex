@@ -60,7 +60,8 @@ def render_article_page(
     chapter_line_en = f"Chapter {chapter_roman} — {chapter_en}"
     chapter_line_ar = f'الفصل {art["chapter_ordinal_ar"]}: {art["chapter_title_ar"]}'
     chapter_line = t(lang, chapter_line_en, chapter_line_ar)
-    desc = body[:160].replace("\n", " ")
+    desc = " ".join(body.split())
+    desc = desc if len(desc) <= 160 else desc[:160].rsplit(" ", 1)[0]
     act_crumb = t(lang, "VAT Law (M/113)", "نظام ضريبة القيمة المضافة (م/113)")
     tax_crumb = t(lang, "VAT", "ضريبة القيمة المضافة")
     home_crumb = t(lang, "Home", "الرئيسية")
@@ -283,7 +284,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         + f"<h1>{esc(title)}</h1>"
         + consolidation_banner(lang, VAT_LAW_ACT_ID)
         + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"), "M/113")
-        + translation_badge(lang)
+        + translation_badge(lang, "/ar/sa/vat/law/")
         + law_date_picker(versions, lang)
         + "".join(body_sections)
         + "</div></div></div>"

@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / "parse"), str(ROOT / "src" / "pit"), str(ROOT / "src" / "validate")]
 import vat_law_boe as law  # noqa: E402
-from signing import canonicalise_body_ar  # noqa: E402
+from signing import canonicalise_body_ar, canonicalise_body_en  # noqa: E402
 from pit_schema import validate_bundle  # noqa: E402
 
 PIT = ROOT / "data" / "pit"
@@ -23,9 +23,10 @@ OLD_SUMMARY = {
     2: "Original text: the Tax is imposed on imports and supplies under the GCC Agreement, the Law and the "
        "Regulations. It states no rate of its own. Royal Order A/638 replaced the article: this sentence became paragraph 1, "
        "opening with \"Without prejudice to Paragraph (2)\", and a new paragraph 2 set the 15% standard rate.",
-    49: "Original text: a person penalised by a decision could appeal to the competent judicial body within thirty "
-        "days, after which the decision became final. Royal Decree M/52 replaced this with objection under the "
-        "rules of the tax committees.",
+    49: "Original text: a person against whom a penalty decision was issued could appeal to the competent judicial "
+        "body within thirty days of learning of it; otherwise the decision became final and could not be challenged "
+        "before any other judicial body. Royal Decree M/52 replaced this with a right to object to any decision of the "
+        "Authority under the working rules of the tax committees.",
 }
 
 
@@ -125,11 +126,12 @@ def main() -> int:
     events_path = OUT / "amendment_events.json"
     on_disk = json.loads(events_path.read_text(encoding="utf-8"))["amendment_events"] if events_path.exists() else []
     reviewed = {e["event_id"]: e for e in on_disk if e["verified"]}
-    signed = {}
+    signed, signed_files = {}, {}
     for path in (OUT / "redactions").glob("*/*.json"):
         record = json.loads(path.read_text(encoding="utf-8"))
         if record["sha256_signed"]:
             signed[record["redaction_id"]] = record["body_ar"]
+            signed_files[record["redaction_id"]] = (path, record)
     drift = [r["redaction_id"] for r in data["redactions"] if signed.get(r["redaction_id"], r["body_ar"]) != r["body_ar"]]
     drift += [e["event_id"] for e in data["amendment_events"] if e["event_id"] in reviewed
               and e["quoted_amendment_text_ar"] != reviewed[e["event_id"]]["quoted_amendment_text_ar"]]
@@ -149,6 +151,11 @@ def main() -> int:
           {"amendment_events": data["amendment_events"]})
     for r in data["redactions"]:
         if r["redaction_id"] in signed:
+            # English is outside the signature (src/pit/signing.py), so it can be corrected later.
+            path, record = signed_files[r["redaction_id"]]
+            english = {"body_en": canonicalise_body_en(r["body_en"]), "en_delta_summary": r["en_delta_summary"]}
+            if any(record[k] != v for k, v in english.items()):
+                write(path, {**record, **english})
             continue
         write(OUT / "staging" / "proposed" / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
     write(OUT / "comparison-boe-zatca.md", report(data["rows"]))

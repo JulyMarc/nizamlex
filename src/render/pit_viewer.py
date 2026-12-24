@@ -39,22 +39,30 @@ from core import BASE_URL, SITE, _ar_body_sha256, bidi_safe, esc, t, version_md_
 PIT_DIR = _REPO / "data" / "pit"
 CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
 MONTHS_AR = ("يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر").split()
-KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي"), "royal_order": ("Royal Order", "الأمر الملكي"),
+KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي رقم"), "royal_order": ("Royal Order", "الأمر الملكي رقم"),
         "board_resolution": ("Board Resolution", "قرار مجلس الإدارة رقم")}
 # Notes the version records do not carry. Article 2 stated no rate before July 2020.
 NOTES = {("2", "2018-01-01"): (
-    'This text states no rate. Until 30 June 2020 the standard rate was 5%, the basic rate in '
+    'Until 30 June 2020 the standard rate was 5%, the basic rate in '
     '<a href="/en/sa/vat/gcc/article-25/">Article 25 of the GCC VAT Agreement</a>. '
-    'Some supplies under contracts made before 11 May 2020 could keep the 5% rate after that: see '
-    '<a href="/en/sa/vat/ir/article-79/">Article 79 of the Implementing Regulations</a>.',
+    'Transitional rules kept the 5% rate until 30 June 2021 at the latest for some supplies under tax invoices issued, '
+    'or contracts made, before 11 May 2020: see '
+    '<a href="/en/sa/vat/ir/article-79/">Article 79(10) of the Implementing Regulations</a>.',
     'لا يذكر هذا النص نسبة للضريبة. وحتى 30 يونيو 2020 كانت النسبة الأساسية 5%، وهي النسبة الواردة في '
     '<a href="/ar/sa/vat/gcc/article-25/">المادة 25 من الاتفاقية الموحدة</a>. '
-    'وجاز إبقاء نسبة 5% بعد ذلك لبعض التوريدات المرتبطة بعقود أُبرمت قبل 11 مايو 2020: انظر '
-    '<a href="/ar/sa/vat/ir/article-79/">المادة 79 من اللائحة التنفيذية</a>.'),
+    'وأجازت الأحكام الانتقالية الاستمرار في تطبيق نسبة 5% حتى 30 يونيو 2021 كحد أقصى على بعض التوريدات التي صدرت لها فواتير '
+    'ضريبية أو أُبرمت عقودها قبل 11 مايو 2020: انظر '
+    '<a href="/ar/sa/vat/ir/article-79/">الفقرة 10 من المادة 79 من اللائحة التنفيذية</a>.'),
     ("49", "2018-01-01"): (
     'The words <span lang="ar" dir="rtl">«العل به»</span> are printed this way on the Bureau of Experts page. '
     'This looks like a misprint for <span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
     'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، ويبدو أنها خطأ مطبعي والمقصود «العلم به».')}
+# ZATCA's footnote to the current Article 49.
+CURRENT_NOTES = {"49": (
+    "ZATCA notes that the 1441H committee rules (Royal Order 26040 of 21/4/1441H) were replaced by the Working Rules of "
+    "the Zakat, Tax and Customs Committees (Royal Order 25711 of 8/4/1445H).",
+    "تشير الهيئة إلى أن قواعد عمل اللجان الزكوية والضريبية والجمركية الصادرة بالأمر الملكي رقم 25711 وتاريخ 8/4/1445هـ حلّت "
+    "محل القواعد الصادرة بالأمر الملكي رقم 26040 وتاريخ 21/4/1441هـ.")}
 
 
 def _day(iso: str, lang: str) -> str:
@@ -120,7 +128,7 @@ def _earlier_body(v: dict, lang: str) -> str:
     note = NOTES.get((v["display_number"], v["effective_from_gregorian"]))
     summary = ""
     if lang == "en":
-        summary = (f'<p>{esc(v["en_delta_summary"])}</p>'
+        summary = (f'<p>{esc(v["en_delta_summary"] or "")}</p>'
                    '<p class="pit-note">Earlier versions are shown in Arabic with an English summary, '
                    "not a full translation.</p>")
     return (summary + (f"<p>{note[lang == 'ar']}</p>" if note else "")
@@ -130,7 +138,8 @@ def _earlier_body(v: dict, lang: str) -> str:
 def earlier_version_html(versions: list[dict], lang: str) -> str:
     """Collapsed earlier texts under an article on the full-law page."""
     return "".join(
-        f'<details class="earlier" data-from="{v["effective_from_gregorian"]}" data-to="{v["effective_to_gregorian"]}">'
+        f'<details class="earlier" data-from="{v["effective_from_gregorian"]}" data-to="{v["effective_to_gregorian"]}" '
+        f'data-label="{t(lang, "Text in force on the selected date", "النص النافذ في التاريخ المختار")}: {_period(v, lang)}">'
         f'<summary>{t(lang, "Earlier text", "النص السابق")}: {_period(v, lang)}</summary>{_unsigned_note(versions, lang)}{_earlier_body(v, lang)}</details>'
         for v in versions[1:])
 
@@ -145,19 +154,21 @@ def law_date_picker(versions: dict[int, list[dict]], lang: str) -> str:
     says = {
         "same": t(lang, "On {d} the Law read as it does now.", "كان نص النظام في {d} مطابقًا للنص الحالي."),
         "past": t(lang, "Showing the Law as it stood on {d}. Different from the current text: ",
-                  "يُعرض النظام كما كان في {d}. ما يختلف عن النص الحالي: "),
+                  "يُعرض النظام كما كان في {d}. المواد المختلفة عن النص الحالي: "),
         "before": t(lang, "The Law took effect on {s}. The current text is shown.",
                     "بدأ العمل بالنظام في {s}. يُعرض النص الحالي."),
-        "future": t(lang, "That date is in the future. The current text is shown.",
-                    "هذا التاريخ في المستقبل. يُعرض النص الحالي."),
+        "future": t(lang, "Amendments are checked up to {c}. The current text is shown.",
+                    "رُوجعت التعديلات حتى {c}. يُعرض النص الحالي."),
+        "invalid": t(lang, "This is not a valid date. The current text is shown.", "التاريخ غير صالح. يُعرض النص الحالي."),
+        "current": t(lang, "The current text is shown.", "يُعرض النص الحالي."),
     }
-    attrs = "".join(f' data-{k}="{esc(v.replace("{s}", _day(start, lang)))}"' for k, v in says.items())
+    attrs = "".join(f' data-{k}="{esc(v.replace("{s}", _day(start, lang)).replace("{c}", _day(CHECKED_ON, lang)))}"' for k, v in says.items())
     return (
-        f'<section class="asof" data-start="{start}"{attrs}>'
-        f'<div class="asof-row" hidden><label for="asof-date">{t(lang, "Show the Law as of", "عرض النظام كما كان في")}</label>'
-        f'<input type="date" id="asof-date" min="{start}">'
+        f'<section class="asof" data-start="{start}" data-checked="{CHECKED_ON}"{attrs}>'
+        f'<div class="asof-row" hidden><label for="asof-date">{t(lang, "Show the Law as of", "عرض نص النظام بتاريخ")}</label>'
+        f'<input type="date" id="asof-date" min="{start}" max="{CHECKED_ON}">'
         f'<button type="button" class="theme-btn asof-reset">{t(lang, "Current text", "النص الحالي")}</button></div>'
-        '<p class="asof-status" role="status"></p>'
+        '<p class="asof-status" role="status" aria-atomic="true"></p>'
         f'<p class="asof-note">' + t(
             lang, f"{count} of {total} articles have changed since {_day(start, lang)}: {listed}. "
                   f"List of amendments checked on {_day(CHECKED_ON, lang)}.",
@@ -168,7 +179,7 @@ def law_date_picker(versions: dict[int, list[dict]], lang: str) -> str:
 
 def _word_diff(old: str, new: str) -> str:
     """Word-level diff, or "" when the article was rewritten and a diff would not help."""
-    a, b = old.split(), new.split()
+    a, b = (x.strip().replace("\n", " \n ").split(" ") for x in (old, new))  # line breaks are kept
     m = SequenceMatcher(None, a, b, autojunk=False)
     if m.ratio() < 0.4:
         return ""
@@ -181,13 +192,15 @@ def _word_diff(old: str, new: str) -> str:
             parts.append(f"<del>{esc(' '.join(a[i1:i2]))}</del>")
         if j2 > j1:
             parts.append(f"<ins>{esc(' '.join(b[j1:j2]))}</ins>")
-    return " ".join(parts)
+    return " ".join(parts).replace(" \n ", "\n")
 
 
-def version_label(versions: list[dict], lang: str) -> str:
+def version_label(versions: list[dict], lang: str, act_id: str) -> str:
     """One line for an act without amendments, shown in place of the "Consolidated" date."""
     start = _day(versions[-1]["effective_from_gregorian"], lang)
     checked = _day(CHECKED_ON, lang)
+    if act_id == "gcc-vat-agreement":  # the notice above the text covers the 2026 amendments
+        return t(lang, f"Original text, applied in Saudi Arabia since {start}", f"النص الأصلي، مطبق في المملكة منذ {start}")
     return t(lang, f"Text in force since {start}; no amendments found as of {checked}",
              f"النص نافذ منذ {start}، ولم نجد تعديلات عليه حتى {checked}")
 
@@ -199,11 +212,13 @@ def article_versions_html(versions: list[dict], lang: str) -> str:
     for k, v in enumerate(versions):
         what = t(lang, "current text, shown above", "النص الحالي المعروض أعلاه") if k == 0 else t(lang, "earlier text", "نص سابق")
         by = _instrument(v, lang)
-        rows.append(f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker">{"●" if k == 0 else "○"}</span>'
+        rows.append(f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker" aria-hidden="true">{"●" if k == 0 else "○"}</span>'
                     f'<div class="tl-body"><span class="tl-head">{_period(v, lang)}: {what}</span>'
                     f'<span class="tl-date">{by}</span></div></li>')
         if k == 0:
             texts.append(_unsigned_note(versions, lang))
+            if v["display_number"] in CURRENT_NOTES:
+                texts.append(f'<p>{CURRENT_NOTES[v["display_number"]][lang == "ar"]}</p>')
             continue
         texts.append(f'<h4>{t(lang, "Text in force", "النص النافذ")} {_period(v, lang)[0].lower() + _period(v, lang)[1:]}</h4>'
                      + _earlier_body(v, lang))

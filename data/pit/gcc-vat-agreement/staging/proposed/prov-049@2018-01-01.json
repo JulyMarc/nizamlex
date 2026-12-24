@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-049@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-049",
+  "display_number": "49",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يحق للخاضع للضريبة خصم ضريبة المدخلات على السلع والخدمات الموردة له قبل تاريخ تسجيله لغايات الضريبة عند استيفاء الشروط الآتية:\nأ. تلقي السلع والخدمات لغايات القيام بتوريدات خاضعة للضريبة،\nب. عدم استهلاك الأصول الرأسمالية كلياً قبل تاريخ التسجيل،\nج. عدم توريد السلع قبل تاريخ التسجيل،\nد. تلقي الخدمات خلال فترة زمنية معينة قبل تاريخ التسجيل وفقاً لما تحدده كل دولة عضو،\nه. عدم خضوع السلع والخدمات لأي قيد من القيود المرتبطة بحق الخصم المنصوص عليها في هذه الاتفاقية.\n2. لغايات تطبيق هذه المادة، تخصم ضريبة المدخلات على الأصول الرأسمالية وفقاً للقيمة الدفترية الصافية للأصول بتاريخ التسجيل وفق ما تحدده كل دولة عضو.\n",
+  "body_en": "1. A Taxable Person is entitled to deduct input tax on goods and services supplied to it before the date of its registration for Tax purposes when the following conditions are met:\na) The goods and services were received for the purpose of making taxable supplies;\nb) The capital assets were not fully depreciated before the date of registration;\nc) The goods were not supplied before the date of registration;\nd) The services were received within a specified period before the date of registration, as determined by each Member State;\ne) The goods and services are not subject to any of the restrictions on the right of deduction set out in this Agreement.\n2. For the purposes of applying this Article, input tax on capital assets shall be deducted on the basis of the net book value of the assets at the date of registration, as determined by each Member State.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11049"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

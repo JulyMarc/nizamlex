@@ -206,7 +206,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or act.get("version_label"))
-        + translation_badge(lang)
+        + translation_badge(lang, f"/ar/sa/{group}/{slug}/")
         + "".join(body_blocks)
         + "</div></div></div>"
         + footer_html(lang)
@@ -238,7 +238,8 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
             title_short = t(lang, f"Article {n}", f"المادة {n}")
         else:
             title_short = k.capitalize()
-    desc = body[:160].replace("\n", " ")
+    desc = " ".join(body.split())
+    desc = desc if len(desc) <= 160 else desc[:160].rsplit(" ", 1)[0]
     act_crumb = act["name_en"] if lang == "en" else act["name_ar"]
     group_crumb = t(lang, GROUPS[group]["en"], GROUPS[group]["ar"])
     home_crumb = t(lang, "Home", "الرئيسية")

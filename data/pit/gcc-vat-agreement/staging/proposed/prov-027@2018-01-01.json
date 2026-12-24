@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-027@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-027",
+  "display_number": "27",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يحق للخاضع للضريبة تسوية قيمة الضريبة التي فُرضت عند حدوث أي من الحالات الآتية بتاريخ لاحق لتاريخ التوريد:\n1. إلغاء التوريد أو رفضه جزئياً أو كلياً،\n2. تخفيض قيمة التوريد،\n3. عدم تحصيل المقابل جزئياً أو كلياً وفقاً للشروط المطبقة على الديون المعدومة في كل دولة عضو.\n",
+  "body_en": "A Taxable Person is entitled to adjust the amount of Tax that was imposed upon the occurrence of any of the following cases at a date after the date of supply:\n1. Cancellation of the supply or its rejection in part or in full;\n2. Reduction of the value of the supply;\n3. Non-collection of the consideration in part or in full, in accordance with the conditions applicable to bad debts in each Member State.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11027"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

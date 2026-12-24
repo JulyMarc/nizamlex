@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-011@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-011",
+  "display_number": "11",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يقع مكان توريد السلع الذي يتم مع نقلها أو إرسالها من قبل المورد أو لحساب العميل في مكان وجودها عند بدء النقل أو الإرسال.\n",
+  "body_en": "The place of supply of goods made with their being transported or dispatched by the Supplier or on behalf of the Customer is the place where they are located when the transport or dispatch begins.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11011"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

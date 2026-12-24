@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-002@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-002",
+  "display_number": "2",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تطبق الاتفاقية في إقليم دول المجلس وتفرض الضريبة على المعاملات الآتية:\n1. التوريدات الخاضعة للضريبة من قبل الخاضع للضريبة في إقليم الدولة العضو.\n2. تلقي العميل الخاضع للضريبة سلع وخدمات موردة له من قبل شخص غير مقيم وغير خاضع للضريبة في الدولة العضو، في الحالات التي تطبق فيها آلية الاحتساب (التكليف) العكسي.\n3. استيراد السلع من قبل أي شخص.\n",
+  "body_en": "The Agreement applies in the GCC Territory, and the Tax is imposed on the following transactions:\n1. Taxable Supplies by a Taxable Person in the territory of the Member State.\n2. The receipt by a Taxable Customer of goods and services supplied to him by a person who is non-resident and not a Taxable Person in the Member State, in cases where the Reverse Charge applies.\n3. The import of goods by any person.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11002"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

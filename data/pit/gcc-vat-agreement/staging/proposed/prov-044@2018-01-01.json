@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-044@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-044",
+  "display_number": "44",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يحق للخاضع للضريبة أن يخصم من مبلغ الضريبة المستحقة والملزم بسدادها في دولة عضو قيمة الضريبة القابلة للخصم التي تحملها في هذه الدولة في سياق القيام بتوريدات خاضعة للضريبة.\n2. ينشأ حق الخصم عند استحقاق الضريبة القابلة للخصم وفقاً لأحكام هذه الاتفاقية.\n3. يحق للعميل الملزم بسداد الضريبة وفقاً لألية الاحتساب العكسي خصم الضريبة القابلة للخصم المتعلقة بها، شريطة أن يكون قد صرح عن الضريبة المستحقة وفقا للبند الثاني من المادة (41) من هذه الاتفاقية.\n4. تحدد كل دولة عضو ضوابط وشروط خصم الضريبة.\n",
+  "body_en": "1. A Taxable Person is entitled to deduct from the amount of Tax due and payable by it in a Member State the amount of deductible Tax borne by it in that State in the course of making taxable supplies.\n2. The right of deduction arises when the deductible Tax becomes due in accordance with the provisions of this Agreement.\n3. A customer obliged to pay the Tax under the reverse charge mechanism is entitled to deduct the related deductible Tax, provided that it has declared the Tax due in accordance with Clause 2 of Article (41) of this Agreement.\n4. Each Member State shall determine the controls and conditions for deduction of the Tax.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11044"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

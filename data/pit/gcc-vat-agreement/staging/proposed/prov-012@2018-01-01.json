@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-012@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-012",
+  "display_number": "12",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. استثناءً من أحكام المادة (11) من هذه الاتفاقية، يقع مكان توريد السلع البينية الذي يتم مع نقلها أو ارسالها من دولة عضو إلى دولة عضو أخرى، في الدولة التي ينتهي فيها نقل السلع أو الارسال في الحالات الآتية:\nأ. إذا كان العميل خاضع للضريبة.\nب. مع عدم الاخلال بأحكام الفقرة (2) من هذه المادة، إذا كان العميل غير خاضع للضريبة وكان المورد مسجلاً في الدولة التي يقيم العميل بها أو ملزماً بالتسجيل فيها.\n2. يقع مكان توريد السلع البينية التي يتم مع نقلها أو إرسالها دون التركيب أو التجميع من قبل مورد مسجل لغايات الضريبة في دولة عضو لصالح عميل غير مسجل لغايات الضريبة في دولة عضو أخرى، في مكان وجود السلع بتاريخ بدء النقل أو الإرسال، شريطة عدم تجاوز قيمة إجمالي توريدات هذا المورد خلال أية فترة اثني عشر شهر مبلغ (375,000 ريال سعودي أو مايعادلها من عملات دول المجلس) في الدولة التي يتم التوريد إليها، ويترتب على تجاوز قيمة اجمالي التوريدات هذا المبلغ قيام المورد بالتسجيل في تلك الدولة.\n3. في حال عدم إثبات نقل السلع من دولة عضو إلى دولة عضو أخرى من خلال الامتثال بالالتزامات المنصوص عليها في المادة (6) من هذه الاتفاقية والقوانين المحلية، يقع مكان التوريد في مكان وجود السلع بتاريخ بدء النقل أو الإرسال.\n4. في حال تم توريد السلع دون نقل أو ارسال ثم ثبت لاحقاً نقل أو ارسال هذه السلع إلى دولة عضو في الحالات المنصوص عليها بالفقرة (1) من هذه المادة، يحق للدولة التي ينتهي فيها النقل أو الارسال استرداد الضريبة من الدولة العضو التي بدء فيها النقل أو الارسال وفق آلية التحويل الآلي المباشر المتبعة في الجمارك أو أي آلية اخرى تقرها اللجنة الوزارية.\n",
+  "body_en": "1. By way of exception to the provisions of Article (11) of this Agreement, the place of supply of intra-GCC goods made with their being transported or dispatched from one Member State to another Member State is in the State where the transport or dispatch of the goods ends, in the following cases:\na) If the Customer is a Taxable Person.\nb) Without prejudice to the provisions of paragraph (2) of this Article, if the Customer is not a Taxable Person and the Supplier is registered in the State where the Customer resides or is obliged to register in it.\n2. The place of supply of intra-GCC goods made with their being transported or dispatched, without installation or assembly, by a Supplier registered for Tax purposes in a Member State to a Customer not registered for Tax purposes in another Member State, is the place where the goods are located on the date the transport or dispatch begins, provided that the total value of this Supplier's supplies during any period of twelve months does not exceed the amount of (375,000 Saudi riyals or its equivalent in the currencies of the GCC States) in the State to which the supply is made; if the total value of supplies exceeds this amount, the Supplier must register in that State.\n3. Where the transfer of goods from one Member State to another Member State is not proven through compliance with the obligations provided for in Article (6) of this Agreement and the local laws, the place of supply is the place where the goods are located on the date the transport or dispatch begins.\n4. Where goods have been supplied without transport or dispatch and it is later proven that those goods were transported or dispatched to a Member State in the cases provided for in paragraph (1) of this Article, the State where the transport or dispatch ends is entitled to recover the Tax from the Member State where the transport or dispatch began, in accordance with the direct automatic transfer mechanism followed in customs or any other mechanism approved by the Ministerial Committee.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11012"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

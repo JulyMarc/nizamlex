@@ -127,7 +127,7 @@ ACTS: dict[str, dict] = {
         "slug": "gcc",
         "expected_arts": 79,
         "official_source": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
-        "effective_date": "2017-01-01",
+        "effective_date": "2018-01-01",
         "header_style": "numeric",
     },
     # ------------------------------------------------------------------

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-022@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-022",
+  "display_number": "22",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يقع مكان استيراد السلع في دولة منفذ الدخول الأول.\n2. عند وضع السلع في إحدى الأوضاع المعلقة للرسوم الجمركية وفقاً لأحكام نظام (قانون) الجمارك الموحد فور إدخالها إلى إقليم دول المجلس، يقع مكان الاستيراد في الدولة العضو التي يتم فيها إفراج تلك السلع من الوضع المعلق للرسوم.\n",
+  "body_en": "1. The place of import of goods is in the State of the First Port of Entry.\n2. Where goods are placed under one of the customs duty suspension arrangements in accordance with the provisions of the Unified Customs Law immediately upon their entry into the GCC Territory, the place of import is in the Member State in which those goods are released from the duty suspension arrangement.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11022"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-051@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-051",
+  "display_number": "51",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يحق لغير الملزم بالتسجيل، وفقاً لأحكام البند الأول من المادة (50) من هذه الاتفاقية، المقيم في أي دولة عضو، أن يطلب تسجيله فيها شريطة ألا تقل قيمة التوريدات السنوية فيها عن حد التسجيل الاختياري (الطوعي).\n2- يحق للدولة العضو ان تسمح بالتسجيل شريطة ان تتجاوز قيمة المصروفات السنوية لغير الملزم بالتسجيل في هذه الدولة حد التسجيل الاختياري (الطوعي) وفقا للشروط والضوابط التي تحددها تلك الدولة.\n3- يكون حد التسجيل الاختياري 50% من حد التسجيل الالزامي.\n",
+  "body_en": "1. A person not obliged to register under Clause 1 of Article (50) of this Agreement, who is resident in any Member State, is entitled to request its registration in that State, provided that the value of its annual supplies there is not less than the optional (voluntary) registration threshold.\n2. A Member State may allow registration, provided that the annual expenses of a person not obliged to register in that State exceed the optional (voluntary) registration threshold, in accordance with the conditions and controls determined by that State.\n3. The optional registration threshold is 50% of the mandatory registration threshold.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11051"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

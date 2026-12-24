@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-014@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-014",
+  "display_number": "14",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "استثناء لأحكام المادتين (10) و(11) من هذه الاتفاقية:\n1. يعد مكان توريد الغاز والنفط والمياه من خلال نظام التوزيع عبر خطوط الانابيب، وتوريد الكهرباء، من خاضع للضريبة مقر تأسيسه في دولة عضو الى تاجر خاضع للضريبة مقر تأسيسه في دولة عضو أخرى، واقعاً في مقر تأسيس التاجر الخاضع.\n2. يعد مكان توريد الغاز والنفط والمياه من خلال نظام التوزيع عبر خطوط الانابيب، وتوريد الكهرباء، الى شخص غير تاجر خاضع للضريبة، واقعاً في مكان الاستهلاك الفعلي.\n",
+  "body_en": "By way of exception to the provisions of Articles (10) and (11) of this Agreement:\n1. The place of supply of gas, oil and water through a pipeline distribution system, and of electricity, from a Taxable Person established in a Member State to a Taxable Dealer established in another Member State, is the place of establishment of the Taxable Dealer.\n2. The place of supply of gas, oil and water through a pipeline distribution system, and of electricity, to a person who is not a Taxable Dealer, is the place of actual consumption.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11014"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

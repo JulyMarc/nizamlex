@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-026@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-026",
+  "display_number": "26",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. القيمة السوقية العادلة هي المبلغ الذي يمكن تداول السلع أو الخدمات لقاءه في السوق المفتوح بين طرفين مستقلين وضمن شروط تنافسية محددة من قبل كل دولة عضو.\n2. تكون قيمة التوريد قيمة المقابل دون قيمة الضريبة، وتشمل قيمة الجزء غير النقدي من المقابل المحدد وفقاً للقيمة السوقية العادلة.\n3. تشمل قيمة التوريد جميع النفقات التي يفرضها المورد الخاضع للضريبة على العميل والرسوم المستحقة نتيجة التوريد وجميع الضرائب بما فيها الضرائب الانتقائية باستثناء ضريبة القيمة المضافة.\n4. تكون قيمة التوريد عند التوريد المفترض ونقل السلع من دولة عضو إلى دولة عضو أخرى هي قيمة الشراء أو التكلفة، وفي حال تعذر تحديد قيمة الشراء أو التكلفة، تُعتمد القيمة السوقية العادلة.\n5. تحدد كل دولة عضو شروط وضوابط تعديل قيمة التوريد بين أشخاص مرتبطين.\n6. تخفض قيمة التوريد بالآتي:\nأ. التخفيضات على الأسعار والخصومات الممنوحة للعميل،\nب. قيمة الإعانات التي تمنحها الدولة العضو إلى المورد،\nج. المبالغ المسددة من المورد الخاضع للضريبة باسم ولحساب العميل، وفي هذه الحالة لا يحق للمورد الخاضع للضريبة خصم الضريبة المسددة على هذه النفقات.\n7. في حال كانت أي من مكونات قيمة التوريد مدونة بعملة أجنبية، يتم تحويلها إلى العملة المحلية على أساس سعر صرف العملة الرسمي المطبق في الدولة العضو في تاريخ استحقاق الضريبة.\n8. لكل دولة عضو تحديد قيمة التوريد بالنسبة لبعض الحالات غير الواردة في الفقرات المشار إليها في هذه المادة.\n",
+  "body_en": "1. Fair market value is the amount for which goods or services can be traded in the open market between two independent parties and under competitive conditions determined by each Member State.\n2. The value of the supply is the value of the consideration excluding the Tax, and includes the value of the non-cash part of the consideration determined in accordance with the fair market value.\n3. The value of the supply includes all expenses imposed by the Taxable Supplier on the Customer, the fees due as a result of the supply, and all taxes including excise taxes, except Value Added Tax.\n4. The value of the supply, in the case of a deemed supply and the transfer of goods from one Member State to another Member State, is the purchase value or cost; where it is not possible to determine the purchase value or cost, the fair market value is adopted.\n5. Each Member State determines the conditions and controls for adjusting the value of the supply between Related Persons.\n6. The value of the supply is reduced by the following:\na) Price reductions and discounts granted to the Customer;\nb) The value of subsidies granted by the Member State to the Supplier;\nc) Amounts paid by the Taxable Supplier in the name and on behalf of the Customer, in which case the Taxable Supplier is not entitled to deduct the Tax paid on these expenses.\n7. Where any component of the value of the supply is stated in a foreign currency, it is converted into the local currency on the basis of the official exchange rate applied in the Member State on the date the Tax becomes due.\n8. Each Member State may determine the value of the supply for certain cases not covered by the paragraphs referred to in this Article.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11026"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

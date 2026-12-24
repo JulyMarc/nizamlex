@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-079@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-079",
+  "display_number": "79",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تقر هذه الاتفاقية من قبل المجلس الأعلى وتصادق عليها الدول الأعضاء وفقا لإجراءاتها الدستورية.\n1. تعتبر الاتفاقية نافذة اعتباراً من إيداع وثيقة تصديق الدولة الثانية لدى الأمانة العامة لمجلس التعاون لدول الخليج العربية.\n2. تعمل كل دولة عضو على اتخاذ الإجراءات الداخلية لإصدار القانون المحلي بهدف وضع أحكام الاتفاقية حيز التنفيذ بما فيها وضع السياسات والإجراءات اللازمة لتطبيق الضريبة بما لا يتعارض مع أحكام هذه الاتفاقية.\n3. تعد كل دولة عضو لم تطبق قانونها المحلي خارج نطاق تطبيق هذه الاتفاقية إلى حين تاريخ نفاذ قانونها المحلي.\n",
+  "body_en": "This Agreement shall be approved by the Supreme Council and ratified by the Member States in accordance with their constitutional procedures.\n1. The Agreement shall be considered in force from the deposit of the instrument of ratification of the second State with the General Secretariat of the Cooperation Council for the Arab States of the Gulf.\n2. Each Member State shall take the internal procedures to issue the domestic law with the aim of putting the provisions of the Agreement into effect, including establishing the policies and procedures necessary to apply the Tax in a manner that does not conflict with the provisions of this Agreement.\n3. Each Member State that has not applied its domestic law shall be considered outside the scope of application of this Agreement until the date its domestic law enters into force.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11079"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-023@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-023",
+  "display_number": "23",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تستحق الضريبة في تاريخ توريد السلع أو الخدمات أو في تاريخ إصدار الفاتورة الضريبية أو في تاريخ استلام المقابل جزئياً أو كلياً وفي حدود المبلغ المستلم، أيها أسبق.\n2. يكون تاريخ التوريد المنصوص عليه في البند الأولى من هذه المادة كالاتي:\nأ. تاريخ وضع السلع بتصرف العميل فيما يتعلق بمعاملات توريد السلع بدون النقل أو الإرسال،\nب. تاريخ البدء بنقل أو إرسال السلع، فيما يتعلق بمعاملات توريد السلع مع النقل أو الإرسال،\nج. تاريخ اكتمال تركيب السلع أو تجميعها، فيما يتعلق بمعاملات توريد السلع مع التركيب أو التجميع،\nد. تاريخ اكتمال أداء الخدمات،\nه. تاريخ وقوع أي من الحالات المشار إليها في المادة (8) من هذه الاتفاقية.\n3. استثناءً من أحكام البندين الأول والثاني من هذه المادة، تستحق الضريبة فيما يتعلق بالتوريدات ذات الطابع المتتابع التي تؤدي إلى إصدار فواتير أو سداد مقابل بشكل متتابع، عند تاريخ السداد المحدد في الفاتورة أو عند تاريخ السداد الفعلي أيهما أسبق، وعلى الأقل مرة في كل فترة اثني عشر (12) شهر متتالية.\n4. لكل دولة عضو تحديد تاريخ استحقاق الضريبة بالنسبة للتوريدات غير الواردة في البنود السابقة من هذه المادة.\n",
+  "body_en": "1. The Tax becomes due on the date of supply of the goods or services, or on the date of issue of the tax invoice, or on the date of receipt of the consideration in part or in full and to the extent of the amount received, whichever is earliest.\n2. The date of supply referred to in paragraph 1 of this Article is as follows:\na) The date the goods are placed at the disposal of the Customer, in respect of transactions for the supply of goods without transport or dispatch;\nb) The date the transport or dispatch of the goods begins, in respect of transactions for the supply of goods with transport or dispatch;\nc) The date the installation or assembly of the goods is completed, in respect of transactions for the supply of goods with installation or assembly;\nd) The date the performance of the services is completed;\ne) The date of occurrence of any of the cases referred to in Article (8) of this Agreement.\n3. By way of exception to paragraphs 1 and 2 of this Article, the Tax becomes due, in respect of supplies of a continuous nature that give rise to successive invoices or payments of consideration, on the payment date specified in the invoice or on the actual payment date, whichever is earlier, and at least once in each period of twelve (12) consecutive months.\n4. Each Member State may determine the date the Tax becomes due for supplies not covered by the preceding paragraphs of this Article.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11023"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

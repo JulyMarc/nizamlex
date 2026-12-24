@@ -1,0 +1,22 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-038@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-038",
+  "display_number": "38",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تعفى من الضريبة:\n1. معاملات استيراد السلع، إذا كان توريد هذه السلع في دولة المقصد النهائي معفى من الضريبة أو خاضع للضريبة بنسبة الصفر بالمائة.\n2. معاملات استيراد السلع الآتية المعفاة من الرسوم الجمركية وفقاً للشروط والضوابط المنصوص عليها في نظام (قانون) الجمارك الموحد:\nأ- الإعفاءات الدبلوماسية،\nب- الإعفاءات العسكرية،\nج- استيراد الأمتعة الشخصية والأدوات المنزلية المستعملة التي يجلبها المواطنون المقيمون في الخارج والأجانب القادمون للإقامة في البلاد لأول مرة،\nد- استيراد مستلزمات الجمعيات الخيرية التي لا تهدف الى تحقيق الربح، في حال كانت مستثناه من دفع الضريبة وفقاً للمادة (30)\nه- استيراد السلع المعادة.\n3. الامتعة الشخصية والهدايا التي ترد بصحبة المسافرين وفقاً لما تحدده الدولة العضو.\n4. مستلزمات ذوي الاحتياجات الخاصة وفقاً لما تحدده الدولة العضو.\n",
+  "body_en": "The following are exempt from the Tax:\n1. Transactions for the import of goods, if the supply of those goods in the State of final destination is exempt from the Tax or subject to the Tax at the zero rate.\n2. Transactions for the import of the following goods that are exempt from customs duties, in accordance with the conditions and controls provided for in the Unified Customs Law:\na) Diplomatic exemptions;\nb) Military exemptions;\nc) Import of personal effects and used household items brought in by citizens resident abroad and by foreigners arriving to reside in the country for the first time;\nd) Import of supplies of non-profit charitable associations, where they are exempted from payment of the Tax in accordance with Article (30);\ne) Import of re-imported goods.\n3. Personal effects and gifts accompanying travellers, as determined by the Member State.\n4. Supplies for persons with special needs, as determined by the Member State.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11038"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -48,6 +48,11 @@ def versions() -> dict[int, tuple[str, dict]]:
     return out
 
 
+# M/52 replaced "against him" («ضده») with "in respect of him" («في شأنه»).
+ENGLISH = {49: [("A person against whom the Authority", "A person in respect of whom the Authority"),
+                ("the rules of work of the committees", "the working rules of the committees")]}
+
+
 def main() -> int:
     data = json.loads(TARGET.read_text(encoding="utf-8"))
     boe, zatca, version = law.load_boe(), law.load_zatca(), versions()
@@ -62,9 +67,11 @@ def main() -> int:
         body = re.split(r"\n+الفصل [^\n:]{3,20}: [^\n]+\s*$", body)[0].strip()
         if n in law.AMENDED:
             body = re.sub(r"\([12]\)\.$", ".", body)
-        art["body_ar"] = body
+        art["body_ar"] = body.replace("\u064b\u0627", "\u0627\u064b")  # vowel sign after the alif, as in both sources
         # Article 49: a truncated footnote was appended to the English text.
         art["body_en"] = art["body_en"].split("\n[Footnote from source:")[0].strip()
+        for bad, good in ENGLISH.get(n, []):
+            art["body_en"] = art["body_en"].replace(bad, good)
         art["effective_date"], art["version_label"] = version[n]
         official = zatca[n] if n == 2 else boe[n]["amended"] or boe[n]["original"]
         if law.compare(body, official) == "differs":

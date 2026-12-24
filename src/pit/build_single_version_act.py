@@ -17,7 +17,7 @@ from signing import canonicalise_body_ar  # noqa: E402
 
 PIT = ROOT / "data" / "pit"
 # act -> (enacting instrument, first event number)
-ACTS = {"sa-einvoicing-reg": ("BR-2-6-20-1442", 10001)}
+ACTS = {"sa-einvoicing-reg": ("BR-2-6-20-1442", 10001), "gcc-vat-agreement": ("RD-M51-1438", 11001)}
 
 
 def build(act_id: str) -> dict:
