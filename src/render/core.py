@@ -840,7 +840,7 @@ def freshness_warnings() -> list[str]:
     return warnings
 
 
-def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = "") -> str:
+def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = "", edition: dict | None = None) -> str:
     """One-line act meta: source link + optional decree ref + effective date.
 
     `decree` defaults to empty — pass "M/113" etc. where it's useful. Only Phase 1
@@ -858,7 +858,7 @@ def source_meta_line(lang: str, act_meta: dict, effective: str, decree: str = ""
         f'<a href="{official}" rel="noopener">ZATCA</a></span>'
         f'{decree_bit}'
         f'<span class="dot">·</span>'
-        f"<span>{date_label}: {esc(effective)}</span>"
+        f"<span>{esc(edition[lang]) if edition else f'{date_label}: {esc(effective)}'}</span>"
         "</p>"
     )
 
@@ -1200,15 +1200,20 @@ def render_updates(lang: str) -> str:
                 "Our pages said the text reflected the 2024 amendments, but about 40 of the 82 articles differed from the "
                 "current text, mostly because they still showed the October 2021 version, and the Arabic text of "
                 "Article 32 was missing. All 82 articles now follow the tenth edition "
-                "published by ZATCA (April 2025), which includes the amendments up to Board Resolution No. 24-06-01 of "
-                "19 November 2024. The largest changes are in Articles 17, 32, 47, 53, 70 and 73. The "
+                "published by ZATCA (April 2025), which includes the amendments up to Board Resolution No. 01-06-24 of "
+                "19 November 2024 (published and generally effective 18 April 2025; "
+                "Article 47(3) applies from 1 January 2026, and existing VAT groups had until 15 October 2025). The largest changes are in Articles 17, 32, 47, 53, 70 and 73. The "
                 "English is a new machine translation of the current Arabic. If you relied on these pages before this "
-                "date, please check the article again.",
+                "date, please check the article again. The amendment extracts under the articles were hidden: they had "
+                "no resolution numbers or dates and contained recognition errors. They will return once verified.",
                 "ذكرت صفحاتنا أن النص يعكس تعديلات عام 2024، غير أن نحو 40 مادة من أصل 82 كانت تختلف عن النص الحالي، وأغلبها لأنها كانت تعرض نص أكتوبر 2021، وكان النص "
                 "العربي للمادة 32 غير موجود. تعرض المواد الـ82 جميعها الآن نص النسخة العاشرة الصادرة عن هيئة الزكاة "
-                "والضريبة والجمارك (أبريل 2025)، وهي تشمل التعديلات حتى قرار مجلس الإدارة رقم (24-06-01) بتاريخ 19 "
-                "نوفمبر 2024. وأكبر التغييرات في المواد 17 و32 و47 و53 و70 و73. أما النص الإنجليزي فهو ترجمة "
-                "آلية جديدة للنص العربي الحالي. إذا اعتمدت على هذه الصفحات قبل هذا التاريخ فيُرجى مراجعة المادة من جديد."),
+                "والضريبة والجمارك (أبريل 2025)، وهي تشمل التعديلات حتى قرار مجلس الإدارة رقم (01-06-24) بتاريخ 19 "
+                "نوفمبر 2024 (نُشر وبدأ سريانه عمومًا في 18 أبريل 2025، وتسري الفقرة 3 من المادة 47 "
+                "اعتبارًا من 1 يناير 2026، ومُنحت المجموعات الضريبية القائمة مهلة حتى 15 أكتوبر 2025). وأكبر التغييرات في المواد 17 و32 و47 و53 و70 و73. أما النص الإنجليزي فهو ترجمة "
+                "آلية جديدة للنص العربي الحالي. إذا اعتمدت على هذه الصفحات قبل هذا التاريخ فيُرجى مراجعة المادة من جديد. "
+                "وأخفينا مقتطفات التعديلات أسفل المواد لأنها كانت بلا أرقام قرارات أو تواريخ وتضمنت أخطاء في التعرف على "
+                "النص، وستعود بعد التحقق منها."),
         ),
         (
             "2026-12-24",
@@ -1500,6 +1505,24 @@ def _boe_popup_history_block(amendments: list[dict], act: dict, lang: str) -> st
     )
 
 
+def edition_history_note(lang: str) -> str:
+    """History block for an act published in numbered editions, while its
+    amendment extracts are undated and unverified (NZML-098)."""
+    heading = t(lang, "Amendment history", "سجل التعديلات")
+    note = t(
+        lang,
+        "The text above already includes every amendment listed in the tenth edition. Earlier wording is set out in "
+        "the annex to ZATCA's PDF (link above). We will show it here once each change is matched to its Board "
+        "resolution and date.",
+        "النص المعروض أعلاه يشمل جميع التعديلات الواردة في النسخة العاشرة. أما الصياغات السابقة فترد في ملحق ملف "
+        "الهيئة (الرابط أعلاه)، وسنعرضها هنا بعد ربط كل تعديل بقرار مجلس الإدارة الخاص به وتاريخه.",
+    )
+    return (
+        f'<section class="pit-history" id="history" aria-label="{heading}">'
+        f'<h3>{heading}</h3><p class="pit-note">{note}</p></section>'
+    )
+
+
 def _zatca_diff_history_block(amendments: list[dict], lang: str) -> str:
     """Flat change-record list for ZATCA-consolidated-edition before/after diffs
     (VAT IR, 2017→2025 ZATCA republished editions).
@@ -1703,6 +1726,7 @@ def write_article_twins(
     legislation_identifier: str,
     group: str,
     slug: str,
+    edition: dict | None = None,
 ) -> None:
     """Write `.json` + `.md` bilingual twins for one logical article."""
     json_path, md_path = _twin_disk_paths(en_lang_path)
@@ -1713,6 +1737,10 @@ def write_article_twins(
         f"{act_name_en} (Royal Decree No. {royal_decree} of {decree_hijri}H), "
         f"Art. {article_number} — {canonical_url}"
     )
+    if edition:  # issued by Board resolutions, not by Royal Decree; extracts stay hidden until verified
+        citation = f"{act_name_en} ({edition['en']}), Art. {article_number} — {canonical_url}"
+        primary = get_source_info(act_id).get("pdf_source_url") or ""
+        amendments = None
     rec = {
         "schema_version": "1.0",
         "url": canonical_url,
@@ -1755,7 +1783,7 @@ def write_article_twins(
     md_lines = [
         f"# {act_name_en} — Article {article_number}",
         "",
-        f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
+        f"> **Edition:** {edition['en']}" if edition else f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
         f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
     ]
     if primary:

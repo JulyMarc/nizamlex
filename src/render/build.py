@@ -253,6 +253,7 @@ def main() -> None:
                 legislation_identifier=f"{act['id']}:Art-{k}",
                 group=group,
                 slug=slug,
+                edition=act.get("edition"),
             )
 
     # NZML-043: boe-ingested acts (Labor Law first). Each act is a JSON emitted

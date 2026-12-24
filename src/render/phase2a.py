@@ -18,6 +18,7 @@ All HTML output byte-identical to pre-refactor build.py.
 from __future__ import annotations
 
 import json
+import re
 import sys as _sys
 from pathlib import Path as _Path
 
@@ -43,6 +44,7 @@ from core import (
     special_act_banner,
     t,
     translation_badge,
+    edition_history_note,
 )
 
 
@@ -94,6 +96,14 @@ def _p2a_article_url(lang: str, group: str, act_slug: str, art_key) -> str:
     key_str = str(art_key)
     sub = f"article-{key_str}" if key_str.isdigit() else key_str
     return f"/{lang}/sa/{group}/{act_slug}/{sub}/"
+
+
+def bis_label(key: str, lang: str) -> str:
+    """"36bis2" -> "Article 36 bis (2)"; empty for any other key."""
+    m = re.fullmatch(r"(\d+)bis(\d?)", key)
+    if not m:
+        return ""
+    return t(lang, f"Article {m[1]} bis", f"المادة {m[1]} مكرر") + (f" ({m[2]})" if m[2] else "")
 
 
 def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | None = None) -> str:
@@ -195,7 +205,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         + f"<h1>{esc(title)}</h1>"
         + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
-        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition"))
         + translation_badge(lang)
         + "".join(body_blocks)
         + "</div></div></div>"
@@ -245,7 +255,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
             '<summary><span lang="ar" dir="rtl">النص العربي الرسمي</span> '
             "(Official Arabic text)</summary>"
             f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{ar_body}</div>'
-            f'<p class="source-note">Source: sa-tax-ref enriched data from ZATCA PDF. '
+            f'<p class="source-note">Source: {"ZATCA PDF, " + act["edition"]["en"].lower().replace("april", "April") if act.get("edition") else "sa-tax-ref enriched data from ZATCA PDF"}. '
             f'Full AR page: <a href="{ar_full}">here</a>.</p>'
             "</details>"
         )
@@ -255,7 +265,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
     if prev_k is not None:
         prev_href = _p2a_article_url(lang, group, slug, prev_k)
         prev_label = t(lang, "Previous", "السابقة")
-        prev_short = prev_k.capitalize() if isinstance(prev_k, str) and not prev_k.isdigit() else (
+        prev_short = bis_label(prev_k, lang) or prev_k.capitalize() if isinstance(prev_k, str) and not prev_k.isdigit() else (
             t(lang, f"Article {prev_k}", f"المادة {prev_k}")
         )
         pn_parts.append(
@@ -268,7 +278,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
     if next_k is not None:
         next_href = _p2a_article_url(lang, group, slug, next_k)
         next_label = t(lang, "Next", "التالية")
-        next_short = next_k.capitalize() if isinstance(next_k, str) and not next_k.isdigit() else (
+        next_short = bis_label(next_k, lang) or next_k.capitalize() if isinstance(next_k, str) and not next_k.isdigit() else (
             t(lang, f"Article {next_k}", f"المادة {next_k}")
         )
         pn_parts.append(
@@ -287,7 +297,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         url = f"{BASE_URL}{path}"
         cite_text = (
             f"{act['name_en']}, {title_short} "
-            f"(consolidated as of {act['effective_date']}). NizamLex, {url}"
+            f"({act['edition']['en'] if act.get('edition') else 'consolidated as of ' + act['effective_date']}). NizamLex, {url}"
         )
     cite_html = (
         f'<div class="cite-block"><h3>{t(lang, "Cite this article", "الاستشهاد")}</h3>'
@@ -338,7 +348,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
         + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
-        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"])
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition"))
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
@@ -346,8 +356,8 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         # royal_decree + decree_date_hijri off the enriched act record; when
         # act ships without them (ZATCA PDF origin), the block renders
         # "Original text" without a decree label.
-        + _article_history_html(art, act, lang)
-        + _boe_amendment_timeline_html(art.get("amendments") or [], lang)
+        + ((edition_history_note(lang) if art.get("amendments") else "") if act.get("edition") else
+           _article_history_html(art, act, lang) + _boe_amendment_timeline_html(art.get("amendments") or [], lang))
         + related_decisions_inline(art.get("related_decisions") or [], all_decisions or {}, lang)
         + cite_html
         + prev_next_html

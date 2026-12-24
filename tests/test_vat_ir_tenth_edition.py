@@ -59,6 +59,19 @@ class TestGolden(unittest.TestCase):
     def test_article_40_numbering(self):
         self.assertEqual(self.a["40"]["body"].split("\n")[-1][:3], "12-")
 
+    def test_closing_sentences_stand_apart_from_the_last_item(self):
+        for key, start in (("13", "وفي جميع الحالات"), ("36bis", "لمحافظ الهيئة"), ("51", "فإن ضريبة المدخلات هذه")):
+            self.assertTrue(any(l.startswith(start) for l in self.a[key]["body"].split("\n")), key)
+
+    def test_article_17_sub_list_and_clean_words(self):
+        subs = [l[0] for l in self.a["17"]["body"].split("\n") if l[1:3] == ". "]
+        self.assertEqual("".join(subs), "1234567")
+        text = "\n".join(a["title"] + a["body"] for a in self.a.values())
+        for bad in ("ذُ كر", "تكوّ ن", "\u06cc", "\u06a9"):
+            self.assertNotIn(bad, text)
+        self.assertIn("أي تعديل على ضريبة المدخلات", self.a["52"]["body"])
+        self.assertFalse(self.a["32bis"]["title"].startswith("("))
+
 
 if __name__ == "__main__":
     unittest.main()

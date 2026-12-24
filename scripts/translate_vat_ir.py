@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "src" / "parse"))
 import vat_ir_tenth_edition as source  # noqa: E402
 
 OUT_DIR = ROOT / "data" / "extracted" / "vat-ir-en"
-OUT = ROOT / "data" / "translations" / "vat-ir-tenth-edition.en.jsonl"  # tracked in git; three lines fixed after review
+OUT = ROOT / "data" / "translations" / "vat-ir-tenth-edition.en.jsonl"  # tracked in git; corrected after review
 LOG = OUT_DIR / "calls.jsonl"
 MODEL = "claude-opus-5-6"
 BATCH_CHARS = 9000

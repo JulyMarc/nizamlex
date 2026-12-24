@@ -3,7 +3,8 @@
 The official ZATCA PDF has a text layer, but words are stored in visual order.
 This module rebuilds lines from word coordinates (`pdftotext -bbox`):
   - footnotes and footnote markers are recognised by their smaller type;
-  - paragraphs by the numbering or by the gap between lines.
+  - paragraphs by the numbering, the gap between lines, or a line that starts
+    further right than the item above it (a closing sentence for all items).
 Pages 7-83 hold the regulations; the amendment annex starts on page 84.
 
 The page transcription in sa-tax-ref is only used as an independent check: it
@@ -38,7 +39,7 @@ BULLET = re.compile(r"^-\s*(?=[ء-ي])")
 # Spaces the PDF puts inside a word or omits between words. Only spaces change.
 SPACING = [(a, a.replace(" ", "")) for a in (
     "التعر يفات", "التس جيل", "تور يدات", "التور يدات", "ن طاق", "ا لاتصالات", "الس ادسة", "والع شرون",
-    "ا لمادة", "والأر بعون", "ضري بة", "الإ قرارات")] + [(a.replace("|", ""), a.replace("|", " ")) for a in (
+    "ا لمادة", "والأر بعون", "ضري بة", "الإ قرارات", "ذُ كر", "تكوّ ن")] + [(a.replace("|", ""), a.replace("|", " ")) for a in (
     "هذه|المادة", "باستغلال|الحقوق", "السوقية|العادلة", "أو|الخدمات", "في|النظام", "في|المجموعة",
     "وسائل|النقل", "وقف|التوريد", "الضريبية|الخاصة", "على|الشخص", "الربح|المحسوب", "المتطلبات|الواردة",
     "التقويمية|التي", "الضريبة|المتكبدة", "الفقرة|الأولى", "الرأسمالي|المحدد", "تتضمن|الفاتورة",
@@ -66,11 +67,13 @@ def logical(raw: str) -> str:
     if re.search(r"[\u0600-\u06ff\ufb50-\ufeff]", raw):
         raw = raw[::-1]
         raw = re.sub(r"[\d.,/%]*\d[\d.,/%]*", lambda m: m.group()[::-1], raw)
-    return unicodedata.normalize("NFKC", raw).replace("\u0640", "")
+    # The PDF mixes in Persian yeh and kaf, which break Arabic text search.
+    raw = unicodedata.normalize("NFKC", raw).replace("علی", "على")  # final letter is alef maqsura here
+    return raw.translate({0x640: None, 0x6CC: "ي", 0x6A9: "ك"})
 
 
-def page_lines(page: int) -> list[tuple[float, str]]:
-    """Return [(top, text)] for the body lines of a page, in reading order."""
+def page_lines(page: int) -> list[tuple[float, float, str]]:
+    """Return [(top, right edge, text)] for the body lines of a page, in reading order."""
     out = subprocess.run(["pdftotext", "-bbox", "-f", str(page), "-l", str(page), str(PDF), "-"],
                          capture_output=True, text=True, check=True).stdout
     words, marks = [], []
@@ -113,7 +116,7 @@ def page_lines(page: int) -> list[tuple[float, str]]:
         line = " ".join(w[3] for w in joined)
         for wrong, right in SPACING:
             line = re.sub(rf"(?<![ء-ي]){wrong}(?![ء-ي])", right, line)
-        lines.append((row[0][1], line))
+        lines.append((row[0][1], row[0][2], line))
     return lines
 
 
@@ -147,7 +150,12 @@ def tidy(text: str) -> str:
     text = re.sub(r"\s+([،؛:.])", r"\1", text)
     text = re.sub(r"([،؛:])(?=[^\s\d])", r"\1 ", text)
     text = re.sub(r"\.( ?\.)+", ".", text)
+    text = re.sub(r"\.\)$", ").", text)
     return prefix + re.sub(r" {2,}", " ", text).strip()
+
+
+def ended(art: dict) -> bool:
+    return bool(art["paras"]) and art["paras"][-1].rstrip(" ()").endswith((".", ":"))
 
 
 def parse() -> dict[str, dict]:
@@ -155,9 +163,10 @@ def parse() -> dict[str, dict]:
     if hashlib.sha256(PDF.read_bytes()).hexdigest() != PDF_SHA256:
         raise ValueError("source PDF changed; review the new edition first")
     articles: list[dict] = []
+    margin, last_sub = None, 0  # right edge of continuation lines; last number of a sub-list
     for page in range(FIRST_PAGE, LAST_PAGE + 1):
         prev_top = None
-        for top, line in page_lines(page):
+        for top, right, line in page_lines(page):
             gap = None if prev_top is None else top - prev_top
             prev_top = top
             if CHAPTER.match(line):
@@ -166,16 +175,26 @@ def parse() -> dict[str, dict]:
             if heading:
                 articles.append({"ordinal": tidy(heading[1] or heading[3]), "title": tidy(heading[2] or ""),
                                  "paras": [], "pages": [page]})
+                margin, last_sub = None, 0
                 continue
             art = articles[-1]
             if page not in art["pages"]:
                 art["pages"].append(page)
+            # Article 17(1)(d) has a sub-list "1. ... 7." whose full stops are set in small type.
+            sub_item = re.match(r"(\d) (?=[ء-ي])", line)
+            if sub_item and (int(sub_item[1]) == last_sub + 1 if last_sub else sub_item[1] == "1" and ended(art)):
+                last_sub = int(sub_item[1])
+                art["paras"].append(f"{last_sub}. {line[2:]}")
+                margin = None
+                continue
             item = NUMBER_ITEM.match(line) or LETTER_ITEM.match(line) or DIGIT_ITEM.match(line) or BULLET.match(line)
-            ended = bool(art["paras"]) and art["paras"][-1].rstrip().endswith((".", ":"))
-            if not art["paras"] or item or (ended if gap is None else gap > PARAGRAPH_GAP):
+            outdent = margin is not None and right > margin + 4 and ended(art)
+            if not art["paras"] or item or outdent or (ended(art) if gap is None else gap > PARAGRAPH_GAP):
                 art["paras"].append(line)
+                margin, last_sub = None, 0
             else:
                 art["paras"][-1] += " " + line
+                margin = right if margin is None else margin
     if len(articles) != len(KEYS):
         raise ValueError(f"{len(articles)} headings, expected {len(KEYS)}: {[a['ordinal'] for a in articles]}")
     result = {}
@@ -185,7 +204,7 @@ def parse() -> dict[str, dict]:
         if key in WRAPPED_TITLES:
             if paras[0] != WRAPPED_TITLES[key]:
                 raise ValueError(f"article {key}: unexpected title layout")
-            title += " " + paras.pop(0)
+            title = title.lstrip("(") + " " + paras.pop(0)
         if re.fullmatch(r"\d{1,2}-", paras[-1]):
             paras.pop()  # Article 32 ends with a printed number and no text
         body = "\n".join(paras)
