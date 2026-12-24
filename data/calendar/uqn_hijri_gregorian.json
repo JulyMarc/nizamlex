@@ -57,8 +57,8 @@
       "hijri": "1441/05/15",
       "gregorian": "2020-01-10",
       "provenance": {
-        "kind": "needs_uqn_confirmation",
-        "note": "M/52 gazette publication, UQN issue 4813 (secondary source, NZML-083). Gregorian date counted from 1441/04/28 = 2019-12-25 with a 29-day month; confirm in NZML-084."
+        "kind": "official_publication",
+        "note": "M/52 gazette publication, UQN issue 4813, https://www.uqn.gov.sa/details?p=20338 (read by the owner, 2026-12-24)."
       }
     }
   ]

@@ -7,7 +7,7 @@
       "decided_on": "2026-12-24",
       "act_id": "sa-vat-law",
       "covers": "Article 2 (both versions) and the 51 articles that were never amended",
-      "does_not_cover": "Article 49: its boundary date depends on the gazette date of M/52",
+      "does_not_cover": "Article 49: its boundary date depended on the gazette date of M/52, confirmed separately on 2026-12-24",
       "reason": "Text agrees in BOE and ZATCA (one letter in Article 2 differs). The dates 2018-01-01 and 2020-07-01 do not depend on the day of gazette publication. Fable and Neon rated the risk for Article 2 as low.",
       "note": "The 51 articles were signed on 2026-12-24 before this exception was written down."
     }
@@ -167,9 +167,9 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "Effective date is an inference and rests on one secondary source for the print issue. Ajel reported gazette publication on Monday 2020-01-06, four days before the print date. Resolve before any Art 49 redaction_id is minted.",
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
           "BOE's Income Tax Law page dates M/52 1441/07/28; its VAT Law page and ZATCA both give 1441/04/28, which is used.",
           "No Big-4 publication on this decree was found."
         ]
@@ -202,6 +202,12 @@
           "url": "https://sadaalqanun.com/%D9%85%D8%AF%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A%D8%A9/",
           "access": "search_snippet",
           "supports": "UQN issue 4813, published 1441/05/15"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=20338",
+          "access": "opened_by_owner",
+          "supports": "Issue 4813 published 2020-01-10 = 1441/05/15. Reported by the owner on 2026-12-24; not opened by the agent, because the site's terms forbid automated access. Replaces Ajel's 2020-01-06."
         }
       ]
     },

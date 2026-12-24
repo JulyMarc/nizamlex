@@ -42,13 +42,9 @@ def versions() -> dict[int, tuple[str, dict]]:
     iso, en, ar = day("RO-A638-1441")
     out[2] = (iso, {"en": f"Text in force since {en}, as amended by Royal Order A/638",
                     "ar": f"النص نافذ منذ {ar} بعد تعديله بالأمر الملكي أ/638"})
-    # The gazette date (6 or 10 January 2020) is not confirmed, so only the month is stated.
-    m52 = ins["RD-M52-1441"]
-    if m52["verification"]["status"] != "needs_uqn_confirmation" or m52["effective_from_gregorian"][:7] != "2020-01":
-        raise SystemExit("M/52 date changed in the registry: update the Article 49 label")
-    out[49] = ("2020-01", {"en": "Text in force since January 2020, as amended by Royal Decree M/52 "
-                                 "(exact day not yet confirmed)",
-                           "ar": "النص نافذ منذ يناير 2020 بعد تعديله بالمرسوم الملكي م/52 (لم يُتحقق من اليوم بعد)"})
+    iso, en, ar = day("RD-M52-1441")
+    out[49] = (iso, {"en": f"Text in force since {en}, as amended by Royal Decree M/52",
+                     "ar": f"النص نافذ منذ {ar} بعد تعديله بالمرسوم الملكي م/52"})
     return out
 
 

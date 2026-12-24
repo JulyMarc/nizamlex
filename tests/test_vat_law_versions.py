@@ -57,7 +57,7 @@ class TestVersions(unittest.TestCase):
 
     def test_pages_show_the_right_date(self):
         expected = {1: ("1 January 2018", '"2018-01-01"'), 2: ("1 July 2020", '"2020-07-01"'),
-                    49: ("January 2020", '"2020-01"')}
+                    49: ("10 January 2020", '"2020-01-10"')}
         for n, (text, iso) in expected.items():
             page = render_article_page(self.site[n], "en", 53, {}, {})
             self.assertEqual(page.count(f"ext in force since {text}"), 2)  # meta line and citation

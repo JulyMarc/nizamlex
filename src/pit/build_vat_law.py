@@ -3,8 +3,8 @@ BOE/ZATCA comparison report (NZML-086).
 
 55 versions: 51 articles x 1, Articles 2 and 49 x 2. Output is unsigned input for
 scripts/review_server.py; only the owner signs. Both versions of Article 49 go to
-staging/held/, which the review tool does not read, because their boundary date
-(M/52, 6 or 10 January 2020) still has to be checked in the gazette.
+staging/held/, which the review tool does not read, until the owner
+asks for them to be signed. Their boundary date (M/52, 10 January 2020) is confirmed.
 """
 import json
 import sys
@@ -109,8 +109,8 @@ def report(rows) -> str:
               "letter; ZATCA's reading is grammatical and is used.",
               "- **Article 49 (text before M/52).** BOE prints «من تاريخ العل به», an evident misprint for «العلم به» "
               "(from the date of learning of it). ZATCA does not publish the old text, so it is kept as printed.",
-              "- **Article 49 date.** M/52 was published on 6 or 10 January 2020; both versions are held until the "
-              "gazette issue is checked.",
+              "- **Article 49 date.** M/52 was published on 10 January 2020 (gazette issue 4813, checked by the "
+              "owner). Both versions wait for the owner's signature.",
               "- **Corrected in our data before this comparison:** wrong words in Articles 3, 15, 22 and 48; chapter "
               "headings and footnote marks that had been left at the end of article texts; a truncated footnote in the "
               "English of Article 49.", ""]

@@ -1234,7 +1234,7 @@ def render_updates(lang: str) -> str:
                 "GCC VAT Agreement: Articles 12, 13, 25, 64 and 71 now say that Saudi Arabia approved amendments to "
                 "them in 2026 (Royal Decree M/280). Our notice had said that amendment history did not apply. The "
                 "text shown is still the original. VAT Law: every article page gave 1 July 2020 as its date. Only "
-                "Article 2 changed then; Article 49 changed in January 2020 and the other 51 articles have not "
+                "Article 2 changed then; Article 49 changed on 10 January 2020 and the other 51 articles have not "
                 "changed since 1 January 2018. We compared all 53 Arabic texts with the Bureau of Experts and ZATCA "
                 "texts and corrected wrong words in Articles 3, 15, 22 and 48, and removed chapter headings and "
                 "footnote marks left at the end of some articles. E-Invoicing Resolution: the text is the May 2023 "
@@ -1242,7 +1242,7 @@ def render_updates(lang: str) -> str:
                 "الاتفاقية الموحدة: توضح صفحات المواد 12 و13 و25 و64 و71 الآن أن المملكة وافقت على تعديلها في عام 2026 "
                 "(المرسوم الملكي م/280)، وكان تنبيهنا السابق يذكر أن سجل التعديلات لا ينطبق. ولا يزال النص المعروض هو النص "
                 "الأصلي. نظام ضريبة القيمة المضافة: كانت جميع صفحات المواد تذكر تاريخ 1 يوليو 2020، بينما لم تتغير في ذلك "
-                "التاريخ إلا المادة 2، وتغيرت المادة 49 في يناير 2020، ولم تتغير المواد الـ51 الأخرى منذ 1 يناير 2018. وقارنا "
+                "التاريخ إلا المادة 2، وتغيرت المادة 49 في 10 يناير 2020، ولم تتغير المواد الـ51 الأخرى منذ 1 يناير 2018. وقارنا "
                 "النصوص العربية للمواد الـ53 بنصي هيئة الخبراء وهيئة الزكاة والضريبة والجمارك، وصححنا كلمات خاطئة في المواد 3 "
                 "و15 و22 و48، وحذفنا عناوين فصول وعلامات حواشٍ بقيت في نهاية بعض المواد. القرار الإداري للفوترة الإلكترونية: "
                 "النص المعروض هو نسخة مايو 2023، وكانت صفحاتنا تذكر تواريخ أخرى."),

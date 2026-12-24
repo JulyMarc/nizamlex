@@ -63,5 +63,5 @@ Compared: letters (spelling variants folded), amounts, rates and cross-reference
 
 - **Article 2 (current text).** BOE prints «مالم يرد نص الإعفاء», ZATCA «مالم يرد نص للإعفاء». One letter; ZATCA's reading is grammatical and is used.
 - **Article 49 (text before M/52).** BOE prints «من تاريخ العل به», an evident misprint for «العلم به» (from the date of learning of it). ZATCA does not publish the old text, so it is kept as printed.
-- **Article 49 date.** M/52 was published on 6 or 10 January 2020; both versions are held until the gazette issue is checked.
+- **Article 49 date.** M/52 was published on 10 January 2020 (gazette issue 4813, checked by the owner). Both versions wait for the owner's signature.
 - **Corrected in our data before this comparison:** wrong words in Articles 3, 15, 22 and 48; chapter headings and footnote marks that had been left at the end of article texts; a truncated footnote in the English of Article 49.
