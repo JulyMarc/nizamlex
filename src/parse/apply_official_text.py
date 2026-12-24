@@ -37,6 +37,7 @@ ENGLISH = {
         (r"article\n\(66\)", "article (66)"),
         (r"^The following words and phrases", "A. The following words and phrases"),
         (r"\nExcept for what is stated in paragraph \(A\)", "\nB. Except for what is stated in paragraph (A)"),
+        (r"means, (?:meantain|maintain) and", "means, maintaining and"),
         (r"Electronic Notes:Persons", "Electronic Notes: Persons"),
     ],
     "gcc-vat-agreement": [(r"(?s)\n\nThis Agreement was drawn up in Arabic on 27/2/1438H.*", "")],

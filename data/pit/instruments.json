@@ -318,11 +318,13 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "official_source_only",
-        "open_points": [],
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "Gazette issue number not found; ZATCA states the publication day without naming the gazette."
+        ],
         "notes": [
           "gregorian_date is a conversion of 1442/04/04.",
-          "Publication date is the date on the cover of ZATCA's English PDF. No amendment found as of 2026-12-24."
+          "ZATCA's laws page lists no amendment of the Regulation itself (checked 2026-12-24)."
         ]
       },
       "sources": [
@@ -339,6 +341,12 @@
           "access": "cached",
           "path": "sa-tax-ref:data/raw/zatca/einvoicing_reg_en.pdf",
           "supports": "English text; cover date 4 December 2020"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://www.zatca.gov.sa/en/E-Invoicing/Introduction/LawsAndRegulations",
+          "access": "opened",
+          "supports": "Published on Friday, 4 December 2020; effective on the date of publication; e-invoice generation mandatory by 4 December 2021"
         }
       ]
     },
@@ -361,7 +369,7 @@
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "Approves the GCC Unified VAT Agreement signed on 27 November 2016. The Agreement entered into force between the states when the second ratification (UAE) was deposited; the GCC Secretariat announced this on 23 May 2017, the day of the deposit itself was not found. Under Article 79(3) a state is outside the scope of the Agreement until its own law is in force, so for Saudi Arabia it applies from 1 January 2018, the start of the VAT Law M/113.",
+      "applicability_note": "Approves the GCC Unified VAT Agreement done on 27 November 2016. The Agreement entered into force between the states when the second ratification (UAE) was deposited; the GCC Secretariat announced this on 23 May 2017, the day of the deposit itself was not found. Under Article 79(3) a state is outside the scope of the Agreement until its own law is in force, so for Saudi Arabia it applies from 1 January 2018, the start of the VAT Law M/113.",
       "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/VAT%20Final%2030%20Nov%202016(updated).pdf",
       "effects": [
         {
