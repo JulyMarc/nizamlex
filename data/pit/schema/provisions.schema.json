@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/provisions.schema.json",
+  "title": "PIT provisions — permanent opaque identifiers for articles",
+  "description": "Key by provision_id, never by article_number. Numbers shift under renumbering and bis-insertions; provision_id doesn't.",
+  "type": "object",
+  "required": ["provision_id", "act_id", "display_number"],
+  "properties": {
+    "provision_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:prov-[A-Za-z0-9-]+$",
+      "examples": ["sa-vat-law:prov-002", "sa-labor-law:prov-079bis"]
+    },
+    "act_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "display_number": { "type": "string", "examples": ["2", "79 مكرر"] },
+    "display_number_history": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["display_number", "effective_from"],
+        "properties": {
+          "display_number": { "type": "string" },
+          "effective_from": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

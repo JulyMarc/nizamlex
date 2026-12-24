@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/decision_provision_bindings.schema.json",
+  "title": "PIT decision_provision_bindings — GSTC decision → provision + disputed period → redaction(s)",
+  "description": "The main moat. Pathfinder 1a ships a pilot of 30-50 rate-boundary VAT decisions (NZML-087p). Full 543 is a post-checkpoint workstream.",
+  "type": "object",
+  "required": ["binding_id", "decision_id", "target_act", "target_status", "binding_confidence", "binding_method", "case_class"],
+  "properties": {
+    "binding_id": { "type": "string", "pattern": "^bind-[0-9]{5,}$" },
+    "decision_id": { "type": "string" },
+    "target_act": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "target_status": {
+      "type": "string",
+      "enum": ["resolved", "pending_1b", "act_only"],
+      "description": "resolved = provision_ids populated; pending_1b = target_act is in 1b scope (VAT IR) that we haven't built yet; act_only = low-confidence fallback — binding to act-level only, no provision."
+    },
+    "target_provision_ids": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "target_instrument": { "type": ["string", "null"], "description": "Non-null for IR-level cases where the decision cites a specific Board Resolution / Ministerial Decision (e.g. ZATCA BR 24-02-12)." },
+    "disputed_period_start": { "type": ["string", "null"], "format": "date" },
+    "disputed_period_end": { "type": ["string", "null"], "format": "date" },
+    "applicable_redaction_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "LIST not scalar — a decision can span the July 2020 5%→15% boundary and bind to BOTH the 5% and 15% redactions."
+    },
+    "binding_confidence": { "type": "string", "enum": ["high", "med", "low"] },
+    "binding_method": { "type": "string", "enum": ["regex_v1", "llm_v1", "manual"] },
+    "validated": { "type": "boolean", "default": false },
+    "validated_by": { "type": ["string", "null"], "default": null },
+    "case_class": { "type": "string", "enum": ["substantive", "procedural"] }
+  },
+  "allOf": [
+    {
+      "description": "procedural decisions (bank-guarantee admissibility etc.) have no tax period and no redaction binding — defaults enforced",
+      "if": { "properties": { "case_class": { "const": "procedural" } }, "required": ["case_class"] },
+      "then": {
+        "properties": {
+          "disputed_period_start": { "type": "null" },
+          "disputed_period_end": { "type": "null" },
+          "applicable_redaction_ids": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "description": "low-confidence bindings must default to act_only (no provision binding) per NZML-087p abstention rule",
+      "if": { "properties": { "binding_confidence": { "const": "low" } }, "required": ["binding_confidence"] },
+      "then": { "properties": { "target_status": { "const": "act_only" }, "target_provision_ids": { "maxItems": 0 } } }
+    }
+  ]
+}

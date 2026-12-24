@@ -1,0 +1,24 @@
+{
+  "provisions": [
+    {
+      "provision_id": "sa-vat-law:prov-002",
+      "act_id": "sa-vat-law",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-law:prov-033",
+      "act_id": "sa-vat-law",
+      "display_number": "33",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-labor-law:prov-079bis",
+      "act_id": "sa-labor-law",
+      "display_number": "79 مكرر",
+      "display_number_history": [
+        {"display_number": "79 مكرر", "effective_from": "2024-07-01"}
+      ]
+    }
+  ]
+}

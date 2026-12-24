@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/circular_bindings.schema.json",
+  "title": "PIT circular_bindings — interpretive-layer (NOT redactions)",
+  "description": "ZATCA circulars and agency positions. They interpret the law on a specific provision for a period — they do NOT produce new redactions. Keeping circulars separate from redactions protects the G2 gate (convergence to regulator consolidation text).",
+  "type": "object",
+  "required": ["circular_id", "provision_id", "effective_from"],
+  "properties": {
+    "circular_id": { "type": "string" },
+    "provision_id": { "type": "string" },
+    "effective_from": { "type": "string", "format": "date" },
+    "effective_to": { "type": ["string", "null"], "format": "date" },
+    "summary_en": { "type": "string" },
+    "summary_ar": { "type": "string" },
+    "source_url": { "type": "string", "format": "uri" }
+  }
+}

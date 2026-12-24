@@ -1,0 +1,18 @@
+{
+  "act_successions": [
+    {
+      "predecessor_act_id": "sa-zakat-ir-mr2216",
+      "successor_act_id": "sa-zakat-ir-mr1007",
+      "effective_from_hijri": "1445/04/08",
+      "effective_from_gregorian": "2023-10-23",
+      "article_correspondence": []
+    },
+    {
+      "predecessor_act_id": "sa-rett-a84",
+      "successor_act_id": "sa-rett-m84",
+      "effective_from_hijri": "1446/07/15",
+      "effective_from_gregorian": "2025-01-15",
+      "article_correspondence": []
+    }
+  ]
+}

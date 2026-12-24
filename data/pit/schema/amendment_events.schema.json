@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/amendment_events.schema.json",
+  "title": "PIT amendment_events — immutable ledger",
+  "description": "Once recorded, never rewritten. Pairs with redactions (which are materialized snapshots).",
+  "type": "object",
+  "required": ["event_id", "instrument_id", "provision_id", "operation"],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^ev-[0-9]{5,}$" },
+    "instrument_id": { "type": "string" },
+    "provision_id": { "type": "string" },
+    "operation": { "type": "string", "enum": ["replace", "insert", "delete", "renumber"] },
+    "amended_scope": {
+      "type": "string",
+      "description": "whole | para:<letter> | def:<term> | subsection:<path>",
+      "default": "whole"
+    },
+    "quoted_amendment_text_ar": { "type": "string" }
+  }
+}

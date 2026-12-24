@@ -1,0 +1,55 @@
+{
+  "decision_provision_bindings": [
+    {
+      "binding_id": "bind-00001",
+      "decision_id": "gstc-tvac-vt-2025-270990",
+      "target_act": "sa-vat-law",
+      "target_status": "resolved",
+      "target_provision_ids": ["sa-vat-law:prov-002"],
+      "target_instrument": null,
+      "disputed_period_start": "2019-01-01",
+      "disputed_period_end": "2021-06-30",
+      "applicable_redaction_ids": [
+        "sa-vat-law:prov-002@2017-07-29",
+        "sa-vat-law:prov-002@2020-07-01"
+      ],
+      "binding_confidence": "high",
+      "binding_method": "manual",
+      "validated": true,
+      "validated_by": "owner",
+      "case_class": "substantive"
+    },
+    {
+      "binding_id": "bind-00002",
+      "decision_id": "gstc-tvdr-v-114985-2022",
+      "target_act": "sa-vat-law",
+      "target_status": "act_only",
+      "target_provision_ids": [],
+      "target_instrument": null,
+      "disputed_period_start": null,
+      "disputed_period_end": null,
+      "applicable_redaction_ids": [],
+      "binding_confidence": "high",
+      "binding_method": "manual",
+      "validated": true,
+      "validated_by": "owner",
+      "case_class": "procedural"
+    },
+    {
+      "binding_id": "bind-00003",
+      "decision_id": "gstc-tvac-vt-2025-100001",
+      "target_act": "sa-vat-ir",
+      "target_status": "pending_1b",
+      "target_provision_ids": [],
+      "target_instrument": "BR-24-02-12-1445",
+      "disputed_period_start": "2023-01-01",
+      "disputed_period_end": "2023-12-31",
+      "applicable_redaction_ids": [],
+      "binding_confidence": "med",
+      "binding_method": "regex_v1",
+      "validated": false,
+      "validated_by": null,
+      "case_class": "substantive"
+    }
+  ]
+}

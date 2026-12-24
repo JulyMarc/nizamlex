@@ -1,0 +1,60 @@
+{
+  "instruments": [
+    {
+      "instrument_id": "RD-M113-1438",
+      "kind": "royal_decree",
+      "decree_number": "M/113",
+      "hijri_date": "1438/11/02",
+      "gregorian_date": "2017-07-29",
+      "gazette": {
+        "uqn_issue_no": 4694,
+        "pub_date_hijri": "1438/11/09",
+        "pub_date_gregorian": "2017-08-04"
+      },
+      "effective_from_hijri": "1438/11/02",
+      "effective_from_gregorian": "2017-07-29",
+      "effective_to": {"hijri": null, "gregorian": null},
+      "is_retroactive": false,
+      "applicability_note": "",
+      "source_pdf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_url": "https://www.uqn.gov.sa/...",
+      "effects": [
+        {"act_id": "sa-vat-law", "kind": "enacts"},
+        {
+          "act_id": "sa-cit-law",
+          "kind": "amends",
+          "provision_ids": ["sa-cit-law:prov-067"]
+        }
+      ],
+      "is_landmark_en": false
+    },
+    {
+      "instrument_id": "RO-A638-1441",
+      "kind": "royal_order",
+      "decree_number": "A/638",
+      "hijri_date": "1441/10/02",
+      "gregorian_date": "2020-05-25",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1441/11/10",
+      "effective_from_gregorian": "2020-07-01",
+      "effective_to": {"hijri": null, "gregorian": null},
+      "is_retroactive": false,
+      "applicability_note": "Rate change from 5% to 15% effective 2020-07-01. Transitional rules apply to long-term contracts invoiced before this date.",
+      "source_pdf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_url": "https://zatca.gov.sa/...",
+      "effects": [
+        {
+          "act_id": "sa-vat-law",
+          "kind": "amends",
+          "provision_ids": ["sa-vat-law:prov-002", "sa-vat-law:prov-033"]
+        }
+      ],
+      "is_landmark_en": true,
+      "landmark_reason": "VAT 5%→15% rate change (July 2020); cross-border practitioner lookup. GSTC appellate committees routinely cite this redaction when disputing periods spanning 2020-07-01."
+    }
+  ]
+}

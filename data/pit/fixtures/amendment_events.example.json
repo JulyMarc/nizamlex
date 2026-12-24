@@ -1,0 +1,12 @@
+{
+  "amendment_events": [
+    {
+      "event_id": "ev-00042",
+      "instrument_id": "RO-A638-1441",
+      "provision_id": "sa-vat-law:prov-002",
+      "operation": "replace",
+      "amended_scope": "whole",
+      "quoted_amendment_text_ar": "تُستبدل في المادة (الثانية) من النظام الفقرة (1) بالنص الآتي: «… النسبة الموحدة لضريبة القيمة المضافة (15%) …»"
+    }
+  ]
+}

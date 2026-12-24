@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nizamlex.com/schema/pit/act_successions.schema.json",
+  "title": "PIT act_successions — whole-act replacement relations",
+  "description": "MR 2216 → MR 1007 (Zakat IR); A/84 → M/84 (RETT). These are NOT amendments — they're new acts that repeal and replace predecessors.",
+  "type": "object",
+  "required": ["predecessor_act_id", "successor_act_id", "effective_from_gregorian"],
+  "properties": {
+    "predecessor_act_id": { "type": "string" },
+    "successor_act_id": { "type": "string" },
+    "effective_from_hijri": { "type": ["string", "null"] },
+    "effective_from_gregorian": { "type": "string", "format": "date" },
+    "article_correspondence": {
+      "type": "array",
+      "description": "Optional mapping old provision → new provision; populated where owner has verified the mapping during G6 review.",
+      "items": {
+        "type": "object",
+        "required": ["old_provision_id", "new_provision_id"],
+        "properties": {
+          "old_provision_id": { "type": "string" },
+          "new_provision_id": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

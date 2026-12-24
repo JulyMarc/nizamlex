@@ -1,0 +1,13 @@
+{
+  "circular_bindings": [
+    {
+      "circular_id": "ZATCA-CIRC-2021-05-10",
+      "provision_id": "sa-vat-law:prov-033",
+      "effective_from": "2021-05-10",
+      "effective_to": "2024-02-01",
+      "summary_en": "ZATCA interpretation of VAT Law Art 33 input-tax recovery eligibility for mixed-use capital assets. Replaced by Circular 24-02-01.",
+      "summary_ar": "تفسير الهيئة لأحكام المادة (33) من نظام ضريبة القيمة المضافة بشأن خصم ضريبة المدخلات للأصول الرأسمالية ذات الاستخدام المختلط. ألغي بالتعميم 24-02-01.",
+      "source_url": "https://zatca.gov.sa/ar/HelpCenter/Circulars/..."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Placeholder for Pathfinder 1a VAT Law M/113 PIT corpus.
+# Populated by NZML-083 (G1 instrument register) and NZML-085 (Haiku
+# vision extraction) once the foundation Phase completes.
+# Expected contents:
+#   instruments.json              — derived per-act view of the global registry
+#   provisions.json               — 53 opaque provision IDs for M/113 articles
+#   amendment_events.json         — ledger of ~10-15 pathfinder events
+#   redactions/<redaction_id>.json  — one signed snapshot per effective period
+#   act_successions.json          — (empty for VAT; M/113 has no predecessor)
+#   circular_bindings.json        — ZATCA circulars binding VAT Law provisions
+#   decision_provision_bindings.json — NZML-087p pilot (30-50 rate-boundary GSTC)
