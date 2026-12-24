@@ -24,13 +24,17 @@ real VAT M/113 session. Those are now closed in 76b171c.
 - H3 sig_recipe persistence (back-compat default, verifier dispatch)
 - 182 → 199 → 204 tests green. Validator clean.
 
-**Still pending (med/low batch, for next session):**
-token exposure in log_message, HTML keyboard e.key→e.code on Arabic
-layout, highlight regex order, diff char_pairs rendering, lockfile
-TOCTOU across processes, build-gate reverse-FK + corrupt-JSON swallow,
-cross-parser canonical JSON drift (JCS), state_lock during network I/O,
-JSONL schema allOf gaps, power-loss dir-fsync, non-ASCII compare_digest
-TypeError.
+**NZML-081c med/low batch shipped (commit `a2c6146`):**
+all 12 items closed — F8 token redact, F10 keyboard e.code, F11 regex
+order, F12 char_pairs diff, N7 build-gate fail-on-corrupt + reverse FK,
+N8 lockfile O_EXCL, N10 U+2028/U+2029 strip, N11 socket timeout, N12
+adjudications allOf gaps, N13 fsync_dir, N14 compare_digest bytes +
+URL token strip. +3 regression tests. **218/218 green.**
+
+**NZML-083a shipped (commit `3f1a4d1`):**
+Hijri→Gregorian precondition file + hijri.py lookup + validator hard
+gate + effective_from_basis enum. 4-row seed with provenance; 3 flagged
+needs_uqn_confirmation for primary-source confirmation during 084.
 
 **Plan rewrite pending** (SUMMARY.md in `~/reports/nizamlex-081-postimpl-review-2026-12-24/`):
 - scope correction: 3-4 statutory instruments for M/113, not 25-30
