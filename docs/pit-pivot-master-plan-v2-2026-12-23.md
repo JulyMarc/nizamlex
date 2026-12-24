@@ -54,8 +54,8 @@ has already extracted it. Measured 2026-12-24:
 Reversal uses fuzzy matching, so "reversed" does not mean verified. The remaining
 work is **dating the pairs** and placing the 25, not finding text. Steps:
 
-1. Put the current text on the site (NZML-097). Done locally 2026-12-24 from the PDF
-   text layer; deploy pending. The page transcription in `sa-tax-ref` proved unreliable,
+1. Put the current text on the site (NZML-097). Live since 2026-12-24, from the PDF
+   text layer. The page transcription in `sa-tax-ref` proved unreliable,
    so the annex pairs must be checked against the PDF text layer before use.
 2. Date pairs using page footnotes, their position relative to the October 2021
    text, and the ZATCA guide to the 2024 amendments (NZML-098).

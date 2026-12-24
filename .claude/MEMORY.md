@@ -39,8 +39,8 @@ not 2017-07-29. Calendar rows and fixtures corrected in `e79fa20`. **227/227 gre
 
 **Short path for VAT (owner 2026-12-24, plan v2 top section):** VAT Law = 55
 versions from the saved BOE page, no gazette OCR. Next: NZML-084a + 086.
-**NZML-097 ready, not deployed:** VAT IR now follows the ZATCA tenth edition (April 2025), AR + EN;
-prod still shows the October 2021 text in about 40 of 82 articles until the owner approves a release.
+**NZML-097 live (`fe5e2c3`, deploy `c4fa67a9`):** VAT IR follows the ZATCA tenth edition (April 2025), AR + EN;
+Fable and Neon approved. Amendment extracts are hidden until NZML-098 dates and verifies them.
 Rebuild data: `src/parse/apply_vat_ir_tenth_edition.py` (English in `data/translations/`, tracked).
 Do not use `vat_ir_ar_proof_ed10.json`: the transcription drops lines and has wrong figures.
 
