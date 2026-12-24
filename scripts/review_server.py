@@ -102,6 +102,7 @@ class PendingCommit:
     created_at: float
     source_uqn_pdf_sha256: str | None
     timer: threading.Timer | None = None
+    batch: dict | None = None  # what the owner approved, when part of a batch
 
 
 @dataclass
@@ -1054,6 +1055,16 @@ class DeferredCommitManager:
                 )
                 return
 
+            # An earlier version that is still only staged also blocks (e.g. it was skipped).
+            for rid, earlier, _sha in self.state.staging_by_event.values():
+                if (
+                    earlier.get("provision_id") == pid
+                    and (earlier.get("effective_from_gregorian") or "") < (proposed.get("effective_from_gregorian") or "")
+                    and not (self.state.redactions.get(rid) or {}).get("sha256_signed")
+                ):
+                    self._record_failure(pc.event_id, f"blocked: earlier version {rid} is not signed yet")
+                    return
+
             signed = _finalise_redaction(proposed, signed_at)
             redaction_writes.append({"redaction_id": signed["redaction_id"], "record": signed})
 
@@ -1095,7 +1106,7 @@ class DeferredCommitManager:
                 decision="approve",
                 reason=None,
                 artifact_sha256=_event_canonical_hash(event),
-                payload={"event_id": pc.event_id},
+                payload={"event_id": pc.event_id, **({"batch": pc.batch} if pc.batch else {})},
                 source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
             )
         ]
@@ -1599,6 +1610,8 @@ def main() -> int:
     args = ap.parse_args()
     pit = Path(args.pit_dir)
     httpd = build_server(pit, args.act, args.port, open_browser=not args.no_browser)
+    # Terminal only: the log file must not hold the full token (F8).
+    print(f"\nOpen: http://127.0.0.1:{httpd.cfg.port}/?token={httpd.cfg.token}\n", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

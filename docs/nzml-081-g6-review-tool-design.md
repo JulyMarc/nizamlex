@@ -536,7 +536,7 @@ Gate: all 9 pass before real VAT M/113 data touches the tool.
 - **Multi-reviewer disagreement** — v2 at earliest; requires a signatures-list data model.
 - **Partial approve** (approve para:1 but reject para:2 inside a single event) — out. Events scoped via `amended_scope`; the fix is to produce multiple events at extraction time.
 - **In-tool undo of a signed redaction** (after deferred-commit window closed) — out. Use revocation CLI (§13).
-- **Bulk approve "all remaining of this instrument"** — explicitly refused. Removes the cognitive step the tool exists to enforce.
+- **Bulk approve "all remaining of this instrument"** — explicitly refused. Removes the cognitive step the tool exists to enforce. Exception (owner, 2026-12-24, plan v2 short path): VAT Law articles that were never amended are approved as one batch on the BOE/ZATCA comparison report, `scripts/batch_approve.py`; amended articles are excluded.
 - **Diff-explain mode** — nice-to-have; v1 just renders the diff.
 - **Keyboard customisation** — fixed to A/R/N/U/Esc/?.
 - **GSTC binding review** — see §11.2.

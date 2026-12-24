@@ -49,6 +49,7 @@ def build() -> dict:
         start = ins[instrument_id]
         versions.append({
             "redaction_id": f"{pid}@{start['effective_from_gregorian']}", "provision_id": pid,
+            "display_number": str(int(pid[-3:])),  # part of the signed payload
             "effective_from_hijri": start["effective_from_hijri"],
             "effective_from_gregorian": start["effective_from_gregorian"],
             "effective_to_hijri": None,
