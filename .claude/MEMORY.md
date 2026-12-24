@@ -1,14 +1,49 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-24 night, NZML-081 DONE):**
-HEAD = `3f60f21` on main (pushed). d1def91 deployed to prod as
-`b5d8febd.nizamlex.pages.dev` earlier today — label-correction +
-_DECREE_RE + M/41→M/169 live.
+**Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
+HEAD = `76b171c` on main (pushed). d1def91 deployed to prod as
+`b5d8febd.nizamlex.pages.dev` earlier today.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
-080 + 082). **NZML-081 FULLY IMPLEMENTED** (v2 design `b630c2d` +
-step 1 `8959335` + steps 2-7 `3f60f21`). Real VAT M/113 run awaits
-NZML-084 (gazette scans) + NZML-085 (extraction).
+080 + 082). **NZML-081 code-complete** (v2 design `b630c2d` +
+step 1 `8959335` + steps 2-7 `3f60f21` + post-impl critical fixes
+`76b171c`). Earlier "DONE" claim after 3f60f21 was premature — Fable
++ Neon post-impl review found 5 convergent critical + 1 unique
+critical + 3 convergent high bugs that would have broken the first
+real VAT M/113 session. Those are now closed in 76b171c.
+
+**NZML-081 post-impl fixes (commit 76b171c)**:
+- CN1 canonicalise_body_ar idempotence (NFKC → strip → NFKC → line-norm)
+- C1 pre-write validator + predecessor effective_to closure
+- C2 reject/skip filter + ledger replay restores state across restarts
+- C3 drop event.target_redaction_id dependency; staging indexed by source_amendment_event_ids
+- C4 proposed_redaction_sha256 TOCTOU
+- C5 §7.3 inv 5 predecessor-unsigned block
+- H1 journal atomicity (ledger byte-size in journal, truncate on pre-crash)
+- H2 deferred-commit visibility (failed_commits in state, UI red chip, "Queued" toast)
+- H3 sig_recipe persistence (back-compat default, verifier dispatch)
+- 182 → 199 → 204 tests green. Validator clean.
+
+**Still pending (med/low batch, for next session):**
+token exposure in log_message, HTML keyboard e.key→e.code on Arabic
+layout, highlight regex order, diff char_pairs rendering, lockfile
+TOCTOU across processes, build-gate reverse-FK + corrupt-JSON swallow,
+cross-parser canonical JSON drift (JCS), state_lock during network I/O,
+JSONL schema allOf gaps, power-loss dir-fsync, non-ASCII compare_digest
+TypeError.
+
+**Plan rewrite pending** (SUMMARY.md in `~/reports/nizamlex-081-postimpl-review-2026-12-24/`):
+- scope correction: 3-4 statutory instruments for M/113, not 25-30
+- Hijri calendar (data/calendar/uqn_hijri_gregorian.json) is a hard
+  precondition for NZML-083, not a 083 deliverable
+- vertical-slice ONE instrument (A/638, 5%→15%) end-to-end first
+- NZML-085b pre-sign recipe-freeze gate on real staging proposals
+- NZML-087a prefix map parallel with 083 (not Phase 2)
+- NZML-086 G2 convergence in-loop per instrument, not at the end
+- Dual-engine OCR arbitration rule + 10-page gold benchmark
+- Pathfinder 1a DONE criterion + stratified NZML-092 (not 5-query)
+- Realistic timeline reset: 12-16 wk (mar-apr 2027), not 8-10 wk;
+  first-instrument vertical slice in 2-3 wk
 
 **NZML-081 final deliverables** (all live on main):
 - `src/pit/signing.py` + validator extension — crypto fundament (step 1,
