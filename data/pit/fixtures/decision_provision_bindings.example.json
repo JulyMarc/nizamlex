@@ -1,8 +1,10 @@
 {
+  "_comment": "Decision IDs here are illustrative placeholders ('gstc-example-*'), not real GSTC decision identifiers. Fable round-5 §Q6.3b verified that the first VAT decision in our corpus (VT-2025-270990) turns on ZATCA Board Decision 24-02-12 of 1445H — an IR-level case, NOT a VAT Law M/113 Art 2 case. Binding real decision_ids to concrete redactions is the NZML-087p pilot workstream; keep fixtures abstract to avoid encoding wrong mental models.",
+
   "decision_provision_bindings": [
     {
       "binding_id": "bind-00001",
-      "decision_id": "gstc-tvac-vt-2025-270990",
+      "decision_id": "gstc-example-rate-boundary-sample",
       "target_act": "sa-vat-law",
       "target_status": "resolved",
       "target_provision_ids": ["sa-vat-law:prov-002"],
@@ -21,7 +23,7 @@
     },
     {
       "binding_id": "bind-00002",
-      "decision_id": "gstc-tvdr-v-114985-2022",
+      "decision_id": "gstc-example-procedural-sample",
       "target_act": "sa-vat-law",
       "target_status": "act_only",
       "target_provision_ids": [],
@@ -37,7 +39,7 @@
     },
     {
       "binding_id": "bind-00003",
-      "decision_id": "gstc-tvac-vt-2025-100001",
+      "decision_id": "gstc-example-ir-level-sample",
       "target_act": "sa-vat-ir",
       "target_status": "pending_1b",
       "target_provision_ids": [],

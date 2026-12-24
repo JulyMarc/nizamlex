@@ -36,6 +36,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 PIT_DIR = ROOT / "data" / "pit"
 
+_DATE_RE = None  # lazy — datetime is already imported below
+
+
 INSTRUMENT_KINDS = {
     "royal_decree",
     "royal_order",
@@ -178,6 +181,35 @@ def validate_monotonic_redactions(redactions: list[dict], errors: list[str]) -> 
                     errors.append(f"provision `{pid}`: unparseable date in {cur['redaction_id']}")
 
 
+def validate_circular_binding(c: dict, errors: list[str]) -> None:
+    """NZML-080 self-audit gap 1 fix: validate circular_bindings entries.
+
+    Keeps ZATCA circulars separate from redactions (so G2 convergence stays
+    clean) only if the circular entries themselves have valid shape — checked
+    here."""
+    where = f"circular_binding {c.get('circular_id', '<?>')}"
+    _check_required(c, ["circular_id", "provision_id", "effective_from"], where, errors)
+    # effective_from format sanity
+    ef = c.get("effective_from")
+    if ef:
+        try:
+            date.fromisoformat(ef)
+        except (ValueError, TypeError):
+            errors.append(f"{where}: effective_from `{ef}` is not ISO-8601 date")
+    # effective_to, when set, must be >= effective_from
+    et = c.get("effective_to")
+    if et:
+        try:
+            if ef and date.fromisoformat(et) < date.fromisoformat(ef):
+                errors.append(f"{where}: effective_to `{et}` before effective_from `{ef}`")
+        except (ValueError, TypeError):
+            errors.append(f"{where}: effective_to `{et}` is not ISO-8601 date")
+    # A circular that explains nothing (no summary EN AND no summary AR) is
+    # useless for downstream consumers (UI + AI-cite).
+    if not (c.get("summary_en") or "").strip() and not (c.get("summary_ar") or "").strip():
+        errors.append(f"{where}: at least one of summary_en / summary_ar must be non-empty")
+
+
 def validate_binding(b: dict, errors: list[str]) -> None:
     where = f"binding {b.get('binding_id', '<?>')}"
     _check_required(
@@ -221,6 +253,32 @@ def validate_binding(b: dict, errors: list[str]) -> None:
     # If target_status is resolved, target_provision_ids must be populated.
     if b.get("target_status") == "resolved" and not b.get("target_provision_ids"):
         errors.append(f"{where}: target_status == 'resolved' requires non-empty target_provision_ids")
+    # NZML-080 self-audit gap 2 fix: pending_1b implies we point at a specific
+    # IR-level instrument (Board Decision / Ministerial Decision). Without
+    # target_instrument the binding is semantically act_only + med-confidence,
+    # not pending_1b.
+    if b.get("target_status") == "pending_1b" and not b.get("target_instrument"):
+        errors.append(
+            f"{where}: target_status == 'pending_1b' requires non-null target_instrument "
+            "(the IR-level Board/Ministerial decision the case cites). If the instrument "
+            "is unknown, use target_status == 'act_only' with binding_confidence: med."
+        )
+    # NZML-080 self-audit gap 3 fix: resolved + substantive + non-null period
+    # requires at least one applicable_redaction_id. A substantive binding with
+    # a known provision and a known period but no redaction attribution is
+    # contradictory — either we don't have redactions yet (pending_1b) or
+    # confidence is too low (act_only).
+    if (
+        b.get("target_status") == "resolved"
+        and b.get("case_class") == "substantive"
+        and b.get("disputed_period_start") is not None
+        and not (b.get("applicable_redaction_ids") or [])
+    ):
+        errors.append(
+            f"{where}: resolved + substantive + period_defined requires non-empty "
+            "applicable_redaction_ids. Downgrade to 'pending_1b' (missing IR redactions) "
+            "or 'act_only' (low-confidence) if no redaction attribution is available."
+        )
 
 
 def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
@@ -244,6 +302,9 @@ def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
     for r in redactions:
         validate_redaction(r, errors)
     validate_monotonic_redactions(redactions, errors)
+
+    for c in data.get("circular_bindings") or []:
+        validate_circular_binding(c, errors)
 
     for b in data.get("decision_provision_bindings") or []:
         validate_binding(b, errors)

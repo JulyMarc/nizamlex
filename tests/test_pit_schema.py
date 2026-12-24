@@ -290,6 +290,144 @@ class TestBindingInvariants(unittest.TestCase):
         self.assertEqual(errors, [], f"pending_1b binding should pass; got {errors}")
 
 
+class TestSelfAuditGaps(unittest.TestCase):
+    """Tests for the 3 schema gaps found in NZML-080 self-audit (gap 1-3)."""
+
+    # --- Gap 1: circular_bindings validator ---
+
+    def test_circular_binding_missing_required(self):
+        c = {"circular_id": "ZATCA-CIRC-001"}  # missing provision_id, effective_from
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertTrue(any("provision_id" in e for e in errors))
+        self.assertTrue(any("effective_from" in e for e in errors))
+
+    def test_circular_binding_bad_date(self):
+        c = {
+            "circular_id": "ZATCA-CIRC-001",
+            "provision_id": "sa-vat-law:prov-033",
+            "effective_from": "not-a-date",
+            "summary_en": "test",
+        }
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertTrue(any("not ISO-8601" in e for e in errors))
+
+    def test_circular_binding_effective_to_before_from(self):
+        c = {
+            "circular_id": "ZATCA-CIRC-001",
+            "provision_id": "sa-vat-law:prov-033",
+            "effective_from": "2024-01-01",
+            "effective_to": "2023-01-01",
+            "summary_en": "test",
+        }
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertTrue(any("before effective_from" in e for e in errors))
+
+    def test_circular_binding_no_summary_fails(self):
+        """A circular with no summary in either language is useless."""
+        c = {
+            "circular_id": "ZATCA-CIRC-001",
+            "provision_id": "sa-vat-law:prov-033",
+            "effective_from": "2024-01-01",
+            "summary_en": "",
+            "summary_ar": "",
+        }
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertTrue(any("summary_en / summary_ar" in e for e in errors))
+
+    def test_circular_binding_ok(self):
+        c = {
+            "circular_id": "ZATCA-CIRC-001",
+            "provision_id": "sa-vat-law:prov-033",
+            "effective_from": "2024-01-01",
+            "effective_to": "2024-12-31",
+            "summary_en": "ZATCA interpretation of Art 33 input-tax recovery.",
+            "summary_ar": "تفسير الهيئة لأحكام المادة 33.",
+            "source_url": "https://zatca.gov.sa/...",
+        }
+        errors = []
+        ps.validate_circular_binding(c, errors)
+        self.assertEqual(errors, [], f"valid circular should pass; got {errors}")
+
+    # --- Gap 2: pending_1b requires target_instrument ---
+
+    def test_pending_1b_without_target_instrument_fails(self):
+        b = {
+            "binding_id": "bind-00099",
+            "decision_id": "d",
+            "target_act": "sa-vat-ir",
+            "target_status": "pending_1b",
+            "target_provision_ids": [],
+            "target_instrument": None,  # WRONG for pending_1b
+            "disputed_period_start": "2023-01-01",
+            "disputed_period_end": "2023-12-31",
+            "applicable_redaction_ids": [],
+            "binding_confidence": "med",
+            "binding_method": "regex_v1",
+            "validated": False,
+            "validated_by": None,
+            "case_class": "substantive",
+        }
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(
+            any("pending_1b" in e and "target_instrument" in e for e in errors),
+            f"expected pending_1b target_instrument error, got {errors}",
+        )
+
+    # --- Gap 3: resolved + substantive + period requires applicable_redaction_ids ---
+
+    def test_resolved_substantive_period_requires_redactions(self):
+        b = {
+            "binding_id": "bind-00099",
+            "decision_id": "d",
+            "target_act": "sa-vat-law",
+            "target_status": "resolved",
+            "target_provision_ids": ["sa-vat-law:prov-002"],
+            "target_instrument": None,
+            "disputed_period_start": "2020-01-01",
+            "disputed_period_end": "2020-06-30",
+            "applicable_redaction_ids": [],  # WRONG — must have at least one
+            "binding_confidence": "high",
+            "binding_method": "manual",
+            "validated": True,
+            "validated_by": "owner",
+            "case_class": "substantive",
+        }
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertTrue(
+            any("applicable_redaction_ids" in e and "resolved" in e for e in errors),
+            f"expected resolved+substantive+period requires redactions error, got {errors}",
+        )
+
+    def test_act_only_substantive_with_period_ok(self):
+        """Degrading to act_only is the correct fallback when we have period but
+        no verified redactions (low-confidence path per NZML-087p)."""
+        b = {
+            "binding_id": "bind-00099",
+            "decision_id": "d",
+            "target_act": "sa-vat-law",
+            "target_status": "act_only",
+            "target_provision_ids": [],
+            "target_instrument": None,
+            "disputed_period_start": "2020-01-01",
+            "disputed_period_end": "2020-06-30",
+            "applicable_redaction_ids": [],
+            "binding_confidence": "low",
+            "binding_method": "regex_v1",
+            "validated": False,
+            "validated_by": None,
+            "case_class": "substantive",
+        }
+        errors = []
+        ps.validate_binding(b, errors)
+        self.assertEqual(errors, [], f"act_only fallback should pass; got {errors}")
+
+
 class TestBoundaryCrossingBinding(unittest.TestCase):
     """VJ-2022-1464 pattern: GSTC decides a 2019 VAT supply in 2021 under the
     5% statutory text. Boundary-crossing disputes bind to BOTH redactions."""

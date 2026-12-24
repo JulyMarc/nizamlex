@@ -45,6 +45,23 @@
       "description": "low-confidence bindings must default to act_only (no provision binding) per NZML-087p abstention rule",
       "if": { "properties": { "binding_confidence": { "const": "low" } }, "required": ["binding_confidence"] },
       "then": { "properties": { "target_status": { "const": "act_only" }, "target_provision_ids": { "maxItems": 0 } } }
+    },
+    {
+      "description": "pending_1b requires non-null target_instrument — the whole point of pending_1b is that the decision cites a specific IR-level Board/Ministerial decision we'll reconstruct in 1b. Without it, downgrade to act_only.",
+      "if": { "properties": { "target_status": { "const": "pending_1b" } }, "required": ["target_status"] },
+      "then": { "properties": { "target_instrument": { "type": "string", "minLength": 1 } }, "required": ["target_instrument"] }
+    },
+    {
+      "description": "resolved + substantive + period_defined requires non-empty applicable_redaction_ids. A substantive binding with known provision + known period but no redaction attribution is contradictory.",
+      "if": {
+        "properties": {
+          "target_status": { "const": "resolved" },
+          "case_class": { "const": "substantive" },
+          "disputed_period_start": { "type": "string" }
+        },
+        "required": ["target_status", "case_class", "disputed_period_start"]
+      },
+      "then": { "properties": { "applicable_redaction_ids": { "minItems": 1 } } }
     }
   ]
 }
