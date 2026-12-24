@@ -192,17 +192,25 @@ redactions in force during the disputed tax period. Fields:
 ## Act resolution for decisions
 
 **Hard rule**: resolve `target_act` from decision-number **prefix**
-(V/VT/VA/VD committee + decision-number pattern), NOT from body text.
+(plus audited per-decision overrides), NOT from body text.
 Every VAT decision jurisdictionally recites "نظام ضريبة الدخل" (Income
 Tax Law) in its preamble — body-regex matching misroutes **all** VAT
 decisions to CIT.
 
-**Enforcement status**: the prefix→target_act map is **deferred to
-NZML-087p pilot** which will populate `data/pit/act_prefix_map.json`
-from the 543-decision corpus (hardcoding prefixes in the validator
-before the map is verified would be brittle). Until the map exists
-the validator does NOT reject prefix mismatches — NZML-087p operators
-must apply the rule manually when writing binding fixtures.
+**Enforcement status**: active since NZML-087a. `validate_binding`
+checks `target_act` against `data/pit/act_prefix_map.json`:
+- `V-`, `VT-`, `VD-`, `VJ-`, `VR-`, `VSR-`, `VTR-` → VAT. The tax group is
+  compared, so `sa-vat-law`, `sa-vat-ir` and `gcc-vat-agreement` all pass;
+  another tax is an error.
+- `VA-` names the appellate forum (VAT + excise, and RETT in practice), not
+  the tax. It is unresolved: warning only. For such decisions read the docket
+  number in the header (`V`/`VT`/`RVT` VAT, `RET` RETT, `ST` excise).
+- `decision_overrides` lists the 28 corpus decisions that are not VAT despite
+  their ID (12 RETT, 16 excise). Overrides win over the prefix.
+- Unknown prefix → warning; audit it and extend the map.
+- **Limit**: chamber prefixes (`VD-`, `VJ-`, `VR-`, `VSR-`, `VTR-`) were audited
+  on 2020-2021 decisions only. In 2025-2026 headers the same chambers also
+  issue RETT decisions, so audit newer ones and add overrides first.
 
 ## Hijri↔Gregorian
 

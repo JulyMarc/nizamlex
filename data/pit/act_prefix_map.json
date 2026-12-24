@@ -1,0 +1,68 @@
+{
+  "_schema_version": 1,
+  "_source": "VAT GSTC 543-decision corpus, enumerate+hand-audit NZML-087a (2026-12-24)",
+  "_source_sha256": "496bbb731c7dee7b2a3bff9db03ffaa5fc64dfc7baa610381d415d5b4bc2d727",
+  "_comment": "Keys are upper-cased prefixes including the hyphen used in GSTC numbers. The validator compares the tax group (acts.json `group`), so a sa-vat-law prefix also admits sa-vat-ir and gcc-vat-agreement. decision_overrides win over the prefix; each was audited against the docket and subject in the decision body. sa-rett-law is the generic RETT alias: the M/84 vs A/84 choice depends on the disputed period. Chamber prefixes (VD-, VJ-, VR-, VSR-, VTR-) were audited on 2020-2021 decisions only: headers from 2025-2026 show the same chambers also issuing RETT decisions, so audit newer chamber-numbered decisions before relying on the map.",
+  "_committee_codes": {
+    "V-": "VAT docket number (appeals indexed by first-instance docket)",
+    "VT-": "VAT docket number, newer series (2025+)",
+    "VD-": "First-instance VAT chamber, Dammam",
+    "VJ-": "First-instance VAT chamber, Jeddah",
+    "VR-": "First-instance VAT chamber 1, Riyadh",
+    "VSR-": "First-instance VAT chamber 2, Riyadh",
+    "VTR-": "First-instance VAT chamber 3, Riyadh",
+    "VA-": "Appellate chamber for VAT AND excise; also hears RETT. Names the forum, not the tax"
+  },
+  "_corpus_counts": {
+    "V-": 249,
+    "VA-": 100,
+    "VD-": 41,
+    "VJ-": 33,
+    "VR-": 25,
+    "VSR-": 31,
+    "VT-": 30,
+    "VTR-": 34
+  },
+  "map": {
+    "V-": "sa-vat-law",
+    "VT-": "sa-vat-law",
+    "VD-": "sa-vat-law",
+    "VJ-": "sa-vat-law",
+    "VR-": "sa-vat-law",
+    "VSR-": "sa-vat-law",
+    "VTR-": "sa-vat-law"
+  },
+  "unresolved_prefixes": [
+    "VA-"
+  ],
+  "decision_overrides": {
+    "V-246688-2024": {"target_act": "sa-rett-law", "docket": "R-246688-2024"},
+    "VA-2026-264550": {"target_act": "sa-rett-law", "docket": "RET-2025-261735"},
+    "VA-2026-272675": {"target_act": "sa-excise-law", "docket": "ST-2025-265197"},
+    "VA-2026-272676": {"target_act": "sa-excise-law", "docket": "ST-2025-265195"},
+    "VA-2026-272677": {"target_act": "sa-excise-law", "docket": "ST-2025-265194"},
+    "VA-2026-272911": {"target_act": "sa-excise-law", "docket": "ST-2025-272911"},
+    "VA-2026-272922": {"target_act": "sa-excise-law", "docket": "ST-2025-272922"},
+    "VA-2026-272923": {"target_act": "sa-excise-law", "docket": "ST-2025-272923"},
+    "VA-2026-277910": {"target_act": "sa-rett-law", "docket": "RET-2025-268106"},
+    "VA-2026-277920": {"target_act": "sa-rett-law", "docket": "RET-2025-268741"},
+    "VA-2026-279145": {"target_act": "sa-rett-law", "docket": "RET-2025-271805"},
+    "VA-2026-280772": {"target_act": "sa-rett-law", "docket": "RET-2026-280772"},
+    "VA-2026-280773": {"target_act": "sa-rett-law", "docket": "RET-2025-271807"},
+    "VA-2026-280997": {"target_act": "sa-rett-law", "docket": "RET-2025-269984"},
+    "VA-2026-281187": {"target_act": "sa-excise-law", "docket": "ST-2025-270905"},
+    "VA-2026-281253": {"target_act": "sa-rett-law", "docket": "RET-2025-271271"},
+    "VA-2026-281443": {"target_act": "sa-rett-law", "docket": "RET-2025-272254"},
+    "VA-2026-281623": {"target_act": "sa-excise-law", "docket": "ST-2026-276028"},
+    "VA-2026-281625": {"target_act": "sa-excise-law", "docket": "ST-2026-276025"},
+    "VA-2026-281626": {"target_act": "sa-excise-law", "docket": "ST-2026-276024"},
+    "VA-2026-281627": {"target_act": "sa-excise-law", "docket": "ST-2026-276023"},
+    "VA-2026-281628": {"target_act": "sa-excise-law", "docket": "ST-2026-276024"},
+    "VA-2026-281630": {"target_act": "sa-excise-law", "docket": "ST-2026-276021"},
+    "VA-2026-281631": {"target_act": "sa-excise-law", "docket": "ST-2026-276020"},
+    "VA-2026-282044": {"target_act": "sa-rett-law", "docket": "RET-2025-273315"},
+    "VA-2026-282112": {"target_act": "sa-rett-law", "docket": "RET-2025-273042"},
+    "VA-2026-282159": {"target_act": "sa-excise-law", "docket": "ST-2026-275546"},
+    "VA-2026-282162": {"target_act": "sa-excise-law", "docket": "ST-2026-276026"}
+  }
+}

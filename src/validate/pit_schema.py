@@ -36,6 +36,10 @@ Invariants enforced at validator level:
   19. provision_id prefix must match act_id (NZML-080 round-6 N2).
   20. act_succession predecessor_act_id != successor_act_id (N2).
   21. is_landmark_en == true implies landmark_reason non-empty.
+  22. Binding target_act must share the tax group of the act that
+      `data/pit/act_prefix_map.json` assigns to the decision (per-decision
+      override first, then prefix). Unknown or ambiguous prefixes such as
+      VA- (VAT + excise + RETT appeals) warn only (NZML-087a).
 
 Invariants enforced OUTSIDE validator level (git / CI / design):
   - Signed-redaction immutability is a git commit-hook concern, NOT
@@ -44,12 +48,6 @@ Invariants enforced OUTSIDE validator level (git / CI / design):
     reject any change. Until that hook ships it is enforced by
     convention (see docs/pit-pivot-master-plan-v2-2026-12-23.md
     §Validation §G6).
-  - Act-resolution for decision bindings (prefix-driven, per Master
-    Plan v2 §decision_provision_bindings) is a data-driven check that
-    requires `data/pit/act_prefix_map.json` first. Current validator
-    reports NO error on prefix→target_act mismatch; the map is
-    deferred to NZML-087p so the first real pilot can populate it from
-    the 543-decision corpus rather than hardcoding.
   - Instrument-effects↔redaction cross-check ("every effect on act X
     has at least one redaction attributed to its instrument") is a
     WARN-level check deferred (NZML-080 round-6 gap 5) until real
@@ -61,9 +59,13 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 from typing import Any
+
+# Allow direct execution (`python3 src/validate/pit_schema.py`).
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.pit.hijri import lookup as hijri_lookup
 from src.pit.signing import (
@@ -128,6 +130,36 @@ def _resolve_act_id(act_id: str | None) -> str | None:
     if act_id in ACTS_REGISTRY:
         return act_id
     return LEGACY_TO_CANONICAL.get(act_id)
+
+
+# NZML-087a: decision prefix → act map, hand-audited on the GSTC corpus.
+_PREFIX_MAP_PATH = PIT_DIR / "act_prefix_map.json"
+ACT_PREFIX_MAP: dict[str, str] = {}
+DECISION_ACT_OVERRIDES: dict[str, dict] = {}
+try:
+    with _PREFIX_MAP_PATH.open() as _f:
+        _prefix_data = json.load(_f)
+    ACT_PREFIX_MAP = _prefix_data["map"]
+    DECISION_ACT_OVERRIDES = _prefix_data["decision_overrides"]
+except (OSError, json.JSONDecodeError, KeyError) as _prefix_exc:
+    print(f"[pit_schema warn] could not load act_prefix_map.json: {_prefix_exc!r}")
+
+# Matches `gstc-tvac-v-114985-2022`, `gstc-vj-2022-1464` and `V-114985-2022`.
+_DECISION_ID_RE = re.compile(r"^(?:gstc-(?:[a-z]+-)?)?([a-z]+-)(\d[\d-]*)", re.IGNORECASE)
+
+
+def _expected_act_for_decision(decision_id: str | None) -> str | None:
+    """Return the act implied by a decision ID, or None if undetermined."""
+    m = _DECISION_ID_RE.match(decision_id or "")
+    if not m:
+        return None
+    prefix = m.group(1).upper()
+    override = DECISION_ACT_OVERRIDES.get(prefix + m.group(2).rstrip("-"))
+    return override["target_act"] if override else ACT_PREFIX_MAP.get(prefix)
+
+
+def _act_group(act_id: str | None) -> str | None:
+    return ACTS_REGISTRY.get(_resolve_act_id(act_id) or "", {}).get("group")
 
 
 class PITValidationError(Exception):
@@ -510,7 +542,7 @@ def validate_circular_binding(c: dict, errors: list[str]) -> None:
         errors.append(f"{where}: at least one of summary_en / summary_ar must be non-empty")
 
 
-def validate_binding(b: dict, errors: list[str]) -> None:
+def validate_binding(b: dict, errors: list[str], warnings: list[str] | None = None) -> None:
     where = f"binding {b.get('binding_id', '<?>')}"
     _check_required(
         b,
@@ -624,6 +656,20 @@ def validate_binding(b: dict, errors: list[str]) -> None:
             errors.append(
                 f"{where}: target_provision_id `{pid}` prefix does not match target_act `{tgt_act}`"
             )
+    # NZML-087a: the decision ID, not the body text, determines the tax.
+    # Compare groups so that VAT decisions may bind to the Law or the IR.
+    expected_act = _expected_act_for_decision(b.get("decision_id"))
+    if expected_act is None:
+        if warnings is not None:
+            warnings.append(
+                f"{where}: decision_id `{b.get('decision_id')}` has an unknown or ambiguous "
+                "prefix; target_act not checked (data/pit/act_prefix_map.json)"
+            )
+    elif _act_group(tgt_act) != _act_group(expected_act):
+        errors.append(
+            f"{where}: target_act `{tgt_act}` conflicts with `{expected_act}` expected for "
+            f"decision_id `{b.get('decision_id')}` (data/pit/act_prefix_map.json)"
+        )
     # NZML-080 round-6 N4e: disputed_period_end >= disputed_period_start.
     dps = b.get("disputed_period_start")
     dpe = b.get("disputed_period_end")
@@ -680,7 +726,7 @@ def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
 
     bindings = data.get("decision_provision_bindings") or []
     for b in bindings:
-        validate_binding(b, errors)
+        validate_binding(b, errors, warnings)
     _check_unique(bindings, "binding_id", "decision_provision_bindings", errors)
 
     # ========================================================================
@@ -856,5 +902,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    import sys
     sys.exit(main())

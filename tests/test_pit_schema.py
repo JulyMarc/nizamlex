@@ -1050,5 +1050,57 @@ class TestNeonRound6Fixes(unittest.TestCase):
         self.assertEqual(body_en_src_errs, [], "body_en_source not currently validator-enforced")
 
 
+class TestDecisionPrefixMap(unittest.TestCase):
+    """NZML-087a: decision ID → target_act consistency."""
+
+    def _check(self, decision_id: str, target_act: str) -> tuple[list[str], list[str]]:
+        errors, warnings = ps.validate_bundle({"decision_provision_bindings": [{
+            "binding_id": "bind-1", "decision_id": decision_id,
+            "target_act": target_act, "target_status": "act_only",
+            "binding_confidence": "med", "binding_method": "manual",
+            "case_class": "procedural",
+        }]})
+        return errors, warnings
+
+    def test_known_prefix_matches(self):
+        # Law and IR belong to the same tax; ID case and form do not matter.
+        for did in ("gstc-tvac-v-114985-2022", "gstc-vj-2022-1464", "VTR-2021-361"):
+            for act in ("sa-vat-law", "sa-vat-law-m113", "sa-vat-ir"):
+                with self.subTest(did=did, act=act):
+                    self.assertEqual(self._check(did, act), ([], []))
+
+    def test_known_prefix_mismatch_fails(self):
+        for act in ("sa-cit-law", "sa-excise-law", "sa-rett-law"):
+            with self.subTest(act=act):
+                errors, _ = self._check("gstc-tvac-v-114985-2022", act)
+                self.assertTrue(any("act_prefix_map" in e for e in errors), errors)
+
+    def test_unknown_or_ambiguous_prefix_warns_only(self):
+        for did in ("gstc-tvac-xq-2027-1", "gstc-tvac-va-2020-02", "no-number"):
+            with self.subTest(did=did):
+                errors, warnings = self._check(did, "sa-vat-law")
+                self.assertEqual(errors, [])
+                self.assertEqual(len(warnings), 1)
+
+    def test_override_wins_over_prefix(self):
+        # A V- ID whose docket is a RETT dispute, and an excise VA- decision.
+        for did, act in (("gstc-tvac-v-246688-2024", "sa-rett-law"),
+                         ("gstc-tvac-va-2026-281187", "sa-excise-law")):
+            with self.subTest(did=did):
+                self.assertEqual(self._check(did, act), ([], []))
+                errors, _ = self._check(did, "sa-vat-law")
+                self.assertTrue(any("act_prefix_map" in e for e in errors), errors)
+
+    def test_map_is_internally_consistent(self):
+        data = json.loads((ROOT / "data/pit/act_prefix_map.json").read_text())
+        self.assertEqual(sum(data["_corpus_counts"].values()), 543)
+        self.assertEqual(set(data["_corpus_counts"]),
+                         set(data["map"]) | set(data["unresolved_prefixes"]))
+        acts = list(data["map"].values()) + [
+            o["target_act"] for o in data["decision_overrides"].values()]
+        for act in acts:
+            self.assertIn(act, ps.ACTS_REGISTRY)
+
+
 if __name__ == "__main__":
     unittest.main()
