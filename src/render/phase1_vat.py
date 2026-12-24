@@ -38,6 +38,7 @@ from core import (
     t,
     translation_badge,
 )
+from pit_viewer import article_versions_html, earlier_version_html, law_date_picker
 
 
 def render_article_page(
@@ -46,6 +47,7 @@ def render_article_page(
     total: int,
     all_decisions: dict,
     act_meta: dict,
+    versions: list[dict],
 ) -> str:
     n = int(art["article_number"])
     path = f"/{lang}/sa/vat/law/article-{n}/"
@@ -132,6 +134,7 @@ def render_article_page(
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        + article_versions_html(versions, lang)
         # W0.1: unified history block — no-op today (VAT Phase 1 articles ship
         # without amendments[]), but wired so a future Wave 3 BOE re-ingest of
         # VAT Law M/113 can show the per-article timeline without a render-site
@@ -156,7 +159,8 @@ def render_article_page(
 # Full-law single-page view (ConsultantPlus pattern)
 # ============================================================
 
-def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisions: dict) -> str:
+def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisions: dict,
+                    versions: dict[int, list[dict]]) -> str:
     path = f"/{lang}/sa/vat/law/"
     other_path = f'/{"ar" if lang == "en" else "en"}/sa/vat/law/'
     title = t(
@@ -223,6 +227,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
                 f'<span class="anchor">#</span>'
                 f"</h3>"
                 f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+                f"{earlier_version_html(versions[n], lang)}"
                 "</article>"
             )
         body_sections.append(ch_header + "".join(art_blocks) + "</section>")
@@ -279,6 +284,7 @@ def render_law_page(articles: list[dict], lang: str, act_meta: dict, all_decisio
         + consolidation_banner(lang, VAT_LAW_ACT_ID)
         + source_meta_line(lang, act_meta, act_meta.get("version_date", "2020-07-01"), "M/113")
         + translation_badge(lang)
+        + law_date_picker(versions, lang)
         + "".join(body_sections)
         + "</div></div></div>"
         + footer_html(lang)

@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("parse", "pit", "render")]
 import build_vat_law  # noqa: E402
 import vat_law_boe as law  # noqa: E402
-from phase1_vat import render_article_page  # noqa: E402
+from phase1_vat import render_article_page, render_law_page  # noqa: E402
+from pit_viewer import load_versions  # noqa: E402
 
 
 class TestCompare(unittest.TestCase):
@@ -58,11 +59,34 @@ class TestVersions(unittest.TestCase):
     def test_pages_show_the_right_date(self):
         expected = {1: ("1 January 2018", '"2018-01-01"'), 2: ("1 July 2020", '"2020-07-01"'),
                     49: ("10 January 2020", '"2020-01-10"')}
+        versions = load_versions(list(self.site.values()))
         for n, (text, iso) in expected.items():
-            page = render_article_page(self.site[n], "en", 53, {}, {})
+            page = render_article_page(self.site[n], "en", 53, {}, {}, versions[n])
             self.assertEqual(page.count(f"ext in force since {text}"), 2)  # meta line and citation
             self.assertIn(f'"legislationDateVersion": {iso}', page)
-        self.assertNotIn("2020-07-01", render_article_page(self.site[1], "en", 53, {}, {}))
+        self.assertNotIn("2020-07-01", render_article_page(self.site[1], "en", 53, {}, {}, versions[1]))
+
+    def test_law_page_carries_the_earlier_texts(self):
+        articles = [self.site[n] for n in sorted(self.site)]
+        versions = load_versions(articles)
+        for lang in ("en", "ar"):
+            page = render_law_page(articles, lang, {}, {}, versions)
+            self.assertEqual(page.count('<details class="earlier"'), 2)
+            self.assertIn('data-from="2018-01-01" data-to="2020-06-30"', page)
+            self.assertIn('data-from="2018-01-01" data-to="2020-01-09"', page)
+
+    def test_unsigned_versions_carry_a_note(self):
+        versions = load_versions(list(self.site.values()))
+        for n in (2, 49):
+            page = render_article_page(self.site[n], "en", 53, {}, {}, versions[n])
+            unsigned = any(not v["signed"] for v in versions[n])
+            self.assertEqual(page.count("We have not finished our review"), int(unsigned))
+        self.assertNotIn('id="versions"', render_article_page(self.site[1], "en", 53, {}, {}, versions[1]))
+
+    def test_site_text_that_differs_from_the_version_stops_the_build(self):
+        changed = {**self.site[2], "body_ar": self.site[2]["body_ar"].replace("15%", "5%")}
+        with self.assertRaises(SystemExit):
+            load_versions([changed])
 
 
 if __name__ == "__main__":

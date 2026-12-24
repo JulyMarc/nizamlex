@@ -1,42 +1,25 @@
-"""Point-in-Time viewer renderer (NZML-079 refactor step 8 stub; NZML-090 target).
+"""Point-in-time parts of the VAT Law pages (NZML-090) and the build-time signature gate (NZML-081).
 
-Planned contents for NZML-090 (Pathfinder 1a VAT Law M/113):
-  - render_pit_act_page(act_id, lang) — latest redaction consolidated HTML
-    (SEO surface) + static HTML changelog + static `<link rel="alternate">`
-    to same-origin `/data/pit/<act>/<provision>.json` and `.md` twins.
-  - render_pit_article_page(provision_id, lang) — latest redaction's text,
-    full EN/AR pair where `body_en` present per NZML-082 Option C, plus
-    date-picker JS loading PIT JSON bundle from R2 (CORS-free; R2 bucket
-    `nizamlex-pit` provisioned per NZML-078).
-  - render_pit_diff_fragment(prev_redaction_id, next_redaction_id, lang) —
-    word-level diff (red/green tokens; emphasize numbers / dates /
-    percentages / decree-numbers / Arabic negations) consumed by
-    client-side JS; no server round-trip.
-  - gap_banner(start_date, end_date, instrument_id, lang) — abstention
-    banner for unverified intervals per Master Plan v2 §6 G-protocol.
-  - transitional_note_banner(redaction, lang) — Warning for redactions
-    with `has_transitional_rules: true`.
-  - en_delta_summary rendering for historical redactions with
-    body_en == null (per NZML-082 Option C + UI-asymmetry banner proviso).
+Only Articles 2 and 49 ever changed, so earlier texts are written into the static
+pages: crawlers and readers without JavaScript see them, and the date picker in
+APP_JS only shows or hides what is already there. No bundle or storage is needed.
 
-NZML-081 build-time hash gate — IMPLEMENTED NOW (design §11.3). The
-renderer stays a stub until NZML-090 but the gate is self-sufficient:
-`pit_build_gate(pit_dir)` → exits 7 on any signature verification
-failure OR dangling source_amendment_event_id FK. Called by any build
-step that touches PIT output.
+- load_versions(articles): versions from data/pit; stops the build if the site text
+  and the current version differ.
+- law_date_picker / earlier_version_html: full-law page.
+- article_versions_html: version list, earlier text and word diff on article pages.
+- pit_build_gate(pit_dir): signature and foreign-key gate, exit code 7.
 
-Stays a stub until NZML-079 final build.py reduction ships (this file),
-NZML-080 schema finalized (data/pit/ layout), NZML-081 G6 review tool
-captures first signed redaction, and NZML-083-088 produce the VAT Law
-pathfinder corpus.
-
-NOT invoked by main() yet — router.py dispatch picks pit_viewer only
-for acts carrying `pit_ready: true` in their registry entry.
+Versions that the owner has not signed are shown with a visible note. Earlier
+versions have the Arabic text plus an English summary (docs/body-en-policy.md).
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
+from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 _THIS = Path(__file__).resolve()
@@ -48,6 +31,180 @@ from src.pit.signing import (  # noqa: E402
     signature_mismatch_reason,
     verify_signature,
 )
+
+sys.path.insert(0, str(_THIS.parent))
+from core import bidi_safe, esc, t  # noqa: E402
+
+PIT_DIR = _REPO / "data" / "pit"
+CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
+MONTHS_AR = ("يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر").split()
+KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي"), "royal_order": ("Royal Order", "الأمر الملكي")}
+# Notes the version records do not carry. Article 2 stated no rate before July 2020.
+NOTES = {("2", "2018-01-01"): (
+    'This text states no rate. Until 30 June 2020 the standard rate was 5%, the basic rate in '
+    '<a href="/en/sa/vat/gcc/article-25/">Article 25 of the GCC VAT Agreement</a>. '
+    'Some supplies under contracts made before 11 May 2020 could keep the 5% rate after that: see '
+    '<a href="/en/sa/vat/ir/article-79/">Article 79 of the Implementing Regulations</a>.',
+    'لا يذكر هذا النص نسبة للضريبة. وحتى 30 يونيو 2020 كانت النسبة الأساسية 5%، وهي النسبة الواردة في '
+    '<a href="/ar/sa/vat/gcc/article-25/">المادة 25 من الاتفاقية الموحدة</a>. '
+    'وجاز إبقاء نسبة 5% بعد ذلك لبعض التوريدات المرتبطة بعقود أُبرمت قبل 11 مايو 2020: انظر '
+    '<a href="/ar/sa/vat/ir/article-79/">المادة 79 من اللائحة التنفيذية</a>.'),
+    ("49", "2018-01-01"): (
+    'The words <span lang="ar" dir="rtl">«العل به»</span> are printed this way on the Bureau of Experts page. '
+    'This looks like a misprint for <span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
+    'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، ويبدو أنها خطأ مطبعي والمقصود «العلم به».')}
+
+
+def _day(iso: str, lang: str) -> str:
+    d = date.fromisoformat(iso)
+    return t(lang, f"{d.day} {d:%B %Y}", f"{d.day} {MONTHS_AR[d.month - 1]} {d.year}")
+
+
+def _letters(text: str) -> str:
+    """Letters and digits only, NFC folding left to the signing recipe."""
+    return "".join(re.findall(r"[^\W_]", re.sub(r"[\u064b-\u0652\u0640]", "", text)))
+
+
+def load_versions(articles: list[dict], pit_dir: Path = PIT_DIR) -> dict[int, list[dict]]:
+    """{article number: versions, newest first}, each with `instrument` and `signed`."""
+    act = pit_dir / "sa-vat-law"
+    instruments = {i["instrument_id"]: i for i in
+                   json.loads((pit_dir / "instruments.json").read_text(encoding="utf-8"))["instruments"]}
+    events = {e["event_id"]: e for f in (act / "amendment_events.json", act / "staging" / "held" / "amendment_events.json")
+              if f.exists() for e in json.loads(f.read_text(encoding="utf-8"))["amendment_events"]}
+    found: dict[str, dict] = {}
+    for path in [*(act / "redactions").rglob("prov-*.json"), *(act / "staging").rglob("prov-*.json")]:
+        r = json.loads(path.read_text(encoding="utf-8"))
+        found.setdefault(r["redaction_id"], r)  # signed records come first
+    out: dict[int, list[dict]] = {}
+    for r in found.values():
+        event = events[r["source_amendment_event_ids"][0]]
+        out.setdefault(int(r["display_number"]), []).append(
+            {**r, "instrument": instruments[event["instrument_id"]], "signed": bool(r["sha256_signed"])})
+    for art in articles:
+        n = int(art["article_number"])
+        out[n].sort(key=lambda r: r["effective_from_gregorian"], reverse=True)
+        if _letters(out[n][0]["body_ar"]) != _letters(art["body_ar"]) or \
+                out[n][0]["effective_from_gregorian"] != art["effective_date"]:
+            raise SystemExit(f"Article {n}: the site text or date differs from the current version in data/pit")
+    return out
+
+
+def _period(v: dict, lang: str) -> str:
+    start = _day(v["effective_from_gregorian"], lang)
+    if not v["effective_to_gregorian"]:
+        return t(lang, f"Since {start}", f"منذ {start}")
+    end = _day(v["effective_to_gregorian"], lang)
+    return t(lang, f"{start} to {end}", f"من {start} إلى {end}")
+
+
+def _instrument(v: dict, lang: str) -> str:
+    i = v["instrument"]
+    number = i["decree_number"] if lang == "en" else i["decree_number"].replace("M/", "م/").replace("A/", "أ/")
+    y, m, d = i["hijri_date"].split("/")
+    return f"{KIND[i['kind']][lang == 'ar']} {number} " + t(lang, f"of {int(d)}/{int(m)}/{y}H", f"وتاريخ {int(d)}/{int(m)}/{y}هـ")
+
+
+def _unsigned_note(versions: list[dict], lang: str) -> str:
+    if all(v["signed"] for v in versions):
+        return ""
+    return '<p class="pit-note">' + t(
+        lang, "We have not finished our review of the versions of this article. Check the official source before you "
+              "rely on them.",
+        "لم نُنهِ مراجعة نُسخ هذه المادة بعد. يُرجى الرجوع إلى المصدر الرسمي قبل الاعتماد عليها.") + "</p>"
+
+
+def _earlier_body(v: dict, lang: str) -> str:
+    note = NOTES.get((v["display_number"], v["effective_from_gregorian"]))
+    summary = ""
+    if lang == "en":
+        summary = (f'<p>{esc(v["en_delta_summary"])}</p>'
+                   '<p class="pit-note">Earlier versions are shown in Arabic with an English summary, '
+                   "not a full translation.</p>")
+    return (summary + (f"<p>{note[lang == 'ar']}</p>" if note else "")
+            + f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{esc(bidi_safe(v["body_ar"].strip()))}</div>')
+
+
+def earlier_version_html(versions: list[dict], lang: str) -> str:
+    """Collapsed earlier texts under an article on the full-law page."""
+    return "".join(
+        f'<details class="earlier" data-from="{v["effective_from_gregorian"]}" data-to="{v["effective_to_gregorian"]}">'
+        f'<summary>{t(lang, "Earlier text", "النص السابق")}: {_period(v, lang)}</summary>{_unsigned_note(versions, lang)}{_earlier_body(v, lang)}</details>'
+        for v in versions[1:])
+
+
+def law_date_picker(versions: dict[int, list[dict]], lang: str) -> str:
+    start = min(v["effective_from_gregorian"] for vs in versions.values() for v in vs)
+    changed = [(n, vs[0]) for n, vs in sorted(versions.items()) if len(vs) > 1]
+    listed = t(lang, ", ", "، ").join(
+        f'<a href="#article-{n}">{t(lang, f"Article {n}", f"المادة {n}")}</a> '
+        f'({_day(v["effective_from_gregorian"], lang)})' for n, v in changed)
+    total, count = len(versions), len(changed)
+    says = {
+        "same": t(lang, "On {d} the Law read as it does now.", "كان نص النظام في {d} مطابقًا للنص الحالي."),
+        "past": t(lang, "Showing the Law as it stood on {d}. Different from the current text: ",
+                  "يُعرض النظام كما كان في {d}. ما يختلف عن النص الحالي: "),
+        "before": t(lang, "The Law took effect on {s}. The current text is shown.",
+                    "بدأ العمل بالنظام في {s}. يُعرض النص الحالي."),
+        "future": t(lang, "That date is in the future. The current text is shown.",
+                    "هذا التاريخ في المستقبل. يُعرض النص الحالي."),
+    }
+    attrs = "".join(f' data-{k}="{esc(v.replace("{s}", _day(start, lang)))}"' for k, v in says.items())
+    return (
+        f'<section class="asof" data-start="{start}"{attrs}>'
+        f'<div class="asof-row" hidden><label for="asof-date">{t(lang, "Show the Law as of", "عرض النظام كما كان في")}</label>'
+        f'<input type="date" id="asof-date" min="{start}">'
+        f'<button type="button" class="theme-btn asof-reset">{t(lang, "Current text", "النص الحالي")}</button></div>'
+        '<p class="asof-status" role="status"></p>'
+        f'<p class="asof-note">' + t(
+            lang, f"{count} of {total} articles have changed since {_day(start, lang)}: {listed}. "
+                  f"List of amendments checked on {_day(CHECKED_ON, lang)}.",
+            f"تغيّرت {'مادتان' if count == 2 else count} من أصل {total} مادة منذ {_day(start, lang)}: {listed}. "
+            f"رُوجعت قائمة التعديلات في {_day(CHECKED_ON, lang)}.")
+        + "</p></section>")
+
+
+def _word_diff(old: str, new: str) -> str:
+    """Word-level diff, or "" when the article was rewritten and a diff would not help."""
+    a, b = old.split(), new.split()
+    m = SequenceMatcher(None, a, b, autojunk=False)
+    if m.ratio() < 0.4:
+        return ""
+    parts = []
+    for op, i1, i2, j1, j2 in m.get_opcodes():
+        if op == "equal":
+            parts.append(esc(" ".join(a[i1:i2])))
+            continue
+        if i2 > i1:
+            parts.append(f"<del>{esc(' '.join(a[i1:i2]))}</del>")
+        if j2 > j1:
+            parts.append(f"<ins>{esc(' '.join(b[j1:j2]))}</ins>")
+    return " ".join(parts)
+
+
+def article_versions_html(versions: list[dict], lang: str) -> str:
+    if len(versions) < 2:
+        return ""
+    rows, texts = [], []
+    for k, v in enumerate(versions):
+        what = t(lang, "current text, shown above", "النص الحالي المعروض أعلاه") if k == 0 else t(lang, "earlier text", "نص سابق")
+        by = _instrument(v, lang)
+        rows.append(f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker">{"●" if k == 0 else "○"}</span>'
+                    f'<div class="tl-body"><span class="tl-head">{_period(v, lang)}: {what}</span>'
+                    f'<span class="tl-date">{by}</span></div></li>')
+        if k == 0:
+            texts.append(_unsigned_note(versions, lang))
+            continue
+        texts.append(f'<h4>{t(lang, "Text in force", "النص النافذ")} {_period(v, lang)[0].lower() + _period(v, lang)[1:]}</h4>'
+                     + _earlier_body(v, lang))
+        diff = _word_diff(v["body_ar"], versions[k - 1]["body_ar"])
+        if diff:
+            texts.append(f'<h4>{t(lang, "What changed (Arabic text)", "ما الذي تغيّر")}</h4>'
+                         f'<div class="body body-ar vdiff" lang="ar" dir="rtl" translate="no">{diff}</div>'
+                         f'<p class="pit-note">{t(lang, "Underlined: added.", "ما تحته خط: مضاف.")}{t(lang, " Struck through: removed.", " المشطوب: محذوف.") if "<del>" in diff else ""}</p>')
+    return (f'<section class="pit-history" id="versions"><h3>{t(lang, "Versions of this article", "نُسخ هذه المادة")}</h3>'
+            f'<ul class="pit-timeline">{"".join(rows)}</ul>{"".join(texts)}</section>')
+
 
 EXIT_SIG_FAILURE = 7
 """Hard failure code reserved for build-time hash gate. Any non-zero

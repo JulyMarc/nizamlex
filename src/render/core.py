@@ -226,7 +226,6 @@ a:hover { text-decoration: underline; }
   font-size: 13px; color: var(--muted); margin: 0 0 24px;
   display: flex; flex-wrap: wrap; gap: 14px;
 }
-.article-page .meta-line span { white-space: nowrap; }
 .article-page .meta-line .dot { color: var(--line); }
 
 /* NZML-043 boe-ingested acts: status pills + amendment timeline */
@@ -259,13 +258,34 @@ a:hover { text-decoration: underline; }
 .pit-timeline:before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
 [dir="rtl"] .pit-timeline:before { left: auto; right: 7px; }
 .tl-row { display: flex; gap: 10px; margin: 0 0 8px; position: relative; }
-[dir="rtl"] .tl-row { flex-direction: row-reverse; }
 .tl-marker { color: var(--accent); font-size: 14px; line-height: 1; z-index: 1; padding: 0 2px; background: var(--bg); min-width: 14px; text-align: center; }
 .tl-current .tl-marker { color: var(--accent); font-size: 16px; }
 .tl-body { flex: 1; font-size: 14px; }
 .tl-head { font-weight: 500; }
 .tl-date { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .pit-note { font-size: 12px; color: var(--muted); font-style: italic; margin: 10px 0 0; line-height: 1.5; }
+/* NZML-090 date picker and earlier versions */
+[hidden] { display: none !important; }
+.asof { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.asof-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.asof-row label { font-weight: 600; }
+.asof-row input { font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 5px 8px; color-scheme: dark; }
+[data-theme="light"] .asof-row input { color-scheme: light; }
+.asof-row .asof-reset { padding: 7px 12px; }
+.asof-status { margin: 10px 0 0; }
+.asof-status:empty { display: none; }
+.asof-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.asof-row[hidden] ~ .asof-note { margin-top: 0; }
+.earlier { margin: 14px 0 0; }
+.earlier > summary { cursor: pointer; font-size: 14px; color: var(--muted); padding: 4px 0; }
+.earlier > summary:hover { color: var(--text); }
+.earlier p, .pit-history p { font-size: 14px; margin: 8px 0; }
+.earlier.in-force { border-inline-start: 3px solid var(--warn); padding-inline-start: 14px; }
+.earlier.in-force > summary { color: var(--text); font-weight: 600; }
+.pit-history h4 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; }
+.pit-history .body-ar, .earlier .body-ar { font-family: var(--font-ar) !important; }
+.vdiff ins { text-decoration: underline; text-underline-offset: 5px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.vdiff del { color: var(--muted); }
 .act-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .act-list > li { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; transition: border-color 0.15s; }
 .act-list > li:hover { border-color: var(--accent); }
@@ -513,6 +533,59 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('nizamlex-theme', next); } catch (e) {}
     });
+  }
+
+  // Law as of a date: every text is already in the page, this shows and hides it.
+  var asof = document.querySelector('.asof');
+  if (asof) {
+    var input = asof.querySelector('input');
+    var status = asof.querySelector('.asof-status');
+    var lang = document.documentElement.lang;
+    var now = new Date();
+    var today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var name = function (iso) {
+      return new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : 'en-GB',
+        { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    };
+    var show = function (iso) {
+      var valid = /^\\d{4}-\\d{2}-\\d{2}$/.test(iso) && !isNaN(Date.parse(iso));
+      var past = valid && iso >= asof.dataset.start && iso <= today;
+      var changed = [];
+      document.querySelectorAll('.article-inline').forEach(function (art) {
+        var old = null;
+        art.querySelectorAll('.earlier').forEach(function (d) {
+          var hit = past && iso >= d.dataset.from && iso <= d.dataset.to;
+          d.open = hit;
+          d.classList.toggle('in-force', hit);
+          if (hit) old = d;
+        });
+        var body = art.querySelector('.body');
+        if (body) body.hidden = !!old;
+        if (old) changed.push(art);
+      });
+      status.textContent = '';
+      if (valid) {
+        var key = iso > today ? 'future' : iso < asof.dataset.start ? 'before' : changed.length ? 'past' : 'same';
+        status.textContent = asof.dataset[key].replace('{d}', name(iso));
+        changed.forEach(function (art, i) {
+          if (i) status.append(lang === 'ar' ? '، ' : ', ');
+          var a = document.createElement('a');
+          a.href = '#' + art.id;
+          a.textContent = art.querySelector('h3 a').textContent;
+          status.append(a);
+        });
+        if (changed.length) status.append('.');
+      }
+      var url = new URL(location.href);
+      if (valid) url.searchParams.set('date', iso); else url.searchParams.delete('date');
+      history.replaceState(null, '', url);
+    };
+    input.max = today;
+    input.addEventListener('change', function () { show(input.value); });
+    asof.querySelector('.asof-reset').addEventListener('click', function () { input.value = ''; show(''); });
+    asof.querySelector('.asof-row').hidden = false;
+    var asked = new URLSearchParams(location.search).get('date');
+    if (asked) { input.value = asked; show(input.value); }
   }
 
   // Scrollspy for the full-law page nav
@@ -1225,6 +1298,17 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-24",
+            t(lang, "VAT Law: read the text as of any date", "نظام ضريبة القيمة المضافة: عرض النص في أي تاريخ"),
+            t(
+                lang,
+                "The full VAT Law page now has a date field. Pick a date and it shows the Law as it stood then. Only "
+                "Articles 2 and 49 have changed since 1 January 2018; their pages now show the earlier Arabic text, "
+                "an English summary and the dates.",
+                "تتضمن صفحة النظام الكاملة الآن حقلًا للتاريخ يعرض النظام كما كان في اليوم المختار. لم تتغير منذ 1 يناير "
+                "2018 إلا المادتان 2 و49، وتعرض صفحتاهما الآن النص السابق وتواريخ النفاذ."),
+        ),
         (
             "2026-12-24",
             t(lang, "GCC VAT Agreement, VAT Law and e-invoicing: notices, dates and text corrected",

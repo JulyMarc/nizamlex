@@ -100,6 +100,7 @@ from decisions import (
     render_group_landing_disputes,
 )
 # NZML-079 step 5: VAT Law M/113 Phase 1 legacy renderers.
+from pit_viewer import EXIT_SIG_FAILURE, PIT_DIR, load_versions, pit_build_gate
 from phase1_vat import (
     render_article_page,
     render_law_page,
@@ -134,6 +135,9 @@ def main() -> None:
     articles = data["articles"]
     act_meta = data["act"]
     total = len(articles)
+    if pit_build_gate(PIT_DIR):
+        raise SystemExit(EXIT_SIG_FAILURE)
+    versions = load_versions(articles)
 
     write(SITE / "static" / "style.css", STYLE_CSS)
     write(SITE / "static" / "theme.js", THEME_JS)
@@ -158,7 +162,7 @@ def main() -> None:
         write(SITE / lang / "sa" / "vat" / "index.html", render_group_landing(lang))
         write(
             SITE / lang / "sa" / "vat" / "law" / "index.html",
-            render_law_page(articles, lang, act_meta, decisions),
+            render_law_page(articles, lang, act_meta, decisions, versions),
         )
 
     for art in articles:
@@ -166,7 +170,7 @@ def main() -> None:
         for lang in ("en", "ar"):
             write(
                 SITE / lang / "sa" / "vat" / "law" / f"article-{n}" / "index.html",
-                render_article_page(art, lang, total, decisions, act_meta),
+                render_article_page(art, lang, total, decisions, act_meta, versions[int(n)]),
             )
         # NZML-065 b.4: bilingual twin pair, once per logical article,
         # canonical under EN tree (both EN and AR HTML point here).
