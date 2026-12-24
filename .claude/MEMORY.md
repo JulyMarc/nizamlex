@@ -1,54 +1,51 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-24 night, NZML-081 step 1 implemented):**
-HEAD = `8959335` on main (pushed). d1def91 deployed to prod as
+**Status (2026-12-24 night, NZML-081 DONE):**
+HEAD = `3f60f21` on main (pushed). d1def91 deployed to prod as
 `b5d8febd.nizamlex.pages.dev` earlier today — label-correction +
 _DECREE_RE + M/41→M/169 live.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
-080 + 082). **NZML-081 design DONE (b630c2d) + step 1 shipped (8959335)**.
-Implementation ~20% complete; remaining steps for next session(s).
+080 + 082). **NZML-081 FULLY IMPLEMENTED** (v2 design `b630c2d` +
+step 1 `8959335` + steps 2-7 `3f60f21`). Real VAT M/113 run awaits
+NZML-084 (gazette scans) + NZML-085 (extraction).
 
-**NZML-081 step 1 (shipped 8959335)**:
-- `src/pit/signing.py` — single-source crypto module: canonicalise_body_ar
-  (NFKC + Tatweel/BOM/ZWSP/bidi strip), canonicalise_body_en (NFC),
-  format_timestamp (strict %Y-%m-%dT%H:%M:%SZ), extract_signed_fields,
-  canonical_json, compute_signature, verify_signature,
-  signature_mismatch_reason, body_ar_is_canonical, scan_for_joiners
-  (flags ZWJ/ZWNJ not strips), enumerate_signed_fields +
-  enumerate_excluded_fields (doc surface). RECIPE_VERSION =
-  "nizamlex-redaction-v1".
-- Validator extension (`src/validate/pit_schema.py`): strict timestamp
-  regex on signed_at/verified_at; body_ar_is_canonical round-trip check
-  on signed redactions; source_amendment_event_ids sorted+unique check;
-  live signature verification (`verify_signature`) on every signed
-  redaction (catches recipe drift + body_ar mutations that preserve
-  bytes but fail hash).
-- `tests/test_pit_signing.py` — 83 tests: AR canonicalisation (NFKC fold
-  of lam-alef U+FEFB → لا; Tatweel strip; BOM/ZWSP/bidi strip; ZWJ/ZWNJ
-  preserved; idempotence), EN canonicalisation, timestamp strict,
-  extract_signed_fields (required/defaults/sort/dedup/_recipe
-  injection), canonical_json (sort/no-ws/UTF-8), signature determinism,
-  verify (happy/missing/null/mismatch-reason), EXCLUDED-field
-  invariance ×8 (effective_to, body_en, body_en_source,
-  en_delta_summary, hijri variants, last_verified_*, extras),
-  INCLUDED-field sensitivity ×12 (any change invalidates;
-  source_id reorder/dup does NOT), pinned known-vector regression.
-- Fixture refresh: `data/pit/fixtures/redactions.example.json` —
-  placeholder hashes (all-a/all-b/all-c) replaced with real signatures
-  via live recipe; _comment updated to reflect round-7 fix.
-- **99 → 182 tests green**; validator CLI exits clean (1 pre-existing
-  registry warning, GATE CLEAR).
-
-**NZML-081 remaining impl** (for next session(s)):
-- JSONL migration (schema docs + fixtures) — tiny
-- `scripts/review_server.py` (ThreadingHTTPServer + CSRF token +
-  threading.Lock + write-ahead journal + startup reconciliation +
-  routes) — medium (~600-800 lines)
-- Static `scripts/review_amendment.html` + vanilla JS — medium (~400 lines)
-- `tests/independent_verifier.py` + 9 smoke scenarios — small
-- `scripts/revoke_adjudication.py` — tiny
-- Build-time hash gate in `src/render/pit_viewer.py` — tiny
+**NZML-081 final deliverables** (all live on main):
+- `src/pit/signing.py` + validator extension — crypto fundament (step 1,
+  commit 8959335): canonicalise_body_ar (NFKC + Tatweel/BOM/ZWSP/bidi),
+  canonicalise_body_en (NFC), compute_signature, verify_signature,
+  RECIPE_VERSION="nizamlex-redaction-v1", strict timestamp regex on
+  signed_at/verified_at, live verify_signature on every signed redaction.
+- `data/pit/schema/adjudications.schema.json` + fixture
+  `adjudications.example.jsonl` covering all record_types
+  (amendment_event_verify, redaction_sign, event_reject, revocation, skip).
+- `scripts/review_server.py` (~720 LOC) — ThreadingHTTPServer + per-
+  session CSRF token + Host-header check + threading.Lock + write-ahead
+  journal (§3.3 + §3.4 reconciliation) + deferred-commit manager (3-s
+  undo) + N:1 events→redaction signing trigger. Server-side SequenceMatcher
+  diff (autojunk=False) with two-layer normalise-match/render-original.
+  Routes: GET / /api/state /api/next /api/event/{id} · POST /api/adjudicate
+  /api/undo /api/shutdown.
+- `scripts/review_amendment.html` (~300 lines) — vanilla JS, dark two-pane,
+  A/R/N/U/? bindings (Space intentionally unbound, F11 trap), highlight
+  regex overlay (digits/dates/%/decree/repeal verbs).
+- `tests/independent_verifier.py` — separately-written sha256 verifier
+  that does NOT import src/pit/signing.py; used by smoke scenario 4
+  (tampering detection). Cross-validates all 3 fixture signatures.
+- `tests/test_g6_smoke.py` — 9 §9 scenarios (happy-approve, happy-reject,
+  idempotency, tampering, predecessor-signed, concurrent-POST, N:1 signing,
+  crash-recovery, Arabic-normalisation idempotence) + revocation CLI smoke
+  + build-gate smoke + diff-sanity = 12 tests. Fixtures under
+  `tests/fixtures/g6_synth/` (setUp/tearDown handles cleanup).
+- `scripts/revoke_adjudication.py` — §13 CLI; clears signature, demotes
+  coverage_status, optional --unverify-events, appends `record_type:
+  revocation` ledger entry referencing target_sha256_signed +
+  target_adjudication_id; post-write validator pass.
+- `src/render/pit_viewer.py::pit_build_gate()` — §11.3 build-time gate.
+  Iterates every `coverage_status: verified` redaction; verify_signature
+  recomputation + source_amendment_event FK + ledger-vs-redaction sha
+  drift check; **exit code 7** on any failure (deploy-blocking).
+- **182 → 194 tests green** (+10 §9 smoke +1 revocation +1 build-gate).
 
 **NZML-081 round-7 triangulation** (2026-12-24 afternoon):
 - Fable (claude-fable-5) — 18 findings, $2.46, focus: UX/keyboard/diff/stdlib
