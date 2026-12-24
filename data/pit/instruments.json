@@ -296,8 +296,8 @@
       "hijri_date": "1442/04/04",
       "gregorian_date": "2020-11-19",
       "gazette": {
-        "uqn_issue_no": null,
-        "pub_date_hijri": null,
+        "uqn_issue_no": 4860,
+        "pub_date_hijri": "1442/04/19",
         "pub_date_gregorian": "2020-12-04"
       },
       "effective_from_hijri": null,
@@ -318,13 +318,12 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "Gazette issue number not found; ZATCA states the publication day without naming the gazette."
-        ],
+        "status": "gazette_date_confirmed",
+        "open_points": [],
         "notes": [
           "gregorian_date is a conversion of 1442/04/04.",
-          "ZATCA's laws page lists no amendment of the Regulation itself (checked 2026-12-24)."
+          "ZATCA's laws page lists no amendment of the Regulation itself (checked 2026-12-24).",
+          "Issue 4860 of 4 December 2020: link to the gazette page supplied by the owner on 2026-12-24 (not opened by an agent, the site forbids automated access). The Ministry of Justice monthly report for Rabi II 1442H lists the Regulation and issue 4860 of 19 Rabi II (search excerpt only). The number fits the weekly count from issue 4813 of 10 January 2020."
         ]
       },
       "sources": [
@@ -347,6 +346,18 @@
           "url": "https://www.zatca.gov.sa/en/E-Invoicing/Introduction/LawsAndRegulations",
           "access": "opened",
           "supports": "Published on Friday, 4 December 2020; effective on the date of publication; e-invoice generation mandatory by 4 December 2021"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=20245",
+          "access": "owner_supplied",
+          "supports": "Issue 4860 of 19/4/1442H, 4 December 2020"
+        },
+        {
+          "publisher": "Ministry of Justice",
+          "url": "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV19.pdf",
+          "access": "search_snippet",
+          "supports": "Regulation (decision 2-6-20) and gazette issue 4860 of 19 Rabi II 1442H"
         }
       ]
     },
