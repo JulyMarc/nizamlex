@@ -1,16 +1,30 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-23 ~23:50 UTC, PIT Pivot v2 + sa-tax dedup session):**
-HEAD = `54c4808` on main (ahead +0). Prod deploy of `d1def91` still
-pending owner "деплой nizamlex" call (label-correction + _DECREE_RE +
-M/41→M/169 все закоммичены, не задеплоены).
+**Status (2026-12-24 noon, Foundation phase complete):**
+HEAD = `3a7c951` on main (pushed). Prod unchanged (`a9421c43` is last
+deploy); `d1def91` label-correction + _DECREE_RE + M/41→M/169 still
+await owner "деплой nizamlex" call. Not blocking.
 
-**NZML-078 owner-queue progress**: NZML-055 OCI PAYG ✅, NZML-034 GSC
-Request Indexing ✅, NZML-006 naliev 301 ✅ closed-by-deletion
-(julymarc.github.io `7c6f559` removed `/studies/sa-tax/` entirely —
-owner decision 2026-12-23 to retire the sa-tax-ref public surface,
-nizamlex becomes only public host). **Остался только**: cf-write R2
-scope expansion (verified failing — `authentication error` on R2 API).
+**Foundation phase DONE** (NZML-075 + 076 + 077 + 078 + 079 + 080 +
+082). Ready for Phase 2 (Pathfinder 1a VAT M/113).
+
+- **NZML-079 refactor** — build.py 3885→659 lines, 7 target modules
+  created (core 1900 lines, decisions 389, phase1_vat 350, phase2a 492,
+  boe_consolidated 424, pit_viewer stub 36, router stub 29). Verified
+  byte-identical at every step (9036 file sha256 diff = 0). 41/41 tests
+  stayed green. Commits 27c1973, 0f64454, 1f31c38, 336456e.
+- **NZML-080 schema v2** — data/pit/ layout, 7 JSON Schema files, 7
+  example fixtures, src/validate/pit_schema.py pure-Python validator,
+  tests/test_pit_schema.py 19 new tests (full suite 41→60 all green).
+  Enforces: A/638 royal_order kind; monotonic effective_from; no
+  gap/overlap; transitional_note required when flag set; en_delta_summary
+  required when body_en null + verified; procedural decisions
+  discipline; low-confidence → act_only; resolved → provision_ids.
+  Commit 3a7c951.
+- **NZML-082 body_en policy** — docs/body-en-policy.md, Option C + 3
+  provisos. Commit 27c1973.
+- **NZML-078 owner-queue** — 4/4 closed (OCI PAYG, GSC Request Indexing,
+  naliev 301 closed-by-deletion, cf-write R2 scope + service enabled).
 
 **PIT Pivot v2 plan committed** after Fable round-5 critique (round-4
 Fable aborted at 2-line IOU; Neon round-4 full 247-line architectural
