@@ -42,7 +42,7 @@ versions from the saved BOE page, no gazette OCR. NZML-084a, 086, 095, 099 done
 2026-12-24, **live**. Data fix: `src/parse/apply_vat_law_corrections.py`;
 versions: `src/pit/build_vat_law.py` (never rewrites signed records, stops on drift). NZML-085b gate CLEAR
 (`scripts/presign_gate.py`; re-run after any change to versions or recipe). All 55 versions signed
-2026-12-24 (NZML-088). NZML-090 (date field, version lists) live, deploy `59e0b223`. NZML-089, 103 (E-Invoicing Regulation) and 104 (GCC Agreement) signed and live, deploy `cab35446`. Next: NZML-102 (E-Invoicing Resolution), then NZML-098 (VAT IR); plan `docs/pit-vat-group-plan-2026-12-24.md`. uqn.gov.sa: open a page only when the owner names it.
+2026-12-24 (NZML-088). NZML-090 (date field, version lists) live, deploy `59e0b223`. NZML-089, 103 (E-Invoicing Regulation) and 104 (GCC Agreement) signed and live, deploy `cab35446`. Next: NZML-102 (E-Invoicing Resolution), then NZML-098 (VAT IR); plan `docs/pit-vat-group-plan-2026-12-24.md`. Session brief: `docs/session-prompt-nzml-102.md`. uqn.gov.sa: open a page only when the owner names it.
 Owner decisions 2026-12-24: the text of A/638 is not needed; BOE alone is enough for earlier texts if we can link to it;
 no GSC/IndexNow indexing until PIT covers all acts. Order after the VAT Law: GCC, e-invoicing, then VAT IR.
 Smoke tests share one fixture folder: never run their shards in the same checkout.
