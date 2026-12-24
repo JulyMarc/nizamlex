@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-009@2018-01-01",
+  "provision_id": "sa-vat-law:prov-009",
+  "display_number": "9",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "في حال قيام الخاضع للضريبة  باسمه الخاص  بتوريد أو تلقي سلع أو خدمات نيابةً عن شخص آخر، فإنه يعامل - لأغراض تطبيق النظام واللائحة - باعتباره قد قام بتوريد أو تلقي تلك السلع أو الخدمات لنفسه.\n",
+  "body_en": "Where a Taxable Person - in its own name - supplies or receives goods or services on behalf of another person, it shall be treated - for the purposes of applying the Law and the Regulations - as having supplied or received those goods or services itself.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00009"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "9284480dde3f708d9a17a4bec03cf1aa20a0c79f56575a611630df0185b1aab5",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

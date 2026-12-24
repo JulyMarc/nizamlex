@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-044@2018-01-01",
+  "provision_id": "sa-vat-law:prov-044",
+  "display_number": "44",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعاقب غير المسجل في حال قيامه بإصدار فاتورة ضريبية بغرامة لا تتجاوز (100.000) مائة ألف ريال، وذلك دون الإخلال بأي عقوبة أشد ينص عليها أي نظام آخر.\n",
+  "body_en": "An unregistered person who issues a Tax Invoice shall be punished by a penalty not exceeding one hundred thousand riyals (100,000), without prejudice to any more severe penalty provided for in any other law.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00044"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "18c789bc1977c5284aa53c3eeafa71a597c8e4497d7ad2db019c5701c1aa541a",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

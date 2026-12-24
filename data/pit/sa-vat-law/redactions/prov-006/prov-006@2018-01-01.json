@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-006@2018-01-01",
+  "provision_id": "sa-vat-law:prov-006",
+  "display_number": "6",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة الشروط والضوابط اللازمة لتطبيق الأحكام ذات الصلة بالتوريد المفترض التي تنص عليها الاتفاقية.\n",
+  "body_en": "The Regulations shall specify the conditions and requirements necessary to apply the relevant provisions on deemed supply set out in the Agreement.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00006"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "5d65c6a40abdd11b05d4eab0da585a57b4780c6aac9dc394cfa73dda32e1431f",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-024@2018-01-01",
+  "provision_id": "sa-vat-law:prov-024",
+  "display_number": "24",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1 - تحدد اللائحة الفترة الضريبية التي يلتزم الخاضع للضريبة بتقديم إقرار عنها.\n2 - على الشخص الخاضع للضريبة أن يقدم إلى الهيئة إقراراً ضريبياً عن الفترة الضريبية خلال المدة ووفقاً للشروط والضوابط التي تحددها اللائحة.\n3 - على الشخص الخاضع للضريبة الذي وصل إلى علمه وجود خطأ في إقرار ضريبي قدمه إلى الهيئة؛ إبلاغ الهيئة بهذا الخطأ وفقاً للإجراءات التي تحددها اللائحة.\n",
+  "body_en": "1. The Regulations shall specify the tax period for which a Taxable Person is obliged to file a return.\n2. A Taxable Person must file with the Authority a tax return for the tax period within the period and in accordance with the conditions and requirements specified by the Regulations.\n3. A Taxable Person that becomes aware of an error in a tax return it filed with the Authority must notify the Authority of that error in accordance with the procedures specified by the Regulations.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00024"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ef27455fc8863f41a7e4daea6c4b18252dd8bb6168c5e542d817747dde39ecc0",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

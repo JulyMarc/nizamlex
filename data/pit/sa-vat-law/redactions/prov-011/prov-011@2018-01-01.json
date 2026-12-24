@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-011@2018-01-01",
+  "provision_id": "sa-vat-law:prov-011",
+  "display_number": "11",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة المعايير والفترة الزمنية اللازمة لحساب قيمة التوريدات السنوية المتوقع أن يحققها الخاضع للضريبة.\n",
+  "body_en": "The Regulations shall specify the criteria and the time period necessary for calculating the value of the annual supplies that a Taxable Person is expected to make.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00011"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "bac425fc235ccc313619390c03cdc2068e893cc63e34552c37d52f8e5e419a19",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

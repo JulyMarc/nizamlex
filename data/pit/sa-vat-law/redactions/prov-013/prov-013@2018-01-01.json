@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-013@2018-01-01",
+  "provision_id": "sa-vat-law:prov-013",
+  "display_number": "13",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة الشروط والضوابط اللازمة لتعيين مكان توريد السلع والخدمات، وفقاً لأحكام الاتفاقية.\n",
+  "body_en": "The Regulations shall specify the conditions and requirements necessary to determine the place of supply of goods and services, in accordance with the provisions of the Agreement.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00013"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "aef741beaa32b72206f4c6fd9773ade9e02e0d7c5f87e1e71e8c472da77ad75e",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

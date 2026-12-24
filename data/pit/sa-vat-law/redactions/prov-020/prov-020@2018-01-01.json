@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-020@2018-01-01",
+  "provision_id": "sa-vat-law:prov-020",
+  "display_number": "20",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة مدد احتساب الضريبة وشروطه وضوابطه.\n",
+  "body_en": "The Regulations shall specify the periods for calculating the Tax and its conditions and requirements.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00020"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "eab2f590b7fa58cc6433461ceca028241333a3c33e1bce1b768d38e0bf727df4",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

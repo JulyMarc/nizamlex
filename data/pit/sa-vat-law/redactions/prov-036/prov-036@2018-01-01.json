@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-036@2018-01-01",
+  "provision_id": "sa-vat-law:prov-036",
+  "display_number": "36",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة المدة اللازمة لحفظ الفواتير الضريبية والدفاتر والسجلات والمستندات المحاسبية.\n",
+  "body_en": "The Regulations shall specify the period necessary for retaining Tax Invoices, books, records and accounting documents.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00036"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "11d5c4f6fe6192d51db5e8ab95d1cde5b8890563697a16038c8735cc567fae55",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

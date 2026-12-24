@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-015@2018-01-01",
+  "provision_id": "sa-vat-law:prov-015",
+  "display_number": "15",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- تحدد قيمة السلع المستوردة وفقاً للأحكام المنصوص عليها في نظام (قانون) الجمارك الموحد.\n2- تحدد اللائحة الشروط التنافسية اللازمة لتحديد القيمة السوقية العادلة للسلع والخدمات، والشروط والضوابط اللازمة لتعديل قيمة التوريد بين أشخاص مرتبطين، وكذلك قيمة التوريد لحالات التوريد غير المنصوص عليها في الاتفاقية.\n",
+  "body_en": "1. The value of imported goods shall be determined in accordance with the provisions set out in the Unified Customs Law.\n2. The Regulations shall specify the competitive conditions necessary to determine the fair market value of goods and services, the conditions and requirements necessary to adjust the value of a supply between related persons, and also the value of the supply in cases of supply not provided for in the Agreement.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00015"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "05ebfce7f1cb7fa2f543d10666e26f9928c7d09b06d3d42bf0bdc403c70f6f61",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

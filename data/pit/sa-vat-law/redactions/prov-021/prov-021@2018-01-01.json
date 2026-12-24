@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-021@2018-01-01",
+  "provision_id": "sa-vat-law:prov-021",
+  "display_number": "21",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1 - في حال تم إصدار فاتورة أو سداد مقابل السلعة أو الخدمة قبل تاريخ نفاذ النظام أو قبل تاريخ التسجيل، وتم التوريد بعد هذا التاريخ، فإن تاريخ استحقاق الضريبة يكون بتاريخ التوريد.\n2 - يسري حكم الفقرة (1) من هذه المادة على التوريدات البينية التي تتم بين مورد خاضع للضريبة مقيم في المملكة وعميل في دولة عضو أخرى، أو العكس.\n3 - فيما يتعلق بالتوريدات المستمرة التي يتم تنفيذها جزئياً قبل تاريخ نفاذ النظام أو قبل تاريخ التسجيل، وجزئياً بعد هذا التاريخ، فإن الضريبة لا تستحق على الجزء الذي ينفذ قبل تاريخ النفاذ أو التسجيل.\n",
+  "body_en": "1. Where an invoice is issued or consideration for the goods or services is paid before the date of entry into force of the Law or before the date of registration, and the supply takes place after that date, the date on which the Tax becomes due shall be the date of supply.\n2. The provision of Paragraph (1) of this Article shall apply to intra-supplies made between a Taxable Person resident in the Kingdom and a customer in another Member State, or vice versa.\n3. With regard to continuous supplies that are performed partly before the date of entry into force of the Law or before the date of registration, and partly after that date, the Tax shall not be due on the part performed before the date of entry into force or registration.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00021"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "22dec1f4d00bb7c960dffb0da9c0e14fefd5e1c3eea14d0754b48f0915fff7d1",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

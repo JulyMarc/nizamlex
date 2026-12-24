@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-038@2018-01-01",
+  "provision_id": "sa-vat-law:prov-038",
+  "display_number": "38",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يتولى موظفون - يصدر بتسميتهم قرار من مجلس إدارة الهيئة - الرقابة والتفتيش وضبط مخالفات أحكام النظام، ولهم جميع الصلاحيات اللازمة لأداء مهماتهم. وتحدد اللائحة إجراءات قيامهم بأعمالهم.\n",
+  "body_en": "Employees - designated by a decision of the Board of Directors of the Authority - shall carry out supervision, inspection and the detection of violations of the provisions of the Law, and they shall have all the powers necessary to perform their duties. The Regulations shall specify the procedures for their performance of their work.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00038"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c8768127d65ec808c28c4d2f19d0fb95d99fb20c84de25e5d467d56102daf63b",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-023@2018-01-01",
+  "provision_id": "sa-vat-law:prov-023",
+  "display_number": "23",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة ما يأتي:\n1 - محتويات وشكل الفواتير الضريبية، ومهل إصدارها.\n2 - الشروط والضوابط اللازمة لإصدار فواتير ضريبية ملخصة أو مبسطة.\n3 - شروط وضوابط استثناء الخاضع للضريبة من إصدار الفواتير الضريبية بالنسبة إلى التوريدات المعفاة من الضريبة.\n4 - شروط وإجراءات قبول الفواتير من حيث الشكل.\n5 - الشروط اللازمة للموافقة للخاضع للضريبة على الاستعانة بغيره لإصدار الفواتير الضريبية نيابة عنه.\n",
+  "body_en": "The Regulations shall specify the following:\n1. The contents and form of Tax Invoices, and the time limits for issuing them.\n2. The conditions and requirements necessary for issuing summary or simplified Tax Invoices.\n3. The conditions and requirements for exempting a Taxable Person from issuing Tax Invoices for supplies exempt from the Tax.\n4. The conditions and procedures for accepting invoices as to form.\n5. The conditions necessary to approve a Taxable Person's use of another person to issue Tax Invoices on its behalf.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00023"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "29d48fbc3711c5cf7bd34c03b867e74df3002cee6a24286f12480e5a6be14920",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

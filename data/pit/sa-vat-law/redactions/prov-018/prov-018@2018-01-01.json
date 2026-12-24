@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-018@2018-01-01",
+  "provision_id": "sa-vat-law:prov-018",
+  "display_number": "18",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تكون نسبة الضريبة المستحقة هي النسبة المطبقة في تاريخ التوريد، أو في تاريخ الاستيراد.\n",
+  "body_en": "The Tax due shall be at the rate applicable on the date of supply or on the date of import.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00018"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "dd160eebea3c76d1e32a9d8208599288f06fe370c82d6b8f82e67005ec35654d",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-037@2018-01-01",
+  "provision_id": "sa-vat-law:prov-037",
+  "display_number": "37",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "دون إخلال بحالات المسؤولية التضامنية المنصوص عليها في الاتفاقية والنظام، تحدد اللائحة الحالات الأخرى التي تتقرر فيها المسؤولية التضامنية مع الشخص الخاضع للضريبة، والإجراءات التي تتخذ في حق أي شخص تتقرر مسؤوليته التضامنية.\n",
+  "body_en": "Without prejudice to the cases of joint liability set out in the Agreement and the Law, the Regulations shall specify the other cases in which joint liability with the Taxable Person is established, and the procedures to be taken against any person whose joint liability is established.\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00037"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "0aedff852a6ebf0e7afc9816924b613b6f48b14ccf7d4d4845feb8183d79c9aa",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-law:prov-041@2018-01-01",
+  "provision_id": "sa-vat-law:prov-041",
+  "display_number": "41",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعاقب كل من لم يتقدم بطلب التسجيل خلال المدد المحددة في اللائحة بغرامة مقدارها (10.000) عشرة آلاف ريال.\n",
+  "body_en": "Any person who does not submit a registration application within the periods specified in the Regulations shall be punished by a penalty of ten thousand riyals (10,000).\n",
+  "body_en_source": "sa-tax-ref:enriched",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-00041"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a2efcd1cb14e24d7240d40a0c664b8cbc8aee508bc2c8b53b20ae7417c344a8f",
+  "signed_at": "2026-12-24T20:43:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}
