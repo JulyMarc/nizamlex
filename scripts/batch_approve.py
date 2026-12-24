@@ -94,7 +94,9 @@ def main() -> int:
             print("nothing left to approve in the batch")
             return 0
         if args.confirm is None:
-            print(f"{len(batch)} articles, unamended since 2018-01-01, same text in BOE, ZATCA and on our site.\n"
+            what = ("unamended since 2018-01-01, same text in BOE, ZATCA and on our site" if args.act == ACT
+                    else "never amended, text read from the official page images")
+            print(f"{len(batch)} articles, {what}.\n"
                   f"Text: {rs._act_dir(cfg) / 'comparison-boe-zatca.md' if args.act == ACT else ROOT / 'data' / 'texts' / (args.act + '.ar.txt')}\n"
                   f"To sign them, the owner runs this again with: --confirm {info['confirm_code']}")
             return 0
