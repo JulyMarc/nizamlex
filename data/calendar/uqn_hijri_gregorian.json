@@ -1,0 +1,48 @@
+{
+  "_comment": "Umm Al-Qura Hijri→Gregorian date mapping, seeded for NZML-083a. SOURCE DISCIPLINE: every row MUST cite its official publication (UQN issue number + publication date) OR a verifiable Saudi legal history source. DO NOT fill from a Python conversion library — linear converters drift ±2 days from the official UQN table, and that drift corrupts redaction_id + sha256_signed. Owner / NZML-083 operator adds rows as they register amending instruments; validator fails on missing lookup.",
+  "_schema_version": 1,
+  "_recipe": "lookup",
+  "_coverage": {
+    "comment": "Rows are instrument-event specific, not a full-calendar. A complete month-start table for 1438-1447 AH is a future expansion if PIT broadens past tax acts.",
+    "seeded_ranges": [
+      {"from_hijri": "1438/11/02", "to_hijri": "1441/11/10", "purpose": "VAT Law M/113 era seed (signing + enactment + 5%→15% boundary)"}
+    ]
+  },
+  "mappings": [
+    {
+      "hijri": "1438/11/02",
+      "gregorian": "2017-07-29",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080)",
+        "note": "Royal Decree M/113 signing date. Widely cited in ZATCA publications as 2017-07-29 CE. Replace this provenance with the exact UQN Issue number + publication date during NZML-083 execution via Jeddah VM (pending_jeddah_confirmation = true pattern)."
+      }
+    },
+    {
+      "hijri": "1438/11/09",
+      "gregorian": "2017-08-04",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080)",
+        "note": "Umm Al-Qura Issue 4694 publication date for M/113 (gazette.pub_date_gregorian in instruments fixture)."
+      }
+    },
+    {
+      "hijri": "1441/11/10",
+      "gregorian": "2020-07-01",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "note": "A/638 Royal Order 5%→15% VAT rate change effective date. Widely-cited in ZATCA transitional guidance and Big-4 publications; UQN primary-source confirmation pending NZML-083/NZML-084 Jeddah VM fetch."
+      }
+    },
+    {
+      "hijri": "1446/08/19",
+      "gregorian": "2025-02-19",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080) — ev-00043 Labor insert article 79 مكرر pedagogy example",
+        "note": "Seeded to unblock the pedagogy fixture. Any real sa-labor-law instrument registered during NZML-083 must replace this with primary-source UQN citation."
+      }
+    }
+  ]
+}

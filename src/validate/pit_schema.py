@@ -65,6 +65,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from src.pit.hijri import lookup as hijri_lookup
 from src.pit.signing import (
     body_ar_is_canonical,
     is_valid_timestamp,
@@ -139,6 +140,16 @@ def _check_required(obj: dict, fields: list[str], where: str, errors: list[str])
             errors.append(f"{where}: missing required field `{f}`")
 
 
+INSTRUMENT_EFFECTIVE_BASES = {
+    "explicit_date",
+    "pub_plus_30_days",
+    "pub_plus_90_days",
+    "pub_plus_180_days",
+    "fiscal_year_start",
+    "retroactive",
+}
+
+
 def validate_instrument(ins: dict, errors: list[str]) -> None:
     where = f"instrument {ins.get('instrument_id', '<?>')}"
     _check_required(ins, ["instrument_id", "kind", "decree_number", "effects"], where, errors)
@@ -161,6 +172,36 @@ def validate_instrument(ins: dict, errors: list[str]) -> None:
             )
     if ins.get("is_landmark_en") and not ins.get("landmark_reason"):
         errors.append(f"{where}: is_landmark_en == true requires landmark_reason text")
+    # NZML-083a: effective_from_basis enum + Hijri lookup precondition.
+    basis = ins.get("effective_from_basis")
+    if basis is not None and basis not in INSTRUMENT_EFFECTIVE_BASES:
+        errors.append(
+            f"{where}: effective_from_basis `{basis}` not in {sorted(INSTRUMENT_EFFECTIVE_BASES)}"
+        )
+    if basis == "retroactive" and not ins.get("is_retroactive"):
+        errors.append(
+            f"{where}: effective_from_basis='retroactive' requires is_retroactive=true"
+        )
+    # Hijri→Gregorian lookup gate: when effective_from_hijri is set, the
+    # Gregorian equivalent must come from the pinned UQN calendar
+    # (data/calendar/uqn_hijri_gregorian.json), not from a linear
+    # converter. Drift corrupts redaction_id + sha256_signed.
+    h = ins.get("effective_from_hijri")
+    g = ins.get("effective_from_gregorian")
+    if h:
+        g_lookup = hijri_lookup(h)
+        if g_lookup is None:
+            errors.append(
+                f"{where}: effective_from_hijri `{h}` not in "
+                "data/calendar/uqn_hijri_gregorian.json — add the row with "
+                "provenance (NZML-083a) before registering this instrument"
+            )
+        elif g and g != g_lookup:
+            errors.append(
+                f"{where}: effective_from_gregorian `{g}` disagrees with "
+                f"official UQN table (`{g_lookup}` for Hijri `{h}`) — "
+                "do not override a linear converter against the table"
+            )
 
 
 EXTRACTION_METHODS = {"haiku_v1", "sonnet_v1", "opus_v1", "manual", "pdftotext_v1"}

@@ -36,6 +36,12 @@
     },
     "effective_from_hijri": { "type": ["string", "null"], "pattern": "^[0-9]{4}/[0-9]{2}/[0-9]{2}$" },
     "effective_from_gregorian": { "type": ["string", "null"], "format": "date" },
+    "effective_from_basis": {
+      "type": "string",
+      "enum": ["explicit_date", "pub_plus_30_days", "pub_plus_90_days", "pub_plus_180_days", "fiscal_year_start", "retroactive"],
+      "default": "explicit_date",
+      "description": "How effective_from_gregorian was derived. NZML-083a addition. 'pub_plus_N_days' = publication date + N calendar days (common in Saudi decrees). 'fiscal_year_start' = applies from start of fiscal year following publication. 'retroactive' = applies before the instrument's own publication; must set is_retroactive=true + applicability_note."
+    },
     "effective_to": {
       "type": "object",
       "properties": {
