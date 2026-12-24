@@ -1,13 +1,40 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-24 afternoon, Foundation phase hardened):**
-HEAD = `d940dee` on main (pushed). Prod unchanged (`a9421c43` is last
-deploy); `d1def91` label-correction + _DECREE_RE + M/41→M/169 still
-await owner "деплой nizamlex" call. Not blocking.
+**Status (2026-12-24 evening, NZML-081 design phase DONE):**
+HEAD = `fd89873` on main (pushed; d1def91 deployed to prod as
+`b5d8febd.nizamlex.pages.dev` earlier today — label-correction +
+_DECREE_RE + M/41→M/169 now live). NZML-081 v2 design doc landed
+(`docs/nzml-081-g6-review-tool-design.md`, 721 lines, uncommitted
+pending end-of-session commit) after round-7 Fable+Neon triangulation.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
-080 + 082). Ready for Phase 2 (Pathfinder 1a VAT M/113 — NZML-081 G6
-tool next).
+080 + 082). **NZML-081 design DONE**; implementation is next session.
+
+**NZML-081 round-7 triangulation** (2026-12-24 afternoon):
+- Fable (claude-fable-5) — 18 findings, $2.46, focus: UX/keyboard/diff/stdlib
+- Neon (gemini-4-neon-high) — 13 findings, ~$7 est, focus: architecture/scale/crypto/integration
+- Zero overlap between prompts; **7 convergent critical/high findings**:
+  effective_to_gregorian in hash breaks immutability / N:1 events→redaction
+  deadlock / NFC vs NFKC Arabic error + timestamp drift + no recipe
+  versioning / 3-file write torn commit / adjudications.yaml brittle →
+  JSONL / CSRF drive-by signing via localhost / /api/next ordering
+- Total cost ~$10 of $20 budget. v2 doc 405→721 lines addresses all 31
+  findings. No further review before impl.
+- Review artefacts: `~/reports/nizamlex-g6-tool-design-review-2026-12-24/`
+  (prompt-fable.md 505 · prompt-neon.md 568 · fable.md 101 · neon.md 82 ·
+  SUMMARY.md with convergence/divergence/verdicts)
+
+**Key v2 design decisions** (owner-confirmed):
+- body_en OUT of sha256_signed (future additive sha256_en_signed)
+- Single JSONL ledger file v1 with polymorphic envelope (not sharded;
+  shard eval at >10k entries)
+- NFKC at write-time + strip Tatweel/BOM/ZWSP/bidi (NOT NFC); hash
+  verbatim bytes
+- Deferred-commit + 3s undo toast (NOT 1-sec confirm dialog)
+- SequenceMatcher(autojunk=False) + two-layer normalise-match/render-
+  original + char-level second pass (NOT CAMeL Tools)
+- Revocation CLI + acts.json pit_render_mode toggle included in v1 scope
+- Space key UNBOUND (rebound to N); browser-hostile scroll+click trap
 
 - **NZML-079 refactor** — build.py 3885→659 lines, 7 target modules
   (core 1900 / decisions 389 / phase1_vat 350 / phase2a 492 /

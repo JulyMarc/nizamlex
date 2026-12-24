@@ -38,7 +38,7 @@ Summary first; full H3 blocks below for the critical-path items.
 | NZML-078 | Owner-queue extended — NZML-055 ✅, NZML-034 ✅, NZML-006 ✅ (closed by deletion), cf-write R2 scope + service enabled ✅ | — | done 2026-12-24 | — | — |
 | NZML-079 | build.py refactor → src/render/{core,decisions,phase1_vat,phase2a,boe_consolidated,pit_viewer,router}.py; byte-identical verified at every step; 41/41 tests green no test code changes. build.py 3885→659 lines. Done in 8 steps across commits 27c1973, 0f64454, 1f31c38, 336456e. | — | done 2026-12-24 | — | — |
 | NZML-080 | PIT schema v2 — data/pit/ + 7 JSON Schemas + 7 fixtures + validator + 58 unit tests + canonical acts.json. 22 enforced invariants. Hardened via 3 review rounds (self-audit 3 + Fable round-6 11 + Neon round-6 11 = 25 fixes). Commits 3a7c951 → 3673f78 → 38c0d41 → d940dee. | — | done 2026-12-24 | — | — |
-| NZML-081 | G6 review tool — static HTML + minimal Python HTTP server; Umm Al-Qura L / word-diff R; A/R/Space keyboard; writes SHA-256 + adjudications.yaml | critical | todo | medium | false |
+| NZML-081 | G6 review tool — v2 design doc landed (`docs/nzml-081-g6-review-tool-design.md`, 721 lines) after round-7 Fable+Neon triangulation ($~10, 31 findings, 7 convergent critical/high). Ready to implement. | critical | design-done, impl todo | medium | false |
 | NZML-082 | body_en Option C policy — docs/body-en-policy.md; 3 provisos (latest-EN provenance, is_landmark_en instrument flag, UI-asymmetry banner) — commit 27c1973 | — | done 2026-12-23 | — | — |
 | NZML-083 | G1 Instrument register (VAT M/113) — triangulated BOE + ZATCA + Umm Al-Qura + Big-4; every instrument applied or out_of_scope_omnibus; MUST include A/638 Royal Order (5%→15%) | high | blocked (080, 079) | medium | partial |
 | NZML-084 | Gazette acquisition — Umm Al-Qura issue PDFs via Jeddah VM; SHA-256; immutable `data/raw/uqn/<issue>.pdf`. Days-per-instrument budget due to UQN WAF quirks + M/52/M/70/M/153-type retrieval friction | high | blocked (078, 083) | medium | partial |
@@ -155,26 +155,33 @@ acceptance:
 ```yaml
 id: NZML-081
 priority: critical
-status: todo
+status: design-done, impl todo
 created: 2026-12-23
+updated: 2026-12-24
 effort: medium
 auto_ok: false
 blocks: [NZML-088]
+design_doc: docs/nzml-081-g6-review-tool-design.md (v2, 721 lines)
+review_artefacts: ~/reports/nizamlex-g6-tool-design-review-2026-12-24/
 acceptance:
-  - scripts/review_amendment.html (static) + scripts/review_server.py
-    (minimal Python HTTP for YAML writes, localhost only)
-  - Left pane: Umm Al-Qura scan or text + source PDF link + decree ID
-  - Right pane: word-level diff prev→proposed with red/green +
-    emphasis on numbers/dates/percentages/decree-numbers/Arabic negations
-  - Keyboard: A=approve → SHA-256 + adjudications.yaml append + redaction
-    locked + signed_at + signed_by:owner; R=reject → prompt reason;
-    Space=next
-  - Smoke: synthetic amendment event → full approve cycle → artefact
-    verified before any production use
+  - src/pit/signing.py — single-source NFKC+Tatweel/BOM/ZWSP strip pipeline + canonical JSON + strict timestamp + RECIPE_VERSION "nizamlex-redaction-v1"
+  - scripts/review_server.py — ThreadingHTTPServer + per-session CSRF token + threading.Lock on adjudicate + write-ahead journal + startup reconciliation
+  - static review_amendment.html — vanilla JS, A/R/N/U keyboard (Space UNBOUND), deferred-commit 3s undo toast, SequenceMatcher(autojunk=False) + two-layer normalisation + char-level second pass
+  - Highlight regex: Arabic-Indic + Extended Arabic-Indic digits, spelled-out percents (خمسة بالمائة), extended repeal verbs (يلغى/تلغى/ليس/باستثناء)
+  - adjudications.jsonl — polymorphic envelope (record_type: amendment_event_verify | redaction_sign | event_reject | revocation | decision_binding | skip)
+  - scripts/revoke_adjudication.py — appends revocation record, clears sig fields, demotes coverage_status
+  - acts.json.pit_render_mode: "full"|"summary_only" + NZML-090 respects toggle
+  - Build-time hash gate in src/render/pit_viewer.py (exit 7 on verify_signature mismatch; FK integrity check)
+  - 9 smoke scenarios in tests/ incl. tampering via independent verifier (NOT importing canonical_json); fixture path unified tests/fixtures/g6_synth/
+  - Session git protocol: preflight pit_validator + dirty-tree warn; postflight commit template
+  - Telemetry ~/logs/nzml-081-stats.jsonl v1-mandatory (idle-cap 5min)
+  - body_en NOT in sha256_signed (future additive sha256_en_signed); effective_to_gregorian NOT in hash (single permitted null→date transition)
 notes: >
-  Highest-leverage task in Phase 1. Owner-hours bottleneck dominates
-  API cost. 3-5× throughput here cascades through NZML-088 + weekly
-  ritual + every future act.
+  v2 design hardened via round-7 triangulation (Fable $2.46 + Neon ~$7 =
+  ~$10 of $20 budget). 31 findings, 7 convergent critical/high. No
+  further review before impl — diminishing returns curve confirmed.
+  Highest-leverage task in Phase 1; owner-hours bottleneck dominates
+  API cost 10×.
 ```
 
 ### NZML-087p — GSTC binding PILOT (sharpened)
