@@ -80,12 +80,46 @@ INSTRUMENT_KINDS = {
 }
 
 EFFECT_KINDS = {"enacts", "amends", "repeals", "supersedes"}
-EVENT_OPERATIONS = {"replace", "insert", "delete", "renumber"}
+# NZML-080 round-6 C1 fix: add "enact" operation so an original R_0 can
+# anchor to its enacting instrument via a canonical amendment_event
+# (closes the audit-trail gap on ~40 unamended original articles).
+EVENT_OPERATIONS = {"enact", "replace", "insert", "delete", "renumber"}
 COVERAGE_STATUSES = {"verified", "gap_unreconstructed", "not_yet_enacted", "repealed"}
 TARGET_STATUSES = {"resolved", "pending_1b", "act_only"}
 BINDING_CONFIDENCES = {"high", "med", "low"}
 BINDING_METHODS = {"regex_v1", "llm_v1", "manual"}
 CASE_CLASSES = {"substantive", "procedural"}
+
+
+# NZML-080 round-6 C2 fix: canonical act_id registry.
+# Loaded from data/pit/acts.json at module load. Every act_id used in
+# any PIT entity must resolve to an entry here (canonical or legacy_ids).
+# Guards against silent slug drift between production (`sa-vat-law-m113`)
+# and PIT internal (`sa-vat-law`).
+_ACTS_REGISTRY_PATH = PIT_DIR / "acts.json"
+ACTS_REGISTRY: dict[str, dict] = {}
+LEGACY_TO_CANONICAL: dict[str, str] = {}
+try:
+    with _ACTS_REGISTRY_PATH.open() as _f:
+        _acts_data = json.load(_f)
+    ACTS_REGISTRY = (_acts_data or {}).get("acts", {}) or {}
+    for _canonical, _entry in ACTS_REGISTRY.items():
+        for _legacy in _entry.get("legacy_ids", []) or []:
+            LEGACY_TO_CANONICAL[_legacy] = _canonical
+except (FileNotFoundError, OSError, json.JSONDecodeError) as _acts_exc:
+    print(f"[pit_schema warn] could not load acts.json: {_acts_exc}")
+
+
+def _resolve_act_id(act_id: str | None) -> str | None:
+    """Return canonical form of `act_id`, or None if unknown.
+
+    Accepts either canonical form (`sa-vat-law`) or legacy form
+    (`sa-vat-law-m113` from pre-NZML-080 production JSON)."""
+    if not act_id:
+        return None
+    if act_id in ACTS_REGISTRY:
+        return act_id
+    return LEGACY_TO_CANONICAL.get(act_id)
 
 
 class PITValidationError(Exception):
@@ -146,15 +180,24 @@ def validate_amendment_event(ev: dict, errors: list[str]) -> None:
             errors.append(f"{where}: verified == true requires verified_by non-null")
         if not ev.get("verified_at"):
             errors.append(f"{where}: verified == true requires verified_at non-null")
-    # Pedagogy / mis-training guard: amended_scope should not be `whole` if
-    # the quoted text mentions a specific paragraph `الفقرة (…)`.
+    # Pedagogy / mis-training guard (NZML-080 round-6 H2 fix): ONLY inspect
+    # the enacting clause *before* the opening quote `«`. Real whole-article
+    # rewrites routinely reference `الفقرة` *inside* the replacement body.
     scope = ev.get("amended_scope") or "whole"
     quoted = ev.get("quoted_amendment_text_ar") or ""
-    if scope == "whole" and "الفقرة" in quoted:
+    enacting_clause = quoted.split("«", 1)[0] if "«" in quoted else quoted
+    if scope == "whole" and "الفقرة" in enacting_clause:
         errors.append(
-            f"{where}: amended_scope == 'whole' but quoted_amendment_text_ar mentions الفقرة — "
-            "scope must be `para:<N>` to agree with the quote (NZML-080 round-6 fixture pedagogy)"
+            f"{where}: amended_scope == 'whole' but the enacting clause mentions الفقرة — "
+            "scope must be `para:<N>` to agree with the enacting clause"
         )
+    # NZML-080 round-6 H2: renumber requires from/to display numbers.
+    op = ev.get("operation")
+    if op == "renumber":
+        if not ev.get("from_display_number"):
+            errors.append(f"{where}: operation=renumber requires from_display_number")
+        if not ev.get("to_display_number"):
+            errors.append(f"{where}: operation=renumber requires to_display_number")
 
 
 def validate_redaction(r: dict, errors: list[str]) -> None:
@@ -228,10 +271,19 @@ def validate_monotonic_redactions(redactions: list[dict], errors: list[str]) -> 
             continue
         by_prov.setdefault(pid, []).append(r)
     for pid, items in by_prov.items():
+        # NZML-080 round-6 H3 fix: pre-filter non-string / null effective_from_gregorian
+        # rows and emit errors for them explicitly, rather than crashing sort().
+        bad_items = [x for x in items if not isinstance(x.get("effective_from_gregorian"), str)]
+        for bi in bad_items:
+            errors.append(
+                f"provision `{pid}`: redaction `{bi.get('redaction_id', '<?>')}` has "
+                f"non-string effective_from_gregorian `{bi.get('effective_from_gregorian')!r}`"
+            )
+        items_valid = [x for x in items if isinstance(x.get("effective_from_gregorian"), str)]
         try:
-            items_sorted = sorted(items, key=lambda x: x["effective_from_gregorian"])
-        except KeyError:
-            errors.append(f"provision `{pid}`: some redaction missing effective_from_gregorian")
+            items_sorted = sorted(items_valid, key=lambda x: x["effective_from_gregorian"])
+        except (KeyError, TypeError):
+            errors.append(f"provision `{pid}`: sort failed on effective_from_gregorian")
             continue
         for i in range(len(items_sorted) - 1):
             cur = items_sorted[i]
@@ -546,18 +598,139 @@ def validate_bundle(data: dict) -> tuple[list[str], list[str]]:
         validate_binding(b, errors)
     _check_unique(bindings, "binding_id", "decision_provision_bindings", errors)
 
-    # Cross-reference warn: redaction references a provision_id that is not
-    # declared in the provisions registry. This is NOT the deferred gap-5
-    # "instrument-effects↔redaction" check (see module docstring); it's the
-    # narrower "provision must exist before a redaction attributes to it"
-    # anchor, useful during build-out.
-    all_prov_ids = {p.get("provision_id") for p in data.get("provisions") or [] if p.get("provision_id")}
+    # ========================================================================
+    # NZML-080 round-6 H1 fix: cross-entity foreign-key + overlap checks.
+    # ========================================================================
+    all_prov_ids = {p.get("provision_id") for p in provisions if p.get("provision_id")}
+    all_instrument_ids = {ins.get("instrument_id") for ins in instruments if ins.get("instrument_id")}
+    all_event_ids = {ev.get("event_id") for ev in events if ev.get("event_id")}
+    verified_event_ids = {ev.get("event_id") for ev in events if ev.get("verified") and ev.get("event_id")}
+    all_redaction_ids = {r.get("redaction_id") for r in redactions if r.get("redaction_id")}
+    redaction_by_id = {r.get("redaction_id"): r for r in redactions if r.get("redaction_id")}
+
+    # --- Act registry validation (C2) ---
+    def _check_act(aid: str | None, ref: str) -> None:
+        if not aid:
+            return
+        if ACTS_REGISTRY and _resolve_act_id(aid) is None:
+            errors.append(
+                f"{ref}: act_id `{aid}` not in canonical registry (data/pit/acts.json). "
+                "Add it there or use a canonical / legacy form that resolves."
+            )
+
+    for ins in instruments:
+        for eff in ins.get("effects") or []:
+            _check_act(eff.get("act_id"), f"instrument {ins.get('instrument_id')}.effects[].act_id")
+            for epid in eff.get("provision_ids") or []:
+                if all_prov_ids and epid not in all_prov_ids:
+                    warnings.append(
+                        f"instrument {ins.get('instrument_id')}.effects[].provision_ids: "
+                        f"`{epid}` not in provisions registry"
+                    )
+    for p in provisions:
+        _check_act(p.get("act_id"), f"provision {p.get('provision_id')}.act_id")
+    for s in successions:
+        _check_act(s.get("predecessor_act_id"), f"act_succession.predecessor_act_id")
+        _check_act(s.get("successor_act_id"), f"act_succession.successor_act_id")
+    for b in bindings:
+        _check_act(b.get("target_act"), f"binding {b.get('binding_id')}.target_act")
+
+    # --- FK: amendment_events.instrument_id → instruments ---
+    for ev in events:
+        iid = ev.get("instrument_id")
+        if iid and all_instrument_ids and iid not in all_instrument_ids:
+            errors.append(
+                f"amendment_event {ev.get('event_id')}: instrument_id `{iid}` "
+                "not in instruments registry (dangling FK)"
+            )
+        epid = ev.get("provision_id")
+        if epid and all_prov_ids and epid not in all_prov_ids:
+            warnings.append(
+                f"amendment_event {ev.get('event_id')}: provision_id `{epid}` "
+                "not in provisions registry"
+            )
+
+    # --- FK: redactions.source_amendment_event_ids → events + verified=true ---
     for r in redactions:
+        src_evs = r.get("source_amendment_event_ids") or []
+        for eid in src_evs:
+            if all_event_ids and eid not in all_event_ids:
+                errors.append(
+                    f"redaction {r.get('redaction_id')}: source_amendment_event_id "
+                    f"`{eid}` not in amendment_events (dangling FK)"
+                )
+            # For a verified+signed redaction, every source event must itself
+            # be verified (Haiku-proposed events do not promote into canonical).
+            if r.get("sha256_signed") and eid in all_event_ids and eid not in verified_event_ids:
+                errors.append(
+                    f"redaction {r.get('redaction_id')}: signed but cites unverified "
+                    f"amendment_event `{eid}`. Promote the event to verified=true before "
+                    "signing the redaction."
+                )
+        # Provision-level consistency: provision in redactions registry.
         pid = r.get("provision_id")
         if pid and all_prov_ids and pid not in all_prov_ids:
             warnings.append(
                 f"redaction {r.get('redaction_id')}: provision_id `{pid}` not in provisions registry"
             )
+
+    # --- FK: circular_bindings.provision_id → provisions ---
+    for c in circulars:
+        cpid = c.get("provision_id")
+        if cpid and all_prov_ids and cpid not in all_prov_ids:
+            warnings.append(
+                f"circular_binding {c.get('circular_id')}: provision_id `{cpid}` not in provisions registry"
+            )
+
+    # --- FK + interval overlap: binding.applicable_redaction_ids → redactions ---
+    # This is the moat-trust check: a binding on 2019 period must bind to
+    # redactions whose [effective_from, effective_to] overlaps 2019.
+    for b in bindings:
+        dps = b.get("disputed_period_start")
+        dpe = b.get("disputed_period_end")
+        try:
+            disp_from = date.fromisoformat(dps) if dps else None
+            disp_to = date.fromisoformat(dpe) if dpe else None
+        except (ValueError, TypeError):
+            disp_from = disp_to = None
+        for rid in b.get("applicable_redaction_ids") or []:
+            if all_redaction_ids and rid not in all_redaction_ids:
+                errors.append(
+                    f"binding {b.get('binding_id')}: applicable_redaction_id `{rid}` "
+                    "not in redactions registry (dangling FK)"
+                )
+                continue
+            # Interval-overlap check when both the binding period and the
+            # redaction interval are known.
+            r = redaction_by_id.get(rid)
+            if not r or not (disp_from and disp_to):
+                continue
+            try:
+                r_from = date.fromisoformat(r.get("effective_from_gregorian") or "")
+            except (ValueError, TypeError):
+                continue
+            r_to_raw = r.get("effective_to_gregorian")
+            r_to = None
+            if r_to_raw:
+                try:
+                    r_to = date.fromisoformat(r_to_raw)
+                except (ValueError, TypeError):
+                    continue
+            # Overlap if r_from <= disp_to AND (r_to is None or r_to >= disp_from)
+            if r_from > disp_to or (r_to is not None and r_to < disp_from):
+                errors.append(
+                    f"binding {b.get('binding_id')}: redaction `{rid}` "
+                    f"[{r_from}..{r_to or 'current'}] does NOT overlap "
+                    f"disputed_period [{disp_from}..{disp_to}] — probable mis-binding"
+                )
+
+    # --- Uniqueness on act_successions ---
+    _check_unique(
+        [{"key": f"{s.get('predecessor_act_id')}→{s.get('successor_act_id')}"} for s in successions],
+        "key",
+        "act_successions",
+        errors,
+    )
 
     return errors, warnings
 

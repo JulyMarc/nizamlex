@@ -1,0 +1,154 @@
+{
+  "_comment": "Canonical act_id registry for PIT entities (NZML-080 round-6 C2). Short form (sa-vat-law) is canonical for PIT; legacy_ids allow joining to production JSON that still uses older forms. NZML-087p pilot normalizes legacy_ids → canonical form when extracting from data/extracted/*.json.",
+  "schema_version": 1,
+  "acts": {
+    "sa-vat-law": {
+      "canonical_id": "sa-vat-law",
+      "legacy_ids": ["sa-vat-law-m113"],
+      "royal_decree": "M/113",
+      "hijri_year": 1438,
+      "name_en": "Value Added Tax Law",
+      "name_ar": "نظام ضريبة القيمة المضافة",
+      "group": "vat",
+      "kind": "statute"
+    },
+    "sa-vat-ir": {
+      "canonical_id": "sa-vat-ir",
+      "legacy_ids": [],
+      "royal_decree": null,
+      "name_en": "VAT Implementing Regulations",
+      "name_ar": "اللائحة التنفيذية لضريبة القيمة المضافة",
+      "group": "vat",
+      "kind": "implementing_regulation"
+    },
+    "gcc-vat-agreement": {
+      "canonical_id": "gcc-vat-agreement",
+      "legacy_ids": [],
+      "royal_decree": null,
+      "name_en": "GCC Unified VAT Agreement",
+      "name_ar": "الاتفاقية الموحدة لضريبة القيمة المضافة لدول مجلس التعاون الخليجي",
+      "group": "vat",
+      "kind": "treaty"
+    },
+    "sa-cit-law": {
+      "canonical_id": "sa-cit-law",
+      "legacy_ids": ["sa-cit-m1"],
+      "royal_decree": "M/1",
+      "hijri_year": 1425,
+      "name_en": "Income Tax Law",
+      "name_ar": "نظام ضريبة الدخل",
+      "group": "income-tax",
+      "kind": "statute"
+    },
+    "sa-cit-ir": {
+      "canonical_id": "sa-cit-ir",
+      "legacy_ids": [],
+      "name_en": "Income Tax Implementing Regulations",
+      "name_ar": "اللائحة التنفيذية لنظام ضريبة الدخل",
+      "group": "income-tax",
+      "kind": "implementing_regulation"
+    },
+    "sa-excise-law": {
+      "canonical_id": "sa-excise-law",
+      "legacy_ids": [],
+      "royal_decree": "M/86",
+      "hijri_year": 1438,
+      "name_en": "Excise Tax Law",
+      "name_ar": "نظام الضريبة الانتقائية",
+      "group": "excise",
+      "kind": "statute"
+    },
+    "sa-rett-a84": {
+      "canonical_id": "sa-rett-a84",
+      "legacy_ids": [],
+      "royal_decree": "A/84",
+      "hijri_year": 1442,
+      "name_en": "RETT (Royal Order A/84, 2020)",
+      "name_ar": "ضريبة التصرفات العقارية (الأمر الملكي أ/84)",
+      "group": "rett",
+      "kind": "statute",
+      "superseded_by": "sa-rett-m84"
+    },
+    "sa-rett-m84": {
+      "canonical_id": "sa-rett-m84",
+      "legacy_ids": [],
+      "royal_decree": "M/84",
+      "hijri_year": 1446,
+      "name_en": "RETT (Royal Decree M/84, 2025)",
+      "name_ar": "ضريبة التصرفات العقارية (المرسوم الملكي م/84)",
+      "group": "rett",
+      "kind": "statute",
+      "supersedes": "sa-rett-a84"
+    },
+    "sa-rett-law": {
+      "canonical_id": "sa-rett-law",
+      "legacy_ids": [],
+      "name_en": "RETT Law (generic alias — resolves to current M/84)",
+      "name_ar": "نظام ضريبة التصرفات العقارية (اسم عام)",
+      "group": "rett",
+      "kind": "alias",
+      "current_canonical": "sa-rett-m84"
+    },
+    "sa-zakat-m40": {
+      "canonical_id": "sa-zakat-m40",
+      "legacy_ids": ["sa-zakat-decree-m40"],
+      "royal_decree": "M/40",
+      "hijri_year": 1370,
+      "name_en": "Zakat Royal Decree M/40",
+      "name_ar": "مرسوم ملكي رقم م/40",
+      "group": "zakat",
+      "kind": "statute"
+    },
+    "sa-zakat-ir-mr2216": {
+      "canonical_id": "sa-zakat-ir-mr2216",
+      "legacy_ids": [],
+      "ministerial_resolution": "2216",
+      "hijri_year": 1440,
+      "name_en": "Zakat IR (MR 2216, 1440H / 2019)",
+      "name_ar": "اللائحة التنفيذية لجباية الزكاة (قرار وزاري 2216)",
+      "group": "zakat",
+      "kind": "implementing_regulation",
+      "superseded_by": "sa-zakat-ir-mr1007"
+    },
+    "sa-zakat-ir-mr1007": {
+      "canonical_id": "sa-zakat-ir-mr1007",
+      "legacy_ids": [],
+      "ministerial_resolution": "1007",
+      "hijri_year": 1445,
+      "name_en": "Zakat IR (MR 1007, 1445H / 2023)",
+      "name_ar": "اللائحة التنفيذية لجباية الزكاة (قرار وزاري 1007)",
+      "group": "zakat",
+      "kind": "implementing_regulation",
+      "supersedes": "sa-zakat-ir-mr2216"
+    },
+    "sa-zakat-ir": {
+      "canonical_id": "sa-zakat-ir",
+      "legacy_ids": [],
+      "name_en": "Zakat IR (generic alias — resolves to current MR 1007)",
+      "name_ar": "اللائحة التنفيذية لجباية الزكاة (اسم عام)",
+      "group": "zakat",
+      "kind": "alias",
+      "current_canonical": "sa-zakat-ir-mr1007"
+    },
+    "sa-labor-law": {
+      "canonical_id": "sa-labor-law",
+      "legacy_ids": [],
+      "royal_decree": "M/51",
+      "hijri_year": 1426,
+      "name_en": "Labor Law",
+      "name_ar": "نظام العمل",
+      "group": "labor",
+      "kind": "statute"
+    },
+    "sa-pdpl": {
+      "canonical_id": "sa-pdpl",
+      "legacy_ids": [],
+      "royal_decree": "M/19",
+      "hijri_year": 1443,
+      "name_en": "Personal Data Protection Law",
+      "name_ar": "نظام حماية البيانات الشخصية",
+      "group": "data-protection",
+      "kind": "statute"
+    }
+  }
+}

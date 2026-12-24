@@ -1,7 +1,19 @@
 {
-  "_comment": "Two events: (1) a paragraph-level replace by RO A/638 (the 5%→15% hike — amended_scope: para:1 matches the quoted الفقرة (1) text; NZML-080 round-6 fixture fix); (2) a renumber event paired with the prov-079bis provision to show how display_number_history evolves. Both carry extraction_method + verified provenance — Haiku-proposed events ship with verified=false and only promote to verified=true via the NZML-081 G6 review tool.",
+  "_comment": "Three events demonstrating NZML-080 round-6 fixes. (1) ev-00041: an 'enact' event anchoring R_0 of VAT Art 2 to its enacting Royal Decree M/113 (closes C1 audit-trail gap for unamended originals). (2) ev-00042: a paragraph-level 'replace' by RO A/638 (the 5%→15% hike — amended_scope: para:1 matches the Arabic quote). (3) ev-00043: an 'insert' event (adding Art 79 مكرر to Labor Law — fixed per H2: the Arabic quote describes an insert, not a renumber). All carry extraction_method + verified provenance; Haiku-proposed events ship with verified=false and only promote to verified=true via the NZML-081 G6 review tool.",
 
   "amendment_events": [
+    {
+      "event_id": "ev-00041",
+      "instrument_id": "RD-M113-1438",
+      "provision_id": "sa-vat-law:prov-002",
+      "operation": "enact",
+      "amended_scope": "whole",
+      "quoted_amendment_text_ar": "المادة (الثانية): تُفرض ضريبة القيمة المضافة بنسبة (5%) على التوريد الخاضع للضريبة.",
+      "extraction_method": "manual",
+      "verified": true,
+      "verified_by": "owner",
+      "verified_at": "2027-01-15T10:25:00Z"
+    },
     {
       "event_id": "ev-00042",
       "instrument_id": "RO-A638-1441",
@@ -18,8 +30,10 @@
       "event_id": "ev-00043",
       "instrument_id": "RD-M44-1446",
       "provision_id": "sa-labor-law:prov-079bis",
-      "operation": "renumber",
+      "operation": "insert",
       "amended_scope": "whole",
+      "from_display_number": null,
+      "to_display_number": "79 مكرر",
       "quoted_amendment_text_ar": "تُضاف إلى نظام العمل مادة جديدة برقم (79 مكرر) بالنص الآتي: «...»",
       "extraction_method": "haiku_v1",
       "verified": false,

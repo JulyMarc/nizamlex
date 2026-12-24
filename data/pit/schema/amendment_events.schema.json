@@ -9,11 +9,19 @@
     "event_id": { "type": "string", "pattern": "^ev-[0-9]{5,}$" },
     "instrument_id": { "type": "string" },
     "provision_id": { "type": "string" },
-    "operation": { "type": "string", "enum": ["replace", "insert", "delete", "renumber"] },
+    "operation": { "type": "string", "enum": ["enact", "replace", "insert", "delete", "renumber"] },
     "amended_scope": {
       "type": "string",
       "description": "whole | para:<letter_or_number> | def:<term> | subsection:<path>. Must agree with quoted_amendment_text_ar (e.g. 'para:1' when the quote says الفقرة (1)).",
       "default": "whole"
+    },
+    "from_display_number": {
+      "type": ["string", "null"],
+      "description": "For operation=renumber (required when renumbering) OR insert (optional, null when inserting a new numbering ref)."
+    },
+    "to_display_number": {
+      "type": ["string", "null"],
+      "description": "For operation=renumber (required) OR insert (the new display number being assigned)."
     },
     "quoted_amendment_text_ar": { "type": "string" },
     "extraction_method": {
@@ -39,6 +47,17 @@
           "verified_at": { "type": "string", "minLength": 1 }
         },
         "required": ["verified_by", "verified_at"]
+      }
+    },
+    {
+      "description": "operation == renumber requires both from_display_number and to_display_number non-null (NZML-080 round-6 H2).",
+      "if": { "properties": { "operation": { "const": "renumber" } }, "required": ["operation"] },
+      "then": {
+        "properties": {
+          "from_display_number": { "type": "string", "minLength": 1 },
+          "to_display_number": { "type": "string", "minLength": 1 }
+        },
+        "required": ["from_display_number", "to_display_number"]
       }
     }
   ]

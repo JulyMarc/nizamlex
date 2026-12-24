@@ -25,11 +25,18 @@ data/pit/
 │   ├── act_successions.example.json
 │   ├── circular_bindings.example.json
 │   └── decision_provision_bindings.example.json
+├── acts.json             — canonical act_id registry (NZML-080 round-6 C2 fix)
 ├── instruments.json      — GLOBAL registry (cross-act), populated by NZML-083 G1
-├── <act_id>/             — per-act derived views
-│   └── redactions/       — one JSON per redaction_id
-│       └── <provision_id>@<effective_from>.json
-└── decision_provision_bindings.json — main moat, NZML-087p pilot subset
+├── provisions.json       — opaque provision_id registry (populated by NZML-083)
+├── amendment_events.json — immutable ledger (populated by NZML-085)
+├── act_successions.json  — whole-act replacements
+├── circular_bindings.json — ZATCA circulars (NZML-083 1b)
+├── decision_provision_bindings.json — main moat, NZML-087p pilot subset
+└── <act_id>/             — per-act derived views
+    └── redactions/       — one JSON per redaction, named WITHOUT the
+                              `<act_id>:` prefix (just `prov-002@2020-07-01.json`)
+                              to avoid literal colons breaking Windows / macOS
+                              Finder / Git-for-Windows (NZML-080 round-6 H3 fix)
 ```
 
 ## Entities

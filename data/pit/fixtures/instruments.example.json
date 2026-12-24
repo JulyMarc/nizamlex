@@ -55,6 +55,33 @@
       ],
       "is_landmark_en": true,
       "landmark_reason": "VAT 5%→15% rate change (July 2020); cross-border practitioner lookup. GSTC appellate committees routinely cite this redaction when disputing periods spanning 2020-07-01."
+    },
+    {
+      "instrument_id": "RD-M44-1446",
+      "kind": "royal_decree",
+      "decree_number": "M/44",
+      "hijri_date": "1446/02/19",
+      "gregorian_date": "2024-08-23",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1446/08/19",
+      "effective_from_gregorian": "2025-02-19",
+      "effective_to": {"hijri": null, "gregorian": null},
+      "is_retroactive": false,
+      "applicability_note": "180-day delayed effective date (gazette publication + 180 days).",
+      "source_pdf_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source_url": "https://www.uqn.gov.sa/...",
+      "effects": [
+        {
+          "act_id": "sa-labor-law",
+          "kind": "amends",
+          "provision_ids": ["sa-labor-law:prov-079bis"]
+        }
+      ],
+      "is_landmark_en": false
     }
   ]
 }

@@ -17,6 +17,10 @@
     "effective_to_gregorian": { "type": ["string", "null"], "format": "date" },
     "body_ar": { "type": "string", "description": "Verified redaction requires non-empty body_ar (allOf below); gap_unreconstructed may carry empty text (that is the abstention mode)." },
     "body_en": { "type": ["string", "null"] },
+    "body_en_source": {
+      "type": ["string", "null"],
+      "description": "Provenance of body_en when non-null (NZML-080 round-6 H5). Required-non-null when body_en is non-null and coverage_status == verified. Values: sa-tax-ref:enriched | otd:hrsd | otd:misa | otd:sdaia | otd:zatca | haiku_mt_qa_<date> | sonnet_mt_qa_<date> | manual. Enforces NZML-082 Proviso 1 (Haiku not permitted for canonical latest EN without Fable QA)."
+    },
     "en_delta_summary": { "type": ["string", "null"], "description": "Required when body_en is null and coverage_status == verified (NZML-082 Option C)." },
     "source_amendment_event_ids": { "type": "array", "items": { "type": "string" } },
     "coverage_status": {
@@ -35,12 +39,12 @@
   },
   "allOf": [
     {
-      "description": "If has_transitional_rules is true, transitional_note must be non-empty text (not just a bool).",
+      "description": "If has_transitional_rules is true, transitional_note must be non-empty text (not just a bool). NZML-080 round-6 H4: 'required' added so the then-clause actually bites.",
       "if": { "properties": { "has_transitional_rules": { "const": true } }, "required": ["has_transitional_rules"] },
-      "then": { "properties": { "transitional_note": { "type": "string", "minLength": 1 } } }
+      "then": { "properties": { "transitional_note": { "type": "string", "minLength": 1 } }, "required": ["transitional_note"] }
     },
     {
-      "description": "If body_en is null and coverage_status is verified, en_delta_summary is required (NZML-082 proviso 3).",
+      "description": "If body_en is null and coverage_status is verified, en_delta_summary is required (NZML-082 proviso 3). NZML-080 round-6 H4: 'required' added.",
       "if": {
         "properties": {
           "body_en": { "type": "null" },
@@ -48,12 +52,12 @@
         },
         "required": ["coverage_status"]
       },
-      "then": { "properties": { "en_delta_summary": { "type": "string", "minLength": 1 } } }
+      "then": { "properties": { "en_delta_summary": { "type": "string", "minLength": 1 } }, "required": ["en_delta_summary"] }
     },
     {
       "description": "coverage_status == verified requires non-empty body_ar. gap_unreconstructed is the one coverage_status that legally has an empty body_ar (the gap-banner abstention mode) — NZML-080 round-6 N5.",
       "if": { "properties": { "coverage_status": { "const": "verified" } }, "required": ["coverage_status"] },
-      "then": { "properties": { "body_ar": { "minLength": 1 } } }
+      "then": { "properties": { "body_ar": { "minLength": 1 } }, "required": ["body_ar"] }
     },
     {
       "description": "sha256_signed non-null requires signed_at + signed_by non-null (NZML-080 round-6 N6).",
@@ -65,6 +69,22 @@
         },
         "required": ["signed_at", "signed_by"]
       }
+    },
+    {
+      "description": "coverage_status == verified requires sha256_signed non-null (NZML-080 round-6 C1 fix).",
+      "if": { "properties": { "coverage_status": { "const": "verified" } }, "required": ["coverage_status"] },
+      "then": { "properties": { "sha256_signed": { "type": "string", "minLength": 64 } }, "required": ["sha256_signed"] }
+    },
+    {
+      "description": "body_en non-null + coverage_status == verified requires body_en_source non-null (NZML-082 Proviso 1 enforcement — Haiku not permitted for canonical latest EN without Fable QA).",
+      "if": {
+        "properties": {
+          "body_en": { "type": "string" },
+          "coverage_status": { "const": "verified" }
+        },
+        "required": ["coverage_status", "body_en"]
+      },
+      "then": { "properties": { "body_en_source": { "type": "string", "minLength": 1 } }, "required": ["body_en_source"] }
     }
   ]
 }

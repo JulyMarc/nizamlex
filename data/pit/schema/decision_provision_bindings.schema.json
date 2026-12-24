@@ -52,7 +52,7 @@
       "then": { "properties": { "target_instrument": { "type": "string", "minLength": 1 } }, "required": ["target_instrument"] }
     },
     {
-      "description": "resolved + substantive + period_defined requires non-empty applicable_redaction_ids. A substantive binding with known provision + known period but no redaction attribution is contradictory.",
+      "description": "resolved + substantive + period_defined requires non-empty applicable_redaction_ids. A substantive binding with known provision + known period but no redaction attribution is contradictory. NZML-080 round-6 H4: 'required' added.",
       "if": {
         "properties": {
           "target_status": { "const": "resolved" },
@@ -61,7 +61,22 @@
         },
         "required": ["target_status", "case_class", "disputed_period_start"]
       },
-      "then": { "properties": { "applicable_redaction_ids": { "minItems": 1 } } }
+      "then": { "properties": { "applicable_redaction_ids": { "minItems": 1 } }, "required": ["applicable_redaction_ids"] }
+    },
+    {
+      "description": "target_status == act_only means no provision + no redaction binding (N4a; schema symmetry with validator).",
+      "if": { "properties": { "target_status": { "const": "act_only" } }, "required": ["target_status"] },
+      "then": {
+        "properties": {
+          "target_provision_ids": { "maxItems": 0 },
+          "applicable_redaction_ids": { "maxItems": 0 }
+        }
+      }
+    },
+    {
+      "description": "target_status == pending_1b means Phase 1b redactions don't exist yet — applicable_redaction_ids must be empty (N4b).",
+      "if": { "properties": { "target_status": { "const": "pending_1b" } }, "required": ["target_status"] },
+      "then": { "properties": { "applicable_redaction_ids": { "maxItems": 0 } } }
     }
   ]
 }
