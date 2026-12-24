@@ -205,7 +205,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         + f"<h1>{esc(title)}</h1>"
         + special_act_banner(lang, act["id"])
         + consolidation_banner(lang, act["id"])
-        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition"))
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or act.get("version_label"))
         + translation_badge(lang)
         + "".join(body_blocks)
         + "</div></div></div>"
@@ -348,7 +348,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
         + special_act_banner(lang, act["id"], k)
         + consolidation_banner(lang, act["id"])
-        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition"))
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or act.get("version_label"))
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt

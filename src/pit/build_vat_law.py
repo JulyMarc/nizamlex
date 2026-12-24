@@ -142,7 +142,9 @@ def main() -> int:
         text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, indent=2) + "\n"
         path.write_text(text, encoding="utf-8")
 
-    write(PIT / "provisions.json", {"provisions": data["provisions"]})
+    book = json.loads((PIT / "provisions.json").read_text(encoding="utf-8"))
+    others = [p for p in book["provisions"] if p["act_id"] != "sa-vat-law"]
+    write(PIT / "provisions.json", {**book, "provisions": data["provisions"] + others})
     write(OUT / "amendment_events.json",
           {"amendment_events": data["amendment_events"]})
     for r in data["redactions"]:

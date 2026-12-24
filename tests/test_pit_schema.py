@@ -1136,7 +1136,9 @@ class TestInstrumentRegistry(unittest.TestCase):
         for i in self.items:
             v = i["verification"]
             self.assertEqual(v["status"] == "needs_uqn_confirmation", bool(v["open_points"]))
-            self.assertGreaterEqual(len({s["publisher"] for s in i["sources"]}), 3)
+            # Royal decrees need three publishers; a regulator's own act needs its official text (owner, 2026-12-24).
+            needed = 3 if i["kind"].startswith("royal_") else 1
+            self.assertGreaterEqual(len({s["publisher"] for s in i["sources"]}), needed)
 
 
 if __name__ == "__main__":

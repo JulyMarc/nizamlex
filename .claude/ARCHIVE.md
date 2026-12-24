@@ -7,6 +7,7 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 | ID | Task | Done |
 |---|---|---|
 | NZML-090 | VAT Law page with a date field, version lists on Arts 2 and 49, word diff; texts in static HTML, no R2; build stops on a bad signature. Live, deploy `59e0b223` | 2026-12-24 |
+| NZML-101 | Twins of acts without a Royal Decree no longer print "Royal Decree:  of H" | 2026-12-24 |
 | NZML-088 | All 55 VAT Law versions signed: 51 by the owner's batch code; Art 2 (both) by the agent on the owner's explicit instruction after Fable + Neon approved; Art 9 revoked and re-signed to restore two dashes. Gazette exception in `instruments.json`. Art 49 (both) signed by the agent on the owner's instruction after they confirmed the gazette date | 2026-12-24 |
 | NZML-085b | Pre-sign gate `scripts/presign_gate.py` CLEAR: 55 texts canonical, same hashes in Python, independent verifier and Node; full signing rehearsal in a temporary copy (51 batch + Art 2), one-letter change caught. Added batch approval, article number in the signed payload, block on signing a later version before a staged earlier one | 2026-12-24 |
 | NZML-099 | GCC VAT Agreement: notices on Arts 12, 13, 25, 64, 71 (Royal Decree M/280, gazette 5162 of 2026-06-05; entry into force not confirmed), wrong "history does not apply" banner replaced. Not deployed yet | 2026-12-24 |

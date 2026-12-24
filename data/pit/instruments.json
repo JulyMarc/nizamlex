@@ -288,6 +288,59 @@
           "supports": "15% effective 1 July 2020"
         }
       ]
+    },
+    {
+      "instrument_id": "BR-2-6-20-1442",
+      "kind": "board_resolution",
+      "decree_number": "2-6-20",
+      "hijri_date": "1442/04/04",
+      "gregorian_date": "2020-11-19",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": "2020-12-04"
+      },
+      "effective_from_hijri": null,
+      "effective_from_gregorian": "2020-12-04",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 7(A): in force from publication in the gazette. Article 7(B): twelve months to start issuing electronic invoices.",
+      "source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/LawsAndRegulations/Documents/E-invoicing-Regulations.pdf",
+      "effects": [
+        {
+          "act_id": "sa-einvoicing-reg",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "official_source_only",
+        "open_points": [],
+        "notes": [
+          "gregorian_date is a conversion of 1442/04/04.",
+          "Publication date is the date on the cover of ZATCA's English PDF. No amendment found as of 2026-12-24."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/LawsAndRegulations/Documents/E-invoicing-Regulations.pdf",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/einvoicing_reg_ar.pdf",
+          "sha256": "aa62800dc6fa5c152e298649730e21ce12766f667011f989ca8c4e312127d7a1",
+          "supports": "Arabic text; cover: Board Resolution 2-6-20 of 4 Rabi II 1442H"
+        },
+        {
+          "publisher": "ZATCA",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/einvoicing_reg_en.pdf",
+          "supports": "English text; cover date 4 December 2020"
+        }
+      ]
     }
   ]
 }

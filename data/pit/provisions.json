@@ -317,6 +317,48 @@
       "act_id": "sa-vat-law",
       "display_number": "53",
       "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-001",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-002",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-003",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-004",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-005",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-006",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-reg:prov-007",
+      "act_id": "sa-einvoicing-reg",
+      "display_number": "7",
+      "display_number_history": []
     }
   ]
 }

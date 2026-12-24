@@ -1890,10 +1890,10 @@ def write_article_twins(
     canonical_url = f"{BASE_URL}{en_lang_path}"
     primary = boe_viewer_url(act_id) or ""
     sha = _ar_body_sha256(body_ar)
-    citation = (
-        f"{act_name_en} (Royal Decree No. {royal_decree} of {decree_hijri}H), "
-        f"Art. {article_number} — {canonical_url}"
-    )
+    # Acts without a Royal Decree cite the enacting instrument when it is on record, or nothing (NZML-101).
+    issued_by = f"Royal Decree No. {royal_decree} of {decree_hijri}H" if royal_decree else \
+        versions[-1]["instrument_en"] if versions else ""
+    citation = f"{act_name_en}{f' ({issued_by})' if issued_by else ''}, Art. {article_number} — {canonical_url}"
     if edition:  # issued by Board resolutions, not by Royal Decree; extracts stay hidden until verified
         citation = f"{act_name_en} ({edition['en']}), Art. {article_number} — {canonical_url}"
         primary = get_source_info(act_id).get("pdf_source_url") or ""
@@ -1942,7 +1942,9 @@ def write_article_twins(
     md_lines = [
         f"# {act_name_en} — Article {article_number}",
         "",
-        f"> **Edition:** {edition['en']}" if edition else f"> **Royal Decree:** {royal_decree} of {decree_hijri}H",
+        *([f"> **Edition:** {edition['en']}"] if edition else
+          [f"> **Royal Decree:** {royal_decree} of {decree_hijri}H"] if royal_decree else
+          [f"> **Issued by:** {issued_by}"] if issued_by else []),
         f"> **Snapshot:** {snapshot_date} · **Authoritative language:** Arabic",
     ]
     if text_status:

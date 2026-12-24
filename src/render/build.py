@@ -100,7 +100,7 @@ from decisions import (
     render_group_landing_disputes,
 )
 # NZML-079 step 5: VAT Law M/113 Phase 1 legacy renderers.
-from pit_viewer import EXIT_SIG_FAILURE, PIT_DIR, load_versions, pit_build_gate, twin_versions, write_law_twins
+from pit_viewer import EXIT_SIG_FAILURE, PIT_DIR, load_versions, pit_build_gate, twin_versions, version_label, write_law_twins
 from phase1_vat import (
     render_article_page,
     render_law_page,
@@ -127,6 +127,10 @@ from boe_consolidated import (
     render_boe_article_page,
     render_group_landing_labor,
 )
+
+
+# Acts whose text never changed: one version per article in data/pit (docs/pit-vat-group-plan-2026-12-24.md).
+PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg",)
 
 
 def main() -> None:
@@ -219,6 +223,13 @@ def main() -> None:
             print(f"[warn] {act_id}: {p} missing — skipping")
             continue
         phase2a_enriched[act_id] = json.loads(p.read_text())
+        if act_id in PIT_SINGLE_VERSION_ACTS:
+            enriched = phase2a_enriched[act_id]
+            act_versions = load_versions(enriched["articles"], act_id)
+            enriched["act"]["version_label"] = {
+                lang: version_label(next(iter(act_versions.values())), lang) for lang in ("en", "ar")}
+            for a in enriched["articles"]:
+                a["versions"] = twin_versions(act_versions[int(a["article_number"])])
 
     for act_id, enriched in phase2a_enriched.items():
         act = enriched["act"]
@@ -259,6 +270,7 @@ def main() -> None:
                 snapshot_date=act.get("effective_date") or "2026-12-22",
                 text_status=re.sub(r"<[^>]+>", "", special_act_banner("en", act["id"], k)),
                 legislation_identifier=f"{act['id']}:Art-{k}",
+                versions=a.get("versions"),
                 group=group,
                 slug=slug,
                 edition=act.get("edition"),

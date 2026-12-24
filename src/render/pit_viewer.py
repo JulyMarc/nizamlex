@@ -39,7 +39,8 @@ from core import BASE_URL, SITE, _ar_body_sha256, bidi_safe, esc, t, version_md_
 PIT_DIR = _REPO / "data" / "pit"
 CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
 MONTHS_AR = ("يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر").split()
-KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي"), "royal_order": ("Royal Order", "الأمر الملكي")}
+KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي"), "royal_order": ("Royal Order", "الأمر الملكي"),
+        "board_resolution": ("Board Resolution", "قرار مجلس الإدارة رقم")}
 # Notes the version records do not carry. Article 2 stated no rate before July 2020.
 NOTES = {("2", "2018-01-01"): (
     'This text states no rate. Until 30 June 2020 the standard rate was 5%, the basic rate in '
@@ -66,9 +67,9 @@ def _letters(text: str) -> str:
     return "".join(re.findall(r"[^\W_]", re.sub(r"[\u064b-\u0652\u0640]", "", text)))
 
 
-def load_versions(articles: list[dict], pit_dir: Path = PIT_DIR) -> dict[int, list[dict]]:
+def load_versions(articles: list[dict], act_id: str = "sa-vat-law", pit_dir: Path = PIT_DIR) -> dict[int, list[dict]]:
     """{article number: versions, newest first}, each with `instrument` and `signed`."""
-    act = pit_dir / "sa-vat-law"
+    act = pit_dir / act_id
     instruments = {i["instrument_id"]: i for i in
                    json.loads((pit_dir / "instruments.json").read_text(encoding="utf-8"))["instruments"]}
     events = {e["event_id"]: e for e in
@@ -87,7 +88,7 @@ def load_versions(articles: list[dict], pit_dir: Path = PIT_DIR) -> dict[int, li
         out[n].sort(key=lambda r: r["effective_from_gregorian"], reverse=True)
         if _letters(out[n][0]["body_ar"]) != _letters(art["body_ar"]) or \
                 out[n][0]["effective_from_gregorian"] != art["effective_date"]:
-            raise SystemExit(f"Article {n}: the site text or date differs from the current version in data/pit")
+            raise SystemExit(f"{act_id} Article {n}: the site text or date differs from the current version in data/pit")
     return out
 
 
@@ -181,6 +182,14 @@ def _word_diff(old: str, new: str) -> str:
         if j2 > j1:
             parts.append(f"<ins>{esc(' '.join(b[j1:j2]))}</ins>")
     return " ".join(parts)
+
+
+def version_label(versions: list[dict], lang: str) -> str:
+    """One line for an act without amendments, shown in place of the "Consolidated" date."""
+    start = _day(versions[-1]["effective_from_gregorian"], lang)
+    checked = _day(CHECKED_ON, lang)
+    return t(lang, f"Text in force since {start}; no amendments found as of {checked}",
+             f"النص نافذ منذ {start}، ولم نجد تعديلات عليه حتى {checked}")
 
 
 def article_versions_html(versions: list[dict], lang: str) -> str:

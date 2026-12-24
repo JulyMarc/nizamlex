@@ -4,7 +4,9 @@
   "acts": {
     "sa-vat-law": {
       "canonical_id": "sa-vat-law",
-      "legacy_ids": ["sa-vat-law-m113"],
+      "legacy_ids": [
+        "sa-vat-law-m113"
+      ],
       "royal_decree": "M/113",
       "hijri_year": 1438,
       "name_en": "Value Added Tax Law",
@@ -32,7 +34,9 @@
     },
     "sa-cit-law": {
       "canonical_id": "sa-cit-law",
-      "legacy_ids": ["sa-cit-m1"],
+      "legacy_ids": [
+        "sa-cit-m1"
+      ],
       "royal_decree": "M/1",
       "hijri_year": 1425,
       "name_en": "Income Tax Law",
@@ -91,7 +95,9 @@
     },
     "sa-zakat-m40": {
       "canonical_id": "sa-zakat-m40",
-      "legacy_ids": ["sa-zakat-decree-m40"],
+      "legacy_ids": [
+        "sa-zakat-decree-m40"
+      ],
       "royal_decree": "M/40",
       "hijri_year": 1370,
       "name_en": "Zakat Royal Decree M/40",
@@ -149,6 +155,15 @@
       "name_ar": "نظام حماية البيانات الشخصية",
       "group": "data-protection",
       "kind": "statute"
+    },
+    "sa-einvoicing-reg": {
+      "canonical_id": "sa-einvoicing-reg",
+      "legacy_ids": [],
+      "royal_decree": null,
+      "name_en": "E-Invoicing Regulation",
+      "name_ar": "لائحة الفوترة الإلكترونية",
+      "group": "vat",
+      "kind": "implementing_regulation"
     }
   }
 }
