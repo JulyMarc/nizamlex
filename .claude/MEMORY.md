@@ -1,7 +1,7 @@
 # MEMORY — nizamlex.com
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
-HEAD = `76b171c` on main (pushed). d1def91 deployed to prod as
+Code HEAD = `37ac65a` on main (pushed). d1def91 deployed to prod as
 `b5d8febd.nizamlex.pages.dev` earlier today.
 
 **Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
@@ -31,6 +31,11 @@ N8 lockfile O_EXCL, N10 U+2028/U+2029 strip, N11 socket timeout, N12
 adjudications allOf gaps, N13 fsync_dir, N14 compare_digest bytes +
 URL token strip. +3 regression tests. **218/218 green.**
 
+**NZML-087a shipped (commit `37ac65a`):** `data/pit/act_prefix_map.json` +
+validator check active. `VA-` is a forum, not a tax (27 of 100 are RETT/excise);
+`V-246688-2024` is RETT despite its ID. Chamber prefixes audited on 2020-2021
+only; 2025-2026 chambers also issue RETT. **223/223 green.** Next: NZML-083.
+
 **NZML-083a shipped (commit `3f1a4d1`):**
 Hijri→Gregorian precondition file + hijri.py lookup + validator hard
 gate + effective_from_basis enum. 4-row seed with provenance; 3 flagged
@@ -42,7 +47,7 @@ needs_uqn_confirmation for primary-source confirmation during 084.
   precondition for NZML-083, not a 083 deliverable
 - vertical-slice ONE instrument (A/638, 5%→15%) end-to-end first
 - NZML-085b pre-sign recipe-freeze gate on real staging proposals
-- NZML-087a prefix map parallel with 083 (not Phase 2)
+- NZML-087a prefix map parallel with 083 (not Phase 2) — done
 - NZML-086 G2 convergence in-loop per instrument, not at the end
 - Dual-engine OCR arbitration rule + 10-page gold benchmark
 - Pathfinder 1a DONE criterion + stratified NZML-092 (not 5-query)

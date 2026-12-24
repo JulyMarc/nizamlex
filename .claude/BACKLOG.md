@@ -47,7 +47,7 @@ Summary first; full H3 blocks below for the critical-path items.
 | NZML-085 | Haiku 4.5 vision extraction per instrument → amendment_events.json + proposed body_ar; **dual-engine OCR** = Haiku vision + Sonnet vision (NOT pdftotext — UQN scans are image-only); 10-page manually-verified gold set gate (≥98% clause accuracy, 100% on 5 critical classes: digits/dates/%/decree-numbers/Arabic negations); arbitration rule: engines disagree → both versions to owner, never auto-pick; parity on canonicalised forms, harakat delta is separate warn | high | blocked (084) | large | partial |
 | NZML-085b | Pre-sign recipe-freeze gate — before first NZML-088 sign, run on 100% real NZML-085 staging proposals: double-pass canonicalise_body_ar, independent_verifier.py, Node JCS cross-check (RFC 8785), pit_build_gate, validate_bundle. Insurance against recipe-level bugs (like CN1 found post-impl) landing in signed production data | critical | blocked (085) | small | false |
 | NZML-086 | G2 endpoint convergence vs ZATCA consolidation — **in-loop after each instrument**, not final gate. 3-tier triage: (1) non-substantive orthographic diffs → normalise comparator + log; (2) substantive → mandatory G1 re-sweep; (3) genuine gap → coverage_status=gap_unreconstructed. Ship if ≥90% of articles AND 100% of rate-change/high-litigation articles hit G2 | high | blocked (085) | medium | partial |
-| NZML-087a | GSTC decision prefix → target_act map — parallel with 083, NOT inside 087p. Enumerate all distinct prefixes in 543-decision corpus, hand-audit 100%, commit `data/pit/act_prefix_map.json`, activate validator prefix→target_act check. Prevents NZML-073-style 40-86% mis-binding rate | critical | todo | small | false |
+| NZML-087a | GSTC decision prefix → target_act map — shipped `37ac65a`: 543/543 IDs enumerated, 8 prefixes; 7 → VAT, `VA-` unresolved (forum hears VAT + excise + RETT); 28 non-VAT overrides (12 RETT, 16 excise); validator compares tax group (VAT Law/IR both pass), unknown prefix warns | — | done 2026-12-24 | — | — |
 | NZML-087p | GSTC binding PILOT — 30-50 rate-boundary VAT decisions (5%↔15% boundary 2020-07); PRE-REGISTERED STOP conditions: act_only ≤20% AND resolved ≥50% AND audited precision ≥95% on ≥20% sample. Pending_1b allowed for `target_act: sa-vat-ir` with `target_instrument: "sa-vat-ir:base"` when IR articles named. OCR-noise normalisation pass. Depends on 087a prefix map | high | blocked (080, 087a) | medium | false |
 | NZML-088 | G6 owner diff review via NZML-081 tool — **vertical slice ONE instrument first** (A/638, 5%→15%), expected ~5-10 events, 2-3 focus hours; decide scale after. Full 3-4 instruments = 10-20 events. Telemetry trigger: median >3 min/event → STOP and fix tool, don't push volume | critical | blocked (081, 086, 087a) | medium | false |
 | NZML-089 | AI-cite static layer on PIT pages — static HTML changelog + `<link rel="alternate">` to same-origin `/data/pit/`; llms.txt update; IndexNow push (ownership moves here from NZML-065 b.5b) | high | blocked (090) | medium | true |
@@ -201,9 +201,12 @@ blocked_by: [NZML-080]
 acceptance:
   - Scope: 30-50 VAT decisions, filtered to disputes with disputed
     period crossing or adjacent to July 2020 5%→15% boundary
-  - Act resolution via decision-number PREFIX (V/VT/VA/VD), NOT body
+  - Act resolution via `data/pit/act_prefix_map.json`, NOT body
     text (all 543 decisions recite "نظام ضريبة الدخل" jurisdictionally
     → body regex would mis-route to CIT)
+  - Exclude the 28 non-VAT decisions in act_prefix_map.json
+    `decision_overrides`; for `VA-` IDs confirm the tax from the header
+    docket (V/VT/RVT = VAT, RET = RETT, ST = excise)
   - OCR-noise normalization pass on body_ar before any period/number
     regex (token splits like "المستأنِ فة", "رقمVA" — Fable round-5 §Q6.3d)
   - disputed_tax_period: {start, end, null for procedural}
