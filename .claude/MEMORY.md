@@ -1,30 +1,61 @@
 # MEMORY — nizamlex.com
 
-**Status (2026-12-24 noon, Foundation phase complete):**
-HEAD = `3a7c951` on main (pushed). Prod unchanged (`a9421c43` is last
+**Status (2026-12-24 afternoon, Foundation phase hardened):**
+HEAD = `d940dee` on main (pushed). Prod unchanged (`a9421c43` is last
 deploy); `d1def91` label-correction + _DECREE_RE + M/41→M/169 still
 await owner "деплой nizamlex" call. Not blocking.
 
-**Foundation phase DONE** (NZML-075 + 076 + 077 + 078 + 079 + 080 +
-082). Ready for Phase 2 (Pathfinder 1a VAT M/113).
+**Foundation phase DONE + hardened** (NZML-075 + 076 + 077 + 078 + 079 +
+080 + 082). Ready for Phase 2 (Pathfinder 1a VAT M/113 — NZML-081 G6
+tool next).
 
 - **NZML-079 refactor** — build.py 3885→659 lines, 7 target modules
-  created (core 1900 lines, decisions 389, phase1_vat 350, phase2a 492,
-  boe_consolidated 424, pit_viewer stub 36, router stub 29). Verified
-  byte-identical at every step (9036 file sha256 diff = 0). 41/41 tests
-  stayed green. Commits 27c1973, 0f64454, 1f31c38, 336456e.
-- **NZML-080 schema v2** — data/pit/ layout, 7 JSON Schema files, 7
-  example fixtures, src/validate/pit_schema.py pure-Python validator,
-  tests/test_pit_schema.py 19 new tests (full suite 41→60 all green).
-  Enforces: A/638 royal_order kind; monotonic effective_from; no
-  gap/overlap; transitional_note required when flag set; en_delta_summary
-  required when body_en null + verified; procedural decisions
-  discipline; low-confidence → act_only; resolved → provision_ids.
-  Commit 3a7c951.
-- **NZML-082 body_en policy** — docs/body-en-policy.md, Option C + 3
-  provisos. Commit 27c1973.
+  (core 1900 / decisions 389 / phase1_vat 350 / phase2a 492 /
+  boe_consolidated 424 / pit_viewer stub 36 / router stub 29). Byte-
+  identical verified at every step (9036 sha256 diff = 0). 41/41
+  tests stayed green. Commits 27c1973, 0f64454, 1f31c38, 336456e.
+- **NZML-080 schema v2** — data/pit/ + 7 JSON Schemas + 7 fixtures +
+  pure-Python validator + 58 unit tests. Enforces 22 invariants;
+  3 explicitly deferred to OUTSIDE validator (git immutability hook,
+  decision prefix map at NZML-087p, instrument↔redaction warn gap).
+  **Three review rounds**: self-audit (3 gaps), Fable round-6 ($3.60,
+  11 fixes — implementation detail), Neon round-6 ($~8, 11 fixes —
+  architectural + production + scale). Zero overlap between Fable &
+  Neon findings. Total 25 fixes committed. Commits 3a7c951 →
+  3673f78 (self-audit) → 38c0d41 (Fable round-6) → d940dee (Neon
+  round-6 C1-C2 + H1-H5).
+- **NZML-082 body_en policy** — docs/body-en-policy.md Option C + 3
+  provisos (latest-EN provenance, is_landmark_en instrument flag,
+  UI-asymmetry banner). Schema enforces proviso 1 (body_en + verified
+  requires body_en_source non-null). Commit 27c1973.
 - **NZML-078 owner-queue** — 4/4 closed (OCI PAYG, GSC Request Indexing,
   naliev 301 closed-by-deletion, cf-write R2 scope + service enabled).
+
+**Validator surface (22 invariants, pure-Python, zero jsonschema dep)**:
+required fields per entity + enum values + ID uniqueness + monotonic
+effective_from + no gap/overlap + transitional_note coupling + body_ar
+coverage_status conditional + en_delta_summary for null body_en +
+procedural discipline + low-confidence → act_only + A/638 → royal_order
++ pending_1b requires target_instrument + resolved+substantive+period
+requires redactions + sha256_signed coupling + redaction_id composition
++ binding redaction prefix match + target_act matches provision prefix
++ disputed_period_end >= start + provision_id prefix matches act_id +
+predecessor != successor + is_landmark_en requires reason + act_id in
+canonical registry + FK amendment_events→instruments + binding redaction
+FK + binding/redaction interval overlap + signed redactions can't cite
+unverified events + الفقرة guard only on enacting clause.
+
+**Canonical act registry**: `data/pit/acts.json` — 13 acts with
+canonical_id + legacy_ids. Resolves silent `sa-vat-law-m113` vs
+`sa-vat-law` drift between production code and PIT schemas.
+`_resolve_act_id()` helper normalizes both forms.
+
+**Known safe limitations** (documented OUTSIDE validator):
+- Signed-redaction immutability: git commit-hook work (planned, not
+  implemented; enforced by convention until hook ships).
+- Act-resolution from decision_id prefix: data-driven map at NZML-087p.
+- Instrument-effects↔redaction cross-check: warn-level deferred until
+  real data populates.
 
 **PIT Pivot v2 plan committed** after Fable round-5 critique (round-4
 Fable aborted at 2-line IOU; Neon round-4 full 247-line architectural
