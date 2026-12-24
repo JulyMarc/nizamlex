@@ -148,6 +148,55 @@ class TestCanonicaliseBodyAr(unittest.TestCase):
     def test_trailing_blank_lines_collapsed(self) -> None:
         self.assertEqual(canonicalise_body_ar("مادة\n\n\n"), "مادة\n")
 
+    # Round-7 post-impl Neon N1 regressions — single NFKC pass was
+    # non-idempotent because strip can expose combining marks in
+    # non-canonical order. Double-pass fix must survive these inputs.
+
+    def test_idempotent_nbsp(self) -> None:
+        # U+00A0 NBSP folds to U+0020 under NFKC; must not leak as
+        # stray trailing space after line-norm.
+        text = "المادة "
+        once = canonicalise_body_ar(text)
+        twice = canonicalise_body_ar(once)
+        self.assertEqual(once, twice)
+        self.assertNotIn(" ", once)
+
+    def test_idempotent_rlm_trailing(self) -> None:
+        # U+200F RLM at end-of-line must be stripped AND not reappear.
+        text = "المادة ‏"
+        once = canonicalise_body_ar(text)
+        twice = canonicalise_body_ar(once)
+        self.assertEqual(once, twice)
+        self.assertNotIn("‏", once)
+
+    def test_idempotent_shadda_plus_medial_fatha(self) -> None:
+        # U+FE77 Arabic Fatha Medial Form → NFKC decomposes to
+        # U+0640 Tatweel + U+064E Fatha. With preceding shadda U+0651
+        # (combining class 33) and incoming fatha (class 30), pass 2
+        # NFKC reorders to fatha-then-shadda. Without double-pass this
+        # is where the first idempotence bug bites.
+        text = "بّﹷ"  # bāʾ + shadda + fatha-medial
+        once = canonicalise_body_ar(text)
+        twice = canonicalise_body_ar(once)
+        self.assertEqual(once, twice)
+
+    def test_idempotent_alef_tatweel_hamza_above(self) -> None:
+        # U+0627 (alef) + U+0640 (tatweel) + U+0654 (hamza above).
+        # Strip removes tatweel; hamza-above combining mark now adjacent
+        # to alef, NFKC canonically composes the hamza-above onto alef.
+        text = "اـٔ"
+        once = canonicalise_body_ar(text)
+        twice = canonicalise_body_ar(once)
+        self.assertEqual(once, twice)
+
+    def test_idempotent_mixed_pathological(self) -> None:
+        # Combination: BOM + presentation lam-alef + tatweel-justified
+        # text + RLM + CRLF — every strip trigger at once.
+        text = "﻿ﻻمادةـــ‏\r\n"
+        once = canonicalise_body_ar(text)
+        twice = canonicalise_body_ar(once)
+        self.assertEqual(once, twice)
+
 
 # ──────────────────────────────────────────────────────────────────
 # EN + note canonicalisation

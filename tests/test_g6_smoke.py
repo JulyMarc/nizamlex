@@ -598,6 +598,234 @@ class Scenario11BuildGate(G6SmokeBase):
         self.assertEqual(pit_build_gate(pit), EXIT_SIG_FAILURE)
 
 
+class Scenario12RejectNoLoop(G6SmokeBase):
+    """C2 regression: after reject, /api/next must NOT re-serve the
+    same event (either in-session or after restart replaying ledger)."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        httpd = _start_server(pit)
+        try:
+            code, data = _http(httpd, "GET", "/api/next")
+            self.assertEqual(code, 200)
+            self.assertFalse(data.get("done"))
+            event_id = data["event"]["event_id"]
+            code, _ = _http(httpd, "POST", "/api/adjudicate", {
+                "event_id": event_id,
+                "decision": "reject",
+                "reason": "placeholder reason exceeds ten chars",
+                "event_sha256": data["event_sha256"],
+            })
+            self.assertEqual(code, 200)
+            # Second /api/next must report done=True (no other events).
+            code2, data2 = _http(httpd, "GET", "/api/next")
+            self.assertEqual(code2, 200)
+            self.assertTrue(data2.get("done"), f"reject failed to filter: {data2}")
+        finally:
+            _stop_server(httpd)
+        # Restart: the rejected event must stay filtered.
+        httpd2 = _start_server(pit)
+        try:
+            code, data = _http(httpd2, "GET", "/api/next")
+            self.assertTrue(data.get("done"), f"restart replay did not restore reject filter: {data}")
+        finally:
+            _stop_server(httpd2)
+
+
+class Scenario13StagingTOCTOU(G6SmokeBase):
+    """C4 regression: if the staging file mutates between approve and
+    flush, the commit must be aborted and surfaced via failed_commits."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        httpd = _start_server(pit)
+        try:
+            code, data = _http(httpd, "GET", "/api/next")
+            self.assertEqual(code, 200)
+            event_id = data["event"]["event_id"]
+            # Approve — proposed_sha256 must match current.
+            code, payload = _http(httpd, "POST", "/api/adjudicate", {
+                "event_id": event_id,
+                "decision": "approve",
+                "event_sha256": data["event_sha256"],
+                "proposed_redaction_sha256": data["proposed_redaction_sha256"],
+            })
+            self.assertEqual(code, 200)
+            # Simulate NZML-085 overwrite of staging file.
+            sp = pit / "sa-vat-law" / "staging" / "proposed" / "prov-901@2020-07-01.json"
+            prop = json.loads(sp.read_text())
+            prop["body_ar"] = canonicalise_body_ar("تُفرض ضريبة القيمة المضافة بنسبة (99%) على التوريد الخاضع للضريبة.")
+            sp.write_text(json.dumps(prop, ensure_ascii=False, indent=2))
+            # Wait past deferred-commit window.
+            time.sleep(DEFERRED_COMMIT_SECONDS + 1.0)
+            # Redaction must NOT be signed.
+            red_path = pit / "sa-vat-law" / "redactions" / "prov-901" / "prov-901@2020-07-01.json"
+            self.assertFalse(red_path.exists(), "redaction was signed despite staging TOCTOU")
+            # /api/state should surface failed_commits.
+            code, state = _http(httpd, "GET", "/api/state")
+            self.assertEqual(code, 200)
+            # failed_commits isn't in the state payload yet — but
+            # pending counter should be 0 and approved 0.
+            self.assertEqual(state["counts"]["approved"], 0)
+        finally:
+            _stop_server(httpd)
+
+
+class Scenario14PredecessorBlock(G6SmokeBase):
+    """C5 regression: signing a successor redaction on top of an
+    UNSIGNED predecessor must be refused unless the predecessor is
+    explicitly gap_unreconstructed + the current op is whole + replace/enact."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        # Add an unsigned predecessor @2017-07-29 with coverage_status
+        # that lets the server start (not_yet_enacted avoids the schema
+        # verified-must-sign rule). Then try to sign ev-smoke-01 →
+        # §7.3 inv 5 should refuse.
+        unsigned_pred = {
+            "redaction_id": "sa-vat-law:prov-901@2017-07-29",
+            "provision_id": "sa-vat-law:prov-901",
+            "effective_from_hijri": None,
+            "effective_from_gregorian": "2017-07-29",
+            "effective_to_hijri": None,
+            "effective_to_gregorian": "2020-06-30",
+            "body_ar": "",
+            "body_en": None, "body_en_source": None, "en_delta_summary": None,
+            "source_amendment_event_ids": [],
+            "coverage_status": "not_yet_enacted",  # unsigned, non-gap
+            "has_transitional_rules": False,
+            "transitional_note": "",
+            "display_number": "901",
+        }
+        (pit / "sa-vat-law" / "redactions" / "prov-901").mkdir(parents=True, exist_ok=True)
+        (pit / "sa-vat-law" / "redactions" / "prov-901" / "prov-901@2017-07-29.json").write_text(
+            json.dumps(unsigned_pred, ensure_ascii=False, indent=2)
+        )
+        httpd = _start_server(pit)
+        try:
+            code, data = _http(httpd, "GET", "/api/next")
+            self.assertEqual(code, 200)
+            self.assertFalse(data.get("done"))
+            code, payload = _http(httpd, "POST", "/api/adjudicate", {
+                "event_id": data["event"]["event_id"],
+                "decision": "approve",
+                "event_sha256": data["event_sha256"],
+                "proposed_redaction_sha256": data["proposed_redaction_sha256"],
+            })
+            self.assertEqual(code, 200)
+            time.sleep(DEFERRED_COMMIT_SECONDS + 1.0)
+            # Successor redaction must NOT be signed.
+            red_path = pit / "sa-vat-law" / "redactions" / "prov-901" / "prov-901@2020-07-01.json"
+            self.assertFalse(red_path.exists(),
+                             "successor signed despite unsigned predecessor")
+            # Inspect failed_commits via a direct state attr (no API yet).
+            self.assertTrue(
+                any("predecessor" in fc.get("error", "")
+                    for fc in httpd.state.failed_commits),
+                f"no predecessor-block entry in failed_commits: {httpd.state.failed_commits}",
+            )
+        finally:
+            _stop_server(httpd)
+
+
+class Scenario15PrewriteValidator(G6SmokeBase):
+    """C1 regression: proposed post-state must be validated BEFORE write.
+    Simulate it by writing a bad staging file (has_transitional_rules
+    true + empty transitional_note) and attempting to sign it."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        # Corrupt staging: has_transitional_rules=true but transitional_note empty.
+        sp = pit / "sa-vat-law" / "staging" / "proposed" / "prov-901@2020-07-01.json"
+        prop = json.loads(sp.read_text())
+        prop["has_transitional_rules"] = True
+        prop["transitional_note"] = ""
+        sp.write_text(json.dumps(prop, ensure_ascii=False, indent=2))
+        httpd = _start_server(pit)
+        try:
+            code, data = _http(httpd, "GET", "/api/next")
+            self.assertEqual(code, 200)
+            event_id = data["event"]["event_id"]
+            code, _ = _http(httpd, "POST", "/api/adjudicate", {
+                "event_id": event_id,
+                "decision": "approve",
+                "event_sha256": data["event_sha256"],
+                "proposed_redaction_sha256": data["proposed_redaction_sha256"],
+            })
+            self.assertEqual(code, 200)  # accepted into pending
+            time.sleep(DEFERRED_COMMIT_SECONDS + 1.0)
+            # Redaction must NOT be signed — validator must have refused.
+            red_path = pit / "sa-vat-law" / "redactions" / "prov-901" / "prov-901@2020-07-01.json"
+            self.assertFalse(red_path.exists(),
+                             "redaction signed despite invalid transitional_note — pre-write validator missing")
+        finally:
+            _stop_server(httpd)
+
+
+class Scenario16EffectiveToClosure(G6SmokeBase):
+    """C1 part 2: when a successor is signed, the predecessor's
+    effective_to_gregorian must close to successor.effective_from - 1 day."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        # Add a SIGNED predecessor @2017-07-29 (via compute_signature) with
+        # a null effective_to. Successor sign should close it.
+        pred_body = canonicalise_body_ar("تُفرض ضريبة القيمة المضافة بنسبة (5%).")
+        # Need an ev-smoke-00 source event that is verified.
+        ev_path = pit / "sa-vat-law" / "amendment_events.json"
+        evs = json.loads(ev_path.read_text())
+        evs["amendment_events"].append({
+            "event_id": "ev-smoke-00",
+            "instrument_id": "RD-M113-1438",
+            "provision_id": "sa-vat-law:prov-901",
+            "operation": "enact", "amended_scope": "whole",
+            "quoted_amendment_text_ar": "...",
+            "extraction_method": "manual",
+            "verified": True, "verified_by": "owner",
+            "verified_at": "2027-01-15T10:25:00Z",
+        })
+        ev_path.write_text(json.dumps(evs, ensure_ascii=False, indent=2))
+        pred = {
+            "redaction_id": "sa-vat-law:prov-901@2017-07-29",
+            "provision_id": "sa-vat-law:prov-901",
+            "effective_from_hijri": None,
+            "effective_from_gregorian": "2017-07-29",
+            "effective_to_hijri": None,
+            "effective_to_gregorian": None,
+            "body_ar": pred_body,
+            "body_en": None, "body_en_source": None, "en_delta_summary": "R_0.",
+            "source_amendment_event_ids": ["ev-smoke-00"],
+            "coverage_status": "verified",
+            "has_transitional_rules": False,
+            "transitional_note": "",
+            "display_number": "901",
+            "signed_at": "2027-01-15T10:30:00Z",
+            "signed_by": "owner",
+            "sig_recipe": "nizamlex-redaction-v1",
+        }
+        pred["sha256_signed"] = compute_signature(pred)
+        pred_path = pit / "sa-vat-law" / "redactions" / "prov-901" / "prov-901@2017-07-29.json"
+        pred_path.write_text(json.dumps(pred, ensure_ascii=False, indent=2))
+        # Approve ev-smoke-01 → signs successor @2020-07-01.
+        httpd = _start_server(pit)
+        try:
+            code, data = _http(httpd, "GET", "/api/event/ev-smoke-01")
+            self.assertEqual(code, 200)
+            _http(httpd, "POST", "/api/adjudicate", {
+                "event_id": "ev-smoke-01",
+                "decision": "approve",
+                "event_sha256": data["event_sha256"],
+                "proposed_redaction_sha256": data["proposed_redaction_sha256"],
+            })
+            time.sleep(DEFERRED_COMMIT_SECONDS + 1.0)
+        finally:
+            _stop_server(httpd)
+        # Successor exists + signed; predecessor has effective_to set.
+        new_pred = json.loads(pred_path.read_text())
+        self.assertEqual(new_pred["effective_to_gregorian"], "2020-06-30",
+                         f"predecessor effective_to not closed: {new_pred.get('effective_to_gregorian')}")
+        # sha256_signed of predecessor must stay valid (effective_to is
+        # NOT in the signing recipe).
+        from src.pit.signing import verify_signature
+        self.assertTrue(verify_signature(new_pred),
+                        "predecessor signature invalidated by effective_to closure")
+
+
 # Also keep a cheap unit test for compute_diff (not part of §9 but
 # cheap signal that the SequenceMatcher wiring stays `autojunk=False`).
 class DiffSanity(unittest.TestCase):

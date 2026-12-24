@@ -95,7 +95,9 @@ class PendingCommit:
     """A deferred A-decision that will flush after DEFERRED_COMMIT_SECONDS
     unless cancelled via /api/undo."""
     event_id: str
-    event_snapshot: dict  # the event as it will be mutated (verified=true)
+    event_snapshot: dict  # deep-copied snapshot used only for TOCTOU detection
+    event_hash_at_enqueue: str  # sha256 of the event dict at enqueue (TOCTOU)
+    proposed_sha256_at_enqueue: str  # sha256 of staging proposed, "" if none
     reason: str | None  # unused for approve
     created_at: float
     source_uqn_pdf_sha256: str | None
@@ -113,6 +115,11 @@ class SessionState:
     events: list[dict] = field(default_factory=list)
     # Mirror of redactions, keyed by redaction_id.
     redactions: dict[str, dict] = field(default_factory=dict)
+    # Staging proposed redactions indexed by source event_id (C3 fix):
+    # event -> (redaction_id, proposed_redaction_dict, proposed_sha256).
+    # Populated at startup by scanning staging/proposed/*.json; NZML-085
+    # writes additional files between sessions, not during.
+    staging_by_event: dict[str, tuple[str, dict, str]] = field(default_factory=dict)
     # Last adjudication_id written (for monotonic numbering).
     last_adj_counter: int = 0
     # Per-session counters.
@@ -121,6 +128,15 @@ class SessionState:
     stats_skipped: int = 0
     started_at: float = field(default_factory=time.time)
     validator_errors: list[str] = field(default_factory=list)
+    # C2 fix: events the operator rejected or skipped this session or in
+    # prior sessions (replayed from ledger at startup). /api/next must
+    # NOT re-serve them. Rejected = permanent for this adjudication
+    # cycle; skipped = re-surfaceable only if the operator explicitly
+    # requests (not in v1).
+    rejected_event_ids: set[str] = field(default_factory=set)
+    skipped_event_ids: set[str] = field(default_factory=set)
+    # H2 fix: deferred-commit failures. UI surfaces as red banner.
+    failed_commits: list[dict] = field(default_factory=list)
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -284,8 +300,11 @@ def _clean_stale_temps(pit_dir: Path) -> int:
 def _reconcile_journal(cfg: ServerConfig) -> str:
     """Apply §3.4 journal reconciliation. Returns a status string.
 
-    Raises SystemExit on mixed / fatal state — the operator must consult
-    docs/g6-adjudication-recovery.md before restart."""
+    Supports two action kinds in operations[]:
+      - `overwrite`: sha256_before + sha256_after on the live file.
+      - `append`: size_before + size_after on the ledger. On pre-mutation
+        crash we truncate the ledger back to size_before.
+    Raises SystemExit on mixed / fatal state."""
     journal = _journal_path(cfg)
     if not journal.exists():
         return "no journal"
@@ -300,17 +319,54 @@ def _reconcile_journal(cfg: ServerConfig) -> str:
     all_before_match = True
     all_after_match = True
     for op in ops:
-        live_hash = _hash_file(Path(op["file"]))
-        if live_hash != op.get("sha256_before", ""):
-            all_before_match = False
-        if live_hash != op.get("sha256_after", ""):
-            all_after_match = False
+        path = Path(op["file"])
+        action = op.get("action", "overwrite")
+        if action == "append":
+            live_size = path.stat().st_size if path.exists() else 0
+            if live_size != op.get("size_before", -1):
+                all_before_match = False
+            if live_size != op.get("size_after", -1):
+                all_after_match = False
+        else:
+            live_hash = _hash_file(path)
+            if live_hash != op.get("sha256_before", ""):
+                all_before_match = False
+            if live_hash != op.get("sha256_after", ""):
+                all_after_match = False
     if all_before_match:
         journal.unlink()
         return "journal discarded (pre-mutation crash)"
     if all_after_match:
         journal.unlink()
         return "journal resolved (post-mutation crash; mutations persisted)"
+    # Mixed: try truncating the ledger (H1 fix). If after truncation
+    # all remaining are at `before`, this is a ledger-partial-landed
+    # pre-mutation crash we can safely rewind.
+    for op in ops:
+        if op.get("action") == "append":
+            path = Path(op["file"])
+            size_before = int(op.get("size_before", 0))
+            if path.exists() and path.stat().st_size > size_before:
+                with path.open("r+b") as f:
+                    f.truncate(size_before)
+                    f.flush()
+                    os.fsync(f.fileno())
+    # Re-check.
+    all_before_match = True
+    for op in ops:
+        path = Path(op["file"])
+        action = op.get("action", "overwrite")
+        if action == "append":
+            live_size = path.stat().st_size if path.exists() else 0
+            if live_size != op.get("size_before", -1):
+                all_before_match = False
+        else:
+            live_hash = _hash_file(path)
+            if live_hash != op.get("sha256_before", ""):
+                all_before_match = False
+    if all_before_match:
+        journal.unlink()
+        return "journal discarded after ledger truncate (pre-mutation crash with ledger partially appended)"
     raise SystemExit(
         f"[review_server] FATAL: mixed-state journal {journal}; manual recovery required "
         "(docs/g6-adjudication-recovery.md)"
@@ -318,40 +374,58 @@ def _reconcile_journal(cfg: ServerConfig) -> str:
 
 
 def _load_ledger_tail(cfg: ServerConfig, state: SessionState) -> None:
-    """Replay adjudications.jsonl. Populates last_adj_counter + in-memory
-    verified-event / signed-redaction flags for FK checks."""
+    """Replay adjudications.jsonl to rebuild the in-memory state the
+    operator needs (design §3.4 step 5). C2 fix: restore rejected +
+    skipped sets so /api/next doesn't re-serve adjudicated events.
+    Fable F9 fix: partial-trailing detection ONLY applies to the last
+    line; mid-file corruption is always fatal."""
     path = _ledger_path(cfg)
     if not path.exists():
         return
+    # Read all lines once so we can distinguish last vs mid.
+    try:
+        lines = path.read_text().splitlines()
+    except (OSError, UnicodeDecodeError) as exc:
+        raise SystemExit(f"[review_server] FATAL: ledger unreadable ({exc})")
     max_counter = 0
-    partial_tail = False
-    with path.open() as f:
-        for i, line in enumerate(f, 1):
-            line = line.rstrip("\n")
-            if not line:
-                continue
-            try:
-                rec = json.loads(line)
-            except json.JSONDecodeError:
-                if i > 0 and not line.endswith("}"):
-                    partial_tail = True
-                    break
+    total = len(lines)
+    for i, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            if i == total:
+                log(f"WARNING: adjudications.jsonl line {i} is a partial trailing record")
                 raise SystemExit(
-                    f"[review_server] FATAL: adjudications.jsonl line {i} is not JSON; "
-                    "manual recovery required (docs/g6-adjudication-recovery.md)"
+                    "[review_server] partial trailing ledger line — truncate the last "
+                    "line and restart, or consult docs/g6-adjudication-recovery.md"
                 )
-            aid = rec.get("adjudication_id") or ""
-            if aid.startswith("adj-"):
-                try:
-                    max_counter = max(max_counter, int(aid.split("-", 1)[1]))
-                except ValueError:
-                    pass
-    if partial_tail:
-        log("WARNING: adjudications.jsonl has a partial trailing line; refusing to start")
-        raise SystemExit(
-            "[review_server] partial trailing ledger line — resolve manually "
-            "(docs/g6-adjudication-recovery.md), or truncate the last line and restart"
-        )
+            raise SystemExit(
+                f"[review_server] FATAL: adjudications.jsonl line {i} of {total} is "
+                "corrupt mid-file; manual recovery required "
+                "(docs/g6-adjudication-recovery.md)"
+            )
+        aid = rec.get("adjudication_id") or ""
+        if aid.startswith("adj-"):
+            try:
+                max_counter = max(max_counter, int(aid.split("-", 1)[1]))
+            except ValueError:
+                pass
+        rtype = rec.get("record_type")
+        subj = rec.get("subject_id")
+        if rtype == "event_reject" and subj:
+            state.rejected_event_ids.add(subj)
+        elif rtype == "skip" and subj:
+            state.skipped_event_ids.add(subj)
+        elif rtype == "revocation" and subj:
+            # Revoked redactions: clear the event-level reject on source
+            # events if any (the revocation is the owner's intent to
+            # revisit). Design §13 lets --unverify-events demote
+            # verified events; here we only clear the queue filter.
+            # (If revocation rationale doesn't name events, we're safe
+            # since the queue filter only matters for unverified events.)
+            pass
     state.last_adj_counter = max_counter
 
 
@@ -373,6 +447,7 @@ def startup_reconciliation(cfg: ServerConfig, state: SessionState) -> None:
                 "atomic rename would degrade to copy+unlink"
             )
     _load_events_and_redactions(cfg, state)
+    state.staging_by_event = _scan_staging(cfg)
     _load_ledger_tail(cfg, state)
     # Full validator pass — if something is dirty we refuse to serve
     # /api/adjudicate but can still serve read-only state.
@@ -489,15 +564,23 @@ def _build_ledger_line(
     return line, payload
 
 
-def _append_ledger(cfg: ServerConfig, line: str) -> None:
+def _append_ledger_atomic(cfg: ServerConfig, lines: list[str]) -> tuple[int, int]:
+    """Append multiple ledger lines in one write+fsync (H1 fix: two
+    ledger records per transaction must land together or not at all).
+    Returns (size_before, size_after) in bytes — used by the journal
+    so reconciliation can truncate on a pre-mutation crash."""
     path = _ledger_path(cfg)
     path.parent.mkdir(parents=True, exist_ok=True)
+    size_before = path.stat().st_size if path.exists() else 0
+    payload = "".join(line + "\n" for line in lines).encode("utf-8")
     fd = os.open(str(path), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
     try:
-        os.write(fd, (line + "\n").encode("utf-8"))
+        os.write(fd, payload)
         os.fsync(fd)
     finally:
         os.close(fd)
+    size_after = size_before + len(payload)
+    return size_before, size_after
 
 
 def _serialize_events(events: list[dict]) -> bytes:
@@ -527,17 +610,21 @@ def _write_journal(cfg: ServerConfig, operations: list[dict]) -> Path:
 def _execute_transaction(
     cfg: ServerConfig,
     state: SessionState,
-    rec: AdjudicationRecord,
+    records: AdjudicationRecord | list[AdjudicationRecord],
     event_mutations: list[dict] | None = None,
     redaction_writes: list[dict] | None = None,
 ) -> dict:
-    """§3.3 transaction: journal → ledger → events → redactions → unlink.
+    """§3.3 transaction: journal (incl. ledger size) → ledger (one
+    fsync) → events → redactions → unlink journal.
 
-    event_mutations: list of modified event dicts to write (full events.json).
-    redaction_writes: list of {redaction_id, record} to materialise.
+    records: single AdjudicationRecord or a list. All ledger lines are
+    appended in a single os.write + fsync (H1 fix) so a crash can't
+    land only part of a multi-record transaction.
 
     Must be called inside state.lock.
     """
+    if isinstance(records, AdjudicationRecord):
+        records = [records]
     operations: list[dict] = []
     events_path = _events_path(cfg)
     if event_mutations is not None:
@@ -562,12 +649,31 @@ def _execute_transaction(
         })
         red_payloads.append((rpath, rbytes))
 
+    # H1 fix: pre-build ALL ledger lines so journal can record byte
+    # size span. If the transaction fails post-journal but pre-ledger
+    # (impossible since ledger is written next, but belt-and-braces),
+    # the journal already knows what size to truncate to on recovery.
+    ledger_path = _ledger_path(cfg)
+    ledger_size_before = ledger_path.stat().st_size if ledger_path.exists() else 0
+    built_lines: list[str] = []
+    payloads: list[dict] = []
+    for rec in records:
+        line, pl = _build_ledger_line(cfg, state, rec)
+        built_lines.append(line)
+        payloads.append(pl)
+    ledger_appended_bytes = sum(len(ln) + 1 for ln in built_lines)  # +1 for \n each
+    operations.append({
+        "file": str(ledger_path),
+        "action": "append",
+        "size_before": ledger_size_before,
+        "size_after": ledger_size_before + ledger_appended_bytes,
+    })
+
     # 1. Write journal (temp+fsync+rename handled inside).
     journal = _write_journal(cfg, operations)
 
-    # 2. Build + append ledger line.
-    ledger_line, ledger_payload = _build_ledger_line(cfg, state, rec)
-    _append_ledger(cfg, ledger_line)
+    # 2. Append ledger (one fsync for all lines).
+    _append_ledger_atomic(cfg, built_lines)
 
     # 3. Write events.json (overwrite atomically).
     if event_mutations is not None:
@@ -585,7 +691,8 @@ def _execute_transaction(
         journal.unlink()
     except FileNotFoundError:
         pass
-    return ledger_payload
+    # Return the LAST payload (the sign record if present, else verify).
+    return payloads[-1]
 
 
 # ──────────────────────────────────────────────────────────────────
@@ -593,17 +700,40 @@ def _execute_transaction(
 # ──────────────────────────────────────────────────────────────────
 
 
-def _load_proposed_redaction(cfg: ServerConfig, event: dict) -> dict | None:
-    """Look up the staging proposed redaction corresponding to this event.
-    In v1 we rely on a 1:1 convention (redaction_id derived from event's
-    provision_id + target effective_from, both carried on the event)."""
-    rid = event.get("target_redaction_id")
-    if not rid:
-        return None
-    path = _staging_redaction_path(cfg, rid)
-    if not path.exists():
-        return None
-    return _read_json(path, None)
+def _load_proposed_redaction(state: SessionState, event_id: str) -> tuple[str, dict, str] | None:
+    """Look up the staging proposed redaction for a given event via the
+    index built at startup. Returns (redaction_id, proposed_dict,
+    proposed_sha256) or None if no staging proposal exists for the event
+    (e.g. reject-only event).
+
+    Replaces the earlier `event["target_redaction_id"]` dependency that
+    did not exist in amendment_events.schema / design §11.1 (C3 fix)."""
+    return state.staging_by_event.get(event_id)
+
+
+def _scan_staging(cfg: ServerConfig) -> dict[str, tuple[str, dict, str]]:
+    """Build the event_id → (redaction_id, proposed, sha256) index by
+    scanning data/pit/<act>/staging/proposed/*.json. Called at startup."""
+    out: dict[str, tuple[str, dict, str]] = {}
+    sdir = _staging_dir(cfg)
+    if not sdir.exists():
+        return out
+    for path in sdir.glob("*.json"):
+        try:
+            raw = path.read_bytes()
+            proposed = json.loads(raw.decode("utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        if not isinstance(proposed, dict):
+            continue
+        rid = proposed.get("redaction_id")
+        if not rid:
+            continue
+        sha = _hash_bytes(raw)
+        for eid in proposed.get("source_amendment_event_ids") or []:
+            if eid not in out:
+                out[eid] = (rid, proposed, sha)
+    return out
 
 
 def _all_source_events_verified(
@@ -635,6 +765,9 @@ def _finalise_redaction(proposed: dict, signed_at: str) -> dict:
     rec["source_amendment_event_ids"] = sorted(set(src_ids))
     rec["signed_at"] = signed_at
     rec["signed_by"] = "owner"
+    # H3 fix: persist sig_recipe on disk so future verifiers dispatch
+    # on it instead of hardcoding v1.
+    rec["sig_recipe"] = RECIPE_VERSION
     rec["sha256_signed"] = compute_signature(rec)
     return rec
 
@@ -733,8 +866,22 @@ class DeferredCommitManager:
         self.state = state
         self.lock = lock
 
-    def enqueue(self, event_id: str, event_hash: str, source_pdf_sha256: str | None) -> dict:
-        """Schedule a flush in DEFERRED_COMMIT_SECONDS. Caller holds lock."""
+    def enqueue(
+        self,
+        event_id: str,
+        event_hash: str,
+        source_pdf_sha256: str | None,
+        proposed_sha256: str,
+    ) -> dict:
+        """Schedule a flush in DEFERRED_COMMIT_SECONDS. Caller holds lock.
+
+        C4 fix: the client must submit the proposed-redaction sha256 it
+        saw on page load. If the staging file has been rewritten between
+        page load and approve, we 409 immediately; otherwise pin the
+        hash so the deferred flush can detect drift that lands within
+        the 3-second window.
+        """
+        import copy
         if event_id in self.state.pending:
             return {"ok": False, "code": 409, "error": "already pending"}
         event = _find_event(self.state, event_id)
@@ -742,9 +889,16 @@ class DeferredCommitManager:
             return {"ok": False, "code": 404, "error": "unknown event"}
         if _event_canonical_hash(event) != event_hash:
             return {"ok": False, "code": 409, "error": "event changed since page load (TOCTOU)"}
+        # C4: cross-check staging hash with what the client saw.
+        hit = _load_proposed_redaction(self.state, event_id)
+        current_staging_sha = hit[2] if hit else ""
+        if hit is not None and proposed_sha256 and proposed_sha256 != current_staging_sha:
+            return {"ok": False, "code": 409, "error": "proposed redaction mutated since page load"}
         pc = PendingCommit(
             event_id=event_id,
-            event_snapshot=event,
+            event_snapshot=copy.deepcopy(event),  # H2: no RAM aliasing
+            event_hash_at_enqueue=event_hash,
+            proposed_sha256_at_enqueue=current_staging_sha,
             reason=None,
             created_at=time.time(),
             source_uqn_pdf_sha256=source_pdf_sha256,
@@ -777,80 +931,230 @@ class DeferredCommitManager:
                 return
             try:
                 self._commit_locked(pc)
-            except Exception:  # noqa: BLE001
-                log(f"deferred commit FAILED for {event_id}: {traceback.format_exc()}")
+            except Exception as exc:  # noqa: BLE001
+                # H2 fix: surface silent failures via state.failed_commits.
+                tb = traceback.format_exc()
+                log(f"deferred commit FAILED for {event_id}: {tb}")
+                self.state.failed_commits.append({
+                    "event_id": event_id,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    "at": format_timestamp(),
+                })
 
     def _commit_locked(self, pc: PendingCommit) -> None:
-        """Perform the write transaction. Lock already held by caller."""
+        """Perform the write transaction. Lock already held by caller.
+
+        Step order (post-round-7 critical fixes C1/C4/C5):
+          1. Re-check event hash (TOCTOU).
+          2. Re-check staging hash (C4).
+          3. Build proposed mutated bundle: event verified, successor
+             redaction signed, predecessor effective_to closed.
+          4. §7.3 inv 2: quoted_amendment_text_ar non-empty.
+          5. §7.3 inv 5: predecessor-unsigned block.
+          6. validate_bundle on the proposed post-state; failure => abort.
+          7. Journal + ledger (one fsync) + rename each file.
+        """
         event = _find_event(self.state, pc.event_id)
         if event is None:
-            log(f"deferred commit for {pc.event_id}: event vanished; skip")
+            self._record_failure(pc.event_id, "event vanished before flush")
             return
-        if _event_canonical_hash(event) != _event_canonical_hash(pc.event_snapshot):
-            log(f"deferred commit for {pc.event_id}: event mutated since enqueue; skip (safety)")
+        if _event_canonical_hash(event) != pc.event_hash_at_enqueue:
+            self._record_failure(pc.event_id, "event mutated since enqueue")
             return
-        # Promote the event to verified=true.
-        mutated_events = []
+
+        # §7.3 inv 2.
+        if not (event.get("quoted_amendment_text_ar") or "").strip():
+            self._record_failure(pc.event_id, "quoted_amendment_text_ar empty")
+            return
+
+        # Build mutated events list (promote current event to verified).
+        signed_at = format_timestamp()
+        mutated_events: list[dict] = []
         for ev in self.state.events:
             if ev.get("event_id") == pc.event_id:
                 new = dict(ev)
-                signed_at = format_timestamp()
                 new["verified"] = True
                 new["verified_by"] = "owner"
                 new["verified_at"] = signed_at
                 mutated_events.append(new)
             else:
                 mutated_events.append(ev)
-        # Look up the proposed redaction for signing if all sibling
-        # source events are verified.
+
+        # Decide whether to sign the target redaction now (§7 inv 7).
         redaction_writes: list[dict] = []
-        proposed = _load_proposed_redaction(self.cfg, event)
         signed_now = False
-        if proposed is not None and _all_source_events_verified(
-            mutated_events,
-            proposed,
-            just_verified_event_id=pc.event_id,
+        signed: dict | None = None
+        hit = _load_proposed_redaction(self.state, pc.event_id)
+        if hit is not None and _all_source_events_verified(
+            mutated_events, hit[1], just_verified_event_id=pc.event_id
         ):
-            signed = _finalise_redaction(proposed, format_timestamp())
+            _rid_staging, proposed, _enq_sha = hit
+            spath = _staging_redaction_path(self.cfg, _rid_staging)
+            cur_sha = _hash_file(spath) if spath.exists() else ""
+            if cur_sha != pc.proposed_sha256_at_enqueue:
+                self._record_failure(pc.event_id, "staging file mutated since page load")
+                return
+
+            # §7.3 inv 5: predecessor-unsigned block (C5 fix).
+            pid = proposed.get("provision_id") or ""
+            prov_redactions = [
+                r for r in self.state.redactions.values()
+                if r.get("provision_id") == pid
+                and (r.get("effective_from_gregorian") or "") < (proposed.get("effective_from_gregorian") or "")
+            ]
+            prov_redactions.sort(key=lambda r: r.get("effective_from_gregorian") or "")
+            op = event.get("operation")
+            scope = event.get("amended_scope") or "whole"
+            for predecessor in prov_redactions:
+                if predecessor.get("sha256_signed"):
+                    continue  # signed predecessor is fine
+                # Exception: owner-acknowledged gap_unreconstructed +
+                # current op is whole + replace|enact.
+                if (
+                    predecessor.get("coverage_status") == "gap_unreconstructed"
+                    and scope == "whole"
+                    and op in ("enact", "replace")
+                ):
+                    continue
+                prid = predecessor.get("redaction_id")
+                self._record_failure(
+                    pc.event_id,
+                    f"blocked by unsigned predecessor {prid} (§7.3 inv 5)",
+                )
+                return
+
+            signed = _finalise_redaction(proposed, signed_at)
             redaction_writes.append({"redaction_id": signed["redaction_id"], "record": signed})
+
+            # C1 fix: close predecessor's effective_to to signed.effective_from - 1 day.
+            if prov_redactions:
+                # Immediate predecessor is the last one by effective_from.
+                prev = prov_redactions[-1]
+                if prev.get("effective_to_gregorian") is None:
+                    try:
+                        from datetime import date, timedelta
+                        new_eff_to = date.fromisoformat(signed["effective_from_gregorian"]) - timedelta(days=1)
+                        prev_updated = dict(prev)
+                        prev_updated["effective_to_gregorian"] = new_eff_to.isoformat()
+                        # effective_to_* is NOT in the signing recipe (§4.4) so
+                        # the predecessor's sha256_signed stays valid.
+                        redaction_writes.append({
+                            "redaction_id": prev["redaction_id"],
+                            "record": prev_updated,
+                        })
+                    except (ValueError, KeyError) as exc:
+                        self._record_failure(
+                            pc.event_id,
+                            f"predecessor effective_to closure failed: {exc}",
+                        )
+                        return
+
             signed_now = True
-        # Primary ledger record = verify
-        rec = AdjudicationRecord(
-            record_type="amendment_event_verify",
-            subject_id=pc.event_id,
-            decision="approve",
-            reason=None,
-            artifact_sha256=_event_canonical_hash(event),
-            payload={"event_id": pc.event_id},
-            source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
-        )
+
+        # C1 fix: pre-write validate_bundle on the proposed post-state.
+        if not self._prewrite_validate(mutated_events, redaction_writes):
+            # _prewrite_validate records the failure itself.
+            return
+
+        # Build all ledger records up front so they can be journaled.
+        ledger_records: list[AdjudicationRecord] = [
+            AdjudicationRecord(
+                record_type="amendment_event_verify",
+                subject_id=pc.event_id,
+                decision="approve",
+                reason=None,
+                artifact_sha256=_event_canonical_hash(event),
+                payload={"event_id": pc.event_id},
+                source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
+            )
+        ]
+        if signed_now and signed is not None:
+            ledger_records.append(AdjudicationRecord(
+                record_type="redaction_sign",
+                subject_id=signed["redaction_id"],
+                decision="approve",
+                reason=None,
+                artifact_sha256=signed["sha256_signed"],
+                payload={
+                    "redaction_id": signed["redaction_id"],
+                    "source_amendment_event_ids": signed["source_amendment_event_ids"],
+                },
+                source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
+            ))
+
         _execute_transaction(
-            self.cfg,
-            self.state,
-            rec,
+            self.cfg, self.state, ledger_records,
             event_mutations=mutated_events,
             redaction_writes=redaction_writes,
         )
-        # Second ledger line for the sign event, if one triggered. We
-        # append this separately to keep each ledger record standalone.
-        if signed_now:
-            signed_rec = redaction_writes[0]["record"]
-            sign_rec = AdjudicationRecord(
-                record_type="redaction_sign",
-                subject_id=signed_rec["redaction_id"],
-                decision="approve",
-                reason=None,
-                artifact_sha256=signed_rec["sha256_signed"],
-                payload={
-                    "redaction_id": signed_rec["redaction_id"],
-                    "source_amendment_event_ids": signed_rec["source_amendment_event_ids"],
-                },
-                source_uqn_pdf_sha256=pc.source_uqn_pdf_sha256,
-            )
-            line, _payload = _build_ledger_line(self.cfg, self.state, sign_rec)
-            _append_ledger(self.cfg, line)
         self.state.stats_approved += 1
         log(f"approved {pc.event_id}" + ("; signed" if signed_now else "; sibling-wait"))
+
+    def _record_failure(self, event_id: str, error: str) -> None:
+        self.state.failed_commits.append({
+            "event_id": event_id,
+            "error": error,
+            "at": format_timestamp(),
+        })
+        log(f"deferred commit for {event_id}: {error}")
+
+    def _prewrite_validate(
+        self,
+        mutated_events: list[dict],
+        redaction_writes: list[dict],
+    ) -> bool:
+        """C1 fix: run validate_bundle on the proposed post-state before
+        touching disk. Overlay the mutations on top of whatever is
+        currently in state. Any error surfaces via failed_commits."""
+        # Build the bundle the validator expects.
+        from src.validate.pit_schema import validate_bundle
+        # Start from a fresh copy of the on-disk mirror.
+        bundle: dict[str, list[dict]] = {
+            "amendment_events": list(mutated_events),
+            # For the other entities we overlay current state. Validator
+            # tolerates missing keys.
+            "redactions": [],
+        }
+        new_red_ids = {rw["redaction_id"] for rw in redaction_writes}
+        for rid, rec in self.state.redactions.items():
+            if rid not in new_red_ids:
+                bundle["redactions"].append(rec)
+        for rw in redaction_writes:
+            bundle["redactions"].append(rw["record"])
+        # Also include instruments / provisions if they exist in flat
+        # layout so FK checks work.
+        for name in ("instruments", "provisions", "act_successions", "circular_bindings", "decision_provision_bindings"):
+            flat = self.cfg.pit_dir / f"{name}.json"
+            if flat.exists():
+                data = _read_json(flat, {})
+                if isinstance(data, dict):
+                    bundle[name] = list(data.get(name) or [])
+        errors, _warnings = validate_bundle(bundle)
+        if errors:
+            # Only flag errors that reference this write — otherwise a
+            # pre-existing validator error unrelated to this transaction
+            # would block signing forever.
+            touched_ids = {rw["redaction_id"] for rw in redaction_writes}
+            relevant = [
+                e for e in errors
+                if any(rid in e for rid in touched_ids)
+                or "amendment_event" in e
+                or "monotonic" in e
+                or "gap or overlap" in e
+            ]
+            if relevant:
+                for ev in mutated_events:
+                    if ev.get("verified_at"):
+                        # Only record once per flush.
+                        self._record_failure(
+                            ev["event_id"],
+                            "pre-write validator: " + "; ".join(relevant[:3]),
+                        )
+                        break
+                else:
+                    log(f"pre-write validator errors not tied to current event: {relevant[:3]}")
+                return False
+        return True
 
 
 def _find_event(state: SessionState, event_id: str) -> dict | None:
@@ -986,11 +1290,13 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 "sig_version": RECIPE_VERSION,
                 "validator_errors": list(getattr(s, "validator_errors", []))[:50],
                 "readonly": bool(getattr(s, "validator_errors", [])),
+                "failed_commits": list(s.failed_commits)[-20:],  # H2 fix: UI surfaces
                 "counts": {
                     "approved": s.stats_approved,
                     "rejected": s.stats_rejected,
                     "skipped": s.stats_skipped,
                     "pending": len(s.pending),
+                    "failed": len(s.failed_commits),
                     "total_events": len(s.events),
                     "unverified_events": sum(1 for ev in s.events if not ev.get("verified")),
                 },
@@ -1000,10 +1306,20 @@ class ReviewHandler(BaseHTTPRequestHandler):
 
     def _api_next(self) -> None:
         with self.server.state_lock:
-            for ev in self.server.state.events:
+            state = self.server.state
+            for ev in state.events:
                 if ev.get("verified"):
                     continue
-                if ev.get("event_id") in self.server.state.pending:
+                eid = ev.get("event_id")
+                if eid in state.pending:
+                    continue
+                # C2 fix: reject/skip must not loop. §7.1 state machine
+                # says rejections are recorded and the event exits the
+                # queue until a superseding re-extraction supersedes it;
+                # skips are re-surfaceable only on explicit action.
+                if eid in state.rejected_event_ids:
+                    continue
+                if eid in state.skipped_event_ids:
                     continue
                 payload = self._event_payload(ev)
                 self._json(HTTPStatus.OK, payload)
@@ -1019,9 +1335,10 @@ class ReviewHandler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.OK, self._event_payload(ev))
 
     def _event_payload(self, ev: dict) -> dict:
-        cfg = self.server.cfg
-        proposed = _load_proposed_redaction(cfg, ev)
-        proposed_hash = _event_canonical_hash(proposed) if proposed else None
+        eid = ev.get("event_id")
+        hit = _load_proposed_redaction(self.server.state, eid) if eid else None
+        proposed = hit[1] if hit else None
+        proposed_hash = hit[2] if hit else None
         prior_redaction = None
         if proposed:
             pid = proposed.get("provision_id")
@@ -1108,7 +1425,10 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 self._json(HTTPStatus.BAD_REQUEST, {"error": "source_uqn_pdf_sha256 must be 64-char hex or null"})
                 return
             if decision == "approve":
-                result = self.server.deferred.enqueue(event_id, event_sha256, source_pdf)
+                proposed_sha = data.get("proposed_redaction_sha256") or ""
+                result = self.server.deferred.enqueue(
+                    event_id, event_sha256, source_pdf, proposed_sha,
+                )
                 code = HTTPStatus.OK if result.get("ok") else HTTPStatus(result.get("code", 409))
                 self._json(code, result)
                 return
@@ -1129,6 +1449,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 )
                 payload = _execute_transaction(self.server.cfg, self.server.state, rec)
                 self.server.state.stats_rejected += 1
+                self.server.state.rejected_event_ids.add(event_id)
                 self._json(HTTPStatus.OK, {"ok": True, "adjudication_id": payload["adjudication_id"]})
                 return
             # skip
@@ -1143,6 +1464,7 @@ class ReviewHandler(BaseHTTPRequestHandler):
             )
             payload = _execute_transaction(self.server.cfg, self.server.state, rec)
             self.server.state.stats_skipped += 1
+            self.server.state.skipped_event_ids.add(event_id)
             self._json(HTTPStatus.OK, {"ok": True, "adjudication_id": payload["adjudication_id"]})
 
     def _api_undo(self, data: dict) -> None:

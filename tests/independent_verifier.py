@@ -40,22 +40,28 @@ _STRIP = str.maketrans("", "", _STRIP_CHARS)
 
 
 def _canon_ar(text: str) -> str:
-    """Design §4.1 pipeline, re-implemented from scratch."""
+    """Design §4.1 pipeline (post-round-7 Neon N1 fix), re-implemented
+    from scratch WITHOUT importing signing.py. Same algorithm:
+    NFKC → strip → NFKC → line-norm. The double NFKC is required for
+    idempotence after presentation-form decomposition exposes combining
+    marks that the strip pass can leave in non-canonical order.
+    """
     if not text:
         return ""
-    # Line endings + trailing WS.
+    # Pass 1: fold presentation forms + NBSP.
+    text = unicodedata.normalize("NFKC", text)
+    # Strip Tatweel + invisible controls.
+    text = text.translate(_STRIP)
+    # Pass 2: re-sort combining marks after strip (idempotence).
+    text = unicodedata.normalize("NFKC", text)
+    # Line endings LAST.
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     lines = [ln.rstrip(" \t") for ln in text.split("\n")]
     while lines and lines[-1] == "":
         lines.pop()
     if not lines:
         return ""
-    joined = "\n".join(lines) + "\n"
-    # NFKC THEN strip. Independent implementation choice (same order as
-    # design doc §4.1). Order matters for presentation-form ligatures.
-    folded = unicodedata.normalize("NFKC", joined)
-    stripped = folded.translate(_STRIP)
-    return stripped
+    return "\n".join(lines) + "\n"
 
 
 def _payload_for_hash(redaction: dict) -> dict:

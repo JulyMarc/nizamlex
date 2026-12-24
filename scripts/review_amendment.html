@@ -95,6 +95,7 @@
     <span class="chip">remaining <strong id="s-remaining">?</strong></span>
     <span class="chip" style="margin-left:auto;">commit <code id="s-commit">—</code></span>
     <span id="s-readonly" class="readonly" style="display:none;">READ-ONLY (validator dirty)</span>
+    <span id="s-failed" class="readonly" style="display:none;">FAILED COMMITS: <strong id="s-failed-count">0</strong></span>
   </div>
 
   <div class="panes" id="work">
@@ -184,6 +185,13 @@ async function refreshState() {
   } else {
     $("s-readonly").style.display = "none";
     disableDecisions(false);
+  }
+  const failed = data.counts.failed || 0;
+  if (failed > 0) {
+    $("s-failed").style.display = "inline";
+    $("s-failed-count").textContent = failed;
+  } else {
+    $("s-failed").style.display = "none";
   }
 }
 
@@ -301,6 +309,7 @@ async function approve() {
     event_id: ev.event_id,
     decision: "approve",
     event_sha256: currentEvent.event_sha256,
+    proposed_redaction_sha256: currentEvent.proposed_redaction_sha256 || "",
   };
   const {status, data} = await api("POST", "/api/adjudicate", body);
   if (status === 200 && data && data.ok) {
@@ -314,7 +323,7 @@ async function approve() {
 
 function startToast(eventId) {
   pendingCountdown = 3;
-  $("toast-msg").textContent = `Signed ${eventId} — undo in ${pendingCountdown}s`;
+  $("toast-msg").textContent = `Queued ${eventId} — undo in ${pendingCountdown}s`;
   $("toast").style.display = "block";
   pendingTimer = setInterval(async () => {
     pendingCountdown -= 1;
@@ -322,7 +331,7 @@ function startToast(eventId) {
       stopToast();
       await refreshState();
     } else {
-      $("toast-msg").textContent = `Signed ${eventId} — undo in ${pendingCountdown}s`;
+      $("toast-msg").textContent = `Queued ${eventId} — undo in ${pendingCountdown}s`;
     }
   }, 1000);
 }

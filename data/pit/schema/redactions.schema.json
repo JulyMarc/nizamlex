@@ -35,7 +35,11 @@
       "description": "Owner signature lock; when present, redaction is immutable."
     },
     "signed_at": { "type": ["string", "null"], "format": "date-time" },
-    "signed_by": { "type": ["string", "null"], "default": null }
+    "signed_by": { "type": ["string", "null"], "default": null },
+    "sig_recipe": {
+      "type": ["string", "null"],
+      "description": "Recipe id used to compute sha256_signed. Introduced in post-round-7 H3 fix so future v2 can coexist with v1 without mass re-sign. Optional; verifier defaults to 'nizamlex-redaction-v1' when absent for back-compat with the test fixture."
+    }
   },
   "allOf": [
     {

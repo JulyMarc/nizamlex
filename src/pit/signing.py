@@ -103,22 +103,39 @@ def _normalise_line_endings(text: str) -> str:
 def canonicalise_body_ar(text: str) -> str:
     """Normalise Arabic body text to its on-disk canonical form.
 
-    Pipeline (design doc §4.1):
-      1. CRLF/CR → LF; strip trailing WS per line; exactly one trailing \n.
-      2. Unicode NFKC (folds Arabic Presentation Forms U+FB50-FDFF / U+FE70-FEFF).
-      3. Strip Tatweel U+0640.
-      4. Strip invisible controls (BOM, ZWSP, LRM, RLM, ALM, bidi embed/isolate).
-      5. ZWJ/ZWNJ preserved (flag via scan_for_joiners if needed).
+    Pipeline (design doc §4.1 + round-7-post-impl Neon N1 fix):
+      1. NFKC pass 1 — folds Arabic Presentation Forms U+FB50-FDFF /
+         U+FE70-FEFF (U+FE77 shadda+fatha medial decomposes to
+         U+0640 Tatweel + U+064E Fatha) and NBSP U+00A0 → U+0020.
+      2. Strip Tatweel U+0640 + invisible bidi/BOM/ZWSP controls.
+      3. NFKC pass 2 — restores canonical combining-mark order AFTER
+         strip exposes newly-adjacent marks. Required for idempotence:
+         without this pass `canonicalise(canonicalise(x))` can swap
+         shadda/fatha order (classes 33 vs 30) and break the signature
+         on the second validator read.
+      4. Line endings: CRLF/CR → LF; strip trailing WS per line; exactly
+         one trailing \n.
+      5. ZWJ U+200D / ZWNJ U+200C preserved (flag via scan_for_joiners).
 
-    Deterministic + idempotent: canonicalise_body_ar(canonicalise_body_ar(x))
-    == canonicalise_body_ar(x).
+    Deterministic + idempotent + commutative-with-line-norm:
+    canonicalise_body_ar(canonicalise_body_ar(x)) == canonicalise_body_ar(x)
+    for every input, including:
+      - shadda+medial-form sequences (U+0651 + U+FE77)
+      - NBSP (U+00A0)
+      - RLM (U+200F) / LRM (U+200E) at any position
+      - Alef variants with trailing Tatweel + combining mark
     """
     if not text:
         return ""
-    # NFKC BEFORE strip: presentation-form ligatures may decompose into
-    # sequences that the strip pass could then clean up correctly.
+    # Pass 1: fold Arabic Presentation Forms + NBSP-like compatibility.
     text = unicodedata.normalize("NFKC", text)
+    # Strip Tatweel + invisible controls. This can leave combining marks
+    # adjacent in non-canonical order (shadda/fatha), fixed by pass 2.
     text = text.translate(_STRIP_TRANSLATION)
+    # Pass 2: re-sort combining marks after strip. REQUIRED for idempotence.
+    text = unicodedata.normalize("NFKC", text)
+    # Line endings AFTER both NFKC passes so NFKC can't re-introduce
+    # NBSP/compatibility whitespace that line-norm would have missed.
     text = _normalise_line_endings(text)
     return text
 
@@ -202,6 +219,10 @@ _EXCLUDED_FIELDS = frozenset(
         # Validator-informational fields that may live on the record:
         "last_verified_at",
         "last_verified_by",
+        # H3 post-round-7: on-disk marker of which recipe signed this
+        # record; NOT in the hash because bumping the recipe would then
+        # invalidate every past signature.
+        "sig_recipe",
     )
 )
 
@@ -284,9 +305,19 @@ def compute_signature(redaction: dict) -> str:
 
 def verify_signature(redaction: dict) -> bool:
     """True iff the redaction carries a non-null sha256_signed that
-    matches compute_signature(redaction)."""
+    matches the recomputation for its declared sig_recipe.
+
+    H3 fix (Neon round-7 post-impl N6): the hash recipe is versioned.
+    v1 redactions carry `sig_recipe: "nizamlex-redaction-v1"` on disk;
+    missing field falls back to v1 for back-compat with the test fixture
+    that predates this field.
+    """
     recorded = redaction.get("sha256_signed")
     if not recorded:
+        return False
+    recipe = redaction.get("sig_recipe", RECIPE_VERSION)
+    # v1 is the only recipe implemented today; a v2 would dispatch here.
+    if recipe != RECIPE_VERSION:
         return False
     try:
         expected = compute_signature(redaction)
