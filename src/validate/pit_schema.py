@@ -174,6 +174,7 @@ def _check_required(obj: dict, fields: list[str], where: str, errors: list[str])
 
 INSTRUMENT_EFFECTIVE_BASES = {
     "explicit_date",
+    "publication_date",
     "pub_plus_30_days",
     "pub_plus_90_days",
     "pub_plus_180_days",
@@ -888,8 +889,12 @@ def main() -> int:
     data = load_fixtures()
     if not data:
         print(f"[pit_schema] no fixtures in {PIT_DIR / 'fixtures'} — nothing to validate")
-        return 0
     errors, warnings = validate_bundle(data)
+    # The real registry reuses fixture IDs, so validate it as its own bundle.
+    registry = json.loads((PIT_DIR / "instruments.json").read_text())
+    reg_errors, reg_warnings = validate_bundle({"instruments": registry["instruments"]})
+    errors += [f"instruments.json: {e}" for e in reg_errors]
+    warnings += [f"instruments.json: {w}" for w in reg_warnings]
     for w in warnings:
         print(f"[warn]  {w}")
     for e in errors:

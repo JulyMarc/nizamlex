@@ -1,0 +1,270 @@
+{
+  "_schema_version": 1,
+  "_comment": "Global registry of amending instruments (NZML-083). Scope: instruments that enact or amend the text of VAT Law M/113, checked 2026-12-24. No entry has been checked against the Umm Al-Qura gazette itself: NZML-084 must clear every verification.open_points before redactions are signed.",
+  "_excluded": [
+    {
+      "instrument": "M/26 (1445H)",
+      "reason": "Listed in master plan v2 and data/sources.json, but absent from the ZATCA consolidated cover and footnotes, the BOE amendment notes and web search. No evidence that it amends the VAT Law."
+    },
+    {
+      "instrument": "Royal Orders 26040 (1441/04/21) and 25711 (1445/04/08)",
+      "reason": "Committee working rules referenced by Art 49; they do not amend the VAT Law text."
+    },
+    {
+      "instrument": "A/84 (1442H)",
+      "reason": "Introduces RETT and exempts real-estate supplies from VAT without a recorded change to VAT Law text. Register with the RETT acts; relevant to real-estate decisions from October 2020."
+    },
+    {
+      "instrument": "M/280 (1447/12/08)",
+      "reason": "Approves amendments to the GCC Unified VAT Agreement, not the VAT Law. Register when gcc-vat-agreement enters PIT."
+    }
+  ],
+  "instruments": [
+    {
+      "instrument_id": "RD-M113-1438",
+      "kind": "royal_decree",
+      "decree_number": "M/113",
+      "hijri_date": "1438/11/02",
+      "gregorian_date": "2017-07-25",
+      "gazette": {
+        "uqn_issue_no": 4681,
+        "pub_date_hijri": "1438/11/05",
+        "pub_date_gregorian": "2017-07-28"
+      },
+      "effective_from_hijri": "1439/04/14",
+      "effective_from_gregorian": "2018-01-01",
+      "effective_from_basis": "fiscal_year_start",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "effective_from is the commencement of the VAT Law (Art 53(1): start of the fiscal year following gazette publication). Art 53(2) separately required registration within 30 days of publication. The CIT and Excise amendments in clauses 3 and 5 of the decree do not share the 2018-01-01 date; their commencement must be set when those acts enter PIT.",
+      "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+      "effects": [
+        {
+          "act_id": "sa-vat-law",
+          "kind": "enacts"
+        },
+        {
+          "act_id": "sa-cit-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-cit-law:prov-056",
+            "sa-cit-law:prov-066",
+            "sa-cit-law:prov-067"
+          ]
+        },
+        {
+          "act_id": "sa-excise-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-excise-law:prov-025",
+            "sa-excise-law:prov-027"
+          ]
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "Gazette issue and date come from secondary databases (EastLaws, Qanoniah), seen in search results only.",
+          "ZATCA's VAT Law page gives publication as 1438/11/04, not 1438/11/05.",
+          "BOE shows 1440/03/21 (2018-11-29) as publication date; inconsistent with 2018-01-01 commencement, not used."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "BOE",
+          "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+          "access": "cached",
+          "path": "data/raw/boe/vat-law/ar.html",
+          "sha256": "dcb4b2a9869ddd57781ca47f5b6e0fa08d7ddae4c8d84c7031fe69056a70fa5a",
+          "supports": "Signing date 1438/11/02 = 2017-07-25; full decree text with amended CIT and Excise articles; Art 53"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/vat_law_ar.pdf",
+          "sha256": "383a7e04f909e5ca1bc6853759db874a5c96b0976134085d5352a8ab733c5819",
+          "supports": "Decree number and date on the cover; Art 53. The web page states commencement on 1 January 2018"
+        },
+        {
+          "publisher": "EY",
+          "url": "https://globaltaxnews.ey.com/news/2018-6091-saudi-arabia-establishes-appeal-committees-and-procedures",
+          "access": "opened",
+          "supports": "Date 2-11-1438 = 25 July 2017; amends CIT Arts 66 and 67"
+        },
+        {
+          "publisher": "EastLaws",
+          "url": "https://www.eastlaws.com/legislation-full-text/ar/ksa/royal-decree/05-11-1438/no-113?type=1&id=1880794",
+          "access": "search_snippet",
+          "supports": "UQN issue 4681, published 1438/11/05"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RD-M52-1441",
+      "kind": "royal_decree",
+      "decree_number": "M/52",
+      "hijri_date": "1441/04/28",
+      "gregorian_date": "2019-12-25",
+      "gazette": {
+        "uqn_issue_no": 4813,
+        "pub_date_hijri": "1441/05/15",
+        "pub_date_gregorian": "2020-01-10"
+      },
+      "effective_from_hijri": "1441/05/15",
+      "effective_from_gregorian": "2020-01-10",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "The decree text as reported has no commencement clause, so the gazette publication date is used (default rule of Art 71, Basic Law of Governance).",
+      "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+      "effects": [
+        {
+          "act_id": "sa-vat-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-vat-law:prov-049"
+          ]
+        },
+        {
+          "act_id": "sa-cit-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-cit-law:prov-066"
+          ]
+        },
+        {
+          "act_id": "sa-excise-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-excise-law:prov-027"
+          ]
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "Effective date is an inference and rests on one secondary source for the print issue. Ajel reported gazette publication on Monday 2020-01-06, four days before the print date. Resolve before any Art 49 redaction_id is minted.",
+          "BOE's Income Tax Law page dates M/52 1441/07/28; its VAT Law page and ZATCA both give 1441/04/28, which is used.",
+          "No Big-4 publication on this decree was found."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "BOE",
+          "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+          "access": "cached",
+          "path": "data/raw/boe/vat-law/ar.html",
+          "sha256": "dcb4b2a9869ddd57781ca47f5b6e0fa08d7ddae4c8d84c7031fe69056a70fa5a",
+          "supports": "Art 49 replaced by M/52 of 1441/04/28; old and new text"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/vat_law_ar.pdf",
+          "sha256": "383a7e04f909e5ca1bc6853759db874a5c96b0976134085d5352a8ab733c5819",
+          "supports": "Cover and Art 49 footnote: M/52 of 1441/04/28"
+        },
+        {
+          "publisher": "Ajel",
+          "url": "https://ajel.sa/local/khxymv",
+          "access": "opened",
+          "supports": "Decree text: amends CIT Art 66(a), VAT Art 49, Excise Art 27; no commencement clause"
+        },
+        {
+          "publisher": "Sada al-Qanun",
+          "url": "https://sadaalqanun.com/%D9%85%D8%AF%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A%D8%A9/",
+          "access": "search_snippet",
+          "supports": "UQN issue 4813, published 1441/05/15"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RO-A638-1441",
+      "kind": "royal_order",
+      "decree_number": "A/638",
+      "hijri_date": "1441/10/15",
+      "gregorian_date": "2020-06-07",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1441/11/10",
+      "effective_from_gregorian": "2020-07-01",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Standard rate 5% to 15% from 2020-07-01. Transitional relief at 5% depends on the contract or invoice date (before 2020-05-11) and ends no later than 2021-06-30. That relief sits in the VAT IR and tax authority guidance, not in the amended Art 2.",
+      "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+      "effects": [
+        {
+          "act_id": "sa-vat-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-vat-law:prov-002"
+          ]
+        }
+      ],
+      "is_landmark_en": true,
+      "landmark_reason": "VAT 5% to 15% rate change (July 2020); the most common historical-rate lookup for disputes spanning 2020-07-01.",
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "gregorian_date 2020-06-07 is a conversion of 1441/10/15, not a date quoted by an official source.",
+          "Text of the order was not seen: the 2020-07-01 date is confirmed by ZATCA, EY and Deloitte, not by the order's own wording.",
+          "Gazette issue and date not found. ZATCA's VAT Law page says the law was amended on 1441/10/24, which may be the publication date.",
+          "ZATCA's About VAT page dates the order 11 May 2020; that is the announcement date. BOE and the ZATCA PDF give 1441/10/15."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "BOE",
+          "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
+          "access": "cached",
+          "path": "data/raw/boe/vat-law/ar.html",
+          "sha256": "dcb4b2a9869ddd57781ca47f5b6e0fa08d7ddae4c8d84c7031fe69056a70fa5a",
+          "supports": "Art 2 replaced by A/638 of 1441/10/15; old and new text"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/VATLaw.aspx",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/vat_law_ar.pdf",
+          "sha256": "383a7e04f909e5ca1bc6853759db874a5c96b0976134085d5352a8ab733c5819",
+          "supports": "Cover and Art 2 footnote: A/638 of 1441/10/15"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx",
+          "access": "opened",
+          "supports": "A/638 amends Art 2, 5% to 15%; effective 1 July 2020"
+        },
+        {
+          "publisher": "EY",
+          "url": "https://taxnews.ey.com/news/2020-1420-saudi-arabia-announces-transitional-rules-for-vat-rate-increase",
+          "access": "opened",
+          "supports": "Transitional rules, 11 May 2020 and 30 June 2021 cut-offs"
+        },
+        {
+          "publisher": "Deloitte",
+          "url": "https://www.deloitte.com/middle-east/en/services/tax/perspectives/ksa-vat-rate-increase-15percent-1-july-2020.html",
+          "access": "opened",
+          "supports": "15% effective 1 July 2020"
+        }
+      ]
+    }
+  ]
+}

@@ -1102,5 +1102,42 @@ class TestDecisionPrefixMap(unittest.TestCase):
             self.assertIn(act, ps.ACTS_REGISTRY)
 
 
+class TestInstrumentRegistry(unittest.TestCase):
+    """NZML-083: the real data/pit/instruments.json."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.items = json.loads((ROOT / "data/pit/instruments.json").read_text())["instruments"]
+        cls.by_id = {i["instrument_id"]: i for i in cls.items}
+
+    def test_registry_validates(self):
+        self.assertEqual(ps.validate_bundle({"instruments": self.items}), ([], []))
+
+    def test_vat_law_effects(self):
+        effects = {
+            i["instrument_id"]: e.get("provision_ids")
+            for i in self.items for e in i["effects"] if e["act_id"] == "sa-vat-law"
+        }
+        self.assertEqual(effects, {
+            "RD-M113-1438": None,
+            "RD-M52-1441": ["sa-vat-law:prov-049"],
+            "RO-A638-1441": ["sa-vat-law:prov-002"],
+        })
+
+    def test_date_order_and_known_dates(self):
+        for i in self.items:
+            pub = i["gazette"]["pub_date_gregorian"] or i["gregorian_date"]
+            self.assertLessEqual(i["gregorian_date"], pub)
+            self.assertLessEqual(pub, i["effective_from_gregorian"])
+        self.assertEqual(self.by_id["RD-M113-1438"]["effective_from_gregorian"], "2018-01-01")
+        self.assertEqual(self.by_id["RO-A638-1441"]["effective_from_gregorian"], "2020-07-01")
+
+    def test_unconfirmed_entries_state_why(self):
+        for i in self.items:
+            v = i["verification"]
+            self.assertEqual(v["status"] == "needs_uqn_confirmation", bool(v["open_points"]))
+            self.assertGreaterEqual(len({s["publisher"] for s in i["sources"]}), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

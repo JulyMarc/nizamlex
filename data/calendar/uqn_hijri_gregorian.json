@@ -5,7 +5,11 @@
   "_coverage": {
     "comment": "Rows are instrument-event specific, not a full-calendar. A complete month-start table for 1438-1447 AH is a future expansion if PIT broadens past tax acts.",
     "seeded_ranges": [
-      {"from_hijri": "1438/11/02", "to_hijri": "1441/11/10", "purpose": "VAT Law M/113 era seed (signing + enactment + 5%→15% boundary)"}
+      {
+        "from_hijri": "1438/11/02",
+        "to_hijri": "1441/11/10",
+        "purpose": "VAT Law M/113 era seed (signing + enactment + 5%→15% boundary)"
+      }
     ]
   },
   "mappings": [
@@ -42,6 +46,22 @@
         "kind": "needs_uqn_confirmation",
         "seeded_from": "data/pit/fixtures/instruments.example.json (NZML-080) — ev-00043 Labor insert article 79 مكرر pedagogy example",
         "note": "Seeded to unblock the pedagogy fixture. Any real sa-labor-law instrument registered during NZML-083 must replace this with primary-source UQN citation."
+      }
+    },
+    {
+      "hijri": "1439/04/14",
+      "gregorian": "2018-01-01",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "VAT Law commencement. ZATCA About VAT page: 'January 1, 2018 (Rabi' Al-Thani 14, 1439 AH)'. https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx"
+      }
+    },
+    {
+      "hijri": "1441/05/15",
+      "gregorian": "2020-01-10",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "note": "M/52 gazette publication, UQN issue 4813 (secondary source, NZML-083). Gregorian date counted from 1441/04/28 = 2019-12-25 with a 29-day month; confirm in NZML-084."
       }
     }
   ]

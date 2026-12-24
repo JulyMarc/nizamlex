@@ -189,6 +189,16 @@ redactions in force during the disputed tax period. Fields:
 - `validated` + `validated_by` — HITL sign-off tracking.
 - `case_class` — `substantive | procedural`.
 
+## Instrument registry
+
+`instruments.json` holds the three instruments behind the VAT Law text
+(M/113, M/52, A/638). `_excluded` records what was checked and left out.
+Each entry has `sources` (what each source supports and how it was accessed)
+and `verification`. While `status` is `needs_uqn_confirmation`, do not sign
+redactions that depend on its `open_points`. Files under `fixtures/` are
+illustrative: their M/113 and A/638 dates and articles are wrong, so never
+copy from them.
+
 ## Act resolution for decisions
 
 **Hard rule**: resolve `target_act` from decision-number **prefix**

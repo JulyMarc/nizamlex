@@ -38,9 +38,9 @@
     "effective_from_gregorian": { "type": ["string", "null"], "format": "date" },
     "effective_from_basis": {
       "type": "string",
-      "enum": ["explicit_date", "pub_plus_30_days", "pub_plus_90_days", "pub_plus_180_days", "fiscal_year_start", "retroactive"],
+      "enum": ["explicit_date", "publication_date", "pub_plus_30_days", "pub_plus_90_days", "pub_plus_180_days", "fiscal_year_start", "retroactive"],
       "default": "explicit_date",
-      "description": "How effective_from_gregorian was derived. NZML-083a addition. 'pub_plus_N_days' = publication date + N calendar days (common in Saudi decrees). 'fiscal_year_start' = applies from start of fiscal year following publication. 'retroactive' = applies before the instrument's own publication; must set is_retroactive=true + applicability_note."
+      "description": "How effective_from_gregorian was derived. NZML-083a addition. 'publication_date' = no commencement clause, effective on gazette publication. 'pub_plus_N_days' = publication date + N calendar days (common in Saudi decrees). 'fiscal_year_start' = applies from start of fiscal year following publication. 'retroactive' = applies before the instrument's own publication; must set is_retroactive=true + applicability_note."
     },
     "effective_to": {
       "type": "object",
@@ -64,6 +64,24 @@
           "kind": { "type": "string", "enum": ["enacts", "amends", "repeals", "supersedes"] },
           "provision_ids": { "type": "array", "items": { "type": "string" } }
         }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "NZML-083. Confirmation state against the Umm Al-Qura gazette and unresolved source conflicts.",
+      "required": ["status", "open_points"],
+      "properties": {
+        "status": { "type": "string", "enum": ["needs_uqn_confirmation", "uqn_confirmed"] },
+        "open_points": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "NZML-083. Triangulation evidence. access: cached (file on disk, sha256 given), opened (page read), search_snippet (seen only in search results).",
+      "items": {
+        "type": "object",
+        "required": ["publisher", "url", "access", "supports"],
+        "properties": { "access": { "type": "string", "enum": ["cached", "opened", "search_snippet"] } }
       }
     },
     "is_landmark_en": { "type": "boolean", "default": false },
