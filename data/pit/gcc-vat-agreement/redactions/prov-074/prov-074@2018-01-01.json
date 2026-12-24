@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-074@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-074",
+  "display_number": "74",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد كل دولة عضو شروط وضوابط الاعتراض على قرارات الجهة الضريبية المختصة، ويشمل ذلك حق اللجوء إلى المحاكم المحلية المختصة في كل دولة عضو.\n",
+  "body_en": "Each Member State shall determine the conditions and controls for objecting to decisions of the competent tax authority, including the right to resort to the competent domestic courts in each Member State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11074"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "da36d7bc4a74a49c1d8c5aca65a03dccdf2484e0f89c82f379aecd8a76fcd869",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

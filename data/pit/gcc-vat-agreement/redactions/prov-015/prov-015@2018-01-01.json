@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-015@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-015",
+  "display_number": "15",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يقع مكان توريد الخدمات الذي يتم من قبل مورد خاضع للضريبة في محل إقامة المورد.\n",
+  "body_en": "The place of supply of services made by a Taxable Supplier is the Supplier's place of residence.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11015"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "187fa908197b1062a76fa7571223625d762d34ff3476ee87045ed555fd0f5f18",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

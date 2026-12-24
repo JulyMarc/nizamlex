@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-062@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-062",
+  "display_number": "62",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تضع كل دولة عضو الشروط والضوابط التي تمنح الخاضع للضريبة الحق بتعديل الإقرار الضريبي المقدم سابقاً.\n",
+  "body_en": "Each Member State shall establish the conditions and controls that give the Taxable Person the right to amend a previously submitted tax return.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11062"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "3e122092ec6531fd3788bed051c75dc8a5315c14359c3b5e87817809a9f8c00a",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-reg:prov-002@2020-12-04",
+  "provision_id": "sa-einvoicing-reg:prov-002",
+  "display_number": "2",
+  "effective_from_hijri": null,
+  "effective_from_gregorian": "2020-12-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "أ. تختص هذه اللائحة بتحديد الأحكام والمتطلبات والشروط المتعلقة بالفواتير الإلكترونية لأغراض ضريبة القيمة المضافة بموجب المادة الثالثة والخمسين من اللائحة التنفيذية لضريبة القيمة المضافة.\nب. تعد هذه اللائحة جزءاً لا يتجزأ من اللائحة التنفيذية لنظام ضريبة القيمة المضافة ومكملة لها.\n",
+  "body_en": "A. This Regulation’s purpose is to identify the terms, requirements and conditions relating to the Electronic Invoices for VAT purposes in accordance with article (53) of the VAT Implementing Regulation.\nB. This Regulation shall be an integral part of the VAT Implementing Regulation and is complementary to it.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-10002"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "97c74acf27b0fc181e81ca3483422bb38a24f87c8bfedb0523f7c4aa6f3d5c1d",
+  "signed_at": "2026-12-24T22:03:12Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

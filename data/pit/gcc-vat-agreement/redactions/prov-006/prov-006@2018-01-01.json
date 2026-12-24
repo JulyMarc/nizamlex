@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-006@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-006",
+  "display_number": "6",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يعد الخاضع للضريبة الذي ينقل سلعاً تشكل جزءً من أصوله، من مكان وجودها في دولة عضو إلى مكان آخر في دولة عضو اخرى، وكأنه قام بتوريد سلع.\n2. لا يعد نقل السلع المذكور في البند الأول من هذه المادة توريداً للسلع عندما يتم النقل لإحدى الغايات التالية:\nأ- استخدام السلع في الدولة العضو الأخرى بصورة مؤقتة ضمن شروط الادخال المؤقت المنصوص عليها في نظام (قانون) الجمارك الموحد.\nب- عندما يكون نقل السلع كجزء من توريد أخر خاضع للضريبة في الدولة العضو الأخرى.\n",
+  "body_en": "1. A Taxable Person who transfers goods forming part of his assets from where they are located in a Member State to another place in another Member State is treated as having made a supply of goods.\n2. The transfer of goods referred to in paragraph 1 of this Article is not a supply of goods when the transfer is made for one of the following purposes:\na) Using the goods in the other Member State temporarily, under the conditions of temporary admission provided for in the Unified Customs Law;\nb) Where the transfer of goods is part of another taxable supply in the other Member State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11006"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "7e8ed60026d79e5950e717bf920c043684f1c6d5eb8c902c344a50458231bd71",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

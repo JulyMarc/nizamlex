@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-016@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-016",
+  "display_number": "16",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "استثناءً من أحكام المادة (15) من هذه الاتفاقية، يقع مكان توريد الخدمات الذي يتم من قبل مورد خاضع للضريبة لصالح عميل خاضع للضريبة في محل إقامة العميل.\n",
+  "body_en": "By way of exception to the provisions of Article (15) of this Agreement, the place of supply of services made by a Taxable Supplier to a Taxable Customer is the Customer's place of residence.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11016"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c13ac93e4343c7d32a11055a1af1a23b4e41ab356598e57872836624ae2b15ad",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-031@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-031",
+  "display_number": "31",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "اولاً: السلع الغذائية:\nتخضع كافة السلع الغذائية لنسبة الضريبة الأساسية، ويجوز للدولة العضو أن تفرض نسبة الصفر على السلع الغذائية الواردة في قائمة سلع موحدة يتم إقرارها من قبل لجنة التعاون المالي والاقتصادي.\nثانياً: الأدوية والتجهيزات الطبية:\nتخضع للضريبة بنسبة الصفر بالمائة الأدوية والتجهيزات الطبية وفقاً ضوابط موحدة يتم اقتراحها من قبل لجنة وزراء الصحة واعتمادها من قبل لجنة التعاون المالي والاقتصادي.\n",
+  "body_en": "First: Foodstuffs:\nAll foodstuffs are subject to the basic Tax rate, and a Member State may impose the zero rate on the foodstuffs listed in a unified list of goods approved by the Financial and Economic Cooperation Committee.\nSecond: Medicines and medical equipment:\nMedicines and medical equipment are subject to the Tax at the zero rate in accordance with unified controls proposed by the Committee of Health Ministers and approved by the Financial and Economic Cooperation Committee.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11031"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "90fa3d44b080909df4915374a6b9ddb05a24e22cea76520f9e1814bbfd0f969e",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

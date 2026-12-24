@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-073@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-073",
+  "display_number": "73",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "على كل دولة عضو أن تنص في القانون المحلي على أحكام انتقالية تراعي على الأقل الجوانب الاتية:\n1. تستحق الضريبة على توريدات السلع والخدمات وعلى استيراد السلع من تاريخ نفاذ القانون المحلي في الدولة العضو.\n2. تحدد كل دولة عضو مهل تسجيل الخاضعين للضريبة الملزمين بالتسجيل بتاريخ نفاذ القانون المحلي.\n3. بالرغم من أي نص آخر في هذه الاتفاقية، وفي حال تم إصدار فاتورة أو سداد المقابل قبل تاريخ نفاذ القانون المحلي أو قبل تاريخ التسجيل، وتم التوريد بعد هذا التاريخ، لكل دولة عضو تجاهل تاريخ الفاتورة أو السداد واعتبار تاريخ استحقاق الضريبة واقعاً بتاريخ التوريد.\n4. تسري أحكام البند الثالث من هذه المادة على التوريدات البينية التي تتم بين مورد خاضع للضريبة مقيم في دولة عضو وعميل في دولة عضو أخرى.\n5. فيما يتعلق بالتوريدات المستمرة التي يتم تنفيذها جزئياً قبل تاريخ نفاذ القانون المحلي أو قبل تاريخ التسجيل، وجزئياً بعد هذا التاريخ، لا تستحق الضريبة على الجزء الذي ينفذ قبل تاريخ النفاذ أو التسجيل.\n",
+  "body_en": "Each Member State shall provide in its domestic law for transitional provisions that take into account at least the following aspects:\n1. The Tax is due on supplies of goods and services and on the importation of goods from the date the domestic law enters into force in the Member State.\n2. Each Member State shall determine the deadlines for registration of Taxable Persons obliged to register as of the date the domestic law enters into force.\n3. Notwithstanding any other provision of this Agreement, where an invoice was issued or the consideration paid before the date the domestic law entered into force or before the date of registration, and the supply took place after that date, each Member State may disregard the date of the invoice or payment and consider the date on which the Tax becomes due to be the date of supply.\n4. The provisions of Clause 3 of this Article apply to intra-GCC supplies made between a Taxable Person supplier resident in a Member State and a customer in another Member State.\n5. In respect of continuous supplies carried out partly before the date the domestic law enters into force or before the date of registration, and partly after that date, Tax is not due on the part carried out before the date of entry into force or registration.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11073"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "b505c915e483d0bc561b0a5f60532997696c869dd3c620c5c36b7c3e611e66bb",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

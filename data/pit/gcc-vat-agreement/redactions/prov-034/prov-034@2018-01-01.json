@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-034@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-034",
+  "display_number": "34",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تخضع للضريبة بنسبة الصفر بالمائة التوريدات الآتية:\nأ. تصدير السلع إلى خارج إقليم دول مجلس التعاون،\nب. توريد السلع إلى إحدى الأوضاع المعلقة للرسوم الجمركية المنصوص عليها في نظام (قانون) الجمارك الموحد، وتوريد السلع ضمن تلك الأوضاع المعلقة للرسوم الجمركية،\nج. إعادة تصدير السلع المنقولة التي تم استيرادها مؤقتا إلى إقليم دول مجلس التعاون من أجل تصليحها أو ترميمها أو تحويلها أو معالجتها و الخدمات المضافة على تلك السلع.\nد. توريد الخدمات من قبل مورد خاضع للضريبة مقيم في دولة عضو لصالح عميل غير مقيم في إقليم دول مجلس التعاون يستفيد من الخدمة في خارج اقليم دول المجلس وفقاً لمعايير تحدد من قبل كل دولة عضو، باستثناء الحالات المنصوص عليها في المواد (من 17 الى 21) من هذه الاتفاقية التي تحدد مكان التوريد على أنه في إحدى الدول الاعضاء.\n2. يخضع توريد السلع والخدمات إلى خارج إقليم دول مجلس التعاون للضريبة بنسبة الصفر بالمائة متى كان توريد هذه السلع والخدمات معفى من الضريبة داخل الدولة العضو.\n",
+  "body_en": "1. The following supplies are subject to the Tax at the zero rate:\na) Export of goods outside the GCC Territory;\nb) Supply of goods to one of the customs duty suspension arrangements provided for in the Unified Customs Law, and supply of goods within those customs duty suspension arrangements;\nc) Re-export of movable goods that were temporarily imported into the GCC Territory in order to be repaired, restored, converted or processed, and the services added to those goods;\nd) Supply of services by a Taxable Supplier resident in a Member State to a Customer non-resident in the GCC Territory who benefits from the service outside the GCC Territory, in accordance with criteria determined by each Member State, except for the cases provided for in Articles (17 to 21) of this Agreement that determine the place of supply as being in one of the Member States.\n2. The supply of goods and services outside the GCC Territory is subject to the Tax at the zero rate whenever the supply of those goods and services is exempt from the Tax within the Member State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11034"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "d0bb948aa86dbcfbc93ba6517ebf02468ac6cf5c9b3d9f579c2c9f89e9101bb5",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

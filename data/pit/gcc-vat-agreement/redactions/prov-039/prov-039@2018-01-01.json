@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-039@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-039",
+  "display_number": "39",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تعلق الضريبة على استيراد السلع التي توضع تحت إحدى الأوضاع المعلقة للرسوم الجمركية وفقاً للشروط والضوابط المنصوص عليها في نظام (قانون) الجمارك الموحد، ولكل دولة عضو ربط تعليق الضريبة بشرط تأمين قيمة الضريبة.\n",
+  "body_en": "The Tax is suspended on the import of goods placed under one of the customs duty suspension arrangements, in accordance with the conditions and controls provided for in the Unified Customs Law, and each Member State may make the suspension of the Tax conditional on securing the amount of the Tax.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11039"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c4dee10aabeda50166afaf4e88ff7da0d07c8dc0337858ecd2a2d5aa22e2203c",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

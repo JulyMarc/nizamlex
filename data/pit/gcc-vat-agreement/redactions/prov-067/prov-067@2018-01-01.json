@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-067@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-067",
+  "display_number": "67",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لكل دولة عضو السماح للأشخاص غير المقيمين في إقليم دول مجلس التعاون بطلب استرداد الضريبة المسددة لديها عند تحقق جميع الشروط الآتية:\n1. ألا يقوم الشخص غير المقيم بتوريد سلع أو خدمات يكون ملزماً بسداد الضريبة عنها في أي دولة عضو،\n2. أن يكون الشخص غير المقيم مسجلاً لغايات الضريبة في بلد إقامته في حال كان هذا البلد يطبق نظام ضريبة القيمة المضافة أو نظام ضريبي مماثل،\n3. أن تكون الضريبة متكبدة من قبل الشخص غير المقيم في أي دولة عضو لغايات نشاطه الاقتصادي.\n",
+  "body_en": "Each Member State may allow persons not resident in the territory of the Cooperation Council States to request a refund of Tax paid in it, where all of the following conditions are met:\n1. The non-resident person does not supply goods or services for which it is obliged to pay the Tax in any Member State;\n2. The non-resident person is registered for Tax purposes in its country of residence, if that country applies a Value Added Tax system or a similar tax system;\n3. The Tax was incurred by the non-resident person in any Member State for the purposes of its economic activity.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11067"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "375134de228e2631d824486bba33bb5f242e16e8c26eb27ef78fc56c5c2e1c61",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

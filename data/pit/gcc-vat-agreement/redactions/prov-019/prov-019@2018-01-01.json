@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-019@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-019",
+  "display_number": "19",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يقصد بالخدمات المرتبطة بالعقارات التي ترتبط ارتباطا وثيقاً بالعقارات ومنها:\nأ. خدمات الخبراء والوكلاء العقاريين،\nب. منح حق حيازة أو استعمال العقارات،\nج. الخدمات المتعلقة بأعمال البناء.\n2. استثناءً من أحكام المادة (15) من هذه الاتفاقية، يقع مكان توريد الخدمات المرتبطة بالعقارات في مكان تواجد هذه العقارات.\n",
+  "body_en": "1. Real estate-related services means services that are closely connected with real property, including:\na) Services of real estate experts and agents;\nb) Granting the right to possess or use real property;\nc) Services related to construction works.\n2. By way of exception to the provisions of Article (15) of this Agreement, the place of supply of real estate-related services is the place where the real property is located.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11019"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "9b7dfac380ea3e4b13235d3b08a2dc471adccf35a7d7dda3843d6c126a548399",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

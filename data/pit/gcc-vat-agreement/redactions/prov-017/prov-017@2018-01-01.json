@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-017@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-017",
+  "display_number": "17",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "استثناءً من أحكام المادة (15) من هذه الاتفاقية، يقع مكان توريد خدمات تأجير وسائل النقل بين مورد خاضع للضريبة وعميل غير خاضع للضريبة في مكان وضع هذه الوسائل تحت تصرف العميل.\n",
+  "body_en": "By way of exception to the provisions of Article (15) of this Agreement, the place of supply of transport means rental services between a Taxable Supplier and a non-Taxable Customer is the place where these means are placed at the disposal of the Customer.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11017"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "93d7520bc3e8db57712f351ec8e78d78c1444ca5054d9468c7024692ba9a84d8",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

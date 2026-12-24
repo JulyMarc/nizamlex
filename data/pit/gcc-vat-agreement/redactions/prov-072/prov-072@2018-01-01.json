@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-072@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-072",
+  "display_number": "72",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. للدول الاعضاء، باقتراح ترفعه الامانة العامة لدول مجلس التعاون إلى اللجنة الوزارية، اتخاذ التدابير اللازمة المتعلقة بالتعاون الاداري بينها، وخصوصاً في المجالات الآتية:\nأ. تبادل المعلومات اللازمة لغايات تحديد صحة الضريبة بناءً على طلب كل دولة عضو.\nب. الاتفاق على إجراء عمليات تدقيق متزامنة والمشاركة في عمليات تدقيق تقوم بها أي دولة عضو بناءً على موافقة الدول المعنية.\nج. المساعدة في تحصيل الضريبة واتخاذ التدابير اللازمة المرتبطة بالتحصيل.\n2. مع مراعاة أحكام الاتفاقيات الدولية التي تكون الدولة العضو طرفاً فيها، يجب على كل دولة عضو أن تلزم موظفيها بعدم الإفشاء أو استعمال المعلومات التي حصلوا عليها في سياق عملهم من دولة عضو أخرى لغايات أخرى غير مرتبطة بتنفيذ مهامهم. ولكل دولة عضو تحديد العقوبات المطبقة في حال المخالفة.\n",
+  "body_en": "1. The Member States may, upon a proposal submitted by the General Secretariat of the Cooperation Council States to the Ministerial Committee, take the necessary measures relating to administrative cooperation among them, particularly in the following areas:\na) Exchange of the information necessary to determine the correctness of the Tax, upon the request of each Member State;\nb) Agreeing to carry out simultaneous audits and participating in audits conducted by any Member State, upon the approval of the States concerned;\nc) Assisting in the collection of the Tax and taking the necessary measures relating to collection.\n2. Subject to the provisions of the international agreements to which the Member State is a party, each Member State shall require its employees not to disclose or use information they obtained in the course of their work from another Member State for purposes other than those related to performing their duties. Each Member State may determine the penalties applicable in case of violation.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11072"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "15202499f899c48561f86aee11ed9733505fc2a32cdb1e81b750c10f24285fc4",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-030@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-030",
+  "display_number": "30",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لكل دولة عضو أن تستثني الفئات أدناه من دفع الضريبة عند تلقي السلع والخدمات في تلك الدولة، كما لكل دولة عضو أن تسمح لهؤلاء الأشخاص باسترداد الضريبة التي تم تحملها عند تلقي السلع والخدمات وذلك وفقاً للشروط والضوابط التي تحددها، وتشمل هذه الفئات الآتي:\n- الجهات الحكومية التي تحددها كل دولة.\n- الجهات الخيرية والمؤسسات ذات النفع العام وفقاً لما تحدده كل دولة.\n- الشركات المعفية بموجب اتفاقيات لاستضافة فعاليات دولية.\n- مواطني الدولة العضو عند تشييد منازلهم للاستعمال الخاص.\n- المزارعين والصيادين غير المسجلين للضريبة.\n",
+  "body_en": "Each Member State may exempt the categories below from paying the Tax when receiving goods and services in that State, and each Member State may also allow these persons to recover the Tax they bore when receiving goods and services, in accordance with the conditions and controls it determines. These categories include the following:\n- Government entities determined by each State.\n- Charitable bodies and public benefit institutions, as determined by each State.\n- Companies exempted under agreements to host international events.\n- Citizens of the Member State when constructing their homes for private use.\n- Farmers and fishermen who are not registered for the Tax.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11030"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "089e5ad98b520298f7c8ea79cb9db5f948dca55e05b1fb36a2320cde2634ac22",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

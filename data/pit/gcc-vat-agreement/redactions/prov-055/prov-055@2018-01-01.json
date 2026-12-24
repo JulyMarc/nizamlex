@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-055@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-055",
+  "display_number": "55",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. على الخاضع للضريبة أن يصدر فاتورة ضريبية أو مستند مماثل في الحالات الآتية:\nأ- توريد السلع أو الخدمات بما في ذلك التوريد المفترض المنصوص عليه في المادة (8) من هذه الاتفاقية،\nب- استلام المقابل كلياً أو جزئياً قبل تاريخ التوريد.\n2. لكل دولة عضو أن تستثني الخاضع للضريبة من إصدار الفواتير المنصوص عليها في هذه المادة بالنسبة للتوريدات المعفاة من الضريبة، بشرط أن لا تتعلق بالمعاملة البينية بين الدول الأعضاء.\n3. مع مراعاة أحكام المادة (56) من هذه الاتفاقية، لكل دولة عضو أن تسمح للخاضع للضريبة بإصدار فواتير ضريبية ملخصة تشمل كل منها جميع توريدات السلع والخدمات التي تمت لصالح عميل واحد واستحقت الضريبة عنها خلال فترة شهر.\n4. لغاية تطبيق هذه الاتفاقية، على الدول الأعضاء قبول الفواتير من حيث الشكل سواءً صدرت ورقياً أو إلكترونياً وفقاً للشروط والإجراءات التي تحددها كل دولة عضو.\n",
+  "body_en": "1. A Taxable Person shall issue a tax invoice or similar document in the following cases:\na) Supply of goods or services, including the deemed supply provided for in Article (8) of this Agreement;\nb) Receipt of the consideration, in whole or in part, before the date of supply.\n2. Each Member State may exempt the Taxable Person from issuing the invoices provided for in this Article in respect of supplies exempt from the Tax, provided that they do not relate to an intra-GCC transaction between Member States.\n3. Subject to the provisions of Article (56) of this Agreement, each Member State may allow the Taxable Person to issue summary tax invoices, each covering all supplies of goods and services made to a single customer and on which Tax became due within a period of one month.\n4. For the purposes of applying this Agreement, Member States shall accept invoices as to form whether issued in paper or electronic form, in accordance with the conditions and procedures determined by each Member State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11055"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "2f3345bb160c1bdd64262a380876d75e9d398a7de9ffb10d59dbe5f43d67dcb4",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

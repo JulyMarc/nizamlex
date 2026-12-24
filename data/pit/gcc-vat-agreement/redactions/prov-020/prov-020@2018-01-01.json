@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-020@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-020",
+  "display_number": "20",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعد مكان توريد خدمات الاتصالات السلكية واللاسلكية والخدمات الموردة إلكترونياً واقعاً في مكان الاستعمال الفعلي لهذه الخدمات أو الاستفادة منها.\n",
+  "body_en": "The place of supply of telecommunications services and electronically supplied services is the place of actual use or enjoyment of these services.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11020"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "94919f619261d278790b12bb499d440592d71b4c9019aea9f1ff7d995d7e9626",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

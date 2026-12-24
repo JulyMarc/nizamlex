@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-064@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-064",
+  "display_number": "64",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تسدد الضريبة المستحقة على السلع المستوردة في منفذ الدخول الأول وتودع في حساب خاص بالضريبة، ويتم تحويلها لدولة المقصد النهائي وفق آلية التحويل الآلي المباشر للرسوم الجمركية المطبقة في اطار الاتحاد الجمركي، ويجوز للجنة الوزارية اقتراح أي آليات أخرى.\n2. لكل دولة عضو وفقاً للشروط والضوابط التي تحددها أن تسمح للخاضع للضريبة بتأجيل سداد الضريبة المستحقة على السلع المستوردة لغايات النشاط الاقتصادي، والتصريح عنها في إقراره الضريبي. وتعد الضريبة المستحقة المؤجل سدادها والمصرح عنها قابلة للخصم وفقاً لأحكام هذه الاتفاقية.\n",
+  "body_en": "1. The Tax due on imported goods shall be paid at the first point of entry and deposited in a special Tax account, and shall be transferred to the State of final destination in accordance with the mechanism of direct automatic transfer of customs duties applied within the framework of the Customs Union; the Ministerial Committee may propose any other mechanisms.\n2. Each Member State may, in accordance with the conditions and controls it determines, allow the Taxable Person to defer payment of the Tax due on goods imported for the purposes of economic activity, and to declare it in its tax return. The deferred Tax due that has been declared shall be deemed deductible in accordance with the provisions of this Agreement.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11064"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "6ab96cac0d4d195de3cc49c2ee68da76d5fac11f0ea963805c6895624d06cfa6",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

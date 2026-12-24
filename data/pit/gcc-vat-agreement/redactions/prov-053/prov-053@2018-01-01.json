@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-053@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-053",
+  "display_number": "53",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "عند التسجيل لغايات الضريبة في أي من الدول الأعضاء، تخصص كل دولة عضو رقم تعريف ضريبي للخاضع للضريبة، على أن تحدد اللجنة الوزارية ضوابط إصدار رقم التعريف الضريبي.\n",
+  "body_en": "Upon registration for Tax purposes in any of the Member States, each Member State shall assign a tax identification number to the Taxable Person, and the Ministerial Committee shall determine the controls for issuing the tax identification number.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11053"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "fc89c1e9be3b7d87823203029624db8e84da9b059b66427699b9c24ea4084fd3",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

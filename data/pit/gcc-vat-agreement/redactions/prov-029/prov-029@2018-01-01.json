@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-029@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-029",
+  "display_number": "29",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. لكل دولة عضو أن تعفي أو تخضع للضريبة بنسبة الصفر بالمائة القطاعات الآتية، وذلك وفقاً للشروط والضوابط التي تحددها:\nأ. قطاع التعليم،\nب. القطاع الصحي،\nج. القطاع العقاري،\nد. قطاع النقل المحلي.\n2. لكل من الدول الأعضاء أن تخضع قطاع النفط والمشتقات النفطية والغاز للضريبة بنسبة الصفر بالمائة، وفقاً للشروط والضوابط التي تحددها.\n",
+  "body_en": "1. Each Member State may exempt the following sectors, or subject them to the Tax at the zero rate, in accordance with the conditions and controls it determines:\na) The education sector;\nb) The health sector;\nc) The real estate sector;\nd) The local transport sector.\n2. Each Member State may subject the oil, petroleum derivatives and gas sector to the Tax at the zero rate, in accordance with the conditions and controls it determines.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11029"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ab19bb2b914628c96ffa3c9f5a58df9925191f2a56ad5e5873d994a584a30ed9",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

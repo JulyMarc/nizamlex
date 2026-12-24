@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-069@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-069",
+  "display_number": "69",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تحدد كل دولة عضو شروط وضوابط منح الحكومات الأجنبية والمنظمات الدولية والهيئات والبعثات الدبلوماسية والقنصلية والعسكرية حق طلب استرداد الضريبة التي تم تكبدها على السلع والخدمات في الدولة العضو تطبيقاً للاتفاقيات الدولية المبرمة أو شرط المعاملة بالمثل.\n2. لكل دولة عضو أن تطبق الضريبة بنسبة الصفر بالمائة على توريد السلع والخدمات لصالح الحكومات الأجنبية والمنظمات الدولية والهيئات والبعثات الدبلوماسية والقنصلية والعسكرية ضمن الشروط والضوابط التي تحددها كل دولة.\n",
+  "body_en": "1. Each Member State shall determine the conditions and controls for granting foreign governments, international organizations, bodies, and diplomatic, consular and military missions the right to request a refund of the Tax incurred on goods and services in the Member State, in application of international agreements concluded or on the condition of reciprocity.\n2. Each Member State may apply the zero rate of Tax to the supply of goods and services for the benefit of foreign governments, international organizations, bodies, and diplomatic, consular and military missions, within the conditions and controls determined by each State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11069"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ec14d5afe0f767f9dc3aafad8f080d693d0292de76af825ea73960bcd670737f",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-reg:prov-003@2020-12-04",
+  "provision_id": "sa-einvoicing-reg:prov-003",
+  "display_number": "3",
+  "effective_from_hijri": null,
+  "effective_from_gregorian": "2020-12-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "أ. يخضع لهذه اللائحة كل مما يلي:\n1. الشخص الخاضع للضريبة المقيم في المملكة.\n2. العميل أو أي طرف ثالث يقوم بإصدار فاتورة ضريبية نيابة عن الشخص الخاضع للضريبة المقيم في المملكة وفقاً للائحة التنفيذية لنظام ضريبة القيمة المضافة.\nب. يجب على الأشخاص الخاضعين لهذه اللائحة المحددين في الفقرة (أ) من هذه المادة، إصدار فواتير إلكترونية عن جميع تعاملاتهم التي يتوجب إصدار فواتير ضريبية عنها، بالإضافة إلى الإشعارات الإلكترونية التي يجب إصدارها في الحالات المنصوص عليها في نظام ضريبة القيمة المضافة ولائحته التنفيذية.\nج. لا يتوجب على الأشخاص غير المقيمين في المملكة إصدار فواتير إلكترونية أو إشعارات إلكترونية عن التوريدات أو المبالغ المستلمة الخاضعة للضريبة في المملكة.\n",
+  "body_en": "A. The following are subject to this Regulation:\n1. Taxable person that is a resident in the Kingdom.\n2. The customer or any third party that issues a tax invoice on behalf of the taxable person that is a resident in the Kingdom according to the VAT Implementing Regulation.\nB. Persons subject to this Regulation in accordance with paragraph (A) of this article must issue Electronic Invoices in respect of all their transactions which require the issuance of tax invoices, in addition to issuing Electronic Notes in cases that is required by the VAT Law and its Implementing Regulation.\nC. Persons who are not resident in the Kingdom are not required to issue Electronic Invoices or Electronic Notes for supplies or amounts received which are subject to tax in the Kingdom.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-10003"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "2f120745b1c16b3dccd4c561c406196ab466dc84cd7472011f506864f2196c71",
+  "signed_at": "2026-12-24T22:03:12Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

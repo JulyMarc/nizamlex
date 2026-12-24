@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-058@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-058",
+  "display_number": "58",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يحق للعميل الخاضع للضريبة الذي يتلقى سلع أو خدمات موردة له من خاضع للضريبة إصدار الفواتير الضريبية شريطة موافقة المورد والإشارة بالفاتورة بأنها فاتورة ذاتية، وذلك بموافقة الجهة الضريبية المختصة، وفي هذه الحالة تعامل هذه الفاتورة الذاتية كفاتورة صادرة عن المورد.\n2. يجوز للخاضع للضريبة الاستعانة بالغير لإصدار الفواتير الضريبية نيابة عنه، وذلك بموافقة الجهة الضريبية المختصة وشريطة استيفاء جميع الالتزامات المنصوص عليها في هذه الاتفاقية والقانون المحلي.\n",
+  "body_en": "1. A Taxable Person customer that receives goods or services supplied to it by a Taxable Person is entitled to issue tax invoices, provided that the supplier agrees and the invoice indicates that it is a self-billed invoice, with the approval of the competent tax authority; in this case the self-billed invoice shall be treated as an invoice issued by the supplier.\n2. A Taxable Person may use a third party to issue tax invoices on its behalf, with the approval of the competent tax authority and provided that all the obligations set out in this Agreement and the domestic law are met.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11058"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c804f4cf9ad25447f03ac249587746d594636bfe7aeec80a90c0e5ae92fcdff4",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

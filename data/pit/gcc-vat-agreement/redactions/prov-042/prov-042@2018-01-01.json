@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-042@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-042",
+  "display_number": "42",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يكون الشخص المعين أو المعترف به كمستورد وفقاً لأحكام نظام (قانون) الجمارك الموحد ملزماً بسداد الضريبة المستحقة عن الاستيراد.\n",
+  "body_en": "The person designated or recognized as the importer under the provisions of the Unified Customs Law shall be obliged to pay the Tax due on importation.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11042"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "abc45036bc4083b13b439f17f81247ade1483cbc9aea9d85f3003c5c078f572c",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-078@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-078",
+  "display_number": "78",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجوز بعد موافقة جميع الدول الأعضاء، وبناءً على اقتراح أي منها تعديل هذه الاتفاقية، ويخضع نفاذ التعديل لذات الإجراءات المنصوص عليها في المادة (79) من هذه الاتفاقية.\n",
+  "body_en": "This Agreement may be amended, upon the approval of all Member States and on the proposal of any of them, and the entry into force of the amendment shall be subject to the same procedures set out in Article (79) of this Agreement.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11078"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "3408ea0f865e8cc2af3442ad0d0853cad955480e3d2f1a0a2ba0a19244cef055",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

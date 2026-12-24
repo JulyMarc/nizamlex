@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-reg:prov-004@2020-12-04",
+  "provision_id": "sa-einvoicing-reg:prov-004",
+  "display_number": "4",
+  "effective_from_hijri": null,
+  "effective_from_gregorian": "2020-12-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "أ. تعد الفواتير الإلكترونية والإشعارات الإلكترونية الصادرة بموجب هذه اللائحة فواتير ضريبية وإشعارات دائنة ومدينة وفقاً لما هو محدد في نظام ضريبة القيمة المضافة ولائحته التنفيذية، وينطبق عليها جميع الأحكام التي تنطبق على الفواتير الضريبية والإشعارات الدائنة والمدينة ومنها، على سبيل المثال لا الحصر ما يلي:\n1. الأحكام المتعلقة بالعقوبات والغرامات المنصوص عليها في الفصل السادس عشر من نظام ضريبة القيمة المضافة.\n2. الأحكام المتعلقة بالتفاصيل الواجب توافرها في الفواتير الضريبية والفواتير الضريبية المبسطة المنصوص عليها في المادة الثالثة والخمسين من اللائحة التنفيذية لنظام ضريبة القيمة المضافة.\n3. الأحكام المتعلقة بإصدار الإشعارات الدائنة والمدينة المنصوص عليها في المادة الرابعة والخمسين من اللائحة التنفيذية لنظام ضريبة القيمة المضافة.\n4. الأحكام المتعلقة بحفظ وإصدار الفواتير المنصوص عليها في المادة السادسة والستين من اللائحة التنفيذية لنظام ضريبة القيمة المضافة.\nب. باستثناء ما ورد بشأنه نص خاص بموجب هذه اللائحة، تنطبق الأحكام المتعلقة بإثبات التعاملات الإلكترونية والتوقيعات الإلكترونية المنصوص عليها في نظام التعاملات الإلكترونية النافذ في المملكة على الفواتير الإلكترونية والإشعارات الإلكترونية الصادرة بموجب هذه اللائحة.\nج. للمحافظ إصدار أي أحكام أو ضوابط أو تفاصيل إضافية يجب توافرها في الفواتير الإلكترونية والإشعارات الإلكترونية.\n",
+  "body_en": "A. The Electronic Invoices and Electronic Notes issued under this Regulation are considered tax invoices and credit and debit notes according to what is stated in the VAT Law and its Implementing Regulation. All provisions applied to tax invoices and credit and debit notes shall apply to them, including, but not limited to, the following:\n1. The provisions related to the fines and penalties stated in chapter (16) of the VAT Law.\n2. The provisions related to the required details that must be included in the tax invoices and the simplified tax invoices as stated in article (53) of the VAT Implementing Regulation.\n3. The provisions related to issuing credit and debit notes as stated in article (54) of the VAT Implementing Regulation.\n4. The provisions related to record keeping and the issuance of invoices as stated in article (66) of the VAT Implementing Regulation.\nB. Except as provided for in this Regulation, the provisions related to the proof of electronic transactions and electronic signatures stipulated in the Electronic Transactions Law in force in the Kingdom, shall apply to Electronic Invoices and Electronic Notes issued under this Regulation.\nC. The Governor may issue any provisions, controls, or additional details that should be included in the Electronic Invoices and Electronic Notes.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-10004"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "31f1d6dea8c901bcb5e1dfbfc1c2dd628150160ab269b800ef4ef77893870cf9",
+  "signed_at": "2026-12-24T22:03:12Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

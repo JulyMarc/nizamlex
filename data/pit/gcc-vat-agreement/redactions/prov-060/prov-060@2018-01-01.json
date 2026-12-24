@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-060@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-060",
+  "display_number": "60",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "على كل دولة عضو أن تحدد الفترة أو الفترات الضريبية الخاصة بها على ألا تقل أي فترة ضريبية عن الشهر.\n",
+  "body_en": "Each Member State shall determine its tax period or periods, provided that no tax period is less than one month.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11060"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "48ac011609a2f8a5275d8bb1fd4358ceaf781ae6958c2ac0445fb8c0c29ee88e",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

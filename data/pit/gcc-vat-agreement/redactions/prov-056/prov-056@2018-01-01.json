@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-056@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-056",
+  "display_number": "56",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. على كل دولة عضو أن تحدد محتويات الفاتورة الضريبية ومهلة إصدارها على أن تحدد اللجنة الوزارية الحد الأدنى من التفاصيل الواجب تضمينها في الفاتورة الضريبية، ولكل دولة عضو أن تسمح بإصدار فواتير مبسطة وفق الشروط والضوابط التي تحددها.\n2. يمكن أن تصدر الفواتير الضريبية بأية عملة شريطة أن تكون قيمة الضريبة مدونة بعملة الدولة العضو التي يقع فيها مكان التوريد، وذلك على أساس سعر صرف العملات الرسمي المعمول به في هذه الدولة بتاريخ استحقاق الضريبة.\n",
+  "body_en": "1. Each Member State shall determine the contents of the tax invoice and the time limit for issuing it, provided that the Ministerial Committee shall determine the minimum details that must be included in the tax invoice, and each Member State may allow the issuance of simplified invoices in accordance with the conditions and controls it determines.\n2. Tax invoices may be issued in any currency, provided that the amount of Tax is stated in the currency of the Member State in which the place of supply is located, on the basis of the official exchange rate applicable in that State on the date the Tax becomes due.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11056"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a92562c507a4e1ad3917c5b7d03bc4944b81bae94a0fac58bdde1fc69c21c364",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

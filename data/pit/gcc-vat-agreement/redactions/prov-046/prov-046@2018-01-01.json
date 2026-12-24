@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-046@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-046",
+  "display_number": "46",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. في حال كانت ضريبة المدخلات مرتبطة بسلع وخدمات تستخدم للقيام بتوريدات خاضعة للضريبة وتوريدات غير خاضعة للضريبة، لا يجوز خصم ضريبة المدخلات إلا في حدود النسبة العائدة للتوريدات الخاضعة للضريبة.\n2. لكل دولة عضو أن تحدد طرق احتساب نسبة الخصم، و شروط اعتبار قيمة ضريبة المدخلات غير القابلة للخصم على أنها تعادل صفراً.\n",
+  "body_en": "1. Where input tax relates to goods and services used to make both taxable supplies and non-taxable supplies, input tax may be deducted only to the extent of the proportion attributable to taxable supplies.\n2. Each Member State may determine the methods of calculating the deduction proportion, and the conditions for treating the amount of non-deductible input tax as equal to zero.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11046"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "4d0036b3f6e257e4ccdbb91863d4d288313ca3d3a29d317ad0c9e656a88eac9a",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

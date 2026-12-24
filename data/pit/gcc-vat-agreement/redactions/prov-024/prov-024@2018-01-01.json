@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-024@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-024",
+  "display_number": "24",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تستحق الضريبة في تاريخ استيراد السلع إلى الدولة العضو، مع مراعاة أحكام المادة (39) المتعلقة بحالات تعليق الضريبة عند الاستيراد والمادة (64) المتعلقة بآلية سداد الضريبة المستحقة عن الاستيراد.\n",
+  "body_en": "The Tax becomes due on the date of import of the goods into the Member State, having regard to the provisions of Article (39) concerning cases of Tax suspension on import and Article (64) concerning the mechanism for payment of Tax due on import.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11024"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c3bce8aabf883f0e2099f6abbb64e40d34af7c30ee3387602893d61d4f5ad6c2",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-068@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-068",
+  "display_number": "68",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. للدولة العضو تطبيق نظام استرداد ضريبة للسياح وفقاً للشروط والضوابط التي تحددها في قانونها المحلي.\n2. لغايات تطبيق هذه المادة، السائح هو كل شخص طبيعي تتوفر فيه جميع الشروط الآتية:\nأ. أن يكون غير مقيم في إقليم دول مجلس التعاون،\nب. أن يكون من غير أعضاء طاقم الرحلة أو الطائرة التي تغادر إحدى الدول الأعضاء.\n",
+  "body_en": "1. A Member State may apply a tourist tax refund system in accordance with the conditions and controls it determines in its domestic law.\n2. For the purposes of applying this Article, a tourist is any natural person who meets all of the following conditions:\na) Is not resident in the territory of the Cooperation Council States;\nb) Is not a member of the crew of the flight or aircraft departing from one of the Member States.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11068"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "84d6c2b26ab17220caa5de0f26e7cf40ee3aa560e6cdda8e3593a3c926052800",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

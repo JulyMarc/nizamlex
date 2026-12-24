@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-025@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-025",
+  "display_number": "25",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تطبق الضريبة بنسبة أساسية قدرها 5% من قيمة التوريد أو الاستيراد ما لم يرد نص للإعفاء أو فرض نسبة الصفر على ذات التوريد في هذه الاتفاقية.\n2. دون الإخلال بالالتزامات المنصوص عليها في هذه الاتفاقية والقوانين المحلية، يجب أن يتضمن السعر المعلن في السوق المحلي للسلع والخدمات ضريبة القيمة المضافة.\n",
+  "body_en": "1. The Tax is applied at a basic rate of 5% of the value of the supply or import, unless there is a provision in this Agreement for exemption or for imposing the zero rate on that same supply.\n2. Without prejudice to the obligations provided for in this Agreement and the local laws, the price announced in the local market for goods and services must include Value Added Tax.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11025"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "13546bb3a24692e9423c196854cf37006999c1d322667d9325735b2545158537",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

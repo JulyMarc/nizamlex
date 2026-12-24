@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-032@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-032",
+  "display_number": "32",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تخضع للضريبة بنسبة الصفر بالمائة معاملات النقل الآتية:\n1. نقل السلع والركاب من دولة عضو إلى دولة عضو أخرى وتوريد الخدمات المرتبطة بالنقل،\n2. النقل الدولي للسلع والركاب من وإلى إقليم دول مجلس التعاون وتوريد الخدمات المرتبطة بالنقل.\n",
+  "body_en": "The following transport transactions are subject to the Tax at the zero rate:\n1. Transport of goods and passengers from one Member State to another Member State, and the supply of services related to transport;\n2. International transport of goods and passengers to and from the GCC Territory, and the supply of services related to transport.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11032"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "15dc4ff9ac08b485f4700fbae5ca4ddc054c63741174a45f69f05078a19c2317",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-033@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-033",
+  "display_number": "33",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لكل دولة عضو أن تخضع للضريبة بنسبة الصفر بالمائة التوريدات الآتية:\n1. توريد وسائل النقل البحري والجوي والبري المخصصة لنقل السلع والركاب لقاء أجر لغايات تجارية.\n2. توريد السلع والخدمات المرتبطة بتوريد وسائل النقل المذكورة في البند (1) من هذه المادة والمخصصة لتشغيل أو تصليح أو صيانة أو تحويل تلك الوسائل أو لاحتياجات وسائل النقل أو حمولاتها أو ركابها،\n3. توريد طائرات الإنقاذ وسفن الإنقاذ والمساعدة جواً وبحراً، والسفن المخصصة للصيد البحري.\n",
+  "body_en": "Each Member State may subject the following supplies to the Tax at the zero rate:\n1. The supply of sea, air and land transport means designated for the transport of goods and passengers for a fee for commercial purposes.\n2. The supply of goods and services related to the supply of the transport means mentioned in paragraph (1) of this Article and designated for the operation, repair, maintenance or conversion of those means or for the needs of the transport means or their cargo or passengers.\n3. The supply of rescue aircraft and rescue and assistance vessels by air and sea, and vessels designated for sea fishing.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11033"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "5f222d8759bc0aea2dfb6aa6ba1874cfda3896cfedf67650eb207931f92babcd",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-059@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-059",
+  "display_number": "59",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "دون الإخلال بأي مدة أطول تنص عليها قوانين الدولة العضو، تحفظ الفواتير الضريبية والدفاتر والسجلات والمستندات المحاسبية لمدة لا تقل عن خمس سنوات من نهاية السنة التي تعود لها الفواتير الضريبية والدفاتر والسجلات والمستندات. وتمتد هذه الفترة إلى خمسة عشرة سنة فيما يتعلق بحفظ الفواتير الضريبية والدفاتر والسجلات والمستندات العائدة للعقارات.\n",
+  "body_en": "Without prejudice to any longer period provided for in the laws of the Member State, tax invoices, books, records and accounting documents shall be retained for not less than five years from the end of the year to which the tax invoices, books, records and documents relate. This period extends to fifteen years in respect of retaining tax invoices, books, records and documents relating to real estate.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11059"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "427a8f54dcb10654ab79481c0bfd377f357f78b7ef8c3d82e4f0d12c348389ca",
+  "signed_at": "2026-12-24T22:03:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

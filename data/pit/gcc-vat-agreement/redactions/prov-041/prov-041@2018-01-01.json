@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-041@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-041",
+  "display_number": "41",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. إذا كان مكان توريد السلع أو الخدمات في دولة عضو لا يكون المورد مقيماً فيها، يصبح العميل الخاضع للضريبة في هذه الدولة ملزماً بسداد الضريبة المستحقة.\n2. تسدد الضريبة المستحقة بموجب البند الأول من هذه المادة بموجب الإقرار الضريبي أو بصورة مستقلة عنه حسب ما تحدده كل دولة عضو.\n",
+  "body_en": "1. Where the place of supply of goods or services is in a Member State in which the supplier is not resident, the Taxable Person customer in that State becomes obliged to pay the Tax due.\n2. The Tax due under Clause 1 of this Article shall be paid through the tax return or independently of it, as determined by each Member State.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11041"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "57786cebb562eae9bcdf4feb5814c839515717c3e6f5505e9e48a7fc0c1a180b",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-048@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-048",
+  "display_number": "48",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. لغايات ممارسة حق الخصم، على الخاضع للضريبة أن يكون حائزاً على المستندات الآتية:\nأ. الفاتورة الضريبية التي حصل عليها تطبيقاً لأحكام هذه الاتفاقية،\nب. المستندات الجمركية التي تثبت أنه مستورد للسلع وفقاً لأحكام نظام (قانون) الجمارك الموحد.\n2. لكل دولة عضو أن تسمح للخاضع للضريبة بممارسة حق الخصم في حال عدم توفر الفاتورة الضريبية أو عدم استيفائها للشروط المنصوص عليها في هذه الاتفاقية، شريطة إثبات قيمة الضريبة المستحقة بأية وسيلة أخرى.\n",
+  "body_en": "1. For the purpose of exercising the right of deduction, the Taxable Person must hold the following documents:\na) The tax invoice obtained in application of the provisions of this Agreement;\nb) Customs documents proving that it is the importer of the goods in accordance with the provisions of the Unified Customs Law.\n2. Each Member State may allow the Taxable Person to exercise the right of deduction where the tax invoice is not available or does not meet the conditions set out in this Agreement, provided that the amount of Tax due is proved by any other means.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11048"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "88caab7d550ee473817cc9e548d49c722f1c87f077ac7e39d5821b6500df8f97",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

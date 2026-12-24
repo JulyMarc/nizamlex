@@ -1,0 +1,23 @@
+{
+  "redaction_id": "gcc-vat-agreement:prov-043@2018-01-01",
+  "provision_id": "gcc-vat-agreement:prov-043",
+  "display_number": "43",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يكون الشخص الذي شارك عمداً في مخالفة أي من الالتزامات المنصوص عليها في هذه الاتفاقية والقانون المحلي مسؤولاً بالتضامن مع الشخص الملزم بسداد الضريبة وأية مبالغ مستحقة نتيجة للمخالفة.\n2. لكل دولة عضو تحديد حالات أخرى للمسؤولية التضامنية غير تلك المنصوص عليها في هذه المادة.\n",
+  "body_en": "1. A person who intentionally participated in the violation of any of the obligations set out in this Agreement and the domestic law shall be jointly liable with the person obliged to pay the Tax for the Tax and any amounts due as a result of the violation.\n2. Each Member State may determine cases of joint liability other than those set out in this Article.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-11043"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "be12a66afdf9324601c5fd59ffe95794393cdddbf70d52309759866d8a13680a",
+  "signed_at": "2026-12-24T22:03:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}
