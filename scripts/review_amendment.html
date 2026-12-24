@@ -260,43 +260,84 @@ function renderEvent(payload) {
 }
 
 function renderDiff(blocks) {
+  // F12 fix: separate blocks (equal without amber background); use
+  // server-provided char_pairs for replace blocks so clitic changes
+  // like والضريبة ↔ الضريبة render as one-letter edits.
   const parts = [];
   for (const b of blocks) {
     const op = b.op;
     const aText = (b.a || []).join(" ");
     const bText = (b.b || []).join(" ");
     if (op === "equal") {
-      parts.push(`<span>${highlight(escapeHtml(aText))}</span> `);
+      parts.push(`<div class="diff-line equal">${highlight(escapeHtml(aText))}</div>`);
     } else if (op === "insert") {
-      parts.push(`<span class="tok-ins">${highlight(escapeHtml(bText))}</span> `);
+      parts.push(`<div class="diff-line insert"><span class="tok-ins">${highlight(escapeHtml(bText))}</span></div>`);
     } else if (op === "delete") {
-      parts.push(`<span class="tok-del">${highlight(escapeHtml(aText))}</span> `);
+      parts.push(`<div class="diff-line delete"><span class="tok-del">${highlight(escapeHtml(aText))}</span></div>`);
     } else if (op === "replace") {
-      parts.push(`<span class="tok-del">${highlight(escapeHtml(aText))}</span>`);
-      parts.push(`<span class="tok-ins"> → ${highlight(escapeHtml(bText))}</span> `);
+      if (b.char_pairs && b.char_pairs.length > 0) {
+        const charHtml = b.char_pairs.map(renderCharPair).join(" ");
+        parts.push(`<div class="diff-line replace">${charHtml}</div>`);
+      } else {
+        parts.push(
+          `<div class="diff-line replace">` +
+          `<span class="tok-del">${highlight(escapeHtml(aText))}</span>` +
+          ` → <span class="tok-ins">${highlight(escapeHtml(bText))}</span>` +
+          `</div>`
+        );
+      }
     }
   }
-  return `<div class="diff-line replace">${parts.join("")}</div>`;
+  return parts.join("");
+}
+
+function renderCharPair(cp) {
+  // cp.ops: [{op: equal|insert|delete|replace, a, b}]
+  const out = (cp.ops || []).map(o => {
+    if (o.op === "equal")   return highlight(escapeHtml(o.a));
+    if (o.op === "insert")  return `<span class="tok-ins">${highlight(escapeHtml(o.b))}</span>`;
+    if (o.op === "delete")  return `<span class="tok-del">${highlight(escapeHtml(o.a))}</span>`;
+    return `<span class="tok-del">${highlight(escapeHtml(o.a))}</span><span class="tok-ins">${highlight(escapeHtml(o.b))}</span>`;
+  }).join("");
+  return `<span>${out}</span>`;
 }
 
 function escapeHtml(s) {
   return (s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-// Highlight regexes (§6.5); applied to escaped HTML — no tag-breaking.
-const HL_DIGIT  = /[0-9٠-٩۰-۹]+/g;
-const HL_DATE   = /\d{1,4}[\/\-]\d{1,2}[\/\-]\d{1,4}/g;
-const HL_PCT    = /(\d+|[٠-٩]+|[۰-۹]+)\s*(%|٪)|خمسة\s+بالمائة|في\s+المائة|بالمئة/g;
-const HL_DECREE = /(M|م|A|أ)\s*\/\s*(\d+|[٠-٩]+)/g;
-const HL_REPEAL = /\b(لا|غير|إلا|دون|ملغاة|يُحذف|يحذف|لن|ليس|باستثناء|يلغى|تلغى)\b/g;
+// F11 fix: apply SPECIFIC patterns before GENERIC ones. The v1 code
+// wrapped digits first, so by the time HL_DECREE ran, "M/113" already
+// contained <span>, and the regex never matched. Also HL_DATE missed
+// Arabic-Indic digits, and HL_PCT missed "خمسة عشر بالمائة" — exactly
+// the 5%→15% example from §6.5.
+const AR_IND_DIGIT = "[0-9٠-٩۰-۹]";
+const HL_DECREE = new RegExp(`\\b(M|م|A|أ)\\s*\\/\\s*(\\d+|[٠-٩]+|[۰-۹]+)\\b`, "g");
+const HL_DATE   = new RegExp(`${AR_IND_DIGIT}{1,4}[\\/\\-]${AR_IND_DIGIT}{1,2}[\\/\\-]${AR_IND_DIGIT}{1,4}`, "g");
+const HL_PCT_NUM = new RegExp(`(\\d+|[٠-٩]+|[۰-۹]+)\\s*(%|٪)`, "g");
+const HL_PCT_WORD = /(خمسة\s+عشر|خمسة|عشرة|اثنا\s+عشر|عشرون|خمسة\s+وعشرون)\s+(بالمائة|بالمئة|في\s+المائة)/g;
+const HL_REPEAL = /(لا|غير|إلا|دون|ملغاة|يُحذف|يحذف|لن|ليس|باستثناء|يلغى|تلغى)/g;
+const HL_DIGIT  = new RegExp(`${AR_IND_DIGIT}+`, "g");
 
 function highlight(s) {
-  // IMPORTANT: text is already HTML-escaped. We wrap matches in spans.
-  s = s.replace(HL_DATE,   (m) => `<span class="hl-date">${m}</span>`);
-  s = s.replace(HL_PCT,    (m) => `<span class="hl-pct">${m}</span>`);
-  s = s.replace(HL_DIGIT,  (m) => /class=/.test(m) ? m : `<span class="hl-digit">${m}</span>`);
-  s = s.replace(HL_DECREE, (m) => `<span class="hl-decree">${m}</span>`);
-  s = s.replace(HL_REPEAL, (m) => `<span class="hl-repeal">${m}</span>`);
+  // Use a placeholder-based replace to avoid double-wrapping: mark
+  // specific hits with a sentinel, then digits last.
+  const marks = [];
+  const encodeIdx = (n) => { let e = ''; do { e = String.fromCharCode(97 + (n % 26)) + e; n = Math.floor(n / 26); } while (n > 0); return e; };
+  const mark = (m, cls) => {
+    const key = "" + encodeIdx(marks.length) + "";
+    marks.push('<span class="' + cls + '">' + m + '</span>');
+    return key;
+  };
+  s = s.replace(HL_DECREE,   (m) => mark(m, "hl-decree"));
+  s = s.replace(HL_DATE,     (m) => mark(m, "hl-date"));
+  s = s.replace(HL_PCT_WORD, (m) => mark(m, "hl-pct"));
+  s = s.replace(HL_PCT_NUM,  (m) => mark(m, "hl-pct"));
+  s = s.replace(HL_REPEAL,   (m) => mark(m, "hl-repeal"));
+  s = s.replace(HL_DIGIT,    (m) => mark(m, "hl-digit"));
+  for (let i = 0; i < marks.length; i++) {
+    s = s.replace("" + encodeIdx(i) + "", marks[i]);
+  }
   return s;
 }
 
@@ -415,24 +456,39 @@ $("reject-submit").addEventListener("click", () => {
   reject(reason);
 });
 
-// Keyboard: Space is intentionally unbound (F11).
+// F10 fix: use e.code (physical key position) not e.key (logical).
+// On Arabic keyboard layout, e.key for the A-key returns "ش" — all
+// shortcuts would be dead for the primary reviewer. e.code gives
+// "KeyA" regardless of layout.
 document.addEventListener("keydown", (e) => {
   if (modalOpen) {
-    if (e.key === "Escape") closeRejectModal();
+    if (e.code === "Escape") closeRejectModal();
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  switch (e.key) {
-    case "a": case "A": e.preventDefault(); approve(); break;
-    case "r": case "R": e.preventDefault(); openRejectModal(); break;
-    case "n": case "N": e.preventDefault(); skip(); break;
-    case "u": case "U": e.preventDefault(); undoPending(); break;
-    case "?":           e.preventDefault(); alert("Keys:\n  A — approve (3s undo)\n  R — reject (reason required)\n  N — next (skip)\n  U — undo pending\n  Esc — close dialog"); break;
+  switch (e.code) {
+    case "KeyA": e.preventDefault(); approve(); break;
+    case "KeyR": e.preventDefault(); openRejectModal(); break;
+    case "KeyN": e.preventDefault(); skip(); break;
+    case "KeyU": e.preventDefault(); undoPending(); break;
+    case "Slash":
+      if (e.shiftKey) {  // ? is Shift+/
+        e.preventDefault();
+        alert("Keys:\n  A — approve (3s undo)\n  R — reject (reason required)\n  N — next (skip)\n  U — undo pending\n  Esc — close dialog");
+      }
+      break;
   }
 });
 
 // Flush on unload (best-effort).
 window.addEventListener("beforeunload", () => { stopToast(); });
+
+// N14 fix: strip ?token= from the URL after we captured the token
+// from the meta tag so (a) browser history doesn't persist it, (b)
+// Referer never leaks it to any external resource.
+if (window.history && window.history.replaceState && window.location.search.includes("token=")) {
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
 
 // Bootstrap.
 refreshState().then(loadNext);

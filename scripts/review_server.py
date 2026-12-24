@@ -212,6 +212,20 @@ def _event_canonical_hash(event: dict) -> str:
     return _hash_bytes(canonical.encode("utf-8"))
 
 
+def _fsync_dir(path: Path) -> None:
+    """fsync a directory (ext4 ordered-mode safety). N13 fix: used after
+    ledger O_CREAT and after journal unlink so neither reappears/vanishes
+    on power loss between rename and dir-metadata flush."""
+    try:
+        dir_fd = os.open(str(path), os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(dir_fd)
+    finally:
+        os.close(dir_fd)
+
+
 def _atomic_write(target: Path, content: bytes) -> None:
     """Write content to a sibling temp file, fsync, rename. Parent dir fsync too."""
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -221,12 +235,7 @@ def _atomic_write(target: Path, content: bytes) -> None:
         f.flush()
         os.fsync(f.fileno())
     os.rename(tmp, target)
-    # fsync parent directory (ext4 ordered-mode safety).
-    dir_fd = os.open(str(target.parent), os.O_RDONLY)
-    try:
-        os.fsync(dir_fd)
-    finally:
-        os.close(dir_fd)
+    _fsync_dir(target.parent)
 
 
 def _same_filesystem(a: Path, b: Path) -> bool:
@@ -259,8 +268,16 @@ def _pid_alive(pid: int) -> bool:
 
 
 def acquire_lock(cfg: ServerConfig) -> None:
+    """N8 fix: atomic lockfile acquire via O_CREAT | O_EXCL. Previous
+    check-then-write was racy — two revoke_adjudication.py processes
+    (which don't bind the port) could both claim the lock."""
     lock = _lockfile_path(cfg)
-    if lock.exists():
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps({"pid": os.getpid(), "started_at": format_timestamp()}).encode("utf-8")
+    try:
+        fd = os.open(str(lock), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    except FileExistsError:
+        # Dead-reclaim: inspect current holder; if its PID is dead, drop.
         try:
             existing = json.loads(lock.read_text())
             pid = int(existing.get("pid", 0))
@@ -269,8 +286,16 @@ def acquire_lock(cfg: ServerConfig) -> None:
         if pid and _pid_alive(pid):
             raise SystemExit(f"[review_server] refusing to start — live session already holds {lock} (pid {pid})")
         log(f"stale lockfile pid={pid}, reclaiming")
-    lock.parent.mkdir(parents=True, exist_ok=True)
-    lock.write_text(json.dumps({"pid": os.getpid(), "started_at": format_timestamp()}))
+        try:
+            lock.unlink()
+        except FileNotFoundError:
+            pass
+        fd = os.open(str(lock), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    try:
+        os.write(fd, payload)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def release_lock(cfg: ServerConfig) -> None:
@@ -571,6 +596,7 @@ def _append_ledger_atomic(cfg: ServerConfig, lines: list[str]) -> tuple[int, int
     so reconciliation can truncate on a pre-mutation crash."""
     path = _ledger_path(cfg)
     path.parent.mkdir(parents=True, exist_ok=True)
+    was_new = not path.exists()
     size_before = path.stat().st_size if path.exists() else 0
     payload = "".join(line + "\n" for line in lines).encode("utf-8")
     fd = os.open(str(path), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
@@ -579,6 +605,9 @@ def _append_ledger_atomic(cfg: ServerConfig, lines: list[str]) -> tuple[int, int
         os.fsync(fd)
     finally:
         os.close(fd)
+    if was_new:
+        # N13 fix: a brand-new ledger file needs parent-dir fsync too.
+        _fsync_dir(path.parent)
     size_after = size_before + len(payload)
     return size_before, size_after
 
@@ -691,6 +720,8 @@ def _execute_transaction(
         journal.unlink()
     except FileNotFoundError:
         pass
+    # N13 fix: fsync parent dir so the journal unlink is durable.
+    _fsync_dir(journal.parent)
     # Return the LAST payload (the sign record if present, else verify).
     return payloads[-1]
 
@@ -1186,8 +1217,26 @@ class ReviewHTTPServer(ThreadingHTTPServer):
 class ReviewHandler(BaseHTTPRequestHandler):
     server: ReviewHTTPServer  # type: ignore[assignment]
 
+    # N11 fix: a stalled client socket must not hold state_lock. The
+    # lock is still briefly held during request handling, but the
+    # socket read/write itself has a hard ceiling so wfile.write()
+    # inside the handler can't block indefinitely.
+    timeout = 10
+
+    def setup(self) -> None:
+        super().setup()
+        try:
+            self.request.settimeout(self.timeout)
+        except OSError:
+            pass
+
     def log_message(self, format: str, *args: Any) -> None:
-        log("http: " + (format % args))
+        # F8 fix: redact ?token=<hex> from request lines; the first GET
+        # carries the full session token in the URL and we must not let
+        # it land in ~/logs/nzml-081-review.log.
+        line = format % args
+        line = re.sub(r"token=[0-9a-fA-F]+", "token=<redacted>", line)
+        log("http: " + line)
 
     # --- helpers ---
 
@@ -1226,7 +1275,16 @@ class ReviewHandler(BaseHTTPRequestHandler):
                 if part.startswith("token="):
                     tok = part[len("token="):]
                     break
-        return secrets.compare_digest(tok, self.server.cfg.token)
+        # N14 fix: secrets.compare_digest raises TypeError on non-ASCII
+        # str args. Compare encoded bytes instead so a crafted header
+        # value can't 500 the server (still fail-closed, but cleaner).
+        try:
+            return secrets.compare_digest(
+                tok.encode("utf-8", errors="replace"),
+                self.server.cfg.token.encode("utf-8"),
+            )
+        except (AttributeError, TypeError):
+            return False
 
     def _read_body(self) -> bytes:
         try:

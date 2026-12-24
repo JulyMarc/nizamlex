@@ -826,6 +826,72 @@ class Scenario16EffectiveToClosure(G6SmokeBase):
                         "predecessor signature invalidated by effective_to closure")
 
 
+class Scenario17TokenScrubbedFromLog(G6SmokeBase):
+    """F8 regression: the session token must never appear verbatim in
+    the log file after the first GET /?token=<hex> request."""
+    def test(self) -> None:
+        import re as _re
+        pit = _mk_fixture(self.tmp)
+        httpd = _start_server(pit)
+        try:
+            # Make a bootstrap GET with the token in the URL.
+            port = httpd.server_address[1]
+            from http.client import HTTPConnection
+            conn = HTTPConnection("127.0.0.1", port, timeout=5)
+            conn.request("GET", f"/?token={httpd.cfg.token}",
+                         headers={"Host": f"127.0.0.1:{port}"})
+            conn.getresponse().read()
+            conn.close()
+        finally:
+            _stop_server(httpd)
+        # Inspect the log file — token substring must NOT appear there.
+        from scripts.review_server import LOG_PATH
+        if LOG_PATH.exists():
+            log_text = LOG_PATH.read_text()
+            # Only inspect the last block (this test). Grep for the
+            # token hex pattern of length 64.
+            self.assertNotIn(httpd.cfg.token, log_text,
+                             "full session token leaked into log file")
+
+
+class Scenario18LockfileExclusive(G6SmokeBase):
+    """N8 regression: two acquire_lock calls on the same pit dir — the
+    second must refuse (atomic O_CREAT|O_EXCL)."""
+    def test(self) -> None:
+        from scripts.review_server import acquire_lock, release_lock
+        pit = _mk_fixture(self.tmp)
+        cfg1 = _make_cfg(pit)
+        cfg2 = _make_cfg(pit)
+        acquire_lock(cfg1)
+        try:
+            with self.assertRaises(SystemExit):
+                acquire_lock(cfg2)
+        finally:
+            release_lock(cfg1)
+
+
+class Scenario19NonAsciiTokenFailsClosed(G6SmokeBase):
+    """N14 regression: non-ASCII bytes in X-Review-Token must fail
+    closed (403), not crash with TypeError + 500."""
+    def test(self) -> None:
+        pit = _mk_fixture(self.tmp)
+        httpd = _start_server(pit)
+        try:
+            port = httpd.server_address[1]
+            from http.client import HTTPConnection
+            conn = HTTPConnection("127.0.0.1", port, timeout=5)
+            # Non-ASCII token in Latin-1 range (0x80+).
+            conn.request("GET", "/api/state", headers={
+                "Host": f"127.0.0.1:{port}",
+                "X-Review-Token": "ÿþý",
+            })
+            r = conn.getresponse()
+            self.assertEqual(r.status, 403)
+            conn.close()
+        finally:
+            _stop_server(httpd)
+
+
 # Also keep a cheap unit test for compute_diff (not part of §9 but
 # cheap signal that the SequenceMatcher wiring stays `autojunk=False`).
 class DiffSanity(unittest.TestCase):

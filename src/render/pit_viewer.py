@@ -55,13 +55,22 @@ build step calling this module must propagate it unchanged so release.py
 exits 7 and CI blocks the deploy."""
 
 
+class _GateFailure(Exception):
+    """Raised by iteration helpers on unreadable/unparseable inputs so
+    the gate exits 7 instead of silently continuing (N7 fix)."""
+
+
 def _iter_verified_redactions(pit_dir: Path):
-    """Yield (path, dict) for every coverage_status=verified redaction."""
-    # Flat registries (legacy) + per-act redactions subtree.
+    """Yield (path, dict) for every coverage_status=verified redaction.
+    N7 fix: raise on corrupt files; the gate must fail rather than
+    silently skip a tampered record."""
     flat = pit_dir / "redactions.json"
     if flat.exists():
-        with flat.open() as f:
-            data = json.load(f)
+        try:
+            with flat.open() as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise _GateFailure(f"{flat}: unreadable or malformed JSON ({exc})")
         for r in data.get("redactions") or []:
             if r.get("coverage_status") == "verified":
                 yield flat, r
@@ -75,8 +84,8 @@ def _iter_verified_redactions(pit_dir: Path):
             try:
                 with rpath.open() as f:
                     r = json.load(f)
-            except (OSError, json.JSONDecodeError):
-                continue
+            except (OSError, json.JSONDecodeError) as exc:
+                raise _GateFailure(f"{rpath}: unreadable or malformed JSON ({exc})")
             if isinstance(r, dict) and r.get("coverage_status") == "verified":
                 yield rpath, r
 
@@ -101,18 +110,20 @@ def _iter_amendment_events(pit_dir: Path):
 
 
 def _load_signed_adjudications(pit_dir: Path) -> dict[str, dict]:
-    """Return {redaction_id: latest_redaction_sign_record} from the ledger."""
+    """Return {redaction_id: latest_redaction_sign_record} from the ledger.
+    N7 fix: raise on malformed ledger — a tampered revocation record
+    silently skipped would let a revoked redaction ship."""
     ledger = pit_dir / "adjudications.jsonl"
     out: dict[str, dict] = {}
     if not ledger.exists():
         return out
-    for line in ledger.read_text().splitlines():
+    for i, line in enumerate(ledger.read_text().splitlines(), 1):
         if not line.strip():
             continue
         try:
             rec = json.loads(line)
-        except json.JSONDecodeError:
-            continue
+        except json.JSONDecodeError as exc:
+            raise _GateFailure(f"adjudications.jsonl line {i}: malformed ({exc})")
         if rec.get("record_type") == "redaction_sign":
             out[rec["subject_id"]] = rec
         elif rec.get("record_type") == "revocation":
@@ -122,42 +133,53 @@ def _load_signed_adjudications(pit_dir: Path) -> dict[str, dict]:
 
 def pit_build_gate(pit_dir: Path) -> int:
     """Design §11.3 build-time hash gate. Returns 0 on pass, EXIT_SIG_FAILURE
-    on any signature mismatch or dangling FK.
+    on any signature mismatch, dangling FK, or reverse-FK orphan.
 
-    Checks performed per verified redaction:
+    Checks performed:
       1. verify_signature() recomputation must match sha256_signed.
-      2. For each source_amendment_event_id:
+      2. For each source_amendment_event_id (forward FK):
          a. event exists in amendment_events stock.
          b. event.verified == True.
          c. ledger has a redaction_sign record for this redaction whose
-            artifact_sha256 == redaction.sha256_signed (i.e. the latest
-            sign has not been revoked).
+            artifact_sha256 == redaction.sha256_signed.
+      3. N7 fix: reverse FK — every un-revoked redaction_sign in the
+         ledger must match a live verified redaction with the same hash.
+      4. N7 fix: verified redactions must have non-empty
+         source_amendment_event_ids (an enact R_0 cites its enacting event).
+      5. N7 fix: unreadable/malformed JSON anywhere → fail, not skip.
     """
     pit_dir = pit_dir.resolve()
     failures: list[str] = []
 
-    # Pre-index amendment events for FK lookup.
-    events_by_id: dict[str, dict] = {}
-    for _p, ev in _iter_amendment_events(pit_dir):
-        eid = ev.get("event_id")
-        if eid:
-            events_by_id[eid] = ev
+    try:
+        events_by_id: dict[str, dict] = {}
+        for _p, ev in _iter_amendment_events(pit_dir):
+            eid = ev.get("event_id")
+            if eid:
+                events_by_id[eid] = ev
+        signed_ledger = _load_signed_adjudications(pit_dir)
+        verified_redactions_by_id: dict[str, dict] = {}
+        for rpath, red in _iter_verified_redactions(pit_dir):
+            rid = red.get("redaction_id") or ""
+            if rid:
+                verified_redactions_by_id[rid] = red
+    except _GateFailure as exc:
+        print(f"[pit_build_gate] FAIL: {exc}", file=sys.stderr)
+        return EXIT_SIG_FAILURE
 
-    signed_ledger = _load_signed_adjudications(pit_dir)
-
-    seen_any = False
-    for rpath, red in _iter_verified_redactions(pit_dir):
-        seen_any = True
-        rid = red.get("redaction_id") or "<unknown>"
+    seen_any = bool(verified_redactions_by_id)
+    for rid, red in verified_redactions_by_id.items():
         if not red.get("sha256_signed"):
-            failures.append(f"{rpath} :: {rid}: verified redaction missing sha256_signed")
+            failures.append(f"{rid}: verified redaction missing sha256_signed")
             continue
         if not verify_signature(red):
             reason = signature_mismatch_reason(red) or "unknown"
-            failures.append(f"{rpath} :: {rid}: signature verification failed — {reason}")
+            failures.append(f"{rid}: signature verification failed — {reason}")
             continue
-        # FK: source events + ledger linkage.
-        for eid in red.get("source_amendment_event_ids") or []:
+        src_ids = red.get("source_amendment_event_ids") or []
+        if not src_ids:
+            failures.append(f"{rid}: verified redaction has empty source_amendment_event_ids")
+        for eid in src_ids:
             ev = events_by_id.get(eid)
             if ev is None:
                 failures.append(f"{rid}: dangling source_amendment_event_id `{eid}` (no matching event)")
@@ -166,11 +188,6 @@ def pit_build_gate(pit_dir: Path) -> int:
                 failures.append(
                     f"{rid}: source event `{eid}` has verified=false; signed redaction cannot cite it"
                 )
-        # Ledger linkage: must have an un-revoked redaction_sign record
-        # whose artifact_sha256 matches the current sha256_signed.
-        # Ledger absence is tolerated when the fixture carries no ledger at
-        # all (e.g. example data; tests). But if a ledger exists, mismatches
-        # are build-breaking.
         if signed_ledger and rid in signed_ledger:
             if signed_ledger[rid].get("artifact_sha256") != red["sha256_signed"]:
                 failures.append(
@@ -183,7 +200,16 @@ def pit_build_gate(pit_dir: Path) -> int:
                 f"{rid}: no un-revoked redaction_sign record in ledger (either never signed or later revoked)"
             )
 
-    if not seen_any:
+    # N7 reverse-FK check: every ledger redaction_sign must have a live
+    # matching verified redaction. An un-revoked sign with no on-disk
+    # redaction means a signed record got deleted after signing.
+    for rid, rec in signed_ledger.items():
+        if rid not in verified_redactions_by_id:
+            failures.append(
+                f"{rid}: ledger carries un-revoked redaction_sign but no verified redaction exists on disk"
+            )
+
+    if not seen_any and not signed_ledger:
         print("[pit_build_gate] no verified redactions found — nothing to check")
         return 0
 

@@ -69,6 +69,12 @@ _INVISIBLE_CONTROLS = (
     "⁧"  # RLI
     "⁨"  # FSI
     "⁩"  # PDI
+    # N10 fix: cross-parser JSON drift. Go's encoding/json unconditionally
+    # escapes U+2028 / U+2029; Python json.dumps(ensure_ascii=False) emits
+    # them raw. Strip at canonicalise time so Python signature matches
+    # Go / Node JCS reference verifier.
+    " "  # LINE SEPARATOR
+    " "  # PARAGRAPH SEPARATOR
 )
 
 _STRIP_TRANSLATION = str.maketrans("", "", _TATWEEL + _INVISIBLE_CONTROLS)

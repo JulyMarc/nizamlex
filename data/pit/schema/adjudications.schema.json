@@ -110,12 +110,33 @@
       }
     },
     {
+      "if": { "properties": { "record_type": { "const": "amendment_event_verify" } } },
+      "then": {
+        "properties": {
+          "decision": { "const": "approve" },
+          "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "required": ["artifact_sha256"]
+      }
+    },
+    {
       "if": { "properties": { "record_type": { "const": "redaction_sign" } } },
       "then": {
         "properties": {
           "decision": { "const": "approve" },
           "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
-        }
+        },
+        "required": ["artifact_sha256"]
+      }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "event_reject" } } },
+      "then": {
+        "properties": {
+          "decision": { "const": "reject" },
+          "artifact_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "required": ["artifact_sha256"]
       }
     },
     {
@@ -123,6 +144,15 @@
       "then": {
         "properties": {
           "decision": { "const": "revoke" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "skip" } } },
+      "then": {
+        "properties": {
+          "decision": { "const": "skip" },
+          "artifact_sha256": { "type": "null" }
         }
       }
     }

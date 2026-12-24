@@ -35,6 +35,8 @@ _STRIP_CHARS = (
     "⁧"   # RLI
     "⁨"   # FSI
     "⁩"   # PDI
+    " "  # LINE SEPARATOR (cross-parser JSON drift)
+    " "  # PARAGRAPH SEPARATOR
 )
 _STRIP = str.maketrans("", "", _STRIP_CHARS)
 
