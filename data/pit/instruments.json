@@ -471,7 +471,8 @@
           "The gazette page prints the text without the decision; number and date come from the preambles of Decisions 62738 and 63631.",
           "ZATCA's news item also gives Friday 28 May 2021.",
           "Stored text: clauses from the gazette's web page, annexes from the PDF attached to it, both compared with printed issue 4885, pages 11-27. The print repeats one sentence in Annex 2 (definition of 'not required'); the web version does not.",
-          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found.",
+          "The Ministry of Justice monthly report no. 25, page 23, gives 1442/10/16 as the in-force date: the electronic publication, not the printed issue of 1442/10/23."
         ]
       },
       "sources": [
@@ -503,6 +504,14 @@
           "path": "data/raw/zatca/einvoicing_res_2021_en.pdf",
           "sha256": "ccf6139f5d78d3e592f75f6d55270a8200e9054986055ac70a2bb97aedb8bdda",
           "supports": "English text of the 2021 version"
+        },
+        {
+          "publisher": "Ministry of Justice",
+          "url": "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV25.pdf",
+          "access": "cached",
+          "path": "data/raw/moj/monthly-report-25.pdf",
+          "sha256": "32bb281563e17da15a2f2d8332185a63219b7c091c7ea397f94bb426713f5211",
+          "supports": "In-force date 1442/10/16"
         }
       ]
     },
@@ -518,15 +527,15 @@
         "pub_date_hijri": "1443/12/02",
         "pub_date_gregorian": "2022-07-01"
       },
-      "effective_from_hijri": "1443/11/25",
-      "effective_from_gregorian": "2022-06-24",
+      "effective_from_hijri": "1443/12/02",
+      "effective_from_gregorian": "2022-07-01",
       "effective_from_basis": "publication_date",
       "effective_to": {
         "hijri": null,
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "In force from publication in the gazette. effective_from is the electronic publication on the gazette's website; the printed issue came out later (see gazette).",
+      "applicability_note": "In force from publication in the gazette. effective_from is the in-force date given by the Ministry of Justice, which is the date of the printed issue; the gazette's website carried the decision from 2022-06-24.",
       "source_url": "https://www.uqn.gov.sa/details?p=19657",
       "effects": [
         {
@@ -547,7 +556,7 @@
         "notes": [
           "The decision amends the 2021 text 'according to the attached wording' and reprints it in full. Clauses 2 and 4 to 9 are the same as in 2021 except one case ending in Clause 5.",
           "The printed page states: published electronically on 25/11/1443H.",
-          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+          "Why the printed date: the Ministry of Justice monthly report no. 39, page 16, gives 1443/12/02 as the in-force date. The report is not a law, but it is the only official document found that names the day. Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085), clause 1, gives electronic and paper publication the same effect; it is later than this decision and does not settle a gap between the two dates. Until 2026-12-25 we used the electronic date."
         ]
       },
       "sources": [
@@ -581,6 +590,14 @@
           "path": "data/raw/zatca/einvoicing_res_2022_ar.pdf",
           "sha256": "eec0843cd9ed7668642320b7d5895bcb575cca31d4991a4c44f9b65ff17ca6b0",
           "supports": "Arabic text; same letters as the gazette web page"
+        },
+        {
+          "publisher": "Ministry of Justice",
+          "url": "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV39.pdf",
+          "access": "cached",
+          "path": "data/raw/moj/monthly-report-39.pdf",
+          "sha256": "c3ade96ac105bac9fcd8cf1666bb53946210dd2e14033cd259ac265611972d7c",
+          "supports": "In-force date 1443/12/02"
         }
       ]
     },
@@ -596,15 +613,15 @@
         "pub_date_hijri": "1444/11/06",
         "pub_date_gregorian": "2023-05-26"
       },
-      "effective_from_hijri": "1444/10/29",
-      "effective_from_gregorian": "2023-05-19",
+      "effective_from_hijri": "1444/11/06",
+      "effective_from_gregorian": "2023-05-26",
       "effective_from_basis": "publication_date",
       "effective_to": {
         "hijri": null,
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "In force from publication in the gazette. effective_from is the electronic publication on the gazette's website; the printed issue came out later (see gazette).",
+      "applicability_note": "In force from publication in the gazette. effective_from is the in-force date given by the Ministry of Justice, which is the date of the printed issue; the gazette's website carried the decision from 2023-05-19.",
       "source_url": "https://www.uqn.gov.sa/details?p=22842",
       "effects": [
         {
@@ -624,7 +641,7 @@
           "The title page of ZATCA's 2023 PDF still cites Decision 62738.",
           "Compared cell by cell with the 2022 PDF: only Annex 2 differs.",
           "The printed page states: published electronically on 29/10/1444H.",
-          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+          "Why the printed date: the Ministry of Justice monthly report no. 50, page 22, gives 1444/11/06 as the in-force date. The report is not a law, but it is the only official document found that names the day. Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085), clause 1, gives electronic and paper publication the same effect; it is later than this decision and does not settle a gap between the two dates. Until 2026-12-25 we used the electronic date."
         ]
       },
       "sources": [
@@ -657,6 +674,14 @@
           "path": "data/raw/zatca/einvoicing_res_2023_en.pdf",
           "sha256": "06a7ce0a3e113a142554b9293e148fd99eb058e6075f1c4c75c7d99354d16066",
           "supports": "English text of the 2023 version"
+        },
+        {
+          "publisher": "Ministry of Justice",
+          "url": "https://www.moj.gov.sa/Documents/MonthlyReport/MonthlyReportOfUpdatesOnInformationRregulationsDecisionsAndCircularsVer50.pdf",
+          "access": "cached",
+          "path": "data/raw/moj/monthly-report-50.pdf",
+          "sha256": "ef46ee807312c7612614136a7e381942116bcbf041c699e840104c3abaa66ed4",
+          "supports": "In-force date 1444/11/06"
         }
       ]
     },
@@ -836,7 +861,8 @@
           "url": "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV73.pdf",
           "access": "cached",
           "path": "data/raw/moj/monthly-report-73.pdf",
-          "supports": "Umm Al-Qura issue 5080 of 1446/10/11, page 1"
+          "supports": "Umm Al-Qura issue 5080 of 1446/10/11, page 1",
+          "sha256": "1de4aadcec87f9a1298012745cbeedf5968b5bd3d1d58a9ee467cba31782a92a"
         }
       ]
     },

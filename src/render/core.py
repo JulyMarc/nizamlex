@@ -1317,6 +1317,20 @@ def render_updates(lang: str) -> str:
     )
     entries = [
         (
+            "2026-12-25",
+            t(lang, "E-Invoicing Resolution: two start dates corrected",
+              "القرار الإداري للفوترة الإلكترونية: تصحيح تاريخي نفاذ"),
+            t(
+                lang,
+                "The 2022 edition is in force from 1 July 2022 and the 2023 edition from 26 May 2023. We had shown "
+                "24 June 2022 and 19 May 2023, the days of electronic publication. The new dates are those in the "
+                "monthly reports of the Ministry of Justice. The text and the date of the 2021 edition, 28 May 2021, have "
+                "not changed.",
+                "نسخة 2022 نافذة منذ 1 يوليو 2022، ونسخة 2023 نافذة منذ 26 مايو 2023. وكنا نعرض تاريخي 24 يونيو 2022 و19 مايو "
+                "2023، وهما تاريخا النشر الإلكتروني. والتاريخان الجديدان هما الواردان في التقارير الشهرية لوزارة العدل. ولم "
+                "يتغير النص ولا تاريخ نسخة 2021، وهو 28 مايو 2021."),
+        ),
+        (
             "2026-12-24",
             t(lang, "Income tax, RETT, excise, zakat and committee rules: texts, names and dates corrected",
               "ضريبة الدخل والتصرفات العقارية والانتقائية والزكاة وقواعد اللجان: تصحيح النصوص والأسماء والتواريخ"),

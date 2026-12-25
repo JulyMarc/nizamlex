@@ -283,6 +283,15 @@ def _overlap(row: str, words: set[str]) -> float:
     return len(own & words) / max(len(own | words), 1)
 
 
+# Official lists that name the in-force dates of the three e-invoicing decisions.
+MOJ_REPORTS = (
+    (25, "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV25.pdf"),
+    (39, "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV39.pdf"),
+    (50, "https://www.moj.gov.sa/Documents/MonthlyReport/"
+         "MonthlyReportOfUpdatesOnInformationRregulationsDecisionsAndCircularsVer50.pdf"),
+)
+
+
 def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str) -> str:
     """Every edition of the act: decision, publication, and what it changed. Newest first."""
     editions: dict[str, dict] = {}
@@ -305,10 +314,14 @@ def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str)
             f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker" aria-hidden="true">{"●" if k == 0 else "○"}</span>'
             f'<div class="tl-body"><span class="tl-head">{since}. {what}</span>'
             f'<span class="tl-date"><a href="{esc(v["instrument"]["source_url"])}" rel="noopener">{_instrument(v, lang)}</a>. {paper}</span></div></li>')
-    note = t(lang, "Each decision takes effect on publication in the official gazette. We use the date of electronic "
-                   "publication on the gazette's website; the printed issue came out a week later.",
-             "يُعمل بكل قرار من تاريخ نشره في الجريدة الرسمية. نعتمد تاريخ النشر الإلكتروني في موقع الجريدة، وقد صدرت النسخة "
-             "الورقية بعده بأسبوع.")
+    moj = [f'<a href="{url}" rel="noopener">{number}</a>' for number, url in MOJ_REPORTS]
+    note = t(lang, "Each decision takes effect on publication in the official gazette. The start dates follow the Ministry of "
+                   f"Justice monthly reports (nos. {moj[0]}, {moj[1]} and {moj[2]}): the day of electronic publication for "
+                   "2021 and the day of the printed issue for 2022 and 2023. The gazette's website carried the last two "
+                   "decisions a week earlier, on 24 June 2022 and 19 May 2023.",
+             "يُعمل بكل قرار من تاريخ نشره في الجريدة الرسمية. وتتبع تواريخ النفاذ هنا التقارير الشهرية لوزارة العدل (الإصدارات "
+             f"{moj[0]} و{moj[1]} و{moj[2]}): تاريخ النشر الإلكتروني لقرار 2021، وتاريخ العدد الورقي لقراري 2022 و2023. وقد نُشر "
+             "القراران الأخيران في موقع الجريدة قبل ذلك بأسبوع، في 24 يونيو 2022 و19 مايو 2023.")
     if act_id == "sa-excise-law":
         note = t(lang, "M/113 sets no start date for its changes to this Law, so we use the date of publication. "
                  "Article 1 gives the Authority's present name; in 2017 it was the General Authority of Zakat and Tax.",

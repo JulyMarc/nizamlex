@@ -116,6 +116,22 @@
         "kind": "official_publication",
         "note": "ZATCA page on the former RETT Regulations: 10 April 2025, corresponding to 12 Shawwal 1446."
       }
+    },
+    {
+      "hijri": "1443/12/02",
+      "gregorian": "2022-07-01",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Header of printed issue 4939 of Umm Al-Qura."
+      }
+    },
+    {
+      "hijri": "1444/11/06",
+      "gregorian": "2023-05-26",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Header of printed issue 4983 of Umm Al-Qura."
+      }
     }
   ]
 }

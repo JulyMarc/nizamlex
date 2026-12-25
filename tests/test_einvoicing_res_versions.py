@@ -12,7 +12,7 @@ from apply_official_text import letters, read_texts  # noqa: E402
 from pit_viewer import _row_diff, article_versions_html, editions_html, law_date_picker, load_versions  # noqa: E402
 
 ACT = editions.ACT
-FIRST, SECOND, THIRD = "2021-05-28", "2022-06-24", "2023-05-19"
+FIRST, SECOND, THIRD = "2021-05-28", "2022-07-01", "2023-05-26"
 
 
 def rows(text: str) -> list[list[str]]:
@@ -31,10 +31,10 @@ class TestEditions(unittest.TestCase):
         got = {}
         for r in self.data["redactions"]:
             got.setdefault(r["display_number"], []).append((r["effective_from_gregorian"], r["effective_to_gregorian"]))
-        twice = [(FIRST, "2022-06-23"), (SECOND, None)]
+        twice = [(FIRST, "2022-06-30"), (SECOND, None)]
         self.assertEqual({k: v for k, v in got.items() if len(v) > 1},
                          {"1": twice, "3": twice, "annex1": twice,
-                          "annex2": [(FIRST, "2022-06-23"), (SECOND, "2023-05-18"), (THIRD, None)]})
+                          "annex2": [(FIRST, "2022-06-30"), (SECOND, "2023-05-25"), (THIRD, None)]})
         self.assertEqual({tuple(v) for v in got.values() if len(v) == 1}, {((FIRST, None),)})
         self.assertEqual(len(self.data["redactions"]), 16)
 

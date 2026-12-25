@@ -1315,72 +1315,6 @@
       "display_number_history": []
     },
     {
-      "provision_id": "sa-einvoicing-res:prov-001",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "1",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-002",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "2",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-003",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "3",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-004",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "4",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-005",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "5",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-006",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "6",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-007",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "7",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-008",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "8",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-009",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "9",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-annex1",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "annex1",
-      "display_number_history": []
-    },
-    {
-      "provision_id": "sa-einvoicing-res:prov-annex2",
-      "act_id": "sa-einvoicing-res",
-      "display_number": "annex2",
-      "display_number_history": []
-    },
-    {
       "provision_id": "sa-rett-ir:prov-001",
       "act_id": "sa-rett-ir",
       "display_number": "1",
@@ -1648,6 +1582,72 @@
       "provision_id": "sa-excise-law:prov-030",
       "act_id": "sa-excise-law",
       "display_number": "30",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-001",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-002",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-003",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-004",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-005",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-006",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-007",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-008",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-009",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-annex1",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "annex1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-annex2",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "annex2",
       "display_number_history": []
     }
   ]
