@@ -6,7 +6,7 @@
   "effective_from_gregorian": "2018-01-01",
   "effective_to_hijri": null,
   "effective_to_gregorian": "2020-01-09",
-  "body_ar": "يجوز لمن صدر ضده قرار بالعقوبة التظلم منه أمام الجهة القضائية المختصة خلال ثلاثين يوماً من تاريخ العل به، وإلا عُدّ نهائياً غير قابل للطعن أمام أي جهة قضائية أخرى.\n",
+  "body_ar": "يجوز لمن صدر ضده قرار بالعقوبة التظلم منه أمام الجهة القضائية المختصة خلال ثلاثين يوماً من تاريخ العلم به، وإلا عُدّ نهائياً غير قابل للطعن أمام أي جهة قضائية أخرى.\n",
   "body_en": null,
   "body_en_source": null,
   "en_delta_summary": "Original text: a person against whom a penalty decision was issued could appeal to the competent judicial body within thirty days of learning of it; otherwise the decision became final and could not be challenged before any other judicial body. Royal Decree M/52 replaced this with a right to object to any decision of the Authority under the working rules of the tax committees.",
@@ -16,8 +16,8 @@
   "coverage_status": "verified",
   "has_transitional_rules": false,
   "transitional_note": "",
-  "sha256_signed": "72e00f6e06f910224b754c0cef0016a89328b10df4bd8fca94214b05c2a7941c",
-  "signed_at": "2026-12-24T21:18:48Z",
+  "sha256_signed": "06fd6fcc43488167988333d09331ca82b2076d77bccb6ac1fd995c3f2be518d1",
+  "signed_at": "2026-12-25T14:20:27Z",
   "signed_by": "owner",
   "sig_recipe": "nizamlex-redaction-v1"
 }

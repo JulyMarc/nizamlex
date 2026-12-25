@@ -39,6 +39,10 @@ SOURCE_NOTE = {
 
 def build() -> dict:
     boe, zatca = law.load_boe(), law.load_zatca()
+    # BOE drops a letter in the old Article 49; Umm Al-Qura issue 4681, page 11, has the full word.
+    if boe[49]["original"].count("العل به") != 1:
+        raise SystemExit("Article 49: unexpected text")
+    boe[49]["original"] = boe[49]["original"].replace("العل به", "العلم به")
     registry = json.loads((PIT / "instruments.json").read_text(encoding="utf-8"))["instruments"]
     ins = {i["instrument_id"]: i for i in registry}
     site = {a["article_number"]: a for a in json.loads(SITE_DATA.read_text(encoding="utf-8"))["articles"]}
@@ -105,8 +109,8 @@ def report(rows) -> str:
     lines += ["", "## For the owner", "",
               "- **Article 2 (current text).** BOE prints «مالم يرد نص الإعفاء», ZATCA «مالم يرد نص للإعفاء». One "
               "letter; ZATCA's reading is grammatical and is used.",
-              "- **Article 49 (text before M/52).** BOE prints «من تاريخ العل به», an evident misprint for «العلم به» "
-              "(from the date of learning of it). ZATCA does not publish the old text, so it is kept as printed.",
+              "- **Article 49 (text before M/52).** BOE prints «من تاريخ العل به», a misprint for «العلم به» "
+              "(from the date of learning of it). The gazette (issue 4681, page 11) has the full word and is followed.",
               "- **Article 49 date.** M/52 was published on 10 January 2020 (gazette issue 4813, checked by the "
               "owner).",
               "- **Corrected in our data before this comparison:** wrong words in Articles 3, 15, 22 and 48; chapter "

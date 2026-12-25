@@ -63,10 +63,10 @@ NOTES = {("sa-vat-law", "2", "2018-01-01"): (
     'ضريبية أو أُبرمت عقودها قبل 11 مايو 2020: انظر '
     '<a href="/ar/sa/vat/ir/article-79/">الفقرة 10 من المادة 79 من اللائحة التنفيذية</a>.'),
     ("sa-vat-law", "49", "2018-01-01"): (
-    'The words <span lang="ar" dir="rtl">«العل به»</span> are printed this way on the Bureau of Experts page. '
-    'This is a misprint: the official gazette (Umm Al-Qura, issue 4681, page 11) has '
-    '<span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
-    'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، وهي خطأ مطبعي، والنص المنشور في الجريدة الرسمية (أم القرى، العدد 4681، الصفحة 11) هو «العلم به».')}
+    'The words <span lang="ar" dir="rtl">«العلم به»</span> (learning of it) follow the official gazette (Umm Al-Qura, '
+    'issue 4681, page 11). The Bureau of Experts page misprints them as <span lang="ar" dir="rtl">«العل به»</span>.',
+    'عبارة «العلم به» وفق النص المنشور في الجريدة الرسمية (أم القرى، العدد 4681، الصفحة 11)، وقد وردت في صفحة هيئة الخبراء '
+    '«العل به»، وهو خطأ مطبعي.')}
 # Notes to current texts: ZATCA's footnote to Article 49 of the Law, a late start in the Regulations.
 CURRENT_NOTES = {("sa-vat-ir", "10"): (
     "Resolution 01-06-24, clause 2: the representative of a tax group registered before the resolution had up to 180 days "

@@ -1322,6 +1322,22 @@ def render_updates(lang: str) -> str:
     entries = [
         (
             "2026-12-25",
+            t(lang, "Checked against the official gazette; VAT Law Article 49 corrected",
+              "مراجعة على الجريدة الرسمية وتصحيح المادة 49 من نظام ضريبة القيمة المضافة"),
+            t(
+                lang,
+                "We compared the first text of all 53 articles of the VAT Law with Umm Al-Qura issue 4681 of 28 July 2017. "
+                "The earlier text of Article 49, in force until 9 January 2020, lacked one letter that is also missing on the "
+                "Bureau of Experts page; it now follows the gazette. Article 10 of the VAT Implementing Regulations now mentions "
+                "the period of up to 180 days given to tax groups registered before the 2025 changes.",
+                "قارنّا النص الأول لمواد نظام ضريبة القيمة المضافة الـ53 بما نُشر في أم القرى، العدد 4681، بتاريخ 28 يوليو 2017. "
+                "وكان النص السابق للمادة 49، النافذ حتى 9 يناير 2020، ينقصه حرف واحد سقط أيضًا من صفحة هيئة الخبراء، وأصبح الآن مطابقًا "
+                "للجريدة الرسمية. وأضفنا إلى المادة 10 من اللائحة التنفيذية ملاحظة عن المهلة التي لا تتجاوز 180 يومًا والممنوحة "
+                "للمجموعات الضريبية المسجلة قبل تعديلات 2025.",
+            ),
+        ),
+        (
+            "2026-12-25",
             t(lang, "VAT Implementing Regulations: every version since 2018",
               "اللائحة التنفيذية لضريبة القيمة المضافة: جميع النُّسخ منذ 2018"),
             t(
