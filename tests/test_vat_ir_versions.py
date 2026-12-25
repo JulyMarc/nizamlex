@@ -2,15 +2,21 @@
 import json
 import re
 import sys
+import tempfile
+import threading
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "src" / d) for d in ("parse", "pit", "render")]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), *(str(ROOT / "src" / d) for d in ("parse", "pit", "render"))]
+import batch_approve  # noqa: E402
 import build_vat_ir as ir  # noqa: E402
 from apply_official_text import read_texts  # noqa: E402
 from pit_viewer import _ordered, load_versions  # noqa: E402
+from scripts import review_server as rs  # noqa: E402
+from src.pit.signing import canonicalise_body_ar, verify_signature  # noqa: E402
+from tests import test_g6_smoke as g6  # noqa: E402
 
 HISTORY = ROOT / "data" / "texts" / "vat-ir-history"
 
@@ -74,6 +80,36 @@ class TestVatIrVersions(unittest.TestCase):
         self.assertIn("\n8-", after["8"])
         self.assertIn("لا يقل صافي قيمته", before["63"])
         self.assertNotIn("متى كان ذلك ممكن", before["66"])
+
+    def test_inserted_version_keeps_periods_contiguous(self):
+        """Two unsigned versions placed before a signed one: the tool must sign both without a gap (NZML-111)."""
+        def record(day, until, event):
+            r = {"redaction_id": f"sa-vat-law:prov-901@{day}", "provision_id": "sa-vat-law:prov-901", "display_number": "901",
+                 "effective_from_hijri": None, "effective_from_gregorian": day, "effective_to_hijri": None,
+                 "effective_to_gregorian": until, "body_ar": canonicalise_body_ar(f"نص {event}"), "body_en": None,
+                 "body_en_source": None, "en_delta_summary": "x", "source_amendment_event_ids": [event],
+                 "coverage_status": "gap_unreconstructed", "has_transitional_rules": False, "transitional_note": ""}
+            return r, {"event_id": event, "instrument_id": "RD-M113-1438", "provision_id": r["provision_id"],
+                       "operation": "replace", "amended_scope": "whole", "quoted_amendment_text_ar": "نص",
+                       "extraction_method": "manual", "verified": False, "verified_by": None, "verified_at": None}
+        first, second = record("2018-01-01", "2018-01-11", "ev-smoke-02"), record("2018-01-12", "2020-06-30", "ev-smoke-03")
+        with tempfile.TemporaryDirectory() as tmp:
+            pit = g6._mk_fixture(Path(tmp), extra_events=[first[1], second[1]], extra_proposed=[first[0], second[0]])
+            staged = pit / "sa-vat-law" / "staging" / "proposed" / "prov-901@2020-07-01.json"
+            last = g6._finalise_redaction(json.loads(staged.read_text(encoding="utf-8")), "2027-01-15T10:30:00Z")
+            (pit / "sa-vat-law" / "redactions" / "prov-901" / staged.name).write_text(json.dumps(last), encoding="utf-8")
+            path = pit / "sa-vat-law" / "amendment_events.json"
+            events = json.loads(path.read_text(encoding="utf-8"))
+            events["amendment_events"][0].update(verified=True, verified_by="owner", verified_at="2027-01-15T10:25:00Z")
+            path.write_text(json.dumps(events), encoding="utf-8")
+            cfg = g6._make_cfg(pit)
+            state = rs.SessionState(config=cfg)
+            rs.startup_reconciliation(cfg, state)
+            batch_approve.approve(cfg, state, threading.Lock(), [
+                (e, state.staging_by_event[e][2]) for e in ("ev-smoke-02", "ev-smoke-03")], None)
+            saved = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((pit / "sa-vat-law/redactions/prov-901").glob("*.json"))]
+        self.assertEqual([r["effective_to_gregorian"] for r in saved], ["2018-01-11", "2020-06-30", None])
+        self.assertTrue(all(verify_signature(r) for r in saved))
 
     def test_texts_are_clean(self):
         for name, text in {**read_texts("sa-vat-ir"), **read_texts("sa-vat-ir.earlier")}.items():

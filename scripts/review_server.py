@@ -35,6 +35,7 @@ import traceback
 import unicodedata
 import webbrowser
 from dataclasses import dataclass, field
+from datetime import date, timedelta
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -1066,15 +1067,21 @@ class DeferredCommitManager:
                     return
 
             signed = _finalise_redaction(proposed, signed_at)
+            # A version inserted before one that is already signed ends the day before it. The versions
+            # between them are signed next and shorten it again below. effective_to_* is not signed (§4.4).
+            later = [r["effective_from_gregorian"] for r in self.state.redactions.values()
+                     if r.get("provision_id") == pid
+                     and (r.get("effective_from_gregorian") or "") > signed["effective_from_gregorian"]]
+            if later and signed.get("effective_to_gregorian"):
+                signed["effective_to_gregorian"] = (date.fromisoformat(min(later)) - timedelta(days=1)).isoformat()
             redaction_writes.append({"redaction_id": signed["redaction_id"], "record": signed})
 
             # C1 fix: close predecessor's effective_to to signed.effective_from - 1 day.
             if prov_redactions:
                 # Immediate predecessor is the last one by effective_from.
                 prev = prov_redactions[-1]
-                if prev.get("effective_to_gregorian") is None:
+                if (prev.get("effective_to_gregorian") or "9999") >= signed["effective_from_gregorian"]:
                     try:
-                        from datetime import date, timedelta
                         new_eff_to = date.fromisoformat(signed["effective_from_gregorian"]) - timedelta(days=1)
                         prev_updated = dict(prev)
                         prev_updated["effective_to_gregorian"] = new_eff_to.isoformat()
