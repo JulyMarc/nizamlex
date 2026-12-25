@@ -33,6 +33,13 @@ class IncomeTaxLaw(unittest.TestCase):
         self.assertNotIn("thirty days", self.site["66"]["body_en"])
         self.assertEqual((self.site["2"]["effective_date"], self.site["66"]["effective_date"]), ("2020-07-03", "2020-01-10"))
 
+    def test_start_date_note(self):
+        sys.path.insert(0, str(ROOT / "src" / "render"))
+        from core import special_act_banner
+        self.assertIn("first tax year", special_act_banner("en", "sa-cit-law", "2"))
+        self.assertEqual(special_act_banner("en", "sa-cit-law", "3"), "")
+        self.assertEqual(special_act_banner("en", "sa-cit-law"), "")
+
     def test_figures(self):
         rates = re.findall(r"(?m)^(\d)\. .*: (\d+)%$", self.text["68"])
         self.assertEqual(rates, [("1", "5"), ("2", "15"), ("3", "20"), ("4", "5"), ("5", "5"), ("6", "15")])

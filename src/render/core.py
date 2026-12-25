@@ -884,6 +884,17 @@ def special_act_banner(lang: str, act_id: str, article_key: str | None = None) -
     an amendment enters into force by the Article 79 procedure (deposit of the second
     ratification); no source found confirms that this has happened.
     """
+    if (act_id, article_key) == ("sa-cit-law", "2"):
+        return '<aside class="act-notice" role="note">' + t(
+            lang,
+            "<strong>Start date of paragraph (a).</strong> Royal Decree M/153 replaced this paragraph and sets no start date. "
+            "We use the day it was published in the official gazette, 3 July 2020 (Umm Al-Qura, issue 4838): under Article 71 of "
+            "the Basic Law of Governance a law takes effect on publication unless it states another date. We found no official "
+            "statement on the first tax year the change covers.",
+            "<strong>تاريخ نفاذ الفقرة (أ).</strong> استُبدلت هذه الفقرة بالمرسوم الملكي م/153 الذي لم يحدد تاريخًا لنفاذه. ونعتمد "
+            "تاريخ نشره في الجريدة الرسمية، وهو 3 يوليو 2020 (أم القرى، العدد 4838)، إذ تنص المادة 71 من النظام الأساسي للحكم على "
+            "نفاذ الأنظمة من تاريخ نشرها ما لم يُنص على تاريخ آخر. ولم نجد بيانًا رسميًا يحدد أول سنة ضريبية يشملها التعديل.",
+        ) + "</aside>"
     if act_id != "gcc-vat-agreement":
         return ""
     status = t(
@@ -1340,6 +1351,17 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-25",
+            t(lang, "Income Tax Law, Article 2: note on the start date", "نظام ضريبة الدخل، المادة 2: ملاحظة عن تاريخ النفاذ"),
+            t(
+                lang,
+                "Royal Decree M/153, which replaced Article 2(a), sets no start date. The page now explains why we use the date of "
+                "publication, 3 July 2020, and says that the first tax year covered was not officially stated as far as we could find.",
+                "لم يحدد المرسوم الملكي م/153، الذي استُبدلت به الفقرة (أ) من المادة 2، تاريخًا لنفاذه. وتوضح الصفحة الآن سبب اعتمادنا "
+                "تاريخ النشر، وهو 3 يوليو 2020، وأننا لم نجد بيانًا رسميًا بأول سنة ضريبية يشملها التعديل.",
+            ),
+        ),
         (
             "2026-12-25",
             t(lang, "GCC VAT Agreement compared with the official gazette",
