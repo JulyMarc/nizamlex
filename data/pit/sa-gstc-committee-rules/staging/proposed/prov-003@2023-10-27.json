@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-003@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-003",
+  "display_number": "3",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nتختص دوائر لجنة الفصل الزكوية والضريبية بما يأتي:\nأ. الفصل في المخالفات والمنازعات ودعاوى الحقين العام والخاص، الناشئة عن تطبيق أحكام الأنظمة واللوائح الزكوية والضريبية.\nب. الفصل في اعتراضات ذوي الشأن على القرارات الصادرة من الهيئة تطبيقاً لأحكام الأنظمة واللوائح الزكوية والضريبية.\n2.\nتختص دوائر لجنة الفصل الجمركية بتطبيق أحكام نظام الجمارك الموحد ولائحته التنفيذية، وذلك على النحو الآتي:\nأ. النظر في جميع جرائم التهريب الجمركي وما في حكمه.\nب. النظر في جميع الجرائم والمخالفات التي ترتكب ضد أحكام النظام ولائحته التنفيذية.\nج. النظر في الاعتراضات على قرارات التحصيل عملاً بأحكام المادة (147) من النظام.\nد. النظر في الاعتراضات المقدمة على قرارات التغريم وفقاً لأحكام المادة (148) من النظام.\nه. النظر في الاعتراضات المقدمة على القرارات الصادرة برفض طلبات الاسترداد.\n3.\nتختص دوائر الاستئناف بالفصل في الاعتراضات المقدمة ضد قرارات دوائر الفصل.\n4.\nتختص الدوائر بالتحقيق والفصل في الدعوى، بما في ذلك سلطة استدعاء الشهود، والأمر بتقديم الأدلة والوثائق، وإصدار القرارات، وفرض العقوبات، وفقاً للأحكام النظامية ذات الصلة.\n",
+  "body_en": "1. Zakat and tax dispute circuits shall have the jurisdiction to decide on the following:\na) Violations, disputes, and public and private lawsuits arising from the application of zakat and tax laws and regulations.\nb) Objections filed by persons with interest against decisions issued by the Authority in the application of zakat and tax laws and regulations.\n2. Customs dispute circuits shall have the jurisdiction to apply the Unified Customs Law of GCC States and its Implementing Regulations, including the following:\na) Considering all customs smuggling offenses and the like.\nb) Considering all offenses and violations of said Law and its Implementing Regulations.\nc) Reviewing objections to collection decisions in accordance with Article 147 of said Law.\nd) Reviewing objections to decisions involving fines in accordance with\nArticle 148 of said Law.\ne) Reviewing objections to decisions denying requests for refunds.\n3. Appellate circuits shall have the jurisdiction to decide on objections to the decisions of dispute circuits.\n4. Circuits shall have the jurisdiction to investigate and decide lawsuits, including the authority to summon witnesses, order the submission of evidence and documents, issue decisions, and impose penalties, in accordance with relevant legal provisions.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15003"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

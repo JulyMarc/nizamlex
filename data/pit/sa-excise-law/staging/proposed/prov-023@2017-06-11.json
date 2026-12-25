@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-023@2017-06-11",
+  "provision_id": "sa-excise-law:prov-023",
+  "display_number": "23",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعاقب بغرامة لا تزيد على (50,000) خمسين ألف ريال، كل من:\n1. منع أو أعاق موظفي الهيئة عن أداء واجباتهم الوظيفية.\n2. لم يلتزم بتقديم المعلومات التي تطلبها الهيئة.\n3. خالف أي حكم آخر من أحكام النظام أو اللائحة.\n",
+  "body_en": "A fine not exceeding (50,000) fifty thousand riyals shall be imposed on anyone who:\n1. Prevents or obstructs the Authority's employees from performing their official duties.\n2. Fails to provide the information requested by the Authority.\n3. Violates any other provision of the Law or the Regulations.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13023"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

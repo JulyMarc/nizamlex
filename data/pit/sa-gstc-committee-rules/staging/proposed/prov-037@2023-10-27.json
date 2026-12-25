@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-037@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-037",
+  "display_number": "37",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nتنظر دوائر الاستئناف في موضوع الدعوى مرافعةً -حضورية أو عن بعد- وعليها أن تكتفي بتدقيق قرارات دوائر الفصل المعترض عليها في الحالات الآتية:\nأ. القرار الصادر بعدم قبول الدعوى لعدم تحريرها.\nب. القرار الصادر بتصحيح أي قرار أو تفسيره.\nج. القرار الصادر بإثبات ترك الخصومة.\nد. القرار الصادر بعدم قبول الدعوى شكلاً.\n2.\nإذا كان قرار دائرة الفصل موافقًا في نتيجته لأصوله أيدته دائرة الاستئناف مع إضافة ما تراه من أسباب، أما إذا ألغته فتحكم فيما ألغي بعد المرافعة.\n3.\nإذا قررت دائرة الاستئناف إلغاء قرار دائرة الفصل الصادر بعدم الاختصاص أو بقبول دفع فرعي ترتب عليه منع السير في الدعوى أو بعدم جواز نظرها لسبق الفصل فيها أو بعدم سماعها لمضي المدة أو عدم قبولها شكلاً أو بعدم قبول الدعوى لعدم تحريرها، فتعيد الدعوى إلى دائرة الفصل التي أصدرت القرار للنظر في الموضوع، إلا إذا كانت ظروف الدعوى تهيأت للفصل فيها، أو كانت ظروف الدعوى مما تستلزم الفصل فيها على وجه السرعة، أو كان موضوعها مما استقرت بشأنه قرارات أو مبادئ الدوائر الاستئنافية؛ فيجوز الفصل فيها دون إعادة.\n",
+  "body_en": "1. Appellate circuits shall hear arguments relating to the merits of the lawsuit, whether in the physical presence of the parties to the lawsuit or remotely, and shall only review the following types of contested decisions issued by the dispute circuits:\na) A decision dismissing the lawsuit for not being duly drafted.\nb) A decision correcting or interpreting any decision.\nc) A decision establishing abandonment of litigation.\nd) A decision dismissing the lawsuit in form.\n2. If the dispute circuit’s decision is consistent with its reasoning, the appellate circuit shall uphold the decision and shall include any additional reasons it deems necessary. If, however, it revokes the decision, it shall decide on the revoked part upon hearing the arguments.\n3. If the appellate circuit decides to revoke the decision of lack of jurisdiction issued by the dispute circuit; the decision issued by said circuit to grant a subsidiary motion which results in a stay of proceedings; the decision issued by said circuit to dismiss a lawsuit for being previously ruled on, for the lapse of the statutory period, or for not being duly drafted; or the decision issued by said circuit to dismiss the lawsuit in form, it shall remand the lawsuit to the dispute circuit that issued the decision for reconsideration. If, however, the lawsuit is ripe for judgment, its circumstances require an expedited decision, or the issue subject of the lawsuit is set by appellate circuit precedence, it may be ruled on without being remanded.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15037"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

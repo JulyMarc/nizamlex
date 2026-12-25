@@ -50,7 +50,7 @@
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "effective_from is the commencement of the VAT Law (Art 53(1): start of the fiscal year following gazette publication). Art 53(2) separately required registration within 30 days of publication. The CIT and Excise amendments in clauses 3 and 5 of the decree do not share the 2018-01-01 date; their commencement must be set when those acts enter PIT.",
+      "applicability_note": "effective_from is the commencement of the VAT Law (Art 53(1): start of the fiscal year following gazette publication). Art 53(2) separately required registration within 30 days of publication. The CIT and Excise amendments in clauses 3 and 5 of the decree do not share the 2018-01-01 date. The decree sets no start for them, so the Excise amendments are dated from publication (2017-07-28); the CIT ones must be set when that act enters PIT.",
       "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1",
       "effects": [
         {
@@ -432,6 +432,525 @@
           "url": "https://www.lexismiddleeast.com/law/SaudiArabia/CabinetDecision_257_1438/ar",
           "access": "search_snippet",
           "supports": "Cabinet Decision 257 of 1438H, Umm Al-Qura issue 4667, 21 April 2017, page 10"
+        }
+      ]
+    },
+    {
+      "instrument_id": "GD-19821-1442",
+      "kind": "governor_decision",
+      "decree_number": "19821",
+      "hijri_date": "1442/10/15",
+      "gregorian_date": "2021-05-27",
+      "gazette": {
+        "uqn_issue_no": 4885,
+        "electronic_pub_date_gregorian": "2021-05-28",
+        "pub_date_hijri": "1442/10/23",
+        "pub_date_gregorian": "2021-06-04"
+      },
+      "effective_from_hijri": "1442/10/16",
+      "effective_from_gregorian": "2021-05-28",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from publication in the gazette. effective_from is the electronic publication on the gazette's website; the printed issue came out later (see gazette). The obligations themselves apply from 4 December 2021 and 1 January 2023.",
+      "source_url": "https://www.uqn.gov.sa/details?p=17745",
+      "effects": [
+        {
+          "act_id": "sa-einvoicing-res",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The gazette page prints the text without the decision; number and date come from the preambles of Decisions 62738 and 63631.",
+          "ZATCA's news item also gives Friday 28 May 2021.",
+          "Stored text: clauses from the gazette's web page, annexes from the PDF attached to it, both compared with printed issue 4885, pages 11-27. The print repeats one sentence in Annex 2 (definition of 'not required'); the web version does not.",
+          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=17745",
+          "access": "cached",
+          "path": "data/raw/uqn/details-17745.html",
+          "sha256": "8e6c646d85857501c5fad1b25dcc26fca1a7c190bc30dcfa2b2bdb5b067d5629",
+          "supports": "Text of the clauses; electronic publication 16/10/1442H"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "access": "cached",
+          "path": "data/raw/uqn/annexes-17745.pdf",
+          "sha256": "8260ad3542c92448d0b999c07081c37c3f0652f3fbe18c2abaf72e2742f2e408",
+          "supports": "Annexes 1 and 2 as attached to the web page"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "access": "cached",
+          "path": "data/raw/uqn/issue-4885.pdf",
+          "sha256": "e818531431fa713243998036222182f543a91607b5f4831b2ca3f87c67795f2c",
+          "supports": "Issue 4885 of 23/10/1442H, 4 June 2021, pages 11-27: full text"
+        },
+        {
+          "publisher": "ZATCA",
+          "access": "cached",
+          "path": "data/raw/zatca/einvoicing_res_2021_en.pdf",
+          "sha256": "ccf6139f5d78d3e592f75f6d55270a8200e9054986055ac70a2bb97aedb8bdda",
+          "supports": "English text of the 2021 version"
+        }
+      ]
+    },
+    {
+      "instrument_id": "GD-62738-1443",
+      "kind": "governor_decision",
+      "decree_number": "62738",
+      "hijri_date": "1443/11/23",
+      "gregorian_date": "2022-06-22",
+      "gazette": {
+        "uqn_issue_no": 4939,
+        "electronic_pub_date_gregorian": "2022-06-24",
+        "pub_date_hijri": "1443/12/02",
+        "pub_date_gregorian": "2022-07-01"
+      },
+      "effective_from_hijri": "1443/11/25",
+      "effective_from_gregorian": "2022-06-24",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from publication in the gazette. effective_from is the electronic publication on the gazette's website; the printed issue came out later (see gazette).",
+      "source_url": "https://www.uqn.gov.sa/details?p=19657",
+      "effects": [
+        {
+          "act_id": "sa-einvoicing-res",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-einvoicing-res:prov-001",
+            "sa-einvoicing-res:prov-003",
+            "sa-einvoicing-res:prov-annex1",
+            "sa-einvoicing-res:prov-annex2"
+          ]
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The decision amends the 2021 text 'according to the attached wording' and reprints it in full. Clauses 2 and 4 to 9 are the same as in 2021 except one case ending in Clause 5.",
+          "The printed page states: published electronically on 25/11/1443H.",
+          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=19657",
+          "access": "cached",
+          "path": "data/raw/uqn/details-19657.html",
+          "sha256": "42c2deb492fc1b6c20fd9ae4dea21ea9749b8fe49c8d17e7fe60790426e77445",
+          "supports": "Decision 62738: number, date, amendment of Decision 19821, in force from publication"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=19637",
+          "access": "cached",
+          "path": "data/raw/uqn/details-19637.html",
+          "sha256": "46dbcdcad17da779d3822b76bac22dbf5562758d997442a7d6ec0758a09c21d1",
+          "supports": "Full text with annexes"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "access": "cached",
+          "path": "data/raw/uqn/issue-4939.pdf",
+          "sha256": "2fa7074d1fdc090f39bddfb31ff451c4d4e2699181d22d0904871d99f817fffd",
+          "supports": "Issue 4939 of 2/12/1443H, 1 July 2022, from page 9"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/LawsAndRegulations/Documents/E-invoicing%20Resolution.pdf",
+          "access": "cached",
+          "path": "data/raw/zatca/einvoicing_res_2022_ar.pdf",
+          "sha256": "eec0843cd9ed7668642320b7d5895bcb575cca31d4991a4c44f9b65ff17ca6b0",
+          "supports": "Arabic text; same letters as the gazette web page"
+        }
+      ]
+    },
+    {
+      "instrument_id": "GD-63631-1444",
+      "kind": "governor_decision",
+      "decree_number": "63631",
+      "hijri_date": "1444/10/25",
+      "gregorian_date": "2023-05-15",
+      "gazette": {
+        "uqn_issue_no": 4983,
+        "electronic_pub_date_gregorian": "2023-05-19",
+        "pub_date_hijri": "1444/11/06",
+        "pub_date_gregorian": "2023-05-26"
+      },
+      "effective_from_hijri": "1444/10/29",
+      "effective_from_gregorian": "2023-05-19",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from publication in the gazette. effective_from is the electronic publication on the gazette's website; the printed issue came out later (see gazette).",
+      "source_url": "https://www.uqn.gov.sa/details?p=22842",
+      "effects": [
+        {
+          "act_id": "sa-einvoicing-res",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-einvoicing-res:prov-annex2"
+          ]
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The annexed wording was not found in the gazette itself: the web page and the printed issue carry the decision only. The text is taken from ZATCA's PDF of 19 May 2023.",
+          "The title page of ZATCA's 2023 PDF still cites Decision 62738.",
+          "Compared cell by cell with the 2022 PDF: only Annex 2 differs.",
+          "The printed page states: published electronically on 29/10/1444H.",
+          "Why the electronic date: Cabinet Decision 682 of 11/9/1446H (uqn.gov.sa/details?p=27085, read 2026-12-25), clause 1, gives electronic and paper publication in the gazette the same effect for counting commencement. It is later than this decision and does not settle a gap between the two dates; no earlier rule was found."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=22842",
+          "access": "cached",
+          "path": "data/raw/uqn/details-22842.html",
+          "sha256": "65e11bd86d25c878c552eebcd930e611eac8979cdbf409342e985d7fc12e6920",
+          "supports": "Decision 63631: number, date, in force from publication"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "access": "cached",
+          "path": "data/raw/uqn/issue-4983.pdf",
+          "sha256": "aa667a08794388cdeae8852543c80a3475ecc860bd5ffbc6e6b9e2dae1f44a05",
+          "supports": "Issue 4983 of 6/11/1444H, 26 May 2023, page 13: the decision"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/LawsAndRegulations/Documents/20230519_E-Invoicing%20Resolution.pdf",
+          "access": "cached",
+          "path": "sa-tax-ref:data/raw/zatca/einvoicing_res_2023_ar.pdf",
+          "sha256": "eb03f37ebabd7a4f50f6f142e79c34f56a1c7ef798f24ad53f5ddafb9e970f20",
+          "supports": "Arabic text with the new fields"
+        },
+        {
+          "publisher": "ZATCA",
+          "access": "cached",
+          "path": "data/raw/zatca/einvoicing_res_2023_en.pdf",
+          "sha256": "06a7ce0a3e113a142554b9293e148fd99eb058e6075f1c4c75c7d99354d16066",
+          "supports": "English text of the 2023 version"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RD-M86-1438",
+      "kind": "royal_decree",
+      "decree_number": "M/86",
+      "hijri_date": "1438/08/27",
+      "gregorian_date": "2017-05-23",
+      "gazette": {
+        "uqn_issue_no": 4672,
+        "pub_date_hijri": "1438/08/30",
+        "pub_date_gregorian": "2017-05-26"
+      },
+      "effective_from_hijri": "1438/09/16",
+      "effective_from_gregorian": "2017-06-11",
+      "effective_from_basis": "pub_plus_15_days",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 30: in force from the day after fifteen days from publication in the Official Gazette.",
+      "source_url": "https://ncar.gov.sa/document-details/eyJpdiI6InJhaWJmOVN1d2VqYjdQMHd1Lzcza1E9PSIsInZhbHVlIjoiVjVQekpDMjh2dU4vdnNWL3hweFBXZz09IiwibWFjIjoiMTc4MDMyNThhZWQyODc4MjRkZTViNWM5YzhjOGI5NTFlMzRiOGIxNTgyYTE5ZTZlMTU5NTQ3MmNkNTM3Nzg0MyIsInRhZyI6IiJ9",
+      "effects": [
+        {
+          "act_id": "sa-excise-law",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "Issue 4672 of 1438/08/30 is stated by the National Center for Archives and Records; the gazette page itself was not seen.",
+          "The start date 11 June 2017 follows from Article 30 and the publication date, and agrees with Jones Day.",
+          "First texts of Articles 25 and 27 match the signed original word for word. In the other articles ZATCA's current text differs from the original only in the name of the Authority (Article 1) and one word each in Articles 10(2), 13(1)(c) and 23(1)."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "National Center for Archives and Records",
+          "url": "https://ncar.gov.sa/document-details/eyJpdiI6InJhaWJmOVN1d2VqYjdQMHd1Lzcza1E9PSIsInZhbHVlIjoiVjVQekpDMjh2dU4vdnNWL3hweFBXZz09IiwibWFjIjoiMTc4MDMyNThhZWQyODc4MjRkZTViNWM5YzhjOGI5NTFlMzRiOGIxNTgyYTE5ZTZlMTU5NTQ3MmNkNTM3Nzg0MyIsInRhZyI6IiJ9",
+          "access": "cached",
+          "path": "data/raw/ncar/m86-1438-original.pdf",
+          "supports": "Scan of the signed decree and Law; gazette issue 4672 of 1438/08/30; two amendments: M/113 and M/52"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Excise%20Goods%20Tax%20Law.pdf",
+          "access": "cached",
+          "path": "data/raw/zatca/excise_law_ar.pdf",
+          "supports": "Current Arabic text; decree numbers and dates; Articles 25, 27 and 30"
+        },
+        {
+          "publisher": "Nezams",
+          "url": "https://nezams.com/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%B9%D8%A7%D9%85/",
+          "access": "opened",
+          "supports": "Publication date 1438/08/30; list of amended articles"
+        },
+        {
+          "publisher": "Jones Day",
+          "url": "https://www.jonesday.com/de/insights/2017/06/tax-law-changes-in-saudi-arabia",
+          "access": "search_snippet",
+          "supports": "Excise Tax in force on 11 June 2017"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RD-M84-1446",
+      "kind": "royal_decree",
+      "decree_number": "M/84",
+      "hijri_date": "1446/03/19",
+      "gregorian_date": "2024-09-22",
+      "gazette": {
+        "uqn_issue_no": 5051,
+        "pub_date_hijri": "1446/04/08",
+        "pub_date_gregorian": "2024-10-11"
+      },
+      "effective_from_hijri": "1446/10/12",
+      "effective_from_gregorian": "2025-04-10",
+      "effective_from_basis": "pub_plus_180_days",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 20(2): in force 180 days after publication in the Official Gazette. ZATCA states 10 April 2025.",
+      "source_url": "https://www.uqn.gov.sa/details?p=26600",
+      "effects": [
+        {
+          "act_id": "sa-rett-law",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The Arabic text matches the gazette page word for word."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=26600",
+          "access": "opened",
+          "supports": "Arabic text; published 1446/04/08 = 11 October 2024"
+        },
+        {
+          "publisher": "Decree",
+          "url": "https://arabic.decreesa.com/p/505102/",
+          "access": "opened",
+          "supports": "Royal Decree M/84 of 19/3/1446H; issue 5051 of 11 October 2024"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/RETT.aspx",
+          "access": "opened",
+          "supports": "Law in force from 10 April 2025, 12 Shawwal 1446"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-01-03-25-1446",
+      "kind": "board_resolution",
+      "decree_number": "01-03-25",
+      "hijri_date": "1446/09/24",
+      "gregorian_date": "2025-03-24",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1446/10/12",
+      "effective_from_gregorian": "2025-04-10",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 15: in force from the day the RETT Law takes effect.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/New%20Rett%20Regulation.pdf",
+      "effects": [
+        {
+          "act_id": "sa-rett-ir",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "The gazette issue with the Regulations was not found; the start date does not depend on it."
+        ],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/New%20Rett%20Regulation.pdf",
+          "access": "cached",
+          "path": "data/raw/zatca/rett_ir_ar.pdf",
+          "supports": "Arabic text; resolution number and date; Article 15"
+        },
+        {
+          "publisher": "Argaam",
+          "url": "https://www.argaam.com/ar/article/articledetail/id/1803713",
+          "access": "opened",
+          "supports": "Fifteen articles, in force from 10 April 2025"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RO-25711-1445",
+      "kind": "royal_order",
+      "decree_number": "25711",
+      "hijri_date": "1445/04/08",
+      "gregorian_date": "2023-10-23",
+      "gazette": {
+        "uqn_issue_no": 5004,
+        "pub_date_hijri": "1445/04/12",
+        "pub_date_gregorian": "2023-10-27"
+      },
+      "effective_from_hijri": "1445/04/12",
+      "effective_from_gregorian": "2023-10-27",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 51: in force from publication in the Official Gazette. Replaces the rules issued by Royal Order 26040 of 21/4/1441H.",
+      "source_url": "https://www.uqn.gov.sa/details?p=23956",
+      "effects": [
+        {
+          "act_id": "sa-gstc-committee-rules",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The gazette page calls the instrument a circular (taamim); the GSTC edition calls it a Royal Order.",
+          "Text compared with the gazette page word for word: one case ending differs in Article 19(2)."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=23956",
+          "access": "opened",
+          "supports": "Arabic text; published 1445/04/12 = 27 October 2023"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=23955",
+          "access": "opened",
+          "supports": "Approval no. 25711 of 08/04/1445H"
+        },
+        {
+          "publisher": "Decree",
+          "url": "https://arabic.decreesa.com/p/500402/",
+          "access": "opened",
+          "supports": "Issue 5004 of 27 October 2023"
+        },
+        {
+          "publisher": "Argaam",
+          "url": "https://www.argaam.com/ar/article/articledetail/id/1679992",
+          "access": "search_snippet",
+          "supports": "Cabinet approval of the rules"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-05-02-24-1445",
+      "kind": "board_resolution",
+      "decree_number": "05-02-24",
+      "hijri_date": "1445/09/14",
+      "gregorian_date": "2024-03-24",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": "1445/11/16",
+        "pub_date_gregorian": "2024-05-24"
+      },
+      "effective_from_hijri": "1445/11/16",
+      "effective_from_gregorian": "2024-05-24",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Article 9: in force from publication in the Official Gazette.",
+      "source_url": "https://www.uqn.gov.sa/details?p=25004",
+      "effects": [
+        {
+          "act_id": "sa-gstc-rules",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "The gazette prints resolution number 05-02-24, used here; the cover of ZATCA's PDF and the National Center for Archives and Records give 06-02-24.",
+          "The issue number was not found.",
+          "Text follows the gazette; ZATCA's PDF differs in five spellings."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=25004",
+          "access": "opened",
+          "supports": "Arabic text; resolution 05-02-24 of 14/9/1445H; published 1445/11/16 = 24 May 2024"
+        },
+        {
+          "publisher": "Argaam",
+          "url": "https://www.argaam.com/ar/article/articledetail/id/1730492",
+          "access": "opened",
+          "supports": "25 May 2024: published in the gazette yesterday, in force from publication"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://www.zatca.gov.sa/ar/RulesRegulations/Documents/Zatca_Lijan.pdf",
+          "access": "search_snippet",
+          "supports": "ZATCA edition of the same rules"
         }
       ]
     }

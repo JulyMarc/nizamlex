@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-022@2017-06-11",
+  "provision_id": "sa-excise-law:prov-022",
+  "display_number": "22",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعاقب كل من لم يسدد الضريبة المستحقة خلال المدة التي تحددها اللائحة بغرامة تعادل (5%) من قيمة الضريبة غير المسددة؛ عن كل شهر أو جزء منه لم تسدد عنه الضريبة.\n",
+  "body_en": "Anyone who does not pay the due Tax within the period specified by the Regulations shall be punished by a fine equal to (5%) of the unpaid Tax for each month, or part of a month, for which the Tax has not been paid.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13022"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

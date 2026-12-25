@@ -130,7 +130,9 @@ from boe_consolidated import (
 
 
 # Acts whose text never changed: one version per article in data/pit (docs/pit-vat-group-plan-2026-12-24.md).
-PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg", "gcc-vat-agreement")
+PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg", "gcc-vat-agreement", "sa-rett-law", "sa-rett-ir",
+                           "sa-gstc-committee-rules", "sa-gstc-rules")
+PIT_AMENDED_ACTS = ("sa-einvoicing-res", "sa-excise-law")  # several versions, shown like those of the VAT Law
 
 
 def main() -> None:
@@ -230,6 +232,15 @@ def main() -> None:
                 lang: version_label(next(iter(act_versions.values())), lang, act_id) for lang in ("en", "ar")}
             for a in enriched["articles"]:
                 a["versions"] = twin_versions(act_versions[int(a["article_number"])])
+        if act_id in PIT_AMENDED_ACTS:
+            enriched = phase2a_enriched[act_id]
+            enriched["pit"] = load_versions(enriched["articles"], act_id)
+            newest = max(enriched["pit"].values(), key=lambda vs: vs[0]["effective_from_gregorian"])
+            enriched["act"]["version_label"] = {lang: version_label(newest, lang, act_id) for lang in ("en", "ar")}
+            for a in enriched["articles"]:
+                vs = enriched["pit"][a["article_number"]]
+                a["versions"] = twin_versions(vs)
+                a["version_label"] = {lang: version_label(vs, lang, act_id) for lang in ("en", "ar")}
 
     for act_id, enriched in phase2a_enriched.items():
         act = enriched["act"]

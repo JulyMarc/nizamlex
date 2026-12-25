@@ -1,0 +1,267 @@
+### annex1
+The Annexes
+Annexes (1) and (2) below specify the details of the technical and technological requirements and specifications necessary to implement the provisions of the E-Invoicing Regulations and the related resolutions, which will be implemented in two main phases:
+Phase One: the phase of issuing electronic invoices and electronic notes, including the requirements and specifications for issuing, processing and storing electronic invoices and electronic notes, which will enter into force on 4 December 2021 G.
+Phase Two: the phase of integrating the e-invoicing systems and sending electronic invoices and electronic notes and sharing their data with the Authority, to be implemented in stages starting from 1 January 2023 G.
+Annex (1): Technical Requirements for the Technology Solution Used to Issue Electronic Invoices and Electronic Notes
+This Annex contains the details of the technical requirements for the technology solution used to issue electronic invoices and electronic notes, and they will be reviewed and updated periodically by the Zakat, Tax and Customs Authority.
+This Annex includes the following requirements and specifications:
+(1) Requirements for the electronic invoice and electronic note, including their types, formats and structure.
+(2) Requirements relating to data and information security and to stamps, including the cryptographic stamp, the cryptographic hash function (Hash), and others.
+(3) Data requirements and the ability of the technology solution used to issue electronic invoices and electronic notes to connect to the internet and to the Authority's systems.
+(4) Prohibited functional specifications.
+Technical requirements and specifications that must be available in the technology solution used to issue electronic invoices and electronic notes, and in the invoices and notes issued through it, starting from 4 December 2021 G.
+Technical requirements and specifications | Description
+Types of invoices and notes | the ability to issue the following electronic invoices and electronic notes:
+- A tax invoice and its associated credit note / debit note.
+- A simplified tax invoice and its associated credit note / debit note.
+Format for issuing invoices and notes | - No specific format is required, provided that all data required for the invoice or note are available.
+Structure of invoices and notes | - The electronic invoice and electronic note contain all the fields that the Zakat, Tax and Customs Authority has made mandatory in Annex (2), by the application date corresponding to the field.
+- The electronic invoice and electronic note comply with the business rules assigned to conditional fields, and comply with content validation checks (permitted values).
+- The electronic invoice and electronic note must contain the timestamp details of the invoice or note (date and time).
+Data processing and security | - Exporting electronic invoices and electronic notes to a local archive that is not connected to the internet.
+- The technology solution module must include features that enable it to lock itself in a manner that prevents tampering and allows any attempt at tampering to be detected (simplified tax invoices only and their associated credit note / debit note).
+Data storage and archiving | - The ability to export electronic invoices and their associated notes to external archiving systems, to enable persons subject to the E-Invoicing Regulations to comply with the provisions of item (Fifth) of this Resolution.
+- Electronic invoices and notes must be exported for archiving purposes as files with names containing the following information:
+▪ VAT registration number
+▪ Date of issue of the electronic invoice or electronic note
+▪ Time of issue of the electronic invoice or electronic note
+▪ Reference number of the electronic invoice or electronic note
+QR code | - With respect to simplified tax invoices and their associated credit notes / debit notes: the ability to generate and print a QR code, which must contain at least the following data:
+No. | Field
+1 | Supplier name
+2 | Supplier's VAT registration number
+3 | Timestamp of the invoice or note (date and time)
+4 | Total of the invoice or note (including VAT)
+5 | Total VAT
+Additional technical requirements and specifications that must be available in the technology solution used to issue electronic invoices and electronic notes, and in the invoices and notes issued through it, starting from the date of application of Phase Two (the phase of integrating the e-invoicing systems), that is from 1 January 2023 G, and according to the integration phases announced by the Authority, which include the groups targeted for integration in each phase.
+Additional technical requirements and specifications | Description
+Invoice format | - XML (mandatory format for creating and sending invoices and notes), based on the specifications and requirements of the Zakat, Tax and Customs Authority.
+- PDF/A-3 (including the XML format) (optional, human-readable format for sharing the invoice or note with the customer).
+Structure of invoices and notes | - The electronic invoice and electronic note contain all the fields that the Zakat, Tax and Customs Authority has made mandatory and which are specified in Annex (2), by the application date corresponding to the field.
+- The electronic invoice and electronic note comply with the business rules assigned to conditional fields, and comply with content validation checks (permitted values).
+Data processing and security | - Generation of a universally unique identifier (UUID) for each invoice or note issued.
+- Containing a "tamper-resistant counter" whose value increases with each invoice or note issued.
+Cryptographic stamp (simplified tax invoices only and their associated credit note / debit note) | - Each technology solution used to issue electronic invoices and electronic notes, and which is used to issue simplified tax invoices and their associated notes electronically, must have a specific identifying code for cryptographic stamps, which is used to apply the cryptographic stamp to each simplified tax invoice and its associated note.
+- Each simplified tax invoice and its associated note must contain the cryptographic stamp.
+- Cryptographic stamps will be issued and managed through the portal of the Zakat, Tax and Customs Authority. Taxable Persons must log in to the portal of the Zakat, Tax and Customs Authority using their existing accounts in order to request and manage cryptographic stamps for the technology solutions used to issue their electronic invoices and electronic notes.
+- The signing key associated with the specific identifying code for cryptographic stamps may be generated.
+- A new signing key must be generated when the specific identifying code for cryptographic stamps is renewed.
+- The signing key must be marked as non-extractable and non-transferable outside the security module.
+- The hard disk of the technology solution used to issue electronic invoices and electronic notes must be encrypted to protect the signing key, where software is used to store that key.
+Additional cryptographic capabilities | - The ability to use a cryptographic algorithm to generate the cryptographic hash function (Hash).
+Universally unique identifier of the invoice in (UUID) format | - A universally unique identifier (UUID) is a 128-bit number generated by an algorithm selected so as to make it unlikely that the same identifier will be generated by anyone else.
+QR code | - With respect to all types of electronic invoices and electronic notes: the ability to generate and print a QR code, which must contain at least the following data:
+No. | Field
+1 | Supplier name
+2 | Supplier's VAT registration number
+3 | Timestamp of the invoice or note (the date and time format must be aligned with the requirements of ISO 8601)
+4 | Total of the invoice or note (including VAT)
+5 | Total VAT
+6 | Hash function (Hash) of the XML invoice or note
+7 | Cryptographic stamp
+- With respect to simplified tax invoices and their associated notes, the technology solution used to issue electronic invoices and electronic notes is the one that will issue the cryptographic stamp.
+- With respect to tax invoices and their associated notes that will be received by the Zakat, Tax and Customs Authority after the integration phase, the platform used by the Authority will issue the cryptographic stamp after receiving the invoices and notes and preliminarily verifying their structure and their conformity with the basic requirements of the invoice and note.
+8 | The public key used to generate the cryptographic stamp
+- With respect to simplified tax invoices and their associated notes, the cryptographic stamp will be issued through the technology solution used to issue electronic invoices and electronic notes.
+- With respect to tax invoices and their associated notes linked to the platform of the Zakat, Tax and Customs Authority, this field is optional and is the public key of the platform of the Zakat, Tax and Customs Authority.
+9 | With respect to simplified tax invoices and their associated notes, the cryptographic stamp of the platform used by the Authority for the public key of the technology solution used to issue electronic invoices and electronic notes.
+Connectivity | - The ability to establish an encrypted and authenticated connection (such as TLS) over the internet.
+- The ability to upload electronic invoices and electronic notes through an external application programming interface (External API) (simplified tax invoice only and its associated credit note / debit note).
+- The ability to send invoices and notes at the same time as they are issued (real-time) and to receive the response from the Authority through an external application programming interface (External API) (tax invoice only and its associated credit note / debit note).
+- If the technology solution used to issue electronic invoices and electronic notes is not connected to the internet, the electronic invoices or electronic notes are placed in a queue and the solution remains in operation, and the invoices or notes are uploaded after the connection is re-established.
+Prohibited functional specifications and features
+1. The technology solution used to issue electronic invoices and electronic notes may not include or enable any of the specifications and features set out in the table below.
+2. Any technology solution that includes or enables any of the prohibited specifications and features set out in the table below is considered non-compliant with the e-invoicing requirements.
+Prohibited specifications and features | Description | Applies from 4 December 2021 | Applies from 1 January 2023, according to the integration phases with the Authority
+Absence of access control | - Access without logging in. - Default password. - Absence of user session management. | Yes | —
+Tampering with electronic invoices, electronic notes or records | - Allowing the modification or deletion of issued electronic invoices or notes. - Allowing the modification or deletion of electronic invoice or note records. - Issuing electronic invoices or notes with incorrect timestamps. - Issuing a record of electronic invoices or notes without a sequence. - Reassigning or resetting the invoice or note counter. | Yes | —
+More than one sequence of invoices or notes | - Allowing the possibility of creating more than one sequence of electronic invoices or notes at any time. | Yes | —
+Extracting or transferring the cryptographic stamp private key | - Providing an option to extract or transfer the cryptographic stamp signing key for the purpose of using it on another device. | — | Yes
+Changing the time | - Allowing the time of the technology solution to be changed. - Allowing the timestamp data to be modified while the invoice is being issued. | — | Yes
+In addition to all the technical requirements and specifications mentioned in Annex (1) above, all detailed technical specifications for each of the above fields, necessary to implement those requirements and specifications and included in the document "Electronic Invoice Security Features Implementation Standards", must be complied with. That document is an integral part of Annex (1) and applies together with it according to the application date specified in the fields set out in the Annex.
+
+### annex2
+Annex (2)
+Fields of Electronic Invoices and Electronic Notes
+This Annex contains the list of fields that must be available in electronic invoices and must be applied according to the timelines specified for each field. The timelines are as follows and are indicated individually for each field:
+1. 4 December 2021 G.
+2. Starting from 1 January 2023 G, and according to the integration phases announced by the Authority, which include the groups targeted for integration in each phase.
+For the purpose of implementing the Resolution on the controls, requirements, technical specifications and procedural rules necessary to implement the provisions of the E-Invoicing Regulations, the invoice and note fields set out below, included in each type of electronic invoice and electronic note, are classified according to the classification specified in the column "Obligation level", as follows:
+1. Mandatory: means that the field must be included in the electronic invoice and its associated notes, with its details, in all cases.
+2. Conditional: means that the field must be included in the electronic invoice and its associated notes if it meets certain conditions, and it may be excluded if the conditions do not apply.
+3. Optional: means that the field is not required to be included in the electronic invoice and its associated notes.
+The implementation of the Resolution includes requirements to specify whether the specified field is shown or not shown, within the technical requirements and specifications, in the PDF file of the invoice or note or in the printed copy of the invoice, as referred to in the field "Appearance on the invoice", represented by two options:
+1. Required: a field that must appear on the printed copy of the invoice or note starting from the application date specified in the field.
+2. Not required: a field whose presence is required through the technology solution used, but which is not required to appear on the printed copy of the invoice or note, and it is subject to the choice of the Taxable Person bound to implement the provisions of the E-Invoicing Regulations whether to include it or not on the printed copy of the invoice or note.
+The tax invoice, referred to in Paragraph (5) of Article (53) of the Implementing Regulations of the VAT Law, must contain the following data:
+# | Field | Conditions | Appearance on the invoice (such as PDF or the printed copy, or another form) | Obligation level | Applies from 4 December 2021 | Applies from 1 January 2023, according to the integration phases with the Authority
+1 | Invoice type
+1.1 | Invoice type - tax invoice, in accordance with Paragraph (5) of Article (53) of the Implementing Regulations of the VAT Law | The type of invoice being issued must be entered. | Yes, as the invoice title (Tax Invoice) | Mandatory | Yes | —
+1.2 | Options for issuing invoices in special cases, subject to the Authority's approval of the procedure: - The invoice was issued by the customer on behalf of the supplier. | The option (the invoice was issued by the customer on behalf of the supplier) is permitted only if the customer and the supplier are both registered for VAT, and this option is not permitted for simplified invoices. | Required | Conditional | Yes | —
+1.3 | Options for issuing invoices in special cases, subject to the Authority's approval of the procedure: - The invoice was issued by a third party on behalf of the supplier. | — | Not required | Conditional | — | Yes
+1.4 | Options for special transaction types (not mutually exclusive): - Deemed supply invoice. - Invoice for the export of goods or services. - Invoice summary. | If any of the options applies | Not required | Conditional | — | Yes
+2 | Invoice identifiers
+2.1 | The serial number that identifies and distinguishes the tax invoice, issued by the Taxable Person in accordance with Paragraph (5/b) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+2.2 | The universally unique identifier of the invoice in (UUID) format, which is a 128-bit number generated by an algorithm selected so as to make it unlikely that the same identifier will be generated by anyone else. | None | Not required | Mandatory | — | Yes
+2.3 | The cryptographic hash function (Hash) of the previous document (whether an invoice or a note) - a cryptographic hash function (Hash) is text converted into code by applying a standardised hashing algorithm to prevent modification of or tampering with the original data. | None | Not required | Mandatory | — | Yes
+2.4 | QR code, which must be clear in any format that can be read in the ordinary way by customers in order to verify the invoice. | The QR code provided by the Authority must contain all the information mentioned in Annex No. (1) | Required | Mandatory | — | Yes
+2.5 | Tamper-resistant counter. | None | Not required | Mandatory | — | Yes
+3 | Date
+3.1 | Date of issue of the invoice, in accordance with Paragraph (5/a) of Article (53) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Mandatory | Yes | —
+3.2 | Time of issue of the invoice | The time format must be as follows: HH:mm:ss | Not required | Mandatory | Yes | —
+3.3 | Date of supply. The date of supply must be stated if it is different from the date of issue of the invoice, in accordance with Paragraph (5/g) of Article (53) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Conditional | Yes | —
+4 | Identification of the supplier
+4.1 | Name, in accordance with Paragraph (5/e) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+4.2 | Address, in accordance with Paragraph (5/e) of Article (53) of the Implementing Regulations of the VAT Law. The supplier's address must be in the Kingdom of Saudi Arabia. | None | Required | Mandatory | Yes | —
+4.3 | VAT registration number, in accordance with Paragraph (5/c) of Article (53) of the Implementing Regulations of the VAT Law; and if the supplier is a member of a tax group, the registration number of the tax group is used. | — | Required | Mandatory | Yes | —
+4.4 | Additional identifiers of the supplier. One of the following identifiers must be entered: 1. Commercial Registration (CR) 2. Licence of the Ministry of Municipal and Rural Affairs 3. Licence of the Ministry of Human Resources and Social Development 4. Licence of the General Investment Authority 5. Any other identifier of the supplier. The identification field shall consist of: - Identifier type - Identifier number Note: when the commercial registration identifier is selected and there are multiple commercial registrations, the supplier must enter the commercial registration of the branch from which the tax invoice is issued. Where more than one additional identifier is available for the supplier, the identifiers are used in the order above. | None | Required | Mandatory | — | Yes
+5 | Identification of the customer
+5.1 | Name, in accordance with Paragraph (5/e) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+5.2 | Address, in accordance with Paragraph (5/e) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+5.3 | VAT registration number of the customer, if the customer is registered in the VAT system; and if the customer is a member of a tax group, the registration number of the tax group is used. | - Not mandatory for export invoices. - Not mandatory for intra-supplies | Required | Conditional | Yes | —
+5.4 | Additional identifiers of the customer, if the customer is not registered in the VAT system: One of the following identifiers must be entered: 1. Tax Identification Number (TIN) 2. Commercial Registration (CR) 3. Licence of the Ministry of Municipal and Rural Affairs 4. Licence of the Ministry of Human Resources and Social Development 5. Number 700 6. Licence of the General Investment Authority 7. National ID number 8. GCC ID of the customer. 9. Residence permit number 10. Passport number The identification field shall consist of: - Identifier type - Identifier number Where more than one additional identifier is available for the supplier [so in the Arabic text], the identifiers are used in the order above. | Not mandatory for export invoices. | Required | Conditional | — | Yes
+6 | Order references
+6.1 | Purchase order number. | None | Not required | Optional | — | Yes
+6.2 | Contract number. | None | Not required | Optional | — | Yes
+7 | Information and data of the goods or services
+7.1 | Description of the goods or services, in accordance with Paragraph (5/f) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+7.2 | Code of the goods or services. | None | Not required | Optional | — | Yes
+7.3 | Unit price, in accordance with Paragraph (5/h) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+7.4 | Quantity, in accordance with Paragraph (5/f) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+7.5 | Percentage of discounts or rebates, if any | Completed if discounts or rebates are given at the level of goods or services | Not required | Conditional | — | Yes
+7.6 | Amount of discounts or rebates, if any, in accordance with Paragraph (5/h) of Article (53) of the Implementing Regulations of the VAT Law. | Completed if discounts or rebates are given at the level of goods or services | Required | Conditional | Yes | —
+7.7 | Total amount (excluding VAT) | None | Required | Mandatory | — | Yes
+7.8 | Applicable VAT rate, in accordance with Paragraph (5/i) of Article (53) of the Implementing Regulations of the VAT Law. | Mandatory if the goods or services are not out of scope or exempt from VAT. | Required | Conditional | Yes | —
+7.9 | Tax code of the transaction applicable to the goods or services (VAT category code) | None | Not required | Mandatory | — | Yes
+7.10 | VAT amount, in accordance with Paragraph (5/j) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+7.11 | Total amount (including VAT) | None | Required | Mandatory | — | Yes
+7.12 | Amount of additional charges (excluding VAT), if the charges are included at the level of each line item of the invoice | Completed only if additional charges are imposed by the supplier on the customer. | Required, if completed | Conditional | — | Yes
+7.13 | Total amount of prepayments (excluding VAT) by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+7.14 | VAT amount of prepayments by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+7.15 | VAT rate of prepayments by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+8 | Total amounts (at invoice level)
+8.1 | Percentage of discounts or rebates, if any | Completed if discounts or rebates are applied at invoice level | Not required | Conditional | — | Yes
+8.2 | Amount of discounts or rebates, if discounts or rebates are applied to the total invoice amount, in accordance with Paragraph (5/h) of Article (53) of the Implementing Regulations of the VAT Law. | Completed if discounts or rebates are applied at invoice level | Required | Conditional | Yes | —
+8.3 | Taxable amount by rate or exemption (excluding VAT), in accordance with Paragraph (5/e) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | — | Yes
+8.4 | VAT amount, in accordance with Paragraph (5/j) of Article (53) of the Implementing Regulations of the VAT Law. | It must be calculated in Saudi riyals | Required | Mandatory | Yes | —
+8.5 | Total invoice value (including VAT), with the statement "The amount includes VAT" | None | Required | Mandatory | Yes | —
+8.6 | Amount of additional charges (excluding VAT), if the additional charges are included as a total at invoice level | Completed only if additional charges are imposed by the supplier on the customer. | Required, if completed | Conditional | — | Yes
+8.7 | Adjusted prepayment amount (including VAT) | Adjustment to prepayments on which tax was applied by a separate invoice. Completed only if prepayments are used with an adjustment to the amount of the advance payment made. | Required, if completed | Conditional | — | Yes
+8.8 | Rounding amount | Completed only if rounding of the value to the nearest decimal fraction is applied. | Required, if completed | Optional | — | Yes
+8.9 | Amount due for payment | Completed if the total prepayment amount (excluding VAT) by rate or exemption (field 7.13) or the rounding amount (field 8.8) is used. | Required, if the condition is met | Mandatory | — | Yes
+9 | Payment terms
+9.1 | Payment method, whether the payment method is cash and/or bank transfer and/or credit cards and/or credit balance and/or other. | None | Not required | Mandatory | — | Yes
+9.2 | Payment terms, to specify whether the payment method is on credit. | None | Not required | Optional | — | Yes
+9.3 | Details of the supplier's bank account, if the payment method is on credit | If the payment method is on credit | Not required | Optional | — | Yes
+10 | Notes
+10.1 | Notes - to enter any data not covered in the invoice fields. | None | Not required | Optional | — | Yes
+11 | Special tax treatment
+11.1 | If tax is not calculated at the standard rate. This field must contain a description of the "tax treatment applicable to the supply", in accordance with Paragraph (5/k) of Article (53) of the Implementing Regulations of the VAT Law. | If tax is not calculated at the standard rate | Required | Conditional | Yes | —
+12 | Cryptographic stamp | The cryptographic stamp is provided by the Authority, and that stamp must correspond to the content of the electronic invoice | Not required | Mandatory | — | Yes
+The simplified tax invoice, referred to in Paragraph (8) of Article (53) of the Implementing Regulations of the VAT Law, must contain the following data:
+# | Field | Conditions | Appearance on the invoice (such as PDF or the printed copy, or another form) | Obligation level | Applies from 4 December 2021 | Applies from 1 January 2023, according to the integration phases with the Authority
+1 | Invoice type
+1.1 | Invoice type: simplified tax invoice, in accordance with Paragraph (8) of Article (53) of the Implementing Regulations of the VAT Law | The invoice type "simplified tax invoice" must be entered. | Yes, as the invoice title (Simplified Tax Invoice) | Mandatory | Yes | —
+1.2 | Options for issuing invoices in special cases, subject to the Authority's approval of the procedure: - The invoice was issued by a third party | None | Not required | Conditional | — | Yes
+1.3 | Options for special transaction types (not mutually exclusive) - Deemed supply invoice. - Invoice summary. | None | Not required | Conditional | — | Yes
+2 | Invoice identifiers
+2.1 | The serial number that identifies and distinguishes the tax invoice, issued by the Taxable Person as provided for in Paragraph (5) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+2.2 | The universally unique identifier of the invoice in (UUID) format, which is a 128-bit number generated by an algorithm selected so as to make it unlikely that the same identifier will be generated by anyone else. | None | Not required | Mandatory | — | Yes
+2.3 | The cryptographic hash function (Hash) of the previous invoice or note - a cryptographic hash function (Hash) is text converted into code by applying a standardised hashing algorithm to prevent modification of or interference with the original data. | None | Not required | Mandatory | — | Yes
+2.4 | QR code, which must be clear in the printed format in order to verify the printed invoice. | The QR code must contain the information as mentioned in Annex No. (1) | Required | Mandatory | Yes | —
+2.5 | Tamper-resistant counter | None | Not required | Mandatory | — | Yes
+3 | Date
+3.1 | Date of issue of the invoice, in accordance with Paragraph (8/a) of Article (53) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Mandatory | Yes | —
+3.2 | Time of issue of the invoice | The time format must be as follows: HH:mm:ss | Not required | Mandatory | Yes | —
+3.3 | Date of supply. The date of supply must be stated if it is different from the date of issue of the invoice, in accordance with Paragraphs (7/c and 7/d) of Article (53) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Conditional | — | Yes
+4 | Identification of the supplier
+4.1 | Name, in accordance with Paragraph (8/b) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+4.2 | Address, in accordance with Paragraph (8/b) of Article (53) of the Implementing Regulations of the VAT Law. The supplier's address must be in the Kingdom of Saudi Arabia. | None | Required | Mandatory | Yes | —
+4.3 | VAT registration number, in accordance with Paragraph (8/b) of Article (53) of the Implementing Regulations of the VAT Law; and if the supplier is a member of a tax group, the registration number of the tax group is used. | — | Required | Mandatory | Yes | —
+4.4 | Additional identifiers of the supplier. One of the following identifiers must be entered: 1. Commercial Registration (CR) 2. Licence of the Ministry of Municipal and Rural Affairs 3. Licence of the Ministry of Human Resources and Social Development 4. Licence of the General Investment Authority 5. Any other identifier of the supplier. The identification field shall consist of: - Identifier type - Identifier number - Note: when the commercial registration identifier is selected and there are multiple commercial registrations, the supplier must enter the commercial registration of the branch from which the tax invoice is issued. Where more than one additional identifier is available for the supplier, the identifiers are used in the order above. | None | Not required | Mandatory | — | Yes
+5 | Identification of the customer
+5.1 | Customer name | Mandatory for transactions relating to supplies made in accordance with Paragraph (7/c) of Article 53 of the Regulations, in addition to private health services and private education | Required | Conditional | — | Yes
+5.2 | Address | None | Not required | Optional | — | Yes
+5.3 | Additional identifiers of the customer. The customer's national ID must be entered only for invoices relating to private health services or private education. | Mandatory for transactions relating to private health services or private education only | Required | Conditional | — | Yes
+6 | Order references
+6.1 | Purchase order number. | None | Not required | Optional | — | Yes
+6.2 | Contract number. | None | Not required | Optional | — | Yes
+7 | Information and data of the goods or services
+7.1 | Description of the goods or services, in accordance with Paragraph (8/c) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | Yes | —
+7.2 | Code of the goods or services | None | Not required | Optional | — | Yes
+7.3 | Unit price | None | Required | Mandatory | Yes | —
+7.4 | Quantity | None | Required | Mandatory | Yes | —
+7.5 | Percentage of discounts or rebates, if any | None | Not required | Optional | — | Yes
+7.6 | Amount of discounts or rebates, if any | None | Not required | Optional | — | Yes
+7.7 | Total amount (excluding VAT) | None | Not required | Mandatory | — | Yes
+7.8 | Applicable VAT rate. | None | Not required | Optional | — | Yes
+7.9 | Tax code of the transaction applicable to the goods or services (VAT category code) | None | Not required | Mandatory | — | Yes
+7.10 | VAT amount, in accordance with Paragraph (8/e) of Article (53) of the Implementing Regulations of the VAT Law. | None | Not required | Optional | — | Yes
+7.11 | Total amount (including VAT), in accordance with Paragraph (8/d) of Article (53) of the Implementing Regulations of the VAT Law. | None | Required | Mandatory | — | Yes
+7.12 | Amount of additional charges (excluding VAT), if the charges are included at the level of each line item of the invoice | Completed only if additional charges are imposed by the supplier on the customer. | Required, if completed | Conditional | — | Yes
+7.13 | Total amount of prepayments (excluding VAT) by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+7.14 | VAT amount of prepayments by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+7.15 | VAT rate of prepayments by rate or exemption | Completed if the customer has paid an advance payment to the supplier which is settled against the invoice. | Required, if completed | Conditional | — | Yes
+8 | Total amounts
+8.1 | Percentage of discounts or rebates, if any | Completed if discounts or rebates are given at the levels of the goods | Not required | Optional | — | Yes
+8.2 | Amount of discounts or rebates, if any | Completed if discounts or rebates are given at the levels of the goods | Not required | Conditional | — | Yes
+8.3 | Taxable amount by rate or exemption (excluding VAT). | — | Required | Conditional | — | Yes
+8.4 | VAT amount, in accordance with Paragraph (8/e) of Article (53) of the Implementing Regulations of the VAT Law. | — | Required | Conditional | Yes | —
+8.5 | Total invoice value (including VAT), with the statement "The amount includes VAT" | If the taxable amount and the total VAT amount are not entered, the total invoice value including VAT must be entered with the statement "The amount includes VAT" | Required | Conditional | Yes | —
+8.6 | Amount of additional charges (excluding VAT), if the additional charges are included as a total at invoice level | Completed only if additional charges are imposed by the supplier on the customer. | Required, if completed | Conditional | — | Yes
+8.7 | Adjusted prepayment amount (including VAT) | Adjustment to prepayments on which tax was applied by a separate invoice. Completed only if prepayments are used with an adjustment to the amount of the advance payment made. | Required, if completed | Conditional | — | Yes
+8.8 | Rounding amount | Completed only if rounding of the value to the nearest decimal fraction is applied. | Required, if completed | Optional | — | Yes
+8.9 | Amount due for payment | Completed if the total prepayment amount (excluding VAT) by rate or exemption (field 7.13) or the rounding amount (field 8.8) is used. | Required, if the condition is met | Mandatory | — | Yes
+9 | Payment terms
+9.1 | Payment method, whether the payment method is cash and/or bank transfer and/or credit cards and/or credit balance and/or other. | None | Not required | Optional | — | Yes
+9.2 | Payment terms, to specify whether the payment method is on credit. | None | Not required | Optional | — | Yes
+9.3 | Details of the supplier's bank account, if the payment method is on credit, for transactions of Taxable Persons. | If the payment method is on credit | Not required | Optional | — | Yes
+10 | Notes
+10.1 | Notes - to enter any data not covered in the invoice fields | None | Not required | Optional | — | Yes
+11 | Special tax treatment
+11.1 | If tax is not calculated at the standard rate. This field must contain a description of the "tax treatment applicable to the supply", in accordance with Article (53) of the Implementing Regulations of the VAT Law. | If tax is not calculated at the standard rate | Not required | Conditional | — | Yes
+12 | Cryptographic stamp | The cryptographic stamp must correspond to the content of the electronic invoice and to the identifiers of the cryptographic stamps | Not required | Mandatory | — | Yes
+The credit and debit notes associated with the tax invoice, referred to in Article (53) of the Implementing Regulations of the VAT Law, must contain the following data:
+# | Field | Conditions | Appearance on the invoice (such as PDF or the printed copy, or another form) | Obligation level | Applies from 4 December 2021 | Applies from 1 January 2023, according to the integration phases with the Authority
+1 | Note type (no change to fields 1.2 and 1.3)
+1.1 | Note type (credit/debit), according to the cases mentioned in Article (54) of the Implementing Regulations of the VAT Law | The note type (credit/debit) must be entered | Yes: credit note or debit note | Mandatory | Yes | —
+2 | Note identifiers (no change to fields 2.1 - 2.5)
+3 | Date
+3.1 | Date of issue of the note, in accordance with Paragraph (3) of Article (54) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Mandatory | Yes | —
+3.2 | Time of issue of the note | The time format must be as follows: HH:mm:ss | Not required | Mandatory | — | Yes
+3.4 | Date of supply | The date format must be as follows: YYYY-MM-DD | Required | Conditional | Yes | —
+4 | Identification of the supplier (no change to fields 4.1 - 4.4)
+5 | Identification of the customer (no change to fields 5.1 - 5.4)
+6 | Order references (no change to fields 6.1 and 6.2)
+7 | Information and data of the goods or services (no change to fields 7.1 - 7.15)
+8 | Total amounts (no change to fields 8.1 - 8.9)
+9 | Payment terms (no change to fields 9.1 - 9.3)
+10 | Notes (no change to field 10.1)
+11 | Special tax treatment (no change to field 11.1)
+12 | Cryptographic stamp (no change)
+13 | Reference
+13.1 | Reference to the invoice issued for the original supply to which the credit or debit note relates. | None | Required | Conditional | Yes | —
+13.2 | 1. Reason for issuing the note, according to the Implementing Regulations of the VAT Law. | None | Required | Mandatory | — | Yes
+The electronic notes (credit or debit) associated with the simplified tax invoice issued in accordance with Paragraph (8) of Article (53) of the Regulations must contain the following data:
+# | Field | Conditions | Appearance on the invoice (such as PDF or the printed copy, or another form) | Obligation level | Applies from 4 December 2021 | Applies from 1 January 2023, according to the integration phases with the Authority
+1 | Note type (no change to fields 1.2 and 1.3)
+1.1 | Note type (credit/debit), according to the cases mentioned in Article (54) of the Implementing Regulations of the VAT Law | The note type (credit/debit) must be entered | Yes: credit note or debit note | Mandatory | Yes | —
+2 | Note identifiers (no change to fields 2.1 - 2.5)
+3 | Date
+3.1 | Date of issue of the note, in accordance with Paragraph (3) of Article (54) of the Implementing Regulations of the VAT Law. | The date format must be as follows: YYYY-MM-DD | Required | Mandatory | Yes | —
+3.2 | Time of issue of the note | The time format must be as follows: HH:mm:ss | Not required | Mandatory | — | Yes
+3.3 | Date of supply. | The date must be as follows: YYYY-MM-DD | Required | Optional | — | Yes
+4 | Identification of the supplier (no change to fields 4.1 - 4.4)
+5 | Identification of the customer (no change to fields 5.1 - 5.4)
+6 | Order references (no change to fields 6.1 and 6.2)
+7 | Information and data of the goods or services (no change to fields 7.1 - 7.15)
+8 | Total amounts (no change to fields 8.1 – 8.9)
+9 | Payment terms (no change to fields 9.1 - 9.3)
+10 | Notes (no change to field 10.1)
+11 | Special tax treatment
+12 | Cryptographic stamp (no change to the field)
+13 | Reference
+13.1 | Reference to the invoice issued for the original supply to which the credit or debit note relates. | None | Required | Conditional | Yes | —
+13.2 | Reason for issuing the note, according to the cases set out in the Implementing Regulations of the VAT Law. | None | Required | Mandatory | — | Yes
+In addition to all the technical requirements and specifications mentioned in Annex (2) above, all detailed technical specifications for each of the above fields, necessary to implement those requirements and specifications and included in the two documents "Electronic Invoicing Data Dictionary" and "Electronic Invoice XML Implementation Standards", must be complied with. These two documents are an integral part of Annex (2) and apply together with it according to the application date specified in the fields set out in the Annex.

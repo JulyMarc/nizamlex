@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-rett-ir:prov-007@2025-04-10",
+  "provision_id": "sa-rett-ir:prov-007",
+  "display_number": "7",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "أ. وفقًا للفقرة (1) من المادة السابعة من النظام، يكون المتصرّف مسؤولاً عن سداد الضريبة المستحقة للهيئة وفقًا للإجراءات الآتية:\n1. يتمّ السداد إلى الحساب المصرفي المحدد من قبل الهيئة، مع الإشارة إلى الرقم الخاصّ بالمعاملة والمحدّد من قبل الهيئة.\n2. تكون الضريبة المستحقة للهيئة نتيجة الربط الضريبي واجبة السداد وفقاً للتواريخ المحددة لسداد الضريبة على التصرفات العقارية الخاضعة للضريبة بموجب أحكام المادة (الخامسة) من النظام والمادة (الخامسة) من هذه اللائحة، ويبدأ احتساب الغرامات وفقاً لأحكام النظام وهذه اللائحة.\nب. يكون المتصرف له مسؤولاً -بالتضامن مع المتصرف- عن سداد الضريبة المستحقة في الحالات التي يثبت فيها للهيئة أنّ المتصرَّف له كان سببًا في عدم سداد الضريبة المستحقة، ويشمل ذلك على سبيل المثال ما يلي:\n1. قيام المتصرّف والمتصرّف له بترتيب يهدف إلى تخفيض مبلغ الضريبة المستحقة أو عدم سدادها في الوقت المحدد.\n2. قيام المتصرّف له بأي فعل أدّى إلى مخالفة القيود المحددة في هذه اللائحة بما يؤدي إلى عدم سداد الضريبة المستحقة أو تخفيضها أو عدم سدادها في الوقت المحدد.\nج. في الحالات التي اُعتبر فيها أن المتصرّف له مسؤولاً بالتضامن عن الضريبة المستحقة، على الهيئة أن تقوم بإشعار كلاً من المتصرف والمتصرف له -المسؤول بالتضامن- عن مبلغ الضريبة المستحقة وتاريخ سدادها. ويتعين على المتصرف له إخطار الهيئة عند قيامه بسداد الضريبة في حال كان مسؤولا بالتضامن.\n",
+  "body_en": "a) The transferor is liable for payment of the Tax Due in accordance with Paragraph (1) of Article 7 of the Law, according to the following procedures to the Authority:\n1. Payment is made to the bank account specified by the Authority, with reference to the number specific to the transaction and determined by the Authority.\n2. The Tax due to the Authority as a result of the Tax assessment is payable in accordance with the dates specified for payment of the Tax on taxable real estate transactions under the provisions of Article 5 of the Law and Article 5 of these Regulations, and the calculation of penalties begins in accordance with the provisions of the Law and these Regulations.\nb) The transferee is liable, jointly with the transferor, for payment of the Tax Due in cases where it is established to the Authority that the transferee was the cause of the non-payment of the Tax Due, including, for example, the following:\n1. The transferor and the transferee making an arrangement that aims to reduce the amount of the Tax Due or not to pay it on time.\n2. The transferee committing any act that led to a breach of the restrictions specified in these Regulations, resulting in non-payment of the Tax Due, its reduction or its non-payment on time.\nc) In cases where the transferee is considered jointly liable for the Tax Due, the Authority must notify both the transferor and the transferee, who is jointly liable, of the amount of the Tax Due and the date of its payment. The transferee must notify the Authority when he pays the Tax if he is jointly liable.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14107"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -32,6 +32,10 @@ AR_TO_WESTERN = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 NUM_RE = re.compile(r"\d+(?:[.,،٫]\d+)*")
 
 
+# ZATCA prints footnote marks "(1)" and "(2)" after the last word of these articles. They are not part of the text.
+FOOTNOTE_MARKS = {2: Counter(["1"]), 49: Counter(["2"])}
+
+
 # Normalize minor variations
 def normalize_number(s: str) -> str:
     # Treat commas / Arabic thousands sep (U+060C, U+066B followed by 3 digits) as thousands sep
@@ -151,7 +155,7 @@ def main():
         n = art["article_number"]
         vision_nums = pull_numbers(art["body_ar"])
         pdftxt_body = pdf_bodies.get(n, "")
-        pdftxt_nums = pull_numbers(pdftxt_body)
+        pdftxt_nums = pull_numbers(pdftxt_body) - FOOTNOTE_MARKS.get(n, Counter())
 
         # Differences (symmetric)
         only_vision = vision_nums - pdftxt_nums

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-008@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-008",
+  "display_number": "8",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nللجنة الداخلية التفاوض مع المكلف من أجل تسوية اعتراضه على قرار الهيئة في أي مرحلة من مراحل نظر الدعوى، ويترتب على بدء التفاوض مع المكلف وقف السير في الدعوى.\n2.\nيُعد قرار اللجنة الداخلية الصادر بالتسوية نهائيًّا ومنهيًا للدعوى، إذا وافق عليه المكلف كتابةً خلال المدة المحددة في قواعد التسوية. ويجب على الهيئة تبليغ الأمانة العامة بذلك مع تزويدها بنسخة من القرار لشطب الدعوى.\n3.\nإذا رفض المكلف قرار اللجنة الداخلية أو انقضت المدة المحددة في قواعد التسوية، فيستكمل نظر الدعوى وفقًا للإجراءات المنصوص عليها في القواعد.\nويحدد المجلس بقرار منه اختصاصات اللجنة الداخلية، ويصدر قواعد التسوية.\n",
+  "body_en": "1. The internal committee may negotiate with a taxpayer to reach a settlement on his objection to the Authority’s decision at any stage of the lawsuit proceedings. The initiation of negotiation with the taxpayer shall result in the suspension of the proceedings.\n2. The internal committee’s settlement decision shall be deemed final and shall terminate the lawsuit, if the taxpayer agrees thereto in writing within the period specified in the Settlement Procedures. The Authority shall notify the General Secretariat of the same and shall provide it with a copy of the decision for the dismissal of the lawsuit.\n3. If the taxpayer rejects the internal committee’s decision or if the period specified in the Settlement Procedures lapses, the proceedings of the lawsuit shall resume in accordance with the procedures stipulated herein.\nThe Board shall, pursuant to a decision issued thereby, determine the powers of the internal committee and shall issue the Settlement Procedures.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15008"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

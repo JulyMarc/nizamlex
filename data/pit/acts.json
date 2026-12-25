@@ -164,6 +164,41 @@
       "name_ar": "لائحة الفوترة الإلكترونية",
       "group": "vat",
       "kind": "implementing_regulation"
+    },
+    "sa-einvoicing-res": {
+      "canonical_id": "sa-einvoicing-res",
+      "legacy_ids": [],
+      "royal_decree": null,
+      "name_en": "E-Invoicing Resolution",
+      "name_ar": "القرار الإداري للفوترة الإلكترونية",
+      "group": "vat",
+      "kind": "implementing_regulation"
+    },
+    "sa-rett-ir": {
+      "canonical_id": "sa-rett-ir",
+      "legacy_ids": [],
+      "name_en": "RETT Implementing Regulations",
+      "name_ar": "اللائحة التنفيذية لنظام ضريبة التصرفات العقارية",
+      "group": "rett",
+      "kind": "implementing_regulation"
+    },
+    "sa-gstc-committee-rules": {
+      "canonical_id": "sa-gstc-committee-rules",
+      "legacy_ids": [],
+      "royal_order": "25711",
+      "hijri_year": 1445,
+      "name_en": "Working Rules of the Zakat, Tax and Customs Committees",
+      "name_ar": "قواعد عمل اللجان الزكوية والضريبية والجمركية",
+      "group": "disputes",
+      "kind": "rules"
+    },
+    "sa-gstc-rules": {
+      "canonical_id": "sa-gstc-rules",
+      "legacy_ids": [],
+      "name_en": "Rules of the Zakat, Tax and Customs Settlement Committees",
+      "name_ar": "قواعد وإجراءات عمل لجان تسوية الخلافات والمنازعات الزكوية والضريبية والجمركية",
+      "group": "disputes",
+      "kind": "rules"
     }
   }
 }

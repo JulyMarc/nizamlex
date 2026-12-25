@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-018@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-018",
+  "display_number": "18",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تفصل الدائرة في الدعوى المعروضة أمامها خلال (ثلاثين) يومًا من تاريخ انعقاد أول جلسة فيها، وللدائرة - في الحالات التي تستدعي مدة أطول - أن تمدد المدة بما لا يتجاوز (خمسة عشر) يوماً أخرى.\n",
+  "body_en": "A circuit shall decide on any lawsuit filed therewith within 30 days from the date of the first session and may, in cases requiring a longer period, extend such deadline for a period not exceeding 15 days.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15018"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-017@2017-06-11",
+  "provision_id": "sa-excise-law:prov-017",
+  "display_number": "17",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "في حال رد مبلغ الضريبة أو الإعفاء منه بشكل كلي أو جزئي عن طريق الخطأ، فعلى الشخص الذي تسلم ذلك المبلغ أو أعفي منه - من تلقاء نفسه وفور علمه - أن يقوم بسداد مبلغ يساوي ذلك المبلغ إلى الهيئة.\n",
+  "body_en": "Where an amount of Tax has been refunded, or exempted, in whole or in part, by mistake, the person who received that amount or was exempted from it shall, on his own initiative and immediately upon becoming aware, pay an amount equal to that amount to the Authority.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13017"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-rett-law:prov-009@2025-04-10",
+  "provision_id": "sa-rett-law:prov-009",
+  "display_number": "9",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تُرد الضريبة المسددة بالزيادة أو بالخطأ، أو المسددة عن تصرف عقاري لم يكتمل.\n2. ترد الضريبة المسددة عن تصرف عقاري تم إلغاؤه شريطة استيفاء كافة الشروط الواردة في الفقرة الفرعية (21) من الفقرة (أ) من المادة (الثالثة) من النظام.\nوتحدد اللائحة الإجراءات والضوابط والمدد الخاصة بذلك.\n",
+  "body_en": "1. The Tax paid in excess or by mistake, or paid on a real estate transaction that was not completed, shall be refunded.\n2. The Tax paid on a real estate transaction that has been cancelled shall be refunded, provided that all the conditions set out in Sub-paragraph (21) of Paragraph (a) of Article 3 of the Law are met.\nThe Regulations shall specify the procedures, controls and periods relating to that.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14009"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-020@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-020",
+  "display_number": "20",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "إذا تبلغ المدعى عليه أو وكيله أو من يمثله بصحيفة الدعوى أو بموعد الجلسة -وفقًا للمادة (الثانية عشرة)- أو أودع هو أو وكيله أو ممثله النظامي مذكرة بدفاعه ولم يحضر، أو حضر هو أو وكيله أو ممثله أي جلسة ثم غاب بعد ذلك، فَيُعَدُّ القرار الصادر في حقه حضوريًّا.\n",
+  "body_en": "If the defendant or his agent or legal representative is served with the statement of claim or the hearing date, in accordance with Article 12, or if the defendant or his agent or legal representative files a defense memorandum but fails to appear, or if the defendant or his agent or legal representative appears at any hearing then fails to appear, the decision issued against the defendant shall not be deemed in absentia.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15020"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

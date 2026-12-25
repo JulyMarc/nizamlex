@@ -833,6 +833,822 @@
       "act_id": "gcc-vat-agreement",
       "display_number": "79",
       "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-001",
+      "act_id": "sa-rett-law",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-002",
+      "act_id": "sa-rett-law",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-003",
+      "act_id": "sa-rett-law",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-004",
+      "act_id": "sa-rett-law",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-005",
+      "act_id": "sa-rett-law",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-006",
+      "act_id": "sa-rett-law",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-007",
+      "act_id": "sa-rett-law",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-008",
+      "act_id": "sa-rett-law",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-009",
+      "act_id": "sa-rett-law",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-010",
+      "act_id": "sa-rett-law",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-011",
+      "act_id": "sa-rett-law",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-012",
+      "act_id": "sa-rett-law",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-013",
+      "act_id": "sa-rett-law",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-014",
+      "act_id": "sa-rett-law",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-015",
+      "act_id": "sa-rett-law",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-016",
+      "act_id": "sa-rett-law",
+      "display_number": "16",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-017",
+      "act_id": "sa-rett-law",
+      "display_number": "17",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-018",
+      "act_id": "sa-rett-law",
+      "display_number": "18",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-019",
+      "act_id": "sa-rett-law",
+      "display_number": "19",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-law:prov-020",
+      "act_id": "sa-rett-law",
+      "display_number": "20",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-001",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-002",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-003",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-004",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-005",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-006",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-007",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-008",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-009",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-010",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-011",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-012",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-013",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-014",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-015",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-016",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "16",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-017",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "17",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-018",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "18",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-019",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "19",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-020",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "20",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-021",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "21",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-022",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "22",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-023",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "23",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-024",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "24",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-025",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "25",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-026",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "26",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-027",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "27",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-028",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "28",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-029",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "29",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-030",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "30",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-031",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "31",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-032",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "32",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-033",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "33",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-034",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "34",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-035",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "35",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-036",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "36",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-037",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "37",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-038",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "38",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-039",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "39",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-040",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "40",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-041",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "41",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-042",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "42",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-043",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "43",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-044",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "44",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-045",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "45",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-046",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "46",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-047",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "47",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-048",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "48",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-049",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "49",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-050",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "50",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-committee-rules:prov-051",
+      "act_id": "sa-gstc-committee-rules",
+      "display_number": "51",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-001",
+      "act_id": "sa-gstc-rules",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-002",
+      "act_id": "sa-gstc-rules",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-003",
+      "act_id": "sa-gstc-rules",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-004",
+      "act_id": "sa-gstc-rules",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-005",
+      "act_id": "sa-gstc-rules",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-006",
+      "act_id": "sa-gstc-rules",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-007",
+      "act_id": "sa-gstc-rules",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-008",
+      "act_id": "sa-gstc-rules",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-gstc-rules:prov-009",
+      "act_id": "sa-gstc-rules",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-001",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-002",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-003",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-004",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-005",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-006",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-007",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-008",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-009",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-annex1",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "annex1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-einvoicing-res:prov-annex2",
+      "act_id": "sa-einvoicing-res",
+      "display_number": "annex2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-001",
+      "act_id": "sa-rett-ir",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-002",
+      "act_id": "sa-rett-ir",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-003",
+      "act_id": "sa-rett-ir",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-004",
+      "act_id": "sa-rett-ir",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-005",
+      "act_id": "sa-rett-ir",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-006",
+      "act_id": "sa-rett-ir",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-007",
+      "act_id": "sa-rett-ir",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-008",
+      "act_id": "sa-rett-ir",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-009",
+      "act_id": "sa-rett-ir",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-010",
+      "act_id": "sa-rett-ir",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-011",
+      "act_id": "sa-rett-ir",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-012",
+      "act_id": "sa-rett-ir",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-013",
+      "act_id": "sa-rett-ir",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-014",
+      "act_id": "sa-rett-ir",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-rett-ir:prov-015",
+      "act_id": "sa-rett-ir",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-001",
+      "act_id": "sa-excise-law",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-002",
+      "act_id": "sa-excise-law",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-003",
+      "act_id": "sa-excise-law",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-004",
+      "act_id": "sa-excise-law",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-005",
+      "act_id": "sa-excise-law",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-006",
+      "act_id": "sa-excise-law",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-007",
+      "act_id": "sa-excise-law",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-008",
+      "act_id": "sa-excise-law",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-009",
+      "act_id": "sa-excise-law",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-010",
+      "act_id": "sa-excise-law",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-011",
+      "act_id": "sa-excise-law",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-012",
+      "act_id": "sa-excise-law",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-013",
+      "act_id": "sa-excise-law",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-014",
+      "act_id": "sa-excise-law",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-015",
+      "act_id": "sa-excise-law",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-016",
+      "act_id": "sa-excise-law",
+      "display_number": "16",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-017",
+      "act_id": "sa-excise-law",
+      "display_number": "17",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-018",
+      "act_id": "sa-excise-law",
+      "display_number": "18",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-019",
+      "act_id": "sa-excise-law",
+      "display_number": "19",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-020",
+      "act_id": "sa-excise-law",
+      "display_number": "20",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-021",
+      "act_id": "sa-excise-law",
+      "display_number": "21",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-022",
+      "act_id": "sa-excise-law",
+      "display_number": "22",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-023",
+      "act_id": "sa-excise-law",
+      "display_number": "23",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-024",
+      "act_id": "sa-excise-law",
+      "display_number": "24",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-025",
+      "act_id": "sa-excise-law",
+      "display_number": "25",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-026",
+      "act_id": "sa-excise-law",
+      "display_number": "26",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-027",
+      "act_id": "sa-excise-law",
+      "display_number": "27",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-028",
+      "act_id": "sa-excise-law",
+      "display_number": "28",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-029",
+      "act_id": "sa-excise-law",
+      "display_number": "29",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-excise-law:prov-030",
+      "act_id": "sa-excise-law",
+      "display_number": "30",
+      "display_number_history": []
     }
   ]
 }

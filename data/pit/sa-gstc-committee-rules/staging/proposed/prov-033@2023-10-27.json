@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-033@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-033",
+  "display_number": "33",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تكتسب قرارات دوائر الفصل الصفة النهائية في الحالات الآتية:\n1.\nالدعاوى التي لا تزيد قيمة المبالغ المستحق أداؤها فيها على (خمسين ألف) ريال.\n2.\nانقضاء المهلة المقررة لاستئناف القرار دون أن يُستأنف.\n3.\nاتفاق أطراف الدعوى بالصلح أو إقرارهم بالصلح أمام دوائر الفصل.\n",
+  "body_en": "Decisions of dispute circuits shall become final in the following cases:\n1. Lawsuits where the value of payable amounts does not exceed fifty thousand riyals.\n2. The lapse of the appeal period without filing an appeal.\n3. The agreement of the parties to the lawsuit to a conciliatory settlement or their acknowledgment of such settlement before the dispute circuits.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15033"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

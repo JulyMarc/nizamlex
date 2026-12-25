@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-025@2017-07-28",
+  "provision_id": "sa-excise-law:prov-025",
+  "display_number": "25",
+  "effective_from_hijri": "1438/11/05",
+  "effective_from_gregorian": "2017-07-28",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "في حال تكرار المخالفة نفسها خلال ثلاث سنوات من تاريخ صيرورة قرار العقوبة السابقة نهائياً، تجوز مضاعفة الغرامة المقررة في حق المخالف بموجب ذلك القرار، أو تعليق الترخيص لمدة لا تزيد على ستة أشهر.\n",
+  "body_en": "If the same violation is repeated within three years from the date on which the previous penalty decision became final, the fine prescribed for the violator under that decision may be doubled, or the licence may be suspended for a period not exceeding six months.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13026"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

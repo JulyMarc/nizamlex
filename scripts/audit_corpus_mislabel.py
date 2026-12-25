@@ -46,8 +46,8 @@ EXPECTED_ARTICLES: dict[str, tuple[str, int, str]] = {
     "sa-excise-ir":           ("Excise IR",                67, "ZATCA"),
     "sa-einvoicing-reg":      ("E-invoicing Reg",           7, "ZATCA"),
     "sa-einvoicing-res":      ("E-invoicing Resolution",   11, "ZATCA"),
-    "sa-gstc-rules":          ("GSTC Rules",                9, "ZATCA/GSTC"),
-    "sa-gstc-committee-rules":("GSTC Committee Rules",     51, "ZATCA/GSTC"),
+    "sa-gstc-rules":          ("Settlement Committees Rules",                9, "ZATCA/GSTC"),
+    "sa-gstc-committee-rules":("Tax Committees Rules",     51, "ZATCA/GSTC"),
     "sa-tp-bylaws":           ("TP Bylaws",                27, "ZATCA"),
     "gcc-vat-agreement":      ("GCC VAT Agreement",        79, "GCC Sec."),
 }

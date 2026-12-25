@@ -348,14 +348,14 @@ def render_group_landing_disputes(lang: str, n_decisions: int) -> str:
         "قواعد عمل لجان تسوية الخلافات الضريبية (GSTC) والقرارات المنشورة.",
     )
     acts_en = [
-        ("GSTC Working Rules", "/en/sa/disputes/gstc-rules/", True, "9 articles"),
-        ("GSTC Committee Rules", "/en/sa/disputes/gstc-committee-rules/", True, "51 articles"),
+        ("Rules of the Zakat, Tax and Customs Settlement Committees", "/en/sa/disputes/gstc-rules/", True, "9 articles"),
+        ("Working Rules of the Zakat, Tax and Customs Committees", "/en/sa/disputes/gstc-committee-rules/", True, "51 articles"),
         ("Verified GSTC decisions (full text)", "/en/sa/disputes/verified-decisions/", True, "543 decisions"),
         ("GSTC decision abstracts (older)", "/en/sa/disputes/decisions/", True, f"{n_decisions} abstracts"),
     ]
     acts_ar = [
-        ("قواعد عمل الأمانة العامة للجان الضريبية", "/ar/sa/disputes/gstc-rules/", True, "9 مادة"),
-        ("قواعد عمل لجان الفصل", "/ar/sa/disputes/gstc-committee-rules/", True, "51 مادة"),
+        ("قواعد وإجراءات عمل لجان تسوية الخلافات والمنازعات الزكوية والضريبية والجمركية", "/ar/sa/disputes/gstc-rules/", True, "9 مادة"),
+        ("قواعد عمل اللجان الزكوية والضريبية والجمركية", "/ar/sa/disputes/gstc-committee-rules/", True, "51 مادة"),
         ("القرارات المعتمدة (النص الكامل)", "/ar/sa/disputes/verified-decisions/", True, "543 قرارًا"),
         ("ملخصات قرارات اللجان", "/ar/sa/disputes/decisions/", True, f"{n_decisions} ملخصًا"),
     ]

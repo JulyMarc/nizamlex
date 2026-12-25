@@ -175,6 +175,7 @@ def _check_required(obj: dict, fields: list[str], where: str, errors: list[str])
 INSTRUMENT_EFFECTIVE_BASES = {
     "explicit_date",
     "publication_date",
+    "pub_plus_15_days",
     "pub_plus_30_days",
     "pub_plus_90_days",
     "pub_plus_180_days",

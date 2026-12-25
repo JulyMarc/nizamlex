@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-rett-law:prov-008@2025-04-10",
+  "provision_id": "sa-rett-law:prov-008",
+  "display_number": "8",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. للهيئة - خلال مدة لا تتجاوز (ثلاث) سنوات من تاريخ التصرف العقاري - التحقق من قيمة التصرف العقاري المفصح عنها، وعليها إعادة احتساب الضريبة المستحقة في الحالات التي يثبت لها فيها أن تلك القيمة أقل من حدود القيمة السوقية العادلة بما فيها حالات التهرب الضريبي، وذلك وفق ما تبينه اللائحة.\n2. على الهيئة - خلال مدة لا تتجاوز (ثلاث) سنوات من تاريخ التصرف العقاري لأغراض احتساب الضريبة المستحقة - تقدير قيمة التصرف العقاري غير محدد القيمة، المفصح عنه للهيئة.\n3. على الهيئة احتساب الضريبة المستحقة عن التصرف العقاري غير الموثق أو غير المفصح عنه للهيئة.\n4. على الهيئة المطالبة بسداد الضريبة المستحقة خلال مدة لا تتجاوز (ثلاث) سنوات من تاريخ التصرف العقاري، أو من تاريخ علمها بالتصرف العقاري غير الموثق أو غير المفصح عنه.\n5. للهيئة الاستعانة بمقيم معتمد؛ وذلك لأغراض التحقق من القيمة السوقية العادلة للتصرف العقاري، وتقدير قيمة التصرف العقاري غير محدد القيمة.\n6. لا تؤثر المدد الواردة في هذه المادة على حق الهيئة في المطالبة بسداد الضريبة المستحقة في الحالات التي يتم فيها الإخلال بالقيود الزمنية المحددة في اللائحة للتصرفات العقارية المعفاة من الضريبة؛ وفقاً للمادة (الثالثة) من النظام.\nوتبين اللائحة الأحكام والضوابط اللازمة لتطبيق هذه المادة.\n",
+  "body_en": "1. The Authority may, within a period not exceeding (three) years from the date of the real estate transaction, verify the declared value of the real estate transaction, and it shall recalculate the due Tax in cases where it establishes that that value is below the limits of the fair market value, including cases of tax evasion, as set out in the Regulations.\n2. The Authority shall, within a period not exceeding (three) years from the date of the real estate transaction, for the purposes of calculating the due Tax, estimate the value of a real estate transaction of undetermined value that has been declared to the Authority.\n3. The Authority shall calculate the due Tax on a real estate transaction that is undocumented or has not been declared to the Authority.\n4. The Authority shall demand payment of the due Tax within a period not exceeding (three) years from the date of the real estate transaction, or from the date it becomes aware of the undocumented or undeclared real estate transaction.\n5. The Authority may use an approved valuer for the purposes of verifying the fair market value of the real estate transaction and estimating the value of a real estate transaction of undetermined value.\n6. The periods set out in this Article do not affect the Authority's right to demand payment of the due Tax in cases where the time restrictions specified in the Regulations for real estate transactions exempt from the Tax are breached, in accordance with Article 3 of the Law.\nThe Regulations shall set out the provisions and controls necessary to apply this Article.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14008"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

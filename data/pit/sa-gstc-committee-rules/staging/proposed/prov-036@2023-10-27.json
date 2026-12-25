@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-036@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-036",
+  "display_number": "36",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لدوائر الاستئناف -بناءً على طلب من المستأنف- أن تأمر بوقف التنفيذ المعجل لقرار دوائر الفصل متى ما رأت أن أسباب الاستئناف قد تؤدي إلى نقض القرار، أو إذا رأت أنه يُخشى من التنفيذ المعجل وقوع ضررٍ يتعذر تداركه.\n",
+  "body_en": "Appellate circuits may, upon a petition by the appellant, order a stay of the expedited enforcement of the dispute circuit’s decision if it finds that the grounds for appeal could lead to the reversal of the decision or if it determines that the expedited enforcement of the decision may result in unavoidable damage.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15036"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

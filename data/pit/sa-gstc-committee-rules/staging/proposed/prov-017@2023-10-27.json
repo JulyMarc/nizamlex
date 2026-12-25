@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-017@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-017",
+  "display_number": "17",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يكون لكل دائرة أمين سر -أو أكثر- يُحرر محاضر ضبط جلساتها تحت إشراف رئيسها، ويثبت في محضر الضبط تاريخ ووقت افتتاح كل جلسة ووقت اختتامها، ومكان انعقادها، وأسماء عضو أو أعضاء الدائرة الذين اشتركوا في الدعوى، وأطرافها، ويثبت كذلك جميع الإجراءات والوقائع التي تتم في الجلسة.\n",
+  "body_en": "Each circuit shall have one secretary or more to draft the hearing minutes under the supervision of the head of the circuit. The secretary shall enter into the minutes the date and location of each hearing and its opening and closing times, and the names of the circuit members participating in the lawsuit and the parties thereto as well as all the proceedings and facts presented during the hearing.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15017"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

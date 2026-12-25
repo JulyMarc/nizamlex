@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-042@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-042",
+  "display_number": "42",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "دون إخلال بما اشتمل عليه نظام المرافعات الشرعية ونظام المرافعات أمام ديوان المظالم ونظام الإجراءات الجزائية من حالات، يُعد المدعي تاركًا لدعواه إذا طُلِب منه إجراء يخص دعواه -يتوقف عليه الفصل في الدعوى- ولم يستجب لهذا الطلب في المهلة المحددة له أو في (خمسة عشر) يوماً من تاريخ الطلب، أيهما أطول، ويجوز للدائرة تمديد المهلة بحد أقصى (خمسة عشر) يوماً إضافية بناء على طلب مسبب من قبل المدعي.\n",
+  "body_en": "Without prejudice to the cases provided for in the Law of Civil Procedure, Law of Procedures before the Board of Grievances, and the Law of Criminal Procedure, a plaintiff shall be deemed to have abandoned his lawsuit if he is requested to carry out a certain procedure upon which deciding the lawsuit depends but fails to do so by the deadline or within 15 days from the request date, whichever is longer. The circuit may, pursuant to a reasoned petition from the plaintiff, extend such deadline for a period not exceeding 15 days.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15042"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

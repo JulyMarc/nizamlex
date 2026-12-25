@@ -10,8 +10,20 @@
       "snapshot_date": "2026-12-20",
       "last_verified_by": "NZML-018 numeric-diff 53/53 clean",
       "amendments": [
-        {"decree": "Royal Decree M/52", "decree_ar": "المرسوم الملكي م/52", "year": 2019, "note": "Art 49 (objections to Authority decisions)", "note_ar": "تعديل المادة 49 (الاعتراض على قرارات الهيئة)"},
-        {"decree": "Royal Order A/638", "decree_ar": "الأمر الملكي أ/638", "year": 2020, "note": "Art 2 (standard rate raised from 5% to 15%, effective 1 July 2020)", "note_ar": "تعديل المادة 2 (رفع النسبة الأساسية من 5% إلى 15% اعتبارًا من 1 يوليو 2020)"}
+        {
+          "decree": "Royal Decree M/52",
+          "decree_ar": "المرسوم الملكي م/52",
+          "year": 2019,
+          "note": "Art 49 (objections to Authority decisions)",
+          "note_ar": "تعديل المادة 49 (الاعتراض على قرارات الهيئة)"
+        },
+        {
+          "decree": "Royal Order A/638",
+          "decree_ar": "الأمر الملكي أ/638",
+          "year": 2020,
+          "note": "Art 2 (standard rate raised from 5% to 15%, effective 1 July 2020)",
+          "note_ar": "تعديل المادة 2 (رفع النسبة الأساسية من 5% إلى 15% اعتبارًا من 1 يوليو 2020)"
+        }
       ]
     },
     "gcc-vat-agreement": {
@@ -42,63 +54,79 @@
     },
     "sa-einvoicing-res": {
       "act_name_en": "Saudi E-Invoicing Resolution (2023)",
-      "pdf_source_url": "https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx",
+      "pdf_source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/LawsAndRegulations/Documents/20230519_E-Invoicing%20Resolution.pdf",
       "pdf_local_path": "data/raw/zatca/einvoicing_res_2023_ar.pdf",
       "pdf_sha256": "eb03f37ebabd7a4f50f6f142e79c34f56a1c7ef798f24ad53f5ddafb9e970f20",
-      "snapshot_date": "2026-12-21",
-      "last_verified_by": "NZML-014 Phase 2A ship",
+      "snapshot_date": "2026-12-24",
+      "last_verified_by": "NZML-102",
       "amendments": [
         {
           "decree": "Governor Decision 62738",
           "decree_ar": "قرار المحافظ رقم 62738",
           "year": 2022,
-          "note": "replaced the text first issued by Decision 19821 of 2021",
-          "note_ar": "حلّ محل النص الصادر بالقرار رقم 19821 لعام 2021"
+          "note": "amended Clauses 1 and 3 and both annexes of the text issued by Decision 19821 of 2021",
+          "note_ar": "عدّل البندين 1 و3 والملحقين في النص الصادر بالقرار رقم 19821 لعام 2021"
         },
         {
           "decree": "Governor Decision 63631",
           "decree_ar": "قرار المحافظ رقم 63631",
           "year": 2023,
-          "note": "invoice data fields in the annexes; clauses 1 to 9 unchanged",
-          "note_ar": "حقول بيانات الفاتورة في الملحقين، دون تغيير في البنود من 1 إلى 9"
+          "note": "added eight invoice fields to Annex 2; everything else unchanged",
+          "note_ar": "أضاف ثمانية حقول إلى الملحق 2 دون أي تغيير آخر"
         }
       ]
     },
     "sa-gstc-rules": {
-      "act_name_en": "GSTC Working Rules",
-      "pdf_source_url": "https://gstc.gov.sa/",
+      "act_name_en": "Rules of the Zakat, Tax and Customs Settlement Committees",
+      "pdf_source_url": "https://www.uqn.gov.sa/details?p=25004",
       "pdf_local_path": "data/raw/zatca/gstc_working_rules_ar.pdf",
-      "pdf_sha256": "f680d51ec227e9103a08e583001eadc6d82413c1e741768f1f8128be38dfbab0",
+      "pdf_sha256": "",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "ZATCA Board Resolution 05-02-24 of 14/9/1445H (06-02-24 on ZATCA's copy), in force since 24 May 2024. No amendments found as of 24 December 2026.",
+        "ar": "قرار مجلس إدارة الهيئة رقم 05-02-24 وتاريخ 14/9/1445هـ (06-02-24 في نسخة الهيئة)، نافذ منذ 24 مايو 2024. لم نجد تعديلات حتى 24 ديسمبر 2026."
+      }
     },
     "sa-gstc-committee-rules": {
-      "act_name_en": "GSTC Committee Rules",
-      "pdf_source_url": "https://gstc.gov.sa/",
+      "act_name_en": "Working Rules of the Zakat, Tax and Customs Committees",
+      "pdf_source_url": "https://www.uqn.gov.sa/details?p=23956",
       "pdf_local_path": "data/raw/gstc_rules/gstc_committee_rules_ar.pdf",
-      "pdf_sha256": "8128157e94f4b47b06f46dacbcb6299a5871481c235659f99c91f9c601b0b812",
+      "pdf_sha256": "",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Royal Order 25711 of 8/4/1445H, in force since 27 October 2023. Replaces the 1441H rules (Royal Order 26040). No amendments found as of 24 December 2026.",
+        "ar": "الأمر الملكي رقم 25711 وتاريخ 8/4/1445هـ، نافذ منذ 27 أكتوبر 2023، وحلّت القواعد محل قواعد عام 1441هـ (الأمر الملكي رقم 26040). لم نجد تعديلات حتى 24 ديسمبر 2026."
+      }
     },
     "sa-rett-law": {
       "act_name_en": "Real Estate Transaction Tax Law",
-      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/RETTLaw.aspx",
+      "pdf_source_url": "https://www.uqn.gov.sa/details?p=26600",
       "pdf_local_path": "data/raw/zatca/rett_law_ar.pdf",
-      "pdf_sha256": "2113aab58f47f409a769e2efef28493b5cb3b1c1f0d6d6f452753204c5dda199",
+      "pdf_sha256": "",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Royal Decree M/84 of 19/3/1446H, in force since 10 April 2025. No amendments found as of 24 December 2026.",
+        "ar": "المرسوم الملكي م/84 وتاريخ 19/3/1446هـ، نافذ منذ 10 أبريل 2025. لم نجد تعديلات حتى 24 ديسمبر 2026."
+      }
     },
     "sa-rett-ir": {
       "act_name_en": "RETT Implementing Regulation",
-      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/RETTLaw.aspx",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/New%20Rett%20Regulation.pdf",
       "pdf_local_path": "data/raw/zatca/rett_ir_ar.pdf",
       "pdf_sha256": "d00518d7c8c7c17ea23418c01b273b370ae15d4e03b26b56716e0541f50e4df8",
       "snapshot_date": "2026-12-21",
       "last_verified_by": "NZML-014 Phase 2A ship",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Board Resolution 01-03-25 of 24/9/1446H, in force since 10 April 2025. No amendments found as of 24 December 2026.",
+        "ar": "قرار مجلس الإدارة رقم 01-03-25 وتاريخ 24/9/1446هـ، نافذة منذ 10 أبريل 2025. لم نجد تعديلات حتى 24 ديسمبر 2026."
+      }
     },
     "sa-labor-law": {
       "act_name_en": "Labor Law (Royal Decree M/51)",
@@ -108,8 +136,16 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-042 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "M/134", "year": 2019, "note": "Worker definition amended (Article 2)"},
-        {"decree": "M/44", "year": 2024, "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H = 2025-02-19"}
+        {
+          "decree": "M/134",
+          "year": 2019,
+          "note": "Worker definition amended (Article 2)"
+        },
+        {
+          "decree": "M/44",
+          "year": 2024,
+          "note": "Secondment (الإسناد) and Resignation (الاستقالة) added; effective 1446/08/20H = 2025-02-19"
+        }
       ]
     },
     "sa-vat-ir": {
@@ -157,12 +193,16 @@
     },
     "sa-excise-law": {
       "act_name_en": "Excise Tax Law",
-      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ExciseTaxLaw.aspx",
+      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Excise%20Goods%20Tax%20Law.pdf",
       "pdf_local_path": "data/raw/zatca/excise_law_ar.pdf",
-      "pdf_sha256": "",
+      "pdf_sha256": "2275b7d89e87a166a493085e0bebc08bf71cdcca27fc0702b6d224af91ee0beb",
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
-      "amendments": []
+      "amendments": [],
+      "status_note": {
+        "en": "Royal Decree M/86 of 27/8/1438H. Article 25 was replaced by M/113 (1438H), Article 27 by M/113 and M/52 (1441H).",
+        "ar": "المرسوم الملكي م/86 وتاريخ 27/8/1438هـ. عُدّلت المادة 25 بالمرسوم م/113 (1438هـ)، والمادة 27 بالمرسومين م/113 وم/52 (1441هـ)."
+      }
     },
     "sa-excise-ir": {
       "act_name_en": "Excise Tax Implementing Regulations",
@@ -177,7 +217,7 @@
       "act_name_en": "Zakat Royal Decree M/40",
       "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/Zakat.aspx",
       "pdf_local_path": "data/raw/zatca/zakat_decree_m40_ar.pdf",
-      "pdf_sha256": "",
+      "pdf_sha256": "abdf7c95d6318a09ada3b425c151aef13f07cb1b884b75fb06f76299659f8940",
       "snapshot_date": "2026-12-22",
       "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
       "amendments": []
@@ -199,7 +239,11 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "Per-article amendments", "year": 2024, "note": "24 of 43 articles amended; see per-article Point-in-Time History"}
+        {
+          "decree": "Per-article amendments",
+          "year": 2024,
+          "note": "24 of 43 articles amended; see per-article Point-in-Time History"
+        }
       ]
     },
     "sa-arbitration-law": {
@@ -210,7 +254,11 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "Per-article amendments", "year": 2024, "note": "1 article amended; see per-article Point-in-Time History"}
+        {
+          "decree": "Per-article amendments",
+          "year": 2024,
+          "note": "1 article amended; see per-article Point-in-Time History"
+        }
       ]
     },
     "sa-bankruptcy-law": {
@@ -221,7 +269,11 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 2 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "Per-article amendments", "year": 2024, "note": "1 article amended; see per-article Point-in-Time History"}
+        {
+          "decree": "Per-article amendments",
+          "year": 2024,
+          "note": "1 article amended; see per-article Point-in-Time History"
+        }
       ]
     },
     "sa-commercial-court-law": {
@@ -232,7 +284,11 @@
       "snapshot_date": "2026-12-22",
       "last_verified_by": "wave 3 boe archive via Jeddah VM",
       "amendments": [
-        {"decree": "Per-article amendments", "year": 2024, "note": "210 of 633 articles amended; see per-article Point-in-Time History"}
+        {
+          "decree": "Per-article amendments",
+          "year": 2024,
+          "note": "210 of 633 articles amended; see per-article Point-in-Time History"
+        }
       ]
     }
   }

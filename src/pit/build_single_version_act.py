@@ -17,7 +17,9 @@ from signing import canonicalise_body_ar  # noqa: E402
 
 PIT = ROOT / "data" / "pit"
 # act -> (enacting instrument, first event number)
-ACTS = {"sa-einvoicing-reg": ("BR-2-6-20-1442", 10001), "gcc-vat-agreement": ("RD-M51-1438", 11001)}
+ACTS = {"sa-einvoicing-reg": ("BR-2-6-20-1442", 10001), "gcc-vat-agreement": ("RD-M51-1438", 11001),
+        "sa-rett-law": ("RD-M84-1446", 14001), "sa-rett-ir": ("BR-01-03-25-1446", 14101),
+        "sa-gstc-committee-rules": ("RO-25711-1445", 15001), "sa-gstc-rules": ("BR-05-02-24-1445", 15101)}
 
 
 def build(act_id: str) -> dict:
@@ -48,8 +50,8 @@ def build(act_id: str) -> dict:
     return {"instruments": registry, "provisions": provisions, "amendment_events": events, "redactions": versions}
 
 
-def main(act_id: str) -> int:
-    data = build(act_id)
+def save(act_id: str, data: dict) -> int:
+    """Validate the bundle and write everything that is not signed yet."""
     errors, _ = validate_bundle(data)
     if errors:
         raise SystemExit("\n".join(errors))
@@ -75,12 +77,16 @@ def main(act_id: str) -> int:
     book["provisions"] = [p for p in book["provisions"] if p["act_id"] != act_id] + data["provisions"]
     write(provisions_path, book)
     write(events_path, {"amendment_events": [reviewed.get(e["event_id"], e) for e in data["amendment_events"]]})
+    proposed = out / "staging" / "proposed"
+    for path in proposed.glob("*.json"):  # unsigned leftovers of an earlier build, for example with other dates
+        if json.loads(path.read_text(encoding="utf-8"))["redaction_id"] not in signed:
+            path.unlink()
     for r in data["redactions"]:
         if r["redaction_id"] not in signed:
-            write(out / "staging" / "proposed" / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
+            write(proposed / f"{r['redaction_id'].split(':', 1)[1]}.json", r)
     print(f"{act_id}: {len(data['redactions'])} versions, {len(signed)} signed")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(save(sys.argv[1], build(sys.argv[1])))

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-024@2017-06-11",
+  "provision_id": "sa-excise-law:prov-024",
+  "display_number": "24",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لا يخل إيقاع أي من العقوبات المنصوص عليها في النظام باستيفاء الضريبة المستحقة.\n",
+  "body_en": "The imposition of any of the penalties provided for in the Law shall not affect the collection of the due Tax.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13024"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-029@2017-06-11",
+  "provision_id": "sa-excise-law:prov-029",
+  "display_number": "29",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يُصدر مجلس الإدارة اللائحة خلال خمسة عشر يوماً من تاريخ صدور النظام، ويعمل بها بعد نفاذه، ويُصدر كذلك القرارات والتعليمات اللازمة لتنفيذ أحكام النظام واللائحة.\n",
+  "body_en": "The Board of Directors shall issue the Regulations within fifteen days of the date of issuance of the Law, and they shall take effect upon the Law's entry into force. The Board of Directors shall likewise issue the decisions and instructions necessary to implement the provisions of the Law and the Regulations.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13032"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from functools import lru_cache
 from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -39,8 +40,15 @@ from core import BASE_URL, SITE, _ar_body_sha256, bidi_safe, esc, t, version_md_
 PIT_DIR = _REPO / "data" / "pit"
 CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
 MONTHS_AR = ("يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر").split()
+ARTICLE_ACTS = ("sa-vat-law", "sa-excise-law")  # their parts are articles, not clauses and annexes
 KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي رقم"), "royal_order": ("Royal Order", "الأمر الملكي رقم"),
-        "board_resolution": ("Board Resolution", "قرار مجلس الإدارة رقم")}
+        "board_resolution": ("Board Resolution", "قرار مجلس الإدارة رقم"),
+        "governor_decision": ("Governor Decision", "قرار محافظ الهيئة رقم")}
+# How the pages name the act and its parts: (the act, parts, this part) in English and Arabic.
+WORDS = {"sa-vat-law": (("the Law", "articles", "this article"), ("النظام", "المواد", "هذه المادة")),
+         "sa-einvoicing-res": (("the Resolution", "clauses and annexes", "this text"), ("القرار", "البنود والملاحق", "هذا النص")),
+         "sa-excise-law": (("the Law", "articles", "this article"), ("النظام", "المواد", "هذه المادة"))}
+ROW_DIFF_FROM = 60  # texts with more lines (the annexes) list only the rows that changed
 # Notes the version records do not carry. Article 2 stated no rate before July 2020.
 NOTES = {("2", "2018-01-01"): (
     'Until 30 June 2020 the standard rate was 5%, the basic rate in '
@@ -70,12 +78,27 @@ def _day(iso: str, lang: str) -> str:
     return t(lang, f"{d.day} {d:%B %Y}", f"{d.day} {MONTHS_AR[d.month - 1]} {d.year}")
 
 
+def _key(number) -> int | str:
+    """Articles are keyed by number, annexes by their key ("annex1")."""
+    return int(number) if str(number).isdigit() else str(number)
+
+
+def _ordered(versions: dict) -> list[tuple[int | str, list[dict]]]:
+    return sorted(versions.items(), key=lambda kv: (isinstance(kv[0], str), kv[0]))
+
+
+def _unit(key: int | str, lang: str, act_id: str) -> str:
+    if isinstance(key, str):
+        return t(lang, f"Annex {key[-1]}", f"الملحق {key[-1]}")
+    return t(lang, f"Article {key}", f"المادة {key}") if act_id in ARTICLE_ACTS else t(lang, f"Clause {key}", f"البند {key}")
+
+
 def _letters(text: str) -> str:
     """Letters and digits only, NFC folding left to the signing recipe."""
     return "".join(re.findall(r"[^\W_]", re.sub(r"[\u064b-\u0652\u0640]", "", text)))
 
 
-def load_versions(articles: list[dict], act_id: str = "sa-vat-law", pit_dir: Path = PIT_DIR) -> dict[int, list[dict]]:
+def load_versions(articles: list[dict], act_id: str = "sa-vat-law", pit_dir: Path = PIT_DIR) -> dict[int | str, list[dict]]:
     """{article number: versions, newest first}, each with `instrument` and `signed`."""
     act = pit_dir / act_id
     instruments = {i["instrument_id"]: i for i in
@@ -86,13 +109,13 @@ def load_versions(articles: list[dict], act_id: str = "sa-vat-law", pit_dir: Pat
     for path in [*(act / "redactions").rglob("prov-*.json"), *(act / "staging").rglob("prov-*.json")]:
         r = json.loads(path.read_text(encoding="utf-8"))
         found.setdefault(r["redaction_id"], r)  # signed records come first
-    out: dict[int, list[dict]] = {}
+    out: dict[int | str, list[dict]] = {}
     for r in found.values():
         event = events[r["source_amendment_event_ids"][0]]
-        out.setdefault(int(r["display_number"]), []).append(
+        out.setdefault(_key(r["display_number"]), []).append(
             {**r, "instrument": instruments[event["instrument_id"]], "signed": bool(r["sha256_signed"])})
     for art in articles:
-        n = int(art["article_number"])
+        n = _key(art["article_number"])
         out[n].sort(key=lambda r: r["effective_from_gregorian"], reverse=True)
         if _letters(out[n][0]["body_ar"]) != _letters(art["body_ar"]) or \
                 out[n][0]["effective_from_gregorian"] != art["effective_date"]:
@@ -144,19 +167,21 @@ def earlier_version_html(versions: list[dict], lang: str) -> str:
         for v in versions[1:])
 
 
-def law_date_picker(versions: dict[int, list[dict]], lang: str) -> str:
+def law_date_picker(versions: dict[int | str, list[dict]], lang: str, act_id: str = "sa-vat-law") -> str:
+    act, parts, _ = WORDS[act_id][lang == "ar"]
+    act_title = act[0].upper() + act[1:]
     start = min(v["effective_from_gregorian"] for vs in versions.values() for v in vs)
-    changed = [(n, vs[0]) for n, vs in sorted(versions.items()) if len(vs) > 1]
+    changed = [(n, vs[0]) for n, vs in _ordered(versions) if len(vs) > 1]
     listed = t(lang, ", ", "، ").join(
-        f'<a href="#article-{n}">{t(lang, f"Article {n}", f"المادة {n}")}</a> '
+        f'<a href="#article-{n}">{_unit(n, lang, act_id)}</a> '
         f'({_day(v["effective_from_gregorian"], lang)})' for n, v in changed)
     total, count = len(versions), len(changed)
     says = {
-        "same": t(lang, "On {d} the Law read as it does now.", "كان نص النظام في {d} مطابقًا للنص الحالي."),
-        "past": t(lang, "Showing the Law as it stood on {d}. Different from the current text: ",
-                  "يُعرض النظام كما كان في {d}. المواد المختلفة عن النص الحالي: "),
-        "before": t(lang, "The Law took effect on {s}. The current text is shown.",
-                    "بدأ العمل بالنظام في {s}. يُعرض النص الحالي."),
+        "same": t(lang, f"On {{d}} {act} read as it does now.", f"كان نص {act} في {{d}} مطابقًا للنص الحالي."),
+        "past": t(lang, f"Showing {act} as it stood on {{d}}. Different from the current text: ",
+                  f"يُعرض {act} كما كان في {{d}}. {parts} المختلفة عن النص الحالي: "),
+        "before": t(lang, f"{act_title} took effect on {{s}}. The current text is shown.",
+                    f"بدأ العمل ب{act} في {{s}}. يُعرض النص الحالي."),
         "future": t(lang, "Amendments are checked up to {c}. The current text is shown.",
                     "رُوجعت التعديلات حتى {c}. يُعرض النص الحالي."),
         "invalid": t(lang, "This is not a valid date. The current text is shown.", "التاريخ غير صالح. يُعرض النص الحالي."),
@@ -165,14 +190,14 @@ def law_date_picker(versions: dict[int, list[dict]], lang: str) -> str:
     attrs = "".join(f' data-{k}="{esc(v.replace("{s}", _day(start, lang)).replace("{c}", _day(CHECKED_ON, lang)))}"' for k, v in says.items())
     return (
         f'<section class="asof" data-start="{start}" data-checked="{CHECKED_ON}"{attrs}>'
-        f'<div class="asof-row" hidden><label for="asof-date">{t(lang, "Show the Law as of", "عرض نص النظام بتاريخ")}</label>'
+        f'<div class="asof-row" hidden><label for="asof-date">{t(lang, f"Show {act} as of", f"عرض نص {act} بتاريخ")}</label>'
         f'<input type="date" id="asof-date" min="{start}" max="{CHECKED_ON}">'
         f'<button type="button" class="theme-btn asof-reset">{t(lang, "Current text", "النص الحالي")}</button></div>'
         '<p class="asof-status" role="status" aria-atomic="true"></p>'
         f'<p class="asof-note">' + t(
-            lang, f"{count} of {total} articles have changed since {_day(start, lang)}: {listed}. "
+            lang, f"{count} of {total} {parts} have changed since {_day(start, lang)}: {listed}. "
                   f"List of amendments checked on {_day(CHECKED_ON, lang)}.",
-            f"تغيّرت {'مادتان' if count == 2 else count} من أصل {total} مادة منذ {_day(start, lang)}: {listed}. "
+            f"تغيّرت {'مادتان' if count == 2 else count} من أصل {total} {'مادة' if act_id in ARTICLE_ACTS else 'من ' + parts} منذ {_day(start, lang)}: {listed}. "
             f"رُوجعت قائمة التعديلات في {_day(CHECKED_ON, lang)}.")
         + "</p></section>")
 
@@ -195,17 +220,118 @@ def _word_diff(old: str, new: str) -> str:
     return " ".join(parts).replace(" \n ", "\n")
 
 
+def _fold(text: str) -> str:
+    """Letters and digits without vowel signs and hamza variants: spelling changes are not amendments."""
+    return _letters(text).translate(str.maketrans("أإآىة", "ااايه"))
+
+
+def _folded_diff(old: str, new: str) -> str:
+    """Word diff of one row that ignores spelling and punctuation."""
+    a, b = old.split(" "), new.split(" ")
+    parts = []
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, [_fold(w) for w in a], [_fold(w) for w in b], autojunk=False).get_opcodes():
+        gone, added = " ".join(a[i1:i2]), " ".join(b[j1:j2])
+        if op == "equal" or _fold(gone) == _fold(added):
+            parts.append(esc(added))
+            continue
+        parts += [f"<del>{esc(gone)}</del>"] * bool(gone) + [f"<ins>{esc(added)}</ins>"] * bool(added)
+    return " ".join(p for p in parts if p)
+
+
+@lru_cache(maxsize=None)
+def _row_diff(old: str, new: str) -> str:
+    """Changed rows only, each under the heading of its table."""
+    a, b = ([line for line in x.strip().split("\n") if line.strip()] for x in (old, new))
+    heading, title = {}, ""
+    for k, line in enumerate(b):  # the line above a table header introduces the table
+        if k + 1 < len(b) and b[k + 1].startswith("# | "):
+            title = line
+        heading[k] = title
+    out, shown = [], ""
+
+    def emit(k: int, html: str) -> None:
+        nonlocal shown
+        title = heading.get(min(k, len(b) - 1), "")
+        if title != shown:
+            if b[min(k, len(b) - 1)] != title:  # a changed heading line is printed by itself
+                out.append(f"\n<strong>{esc(title)}</strong>")
+            shown = title
+        out.append(html)
+
+    rows = SequenceMatcher(None, [_fold(x) for x in a], [_fold(x) for x in b], autojunk=False)
+    for op, i1, i2, j1, j2 in rows.get_opcodes():
+        if op == "equal":
+            continue
+        left = list(range(i1, i2))
+        for j in range(j1, j2):
+            words = {_fold(w) for w in b[j].split()}
+            best = max(left, default=None, key=lambda i: _overlap(a[i], words))
+            if best is not None and _overlap(a[best], words) >= 0.5:
+                for i in [i for i in left if i < best]:  # rows dropped before this one
+                    emit(j, f"<del>{esc(a[i])}</del>")
+                left = [i for i in left if i > best]
+                emit(j, _folded_diff(a[best], b[j]))
+            else:
+                emit(j, f"<ins>{esc(b[j])}</ins>")
+        for i in left:
+            emit(max(j2 - 1, 0), f"<del>{esc(a[i])}</del>")
+    return "\n".join(out).strip()
+
+
+def _overlap(row: str, words: set[str]) -> float:
+    own = {_fold(w) for w in row.split()}
+    return len(own & words) / max(len(own | words), 1)
+
+
+def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str) -> str:
+    """Every edition of the act: decision, publication, and what it changed. Newest first."""
+    editions: dict[str, dict] = {}
+    for key, vs in _ordered(versions):
+        for v in vs:
+            e = editions.setdefault(v["instrument"]["instrument_id"], {"v": v, "units": []})
+            e["units"].append(_unit(key, lang, act_id))
+    ordered = sorted(editions.values(), key=lambda e: e["v"]["effective_from_gregorian"], reverse=True)
+    rows = []
+    for k, e in enumerate(ordered):
+        v, gazette = e["v"], e["v"]["instrument"]["gazette"]
+        what = (t(lang, "First text", "النص الأول") if k == len(ordered) - 1 else
+                t(lang, "Changed: ", "ما تغيّر: ") + t(lang, ", ", "، ").join(e["units"]))
+        since = t(lang, f"In force since {_day(v['effective_from_gregorian'], lang)}",
+                  f"نافذ منذ {_day(v['effective_from_gregorian'], lang)}")
+        issue, day = gazette["uqn_issue_no"], _day(gazette["pub_date_gregorian"], lang)
+        paper = t(lang, f"Umm Al-Qura{f' issue {issue}' if issue else ''}, printed {day}",
+                  f"أم القرى،{f' العدد {issue}،' if issue else ''} النسخة الورقية بتاريخ {day}")
+        rows.append(
+            f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker" aria-hidden="true">{"●" if k == 0 else "○"}</span>'
+            f'<div class="tl-body"><span class="tl-head">{since}. {what}</span>'
+            f'<span class="tl-date"><a href="{esc(v["instrument"]["source_url"])}" rel="noopener">{_instrument(v, lang)}</a>. {paper}</span></div></li>')
+    note = t(lang, "Each decision takes effect on publication in the official gazette. We use the date of electronic "
+                   "publication on the gazette's website; the printed issue came out a week later.",
+             "يُعمل بكل قرار من تاريخ نشره في الجريدة الرسمية. نعتمد تاريخ النشر الإلكتروني في موقع الجريدة، وقد صدرت النسخة "
+             "الورقية بعده بأسبوع.")
+    if act_id == "sa-excise-law":
+        note = t(lang, "M/113 sets no start date for its changes to this Law, so we use the date of publication. "
+                 "Article 1 gives the Authority's present name; in 2017 it was the General Authority of Zakat and Tax.",
+                 "لم يحدد المرسوم م/113 تاريخًا لسريان تعديلاته على هذا النظام، ولذلك نعتمد تاريخ النشر. "
+                 "وتذكر المادة 1 الاسم الحالي للهيئة، وكان اسمها في عام 2017 الهيئة العامة للزكاة والدخل.")
+    return (f'<section class="pit-history" id="editions"><h3>{t(lang, "Editions", "النُّسخ")}</h3>'
+            f'<ul class="pit-timeline">{"".join(rows)}</ul><p class="pit-note">{note}</p></section>')
+
+
 def version_label(versions: list[dict], lang: str, act_id: str) -> str:
     """One line for an act without amendments, shown in place of the "Consolidated" date."""
     start = _day(versions[-1]["effective_from_gregorian"], lang)
     checked = _day(CHECKED_ON, lang)
     if act_id == "gcc-vat-agreement":  # the notice above the text covers the 2026 amendments
         return t(lang, f"Original text, applied in Saudi Arabia since {start}", f"النص الأصلي، مطبق في المملكة منذ {start}")
+    if act_id in ("sa-einvoicing-res", "sa-excise-law"):
+        start = _day(versions[0]["effective_from_gregorian"], lang)
+        return t(lang, f"Text in force since {start}", f"النص نافذ منذ {start}")
     return t(lang, f"Text in force since {start}; no amendments found as of {checked}",
              f"النص نافذ منذ {start}، ولم نجد تعديلات عليه حتى {checked}")
 
 
-def article_versions_html(versions: list[dict], lang: str) -> str:
+def article_versions_html(versions: list[dict], lang: str, act_id: str = "sa-vat-law") -> str:
     if len(versions) < 2:
         return ""
     rows, texts = [], []
@@ -220,14 +346,22 @@ def article_versions_html(versions: list[dict], lang: str) -> str:
             if v["display_number"] in CURRENT_NOTES:
                 texts.append(f'<p>{CURRENT_NOTES[v["display_number"]][lang == "ar"]}</p>')
             continue
-        texts.append(f'<h4>{t(lang, "Text in force", "النص النافذ")} {_period(v, lang)[0].lower() + _period(v, lang)[1:]}</h4>'
-                     + _earlier_body(v, lang))
-        diff = _word_diff(v["body_ar"], versions[k - 1]["body_ar"])
-        if diff:
-            texts.append(f'<h4>{t(lang, "What changed (Arabic text)", "ما الذي تغيّر")}</h4>'
-                         f'<div class="body body-ar vdiff" lang="ar" dir="rtl" translate="no">{diff}</div>'
-                         f'<p class="pit-note">{t(lang, "Underlined: added.", "ما تحته خط: مضاف.")}{t(lang, " Struck through: removed.", " المشطوب: محذوف.") if "<del>" in diff else ""}</p>')
-    return (f'<section class="pit-history" id="versions"><h3>{t(lang, "Versions of this article", "نُسخ هذه المادة")}</h3>'
+        old, new = v["body_ar"], versions[k - 1]["body_ar"]
+        by_row = new.count("\n") >= ROW_DIFF_FROM
+        diff = _row_diff(old, new) if by_row else _word_diff(old, new)
+        changes = (f'<h4>{t(lang, "What changed (Arabic text)", "ما الذي تغيّر")}</h4>'
+                   + (f'<p class="pit-note">{t(lang, "Only the rows that changed are listed. Differences in spelling and punctuation are left out.", "تُعرض الصفوف التي تغيّرت فقط، دون فروق الإملاء وعلامات الترقيم.")}</p>' if by_row else "")
+                   + f'<div class="body body-ar vdiff" lang="ar" dir="rtl" translate="no">{diff}</div>'
+                   f'<p class="pit-note">{t(lang, "Underlined: added.", "ما تحته خط: مضاف.")}{t(lang, " Struck through: removed.", " المشطوب: محذوف.") if "<del>" in diff else ""}</p>') if diff else ""
+        period = _period(v, lang)[0].lower() + _period(v, lang)[1:]
+        texts.append(f'<h4>{t(lang, "Text in force", "النص النافذ")} {period}</h4>')
+        if by_row:  # a long annex: the changes first, the full earlier text on request
+            summary, _, body = _earlier_body(v, lang).partition('<div class="body')
+            texts += [summary, changes, f'<details class="earlier"><summary>{t(lang, "Full earlier text", "النص السابق كاملًا")}</summary>'
+                      f'<div class="body{body}</details>']
+        else:
+            texts += [_earlier_body(v, lang), changes]
+    return (f'<section class="pit-history" id="versions"><h3>{t(lang, "Versions of", "نُسخ")} {WORDS[act_id][lang == "ar"][2]}</h3>'
             f'<ul class="pit-timeline">{"".join(rows)}</ul>{"".join(texts)}</section>')
 
 

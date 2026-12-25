@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-029@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-029",
+  "display_number": "29",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nتتولى الدائرة مصدرة القرار -من تلقاء نفسها أو بناءً على طلب أي من أطراف الدعوى- تصحيح ما يقع في قرارها من أخطاء مادية بحتة كتابية أو حسابية، ويجري هذا التصحيح على نسخة القرار، ويوقعه أعضاء الدائرة التي أصدرته، وإذا رفضت الدائرة التصحيح فيكون لِمَن رفض طلبه الاعتراض على رفض التصحيح.\n2.\nيُبلغ الأطراف بقرار الموافقة على التصحيح أو رفضه من خلال الوسائل التي توفرها الأمانة العامة.\n3.\nللدائرة من تلقاء نفسها العدول عن قرارها بعد صدوره، وقبل تسليمه أطراف الدعوى، من غير مرافعة عند ظهور مقتضى لذلك، على أن تدون أسباب ذلك في محضر الجلسة.\n",
+  "body_en": "1. The circuit issuing the decision shall, on its own motion or on the motion of any of the parties to the lawsuit, correct any material errors in the decision, whether in wording or in calculation. Such correction shall be made on the original decision and shall be signed by the members of the issuing circuit. If the circuit denies correction of its decision, the party whose petition was denied may file an objection thereto.\n2. The parties shall be notified of the approval or denial of the correction through the methods adopted by the General Secretariat.\n3. The circuit may, on its own motion and without pleading, if justified, revoke its decision after it is issued and before it is served to the parties to the lawsuit. The grounds for such revocation shall be entered into the hearing minutes.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15029"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

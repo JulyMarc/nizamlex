@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-002@2017-06-11",
+  "provision_id": "sa-excise-law:prov-002",
+  "display_number": "2",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تفرض الضريبة على السلع الانتقائية؛ وفقاً للأحكام التي تنص عليها الاتفاقية.\n",
+  "body_en": "The Tax is imposed on excise goods in accordance with the provisions set out in the Agreement.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13002"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

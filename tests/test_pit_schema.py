@@ -1126,7 +1126,8 @@ class TestInstrumentRegistry(unittest.TestCase):
 
     def test_date_order_and_known_dates(self):
         for i in self.items:
-            pub = i["gazette"]["pub_date_gregorian"] or i["gregorian_date"]
+            gazette = i["gazette"]  # since 2021 the gazette publishes on its website before the printed issue
+            pub = gazette.get("electronic_pub_date_gregorian") or gazette["pub_date_gregorian"] or i["gregorian_date"]
             self.assertLessEqual(i["gregorian_date"], pub)
             self.assertLessEqual(pub, i["effective_from_gregorian"])
         self.assertEqual(self.by_id["RD-M113-1438"]["effective_from_gregorian"], "2018-01-01")

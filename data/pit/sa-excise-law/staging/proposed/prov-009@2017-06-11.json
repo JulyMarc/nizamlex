@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-009@2017-06-11",
+  "provision_id": "sa-excise-law:prov-009",
+  "display_number": "9",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "إضافة إلى التزامات ومسؤوليات المسجل الأخرى - التي نصت عليها الاتفاقية - يكون المسجل مسؤولاً عما يأتي:\n1. سلامة السلع الانتقائية.\n2. تمكين الهيئة من أداء أدوارها الرقابية.\n3. أي مسؤولية أخرى تحددها اللائحة.\n",
+  "body_en": "In addition to the other obligations and responsibilities of the Registrant set out in the Agreement, the Registrant shall be responsible for the following:\n1. The safety of the excise goods.\n2. Enabling the Authority to perform its supervisory functions.\n3. Any other responsibility specified by the Regulations.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13009"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -60,6 +60,62 @@
         "kind": "official_publication",
         "note": "M/52 gazette publication, UQN issue 4813, https://www.uqn.gov.sa/details?p=20338 (read by the owner, 2026-12-24)."
       }
+    },
+    {
+      "hijri": "1442/10/16",
+      "gregorian": "2021-05-28",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Governor Decision 19821, electronic publication: https://www.uqn.gov.sa/details?p=17745 (page metadata 2021-05-28). The header of printed issue 4885 pairs 23 Shawwal 1442 with 4 June 2021, seven days later."
+      }
+    },
+    {
+      "hijri": "1443/11/25",
+      "gregorian": "2022-06-24",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Governor Decision 62738: issue 4939 prints 'published electronically on 1443/11/25'; the web page https://www.uqn.gov.sa/details?p=19657 is dated 2022-06-24."
+      }
+    },
+    {
+      "hijri": "1444/10/29",
+      "gregorian": "2023-05-19",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Governor Decision 63631: issue 4983 prints 'published electronically on 1444/10/29'; the web page https://www.uqn.gov.sa/details?p=22842 is dated 2023-05-19."
+      }
+    },
+    {
+      "hijri": "1438/09/16",
+      "gregorian": "2017-06-11",
+      "provenance": {
+        "kind": "needs_uqn_confirmation",
+        "note": "Excise Tax Law, Article 30: the day after fifteen days from publication in issue 4672 (1438/08/30 = 2017-05-26). Jones Day gives 11 June 2017 as the start."
+      }
+    },
+    {
+      "hijri": "1445/04/12",
+      "gregorian": "2023-10-27",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "https://www.uqn.gov.sa/details?p=23956 prints 1445-4-12 = 27-10-2023 (issue 5004)."
+      }
+    },
+    {
+      "hijri": "1445/11/16",
+      "gregorian": "2024-05-24",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "https://www.uqn.gov.sa/details?p=25004 prints 1445-11-16 = 24-05-2024."
+      }
+    },
+    {
+      "hijri": "1446/10/12",
+      "gregorian": "2025-04-10",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "ZATCA page on the former RETT Regulations: 10 April 2025, corresponding to 12 Shawwal 1446."
+      }
     }
   ]
 }

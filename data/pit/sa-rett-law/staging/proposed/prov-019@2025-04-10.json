@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-rett-law:prov-019@2025-04-10",
+  "provision_id": "sa-rett-law:prov-019",
+  "display_number": "19",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. للهيئة التنسيق مع الجهات الحكومية في كل ما له علاقة بتنفيذ أحكام النظام واللائحة.\n2. دون إخلال بحكم الفقرة (2) من المادة (الخامسة) من النظام، يجب على كل شخص يتمتع بصلاحية توثيق التصرفات العقارية - وفقاً للأنظمة السارية في المملكة - عدم توثيق أي تصرف عقاري لم تسدد الضريبة المستحقة عنه في تاريخ التوثيق.\n",
+  "body_en": "1. The Authority may coordinate with government bodies in everything relating to the implementation of the provisions of the Law and the Regulations.\n2. Without prejudice to the provision of Paragraph (2) of Article 5 of the Law, every person authorised to document real estate transactions in accordance with the laws in force in the Kingdom must not document any real estate transaction for which the due Tax has not been paid at the date of documentation.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14019"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

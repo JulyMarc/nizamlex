@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Owner approval of unamended articles as one batch: the VAT Law (NZML-088) or, with --act, an act
-whose text never changed (NZML-103, NZML-104).
+"""Owner approval as one batch: unamended articles of the VAT Law (NZML-088) or, with --act, an act
+whose text never changed (NZML-103, NZML-104) or every edition of the E-Invoicing Resolution (NZML-102).
 
 Only the owner runs this with --confirm. Without it, nothing is written: the
 script lists what would be signed and prints the confirmation code. The code
 covers the comparison report and every version in the batch, so it stops being
-valid if any of them changes. Amended articles are never included.
+valid if any of them changes. Amended articles of the VAT Law are never included.
 """
 import argparse
 import hashlib
@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "src" / "pit")]
+import build_einvoicing_res as editions  # noqa: E402
+import build_excise_law as excise  # noqa: E402
 import build_single_version_act as single  # noqa: E402
 import build_vat_law as builder  # noqa: E402
 import review_server as rs  # noqa: E402
@@ -46,8 +48,13 @@ def plan(cfg: rs.ServerConfig, state: rs.SessionState) -> tuple[list[tuple[str, 
 
 
 def plan_single(cfg: rs.ServerConfig, state: rs.SessionState) -> tuple[list[tuple[str, str]], dict]:
-    """The same for an act built by build_single_version_act.py: staged files must equal a fresh build."""
-    built = {r["redaction_id"]: r for r in single.build(cfg.act_id)["redactions"]}
+    """The same for an act built from data/texts: staged files must equal a fresh build."""
+    amended = cfg.act_id == editions.ACT
+    if cfg.act_id == excise.ACT:
+        data = excise.build()
+    else:
+        data = (editions if amended else single).build(cfg.act_id)
+    built = {r["redaction_id"]: r for r in data["redactions"]}
     batch = []
     for ev in state.events:
         if ev["verified"]:
@@ -56,7 +63,10 @@ def plan_single(cfg: rs.ServerConfig, state: rs.SessionState) -> tuple[list[tupl
         if staged != built[rid]:
             raise SystemExit(f"{rid}: staged version differs from data/texts")
         batch.append((ev["event_id"], sha))
-    text_sha = hashlib.sha256((ROOT / "data" / "texts" / f"{cfg.act_id}.ar.txt").read_bytes()).hexdigest()
+    names = [name for _, name in editions.EDITIONS] if amended else [cfg.act_id]
+    if cfg.act_id == excise.ACT:
+        names.append(f"{excise.ACT}.earlier")
+    text_sha = hashlib.sha256(b"".join((ROOT / "data" / "texts" / f"{n}.ar.txt").read_bytes() for n in names)).hexdigest()
     digest = hashlib.sha256(json.dumps([text_sha, batch]).encode("utf-8")).hexdigest()
     return batch, {"articles": len(batch), "text_sha256": text_sha, "confirm_code": digest[:12]}
 
@@ -78,7 +88,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pit-dir", default=str(ROOT / "data" / "pit"))
     ap.add_argument("--confirm", metavar="CODE", help="owner only: sign the batch")
-    ap.add_argument("--act", default=ACT, choices=[ACT, *single.ACTS])
+    ap.add_argument("--act", default=ACT, choices=[ACT, *single.ACTS, editions.ACT, excise.ACT])
     ap.add_argument("--delegated-basis", metavar="TEXT",
                     help="an agent signs on the owner's explicit instruction: what the owner decided and on what basis")
     args = ap.parse_args()
@@ -95,8 +105,11 @@ def main() -> int:
             return 0
         if args.confirm is None:
             what = ("unamended since 2018-01-01, same text in BOE, ZATCA and on our site" if args.act == ACT
+                    else "all editions, text read from the official page images" if args.act == editions.ACT
+                    else "all versions; the first texts of Articles 25 and 27 match the signed original of 2017"
+                    if args.act == excise.ACT
                     else "never amended, text read from the official page images")
-            print(f"{len(batch)} articles, {what}.\n"
+            print(f"{len(batch)} {'versions' if args.act in (editions.ACT, excise.ACT) else 'articles'}, {what}.\n"
                   f"Text: {rs._act_dir(cfg) / 'comparison-boe-zatca.md' if args.act == ACT else ROOT / 'data' / 'texts' / (args.act + '.ar.txt')}\n"
                   f"To sign them, the owner runs this again with: --confirm {info['confirm_code']}")
             return 0

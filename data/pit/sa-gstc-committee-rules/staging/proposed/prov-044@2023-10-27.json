@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-044@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-044",
+  "display_number": "44",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يخضع طلب التنحي أو الرد لعضو الدائرة للأحكام الواردة في نظام المرافعات الشرعية ونظام الإجراءات الجزائية ونظام المرافعات أمام ديوان المظالم بحسب الأحوال وبما يتفق مع طبيعة الدعوى، ويكون تقديم الطلب وفقًا للإجراءات الآتية:\n1.\nطلب أي عضو من أعضاء الدوائر التنحي، أو طلب ردّه يكون موجهًا إلى رئيس الدائرة المعنية.\nويُصدر رئيس الدائرة قرارًا مسببًا بالموافقة على طلب التنحي أو الرد، ويحل العضو الاحتياطي محل العضو الذي تنحى أو رُدّ، فإن تعذر ذلك حلّ محلّه أي من أعضاء الدوائر الأخرى للجنة ذاتها.\n2.\nطلب رئيس أي دائرة من دوائر الفصل التنحي، أو طلب ردّه يكون موجهًا إلى رئيس الدائرة الاستئنافية المعنية.\nويُصدر رئيس الدائرة الاستئنافية -المعنية- قرارًا مسببًا بالموافقة على طلب التنحي أو الرد، ويحُدد فيه من يتولى رئاسة الدائرة بالإنابة.\n3.\nطلب رئيس أي دائرة من الدوائر الاستئنافية التنحي، أو طلب ردّه يكون موجهًا إلى هيئة عامة تضم جميع أعضاء دوائر اللجان الاستئنافية.\nوتُصدر الهيئة العامة -المشار إليها في هذه المادة- قرارًا مسببًا بالموافقة على طلب التنحي أو الرد، ويحدد فيه من يتولى رئاسة الدائرة بالإنابة، ويصدر القرار بالأغلبية.\nوفي جميع الأحوال، يجب أن يَصدر قرار الموافقة أو عدمها على طلب التنحي أو الرد مسببًا، ويُعد القرار نهائيًّا، على ألا يشارك العضو المعني بالتنحي أو الرد في الاجتماعات التي تعقد لدراسة الطلب، وإذا كان تنحي عضو الدائرة أو رده وجوبيًّا، وجب عليه إشعار رئيس الدائرة أو الهيئة العامة -المشار إليها في هذه المادة- بحسب الأحوال.\n",
+  "body_en": "A request for recusal by a circuit member or a petition for his disqualification shall be subject to the provisions of the Law of Civil Procedure, the Law of Criminal Procedure, and the Law of Procedures before the Board of Grievances, as applicable and in accordance with the nature of the lawsuit.\nSaid request or petition shall be filed as follows:\n1. A request for recusal by a circuit member or a petition for his disqualification shall be submitted to the head of the relevant circuit.\nThe head of the circuit shall issue a reasoned decision approving the request or petition. Such member shall be replaced by the substitute member or, if infeasible, by any other circuit member of the same committee.\n2. A request for recusal by the head of any dispute circuit or a petition for his disqualification shall be submitted to the head of the relevant appellate circuit.\nThe head of the relevant appellate circuit shall issue a reasoned decision approving the request or petition and designating the acting head of the circuit.\n3. A request for recusal by the head of an appellate circuit or a petition for his disqualification shall be submitted to a general commission comprising all the members of the appellate committee circuits.\nThe general commission referred to in this Article shall, by majority vote, issue a reasoned decision approving the request or petition and designating the acting head of the circuit.\nIn all cases, the decision to approve or deny a request for recusal or petition for disqualification shall be reasoned and shall be deemed final, provided that the concerned member does not participate in the meetings held to review the request or petition. If the recusal or disqualification of a circuit member is mandatory, said member must notify the head of the circuit or the general commission referred to in this Article, as the case may be.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15044"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-excise-law:prov-021@2017-06-11",
+  "provision_id": "sa-excise-law:prov-021",
+  "display_number": "21",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعاقب كل من يخالف حكم الفقرة (1) من المادة (الرابعة عشرة) من النظام بغرامة لا تقل عن (5%)، ولا تزيد على (25%) من قيمة الضريبة التي كان يتعين الإقرار بها.\n",
+  "body_en": "Anyone who violates the provision of Paragraph (1) of Article 14 of the Law shall be punished by a fine of not less than (5%) and not more than (25%) of the amount of Tax that should have been declared.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13021"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

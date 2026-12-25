@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-034@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-034",
+  "display_number": "34",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "دون إخلال بما ورد في الفقرة (2) من المادة (الثالثة والثلاثين) من القواعد يُقدم طلب الاستئناف خلال (ثلاثين) يومًا من اليوم التالي لتاريخ تسلمه، من خلال النظام الإلكتروني للأمانة العامة، مشتملاً على بيانات القرار المستأنَف والأسباب التي بني عليها الاستئناف وطلبات المستأنف، ويُعد طلب الاستئناف مقيدًا من تاريخ تقديمه. وفي حال عدم استيفاء البيانات، فعلى مُقَدِّمه استيفاء ما نقص منه خلال (خمسة عشر) يومًا من تاريخ إبلاغه بذلك النقص، فإن لم يستوفِ ما طُلِبَ منه خلال هذه المدة، فللدائرة الحكم بعدم قبوله.\n",
+  "body_en": "Without prejudice to the provision of Article 33(2) of these Procedures, a petition for appeal shall be filed through the electronic system of the General Secretariat within 30 days from the day following the date of receipt of the decision. Said petition shall include the details of the appealed decision, grounds for the appeal, and appellant’s requests; the appeal shall be deemed filed from the date of its filing. If the condition for providing the required details is not satisfied, the applicant shall satisfy such condition within 15 days from the date he is notified of such non-satisfaction. In the event that such details are not completed within said period, the circuit may deny the appeal.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15034"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

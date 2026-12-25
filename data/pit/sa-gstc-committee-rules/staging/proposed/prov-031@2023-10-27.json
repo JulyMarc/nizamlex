@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-031@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-031",
+  "display_number": "31",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nيسلم القرار لأطراف الدعوى خلال مدة لا تتجاوز (ثلاثين) يومًا من تاريخ صدوره. وللدائرة -في الحالات التي تستدعي أكثر من ذلك وفق تقديرها- تمديد المدة أو تعديل موعد تسلّم القرار بما لا يزيد على (خمسة عشر) يومًا أخرى.\n2.\nعلى دوائر الفصل تضمين قرارها ما يفيد بأن لأي من أطراف الدعوى طلب استئناف القرار خلال (ثلاثين) يومًا من اليوم التالي للتاريخ المحدد لتسلمه.\n",
+  "body_en": "1. The decision shall be served to the parties to the lawsuit within a period not exceeding 30 days from its date of issuance. The circuit may, in cases requiring a longer period as determined thereby, extend said period or amend the date of serving the decision for an additional period not exceeding 15 days.\n2. A dispute circuit shall include in its decision a statement that any party to the lawsuit may appeal said decision within 30 days from the day following the date set for its receipt.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15031"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

@@ -868,13 +868,16 @@ def special_act_banner(lang: str, act_id: str, article_key: str | None = None) -
     status = t(
         lang,
         "Saudi Arabia approved the amendments by Royal Decree M/280 of 8/12/1447H (25 May 2026), published on 5 June "
-        "2026. Under Articles 78 and 79 of the Agreement they take effect once a second member state deposits its "
-        "ratification, and we found no confirmation of that as of 24 December 2026.",
+        "2026. Under Article 78 of the Agreement an amendment needs the approval of all member states and takes effect by "
+        "the procedure of Article 79, once a second state deposits its ratification. We found no confirmation of "
+        "either as of 24 December 2026.",
         "وافقت المملكة على التعديلات بالمرسوم الملكي م/280 وتاريخ 8/12/1447هـ (25 مايو 2026)، ونُشرت في 5 يونيو 2026. "
-        "ووفقًا للمادتين 78 و79 من الاتفاقية تنفذ التعديلات عند إيداع وثيقة تصديق الدولة الثانية. وحتى 24 ديسمبر 2026 لم "
-        "نجد ما يؤكد ذلك.",
+        "ووفقًا للمادة 78 من الاتفاقية يتطلب التعديل موافقة جميع الدول الأعضاء، وينفذ بالإجراء الوارد في المادة 79 عند إيداع "
+        "وثيقة تصديق الدولة الثانية. وحتى 24 ديسمبر 2026 لم نجد ما يؤكد أيًا من الأمرين.",
     )
     source = (
+        '<a href="https://www.uqn.gov.sa/decisions-and-regulations/4001105" rel="noopener">'
+        + t(lang, "Decision in the official gazette", "القرار في الجريدة الرسمية") + "</a>, "
         '<a href="https://arabic.decreesa.com/p/516204/" rel="noopener">'
         + t(lang, "Arabic text of the decree (unofficial copy)", "نص المرسوم (نسخة غير رسمية)") + "</a>"
     )
@@ -934,7 +937,8 @@ def consolidation_banner(lang: str, act_id: str) -> str:
         )
 
     snap_label = t(lang, "Source snapshot", "تاريخ النسخة من المصدر")
-    btn_label = t(lang, "View primary source (PDF)", "عرض المصدر الأولي (PDF)")
+    pdf_mark = "" if "uqn.gov.sa/details" in pdf_url else " (PDF)"  # gazette pages are not PDF files
+    btn_label = t(lang, "View primary source", "عرض المصدر الأولي") + pdf_mark
 
     pdf_link = f'<a class="btn-source" href="{esc(pdf_url)}" rel="noopener">{btn_label}</a>' if pdf_url else ""
     sha_html = f'<span class="dot">·</span><span>SHA256 <code>{esc(sha)}…</code></span>' if sha else ""
@@ -1069,8 +1073,8 @@ def related_articles_inline(article_refs: list[dict], lang: str) -> str:
         "sa-einvoicing-res": t(lang, "E-Invoicing Resolution", "القرار الإداري للفوترة الإلكترونية"),
         "sa-rett-law": t(lang, "RETT Law", "نظام ضريبة التصرفات العقارية"),
         "sa-rett-ir": t(lang, "RETT Implementing Regulations", "اللائحة التنفيذية لضريبة التصرفات العقارية"),
-        "sa-gstc-rules": t(lang, "GSTC Working Rules", "قواعد عمل الأمانة العامة"),
-        "sa-gstc-committee-rules": t(lang, "GSTC Committee Rules", "قواعد عمل لجان الفصل"),
+        "sa-gstc-rules": t(lang, "Settlement Committees Rules", "قواعد عمل لجان تسوية الخلافات"),
+        "sa-gstc-committee-rules": t(lang, "Zakat, Tax and Customs Committees Rules", "قواعد عمل اللجان الزكوية والضريبية والجمركية"),
         "sa-cit-law": t(lang, "Income Tax Law", "نظام ضريبة الدخل"),
         "sa-cit-ir": t(lang, "Income Tax Implementing Regulations", "اللائحة التنفيذية لضريبة الدخل"),
         "sa-tp-bylaws": t(lang, "Transfer Pricing Bylaws", "تعليمات تسعير المعاملات"),
@@ -1312,6 +1316,43 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-24",
+            t(lang, "Income tax, RETT, excise, zakat and committee rules: texts, names and dates corrected",
+              "ضريبة الدخل والتصرفات العقارية والانتقائية والزكاة وقواعد اللجان: تصحيح النصوص والأسماء والتواريخ"),
+            t(
+                lang,
+                "Income Tax Law, Article 77: the Arabic text of item (b)(1) had a negation in the wrong place, which "
+                "reversed its meaning. It is fixed. RETT Law and Regulations: in force since 10 April 2025; our pages gave "
+                "4 October 2020. In the RETT Law the list numbers 2 and 7 were missing. Excise Tax Law: Articles 25 and 27 "
+                "now show their earlier texts, and the other 28 articles are dated 11 June 2017, when the Law took effect. "
+                "Zakat Decree M/40: the date is 23 March 1985, not 1951. Two documents had the wrong names. They are the "
+                "Working Rules of the Zakat, Tax and Customs Committees, in force since 27 October 2023, and the Rules of "
+                "the Zakat, Tax and Customs Settlement Committees, in force since 24 May 2024. The Arabic text of the "
+                "second one also had reading errors and lacked one definition in Article 1.",
+                "نظام ضريبة الدخل، المادة 77: كان النفي في البند (ب/1) من النص العربي في غير موضعه مما عكس المعنى، وقد صُحّح. "
+                "نظام ضريبة التصرفات العقارية ولائحته: نافذان منذ 10 أبريل 2025، وكانت صفحاتنا تذكر 4 أكتوبر 2020، وكان الرقمان 2 "
+                "و7 ساقطين من ترقيم فقرات النظام. نظام الضريبة الانتقائية: تعرض المادتان 25 و27 الآن نصيهما السابقين، وتاريخ بقية "
+                "المواد الـ28 هو 11 يونيو 2017، تاريخ نفاذ النظام. مرسوم الزكاة م/40: تاريخه 23 مارس 1985 وليس 1951. وكان اسما "
+                "وثيقتين خاطئين، وهما: قواعد عمل اللجان الزكوية والضريبية والجمركية، النافذة منذ 27 أكتوبر 2023، وقواعد وإجراءات "
+                "عمل لجان تسوية الخلافات والمنازعات الزكوية والضريبية والجمركية، النافذة منذ 24 مايو 2024. كما كانت في النص العربي "
+                "للوثيقة الثانية أخطاء قراءة، وسقط منه تعريف في المادة 1."),
+        ),
+        (
+            "2026-12-24",
+            t(lang, "E-Invoicing Resolution: all three editions with dates",
+              "القرار الإداري للفوترة الإلكترونية: النسخ الثلاث وتواريخها"),
+            t(
+                lang,
+                "The Resolution page now lists the 2021, 2022 and 2023 editions and shows the text on any date. Clauses 1 "
+                "and 3 and Annex 1 changed on 24 June 2022, Annex 2 changed on that day and on 19 May 2023; the other seven "
+                "clauses have not changed since 28 May 2021. Correction: second lines of the headings of Clauses 3, 4 and 5 "
+                "stood inside the text, and the English tables in Annexes 1 and 2 did not show clearly from which date each "
+                "row applies. Both are fixed.",
+                "تعرض صفحة القرار الآن نسخ 2021 و2022 و2023 والنص النافذ في أي تاريخ. تغيّر البندان 1 و3 والملحق 1 في 24 يونيو "
+                "2022، وتغيّر الملحق 2 في اليوم نفسه وفي 19 مايو 2023، ولم تتغير البنود السبعة الأخرى منذ 28 مايو 2021. تصحيح: كانت "
+                "بقية عناوين البنود 3 و4 و5 مدرجة داخل النص، ولم تكن جداول الملحقين بالإنجليزية توضح تاريخ تطبيق كل صف."),
+        ),
         (
             "2026-12-24",
             t(lang, "VAT Law: read the text as of any date", "نظام ضريبة القيمة المضافة: عرض النص في أي تاريخ"),

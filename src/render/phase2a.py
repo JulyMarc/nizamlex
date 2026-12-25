@@ -46,6 +46,7 @@ from core import (
     translation_badge,
     edition_history_note,
 )
+from pit_viewer import article_versions_html, earlier_version_html, editions_html, law_date_picker
 
 
 PHASE2A_ACTS = [
@@ -163,6 +164,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
             f'<span class="anchor">#</span>'
             f"</h3>"
             f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
+            f'{earlier_version_html((enriched.get("pit") or {}).get(a["article_number"], []), lang)}'
             f'{rel}'
             "</article>"
         )
@@ -207,6 +209,8 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or act.get("version_label"))
         + translation_badge(lang, f"/ar/sa/{group}/{slug}/")
+        + (law_date_picker(enriched["pit"], lang, act["id"]) + editions_html(enriched["pit"], lang, act["id"])
+           if enriched.get("pit") else "")
         + "".join(body_blocks)
         + "</div></div></div>"
         + footer_html(lang)
@@ -298,7 +302,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         url = f"{BASE_URL}{path}"
         cite_text = (
             f"{act['name_en']}, {title_short} "
-            f"({act['edition']['en'] if act.get('edition') else 'consolidated as of ' + act['effective_date']}). NizamLex, {url}"
+            f"({act['edition']['en'] if act.get('edition') else art['version_label']['en'].replace('Text in', 'text in') if art.get('version_label') else 'consolidated as of ' + act['effective_date']}). NizamLex, {url}"
         )
     cite_html = (
         f'<div class="cite-block"><h3>{t(lang, "Cite this article", "الاستشهاد")}</h3>'
@@ -316,7 +320,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         "legislationLegalForce": "https://schema.org/InForce",
         "url": f"{BASE_URL}{path}",
         "legislationType": "Article",
-        "legislationDateVersion": act["effective_date"],
+        "legislationDateVersion": art["effective_date"] if art.get("version_label") else act["effective_date"],
         **({"isBasedOn": boe_viewer_url(act["id"])} if boe_viewer_url(act["id"]) else {}),
         "isPartOf": {
             "@type": "Legislation",
@@ -349,10 +353,11 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
         + special_act_banner(lang, act["id"], k)
         + consolidation_banner(lang, act["id"])
-        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or act.get("version_label"))
+        + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or art.get("version_label") or act.get("version_label"))
         + translation_badge(lang)
         + f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
         + ar_excerpt
+        + (article_versions_html(enriched["pit"][n], lang, act["id"]) if enriched.get("pit") else "")
         # W0.1: unified point-in-time history block for Phase 2A. Reads
         # royal_decree + decree_date_hijri off the enriched act record; when
         # act ships without them (ZATCA PDF origin), the block renders

@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-040@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-040",
+  "display_number": "40",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nيحق لأي من أطراف الدعوى أن يلتمس إعادة النظر في القرارات النهائية الصادرة عن أي من الدوائر.\n2.\nيُرفع طلب التماس إعادة النظر من خلال النظام الإلكتروني للأمانة العامة -وفقًا للمتطلبات المحددة من الأمانة العامة- على أن يتضمن الطلب بيانات القرار المطلوبة إعادة النظر فيه، وأسباب الطلب.\n",
+  "body_en": "1. Any party to the lawsuit may petition for reconsideration of a final decision rendered by any circuit.\n2. The petition for reconsideration shall be filed through the electronic system of the General Secretariat in accordance with the requirements specified thereby and shall include the details of the decision subject of the reconsideration petition and the grounds for such petition.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15040"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

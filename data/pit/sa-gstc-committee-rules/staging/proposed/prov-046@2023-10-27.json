@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-046@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-046",
+  "display_number": "46",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nإذا وافق آخر يوم لأي إجراء منصوص عليه في القواعد عطلة رسمية فتمتد مدة الإجراء إلى أول يوم عمل يلي العطلة مباشرة.\n2.\nتحسب المهل المحددة في القواعد من اليوم التالي لليوم الذي حدث فيه الأمر المجري لها، وتنقضي بانقضاء اليوم الأخير من تلك المهلة.\n3.\nتحسب المدد بالتاريخ الميلادي بحسب طبيعة الدعوى ومستنداتها، ويراعى في الاحتساب التواريخ الواردة في النظام الإلكتروني للأمانة العامة.\n",
+  "body_en": "1. If the last day of any procedure stipulated in these Procedures coincides with an official holiday, the period of the procedure shall be extended to the first working day following the official holiday.\n2. The periods specified in these Procedures shall commence from the day following the day on which the relevant matter occurs and shall terminate by the end of the last day of such period.\n3. Periods shall be determined pursuant to the Gregorian calendar and as per the nature and documents of the lawsuit, subject to the dates set out in the electronic system of the General Secretariat.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15046"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

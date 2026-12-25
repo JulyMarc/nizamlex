@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-043@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-043",
+  "display_number": "43",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nيجوز وقف الدعوى، بناءً على اتفاق أطرافها على عدم السير فيها، مدة لا تزيد على (مائة وثمانين) يومًا من تاريخ إقرار الدائرة لاتفاقهم، وإذا لم يعاود أطراف الدعوى السير فيها خلال الأيام العشرة التالية لنهاية الأجل؛ عُد المدعي تاركًا دعواه.\n2.\nإذا رأت الدائرة أن الفصل في موضوع الدعوى يتوقف على الفصل في مسألة أخرى، فلها أن تأمر بوقف السير في الدعوى، وبمجرد زوال سبب التوقف يجوز للدائرة من تلقاء نفسها أن تأمر باستئنافها أو لأي من أطرافها طلب السير فيها خلال الأيام العشرة التالية لزوال سبب التوقف، وإلا عُد المدعي تاركًا دعواه.\n3.\nاستثناءً من أحكام الفقرة (1) من هذه المادة، يجوز تعليق الدعوى المنظورة أمام الدوائر بناءً على اتفاق أطرافها لغرض حل الخلاف من خلال طلب إجراء الاتفاق المتبادل المقرر بموجب اتفاقيات تجنب الازدواج الضريبي النافذة بين المملكة والدول الأخرى. وفي حال موافقة الدائرة على الطلب، يمتد التعليق إلى حين اتخاذ قرار بخصوص طلب إجراء الاتفاق المتبادل بصرف النظر عن مدة تعليق الدعوى.\n",
+  "body_en": "1. A lawsuit may, upon the parties’ agreement, be suspended for a period not exceeding 180 days following the date of the circuit’s approval of the agreement. If the parties do not resume the lawsuit within the 10 days following the end of such period, the plaintiff shall be deemed to have abandoned the lawsuit.\n2. If the circuit determines that deciding a lawsuit requires deciding another matter, it may order suspension of such lawsuit. If the grounds for suspension cease to exist, the lawsuit may be resumed pursuant to an order by the circuit or pursuant to a petition filed by any of the parties to the lawsuit within the 10 days following the cessation of the grounds for suspension. If no petition is filed by any of the parties, the plaintiff shall be deemed to have abandoned the lawsuit.\n3. Notwithstanding the provisions of paragraph (1) of this Article, any lawsuit being considered before the circuits may be suspended if the parties agree on such suspension for the purpose of resolving the dispute by requesting the implementation of the mutual agreement procedures prescribed under the double taxation avoidance agreements in force between the Kingdom and other countries. If the circuit grants the petition, the suspension shall extend until a decision is made on the request for the implementation of the mutual agreement procedures, regardless of the suspension period of the lawsuit.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15043"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

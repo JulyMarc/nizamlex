@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-rett-law:prov-016@2025-04-10",
+  "provision_id": "sa-rett-law:prov-016",
+  "display_number": "16",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تتولى الهيئة إيقاع العقوبات المنصوص عليها في النظام وفقاً لتصنيف يضعه المجلس للمخالفات وما يقابلها من عقوبات، ويُراعى فيه التناسب بين المخالفة والعقوبة.\n2. توقع العقوبة بقرار من المحافظ أو من يفوضه المجلس بذلك.\n3. لا يحول إيقاع أي من العقوبات المنصوص عليها في النظام دون استيفاء الضريبة المستحقة.\n",
+  "body_en": "1. The Authority shall impose the penalties provided for in the Law in accordance with a classification of violations and the corresponding penalties set by the Board, which shall observe proportionality between the violation and the penalty.\n2. A penalty shall be imposed by a decision of the Governor or of whomever the Board authorises to do so.\n3. The imposition of any of the penalties provided for in the Law shall not prevent the collection of the due Tax.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14016"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}
