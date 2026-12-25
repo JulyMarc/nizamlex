@@ -861,6 +861,23 @@ GCC_2026_AMENDMENTS = {
 }
 
 
+def gcc_numbering_note(lang: str, article_key: str | None) -> str:
+    """The gazette prints 78 articles of the GCC VAT Agreement, ZATCA 79: Article 76 is missing there (NZML-112)."""
+    if article_key not in ("76", "77", "78", "79"):
+        return ""
+    issue_en, issue_ar = "Umm Al-Qura, issue 4667 of 21 April 2017", "أم القرى، العدد 4667 بتاريخ 21 أبريل 2017"
+    if article_key == "76":
+        return t(lang, f"The Agreement as printed in the official gazette ({issue_en}) does not contain this article. We follow "
+                       "ZATCA's edition, which has 79 articles.",
+                 f"لا ترد هذه المادة في نص الاتفاقية المنشور في الجريدة الرسمية ({issue_ar}). ونتبع هنا نسخة هيئة الزكاة والضريبة "
+                 "والجمارك التي تضم 79 مادة.")
+    printed = int(article_key) - 1
+    return t(lang, f"In the official gazette ({issue_en}) this is Article {printed}, because the article on annexes, "
+                   "number 76 in ZATCA's edition, is not printed there. We follow ZATCA's numbering.",
+             f"رقم هذه المادة في الجريدة الرسمية ({issue_ar}) هو {printed}، لأن المادة الخاصة بالملاحق، ورقمها 76 في نسخة هيئة الزكاة "
+             "والضريبة والجمارك، لم ترد فيها. ونتبع هنا ترقيم الهيئة.")
+
+
 def special_act_banner(lang: str, act_id: str, article_key: str | None = None) -> str:
     """Notice for the GCC VAT Agreement: the text shown is the 2017 one, and Saudi
     Arabia approved amendments to five articles in 2026 (NZML-099). Under Article 78
@@ -898,7 +915,10 @@ def special_act_banner(lang: str, act_id: str, article_key: str | None = None) -
                   f"{links} are not included in the text below. ",
                   "<strong>اتفاقية بين ست دول خليجية، بنصها الأصلي.</strong> لا يتضمن النص أدناه تعديلات عام 2026 على "
                   f"المواد {links}. ") + status + " " + source + ".")
-    return f'<aside class="act-notice" role="note">{body}</aside>'
+    numbering = gcc_numbering_note(lang, article_key)
+    if numbering:
+        numbering = f'<aside class="act-notice" role="note"><strong>{t(lang, "Article number.", "رقم المادة.")}</strong> {numbering}</aside> '
+    return f'{numbering}<aside class="act-notice" role="note">{body}</aside>'
 
 
 def consolidation_banner(lang: str, act_id: str) -> str:
@@ -1320,6 +1340,20 @@ def render_updates(lang: str) -> str:
         "نوثّق ذلك هنا بالتفاصيل — لا تصحيحات صامتة.",
     )
     entries = [
+        (
+            "2026-12-25",
+            t(lang, "GCC VAT Agreement compared with the official gazette",
+              "مقارنة الاتفاقية الموحدة لضريبة القيمة المضافة بالجريدة الرسمية"),
+            t(
+                lang,
+                "We compared the Arabic text with Umm Al-Qura issue 4667 of 21 April 2017. The gazette prints 78 articles: "
+                "Article 76 on annexes is missing, so Articles 77–79 are numbered 76–78 there. We keep the numbering of ZATCA's "
+                "edition and added a note to these four articles.",
+                "قارنّا النص العربي بالعدد 4667 من جريدة أم القرى الصادر في 21 أبريل 2017. وتضم النسخة المنشورة في الجريدة 78 مادة، إذ لم ترد "
+                "فيها المادة 76 الخاصة بالملاحق، فجاءت المواد من 77 إلى 79 بالأرقام من 76 إلى 78. وأبقينا على ترقيم نسخة الهيئة "
+                "وأضفنا ملاحظة إلى هذه المواد الأربع.",
+            ),
+        ),
         (
             "2026-12-25",
             t(lang, "Income Tax Law: Articles 2 and 66 brought up to date, whole text cleaned",
