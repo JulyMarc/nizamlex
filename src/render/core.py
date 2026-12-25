@@ -1328,12 +1328,13 @@ def render_updates(lang: str) -> str:
                 lang,
                 "You can now read the Regulations as of any date since 1 January 2018. We rebuilt the earlier texts of 46 "
                 "articles from the before-and-after table in ZATCA's tenth edition and compared them with the text printed in Umm "
-                "Al-Qura in 2017 and with the editions of June 2020, October 2020 and October 2021. One change was missing "
-                "from ZATCA's table: Article 15(1), rewritten in 2025. Earlier texts are in Arabic with a short English "
+                "Al-Qura in 2017 and with the editions of June 2020, October 2020 and October 2021. Two changes were "
+                "missing from ZATCA's table: Article 66(3)(b), changed in January 2018, and Article 15(1), rewritten in 2025. Earlier texts are in Arabic with a short English "
                 "summary.",
                 "يمكنكم الآن قراءة اللائحة كما كانت في أي تاريخ منذ 1 يناير 2018. أعدنا بناء النصوص السابقة لـ46 مادة من جدول "
                 "«النص قبل التعديل وبعده» في النسخة العاشرة الصادرة عن الهيئة، وقارنّاها بالنص المنشور في أم القرى عام 2017 وبنُسخ "
-                "يونيو 2020 وأكتوبر 2020 وأكتوبر 2021. ولم يرد في جدول الهيئة تعديل واحد، هو تعديل الفقرة 1 من المادة 15 في عام 2025.",
+                "يونيو 2020 وأكتوبر 2020 وأكتوبر 2021. ولم يرد في جدول "
+                "الهيئة تعديلان: تعديل الفقرة 3(ب) من المادة 66 في يناير 2018، وتعديل الفقرة 1 من المادة 15 في عام 2025.",
             ),
         ),
         (

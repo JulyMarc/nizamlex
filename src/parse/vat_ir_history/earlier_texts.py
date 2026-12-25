@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src" / "parse"))
 import vat_ir_tenth_edition as current  # noqa: E402
 
 DATA = ROOT / "data" / "texts" / "vat-ir-history"
-GROUPS = ("2018-00", "2019-07", "2020-07", "2020-10a", "2020-10b", "2021-11", "2021-12", "2022-12", "2023-06", "2025-04")
+GROUPS = ("2018-00", "2018-01", "2019-07", "2020-07", "2020-10a", "2020-10b", "2021-11", "2021-12", "2022-12", "2023-06", "2025-04")
 ORDER = "أبجدهوزحطيكلمن"
 MARKS = "\u064b-\u0652\u0670\u0640"
 LETTER = "أبتثجحخدذرزسشصضطظعغفقكلمنهوي"
@@ -126,6 +126,16 @@ def first_article_33(body):
     return "\n".join([lines[0][3:]] + lines[1:])
 
 
+def first_article_66(body):
+    """Item (b) of paragraph 3 before Resolution 9-3-2017 (gazette issue 4706), which ZATCA's table leaves out; issue 4689, page 15."""
+    body, n = re.subn(r"\nب\) دون الإخلال بأي التزامات نظامية[^\n]*",
+                      "\nب) يجب أن تكون البيانات التي يتم إدخالها في نظام الحاسب الآلي باللغة العربية ويجب أن تكون "
+                      "مطابقة تماما لنسخة تلك الدفاتر.", body)
+    if n != 1:
+        raise SystemExit("Article 66: unexpected text")
+    return body
+
+
 def by_the_gazette(key, body):
     """Two slips of ZATCA's annex in the texts before July 2019, corrected by gazette issue 4689."""
     if key == "77":  # the old paragraph 3 is the present paragraph 4, so the annex would give it twice
@@ -188,10 +198,11 @@ def build(log=None):
         for key in stages:
             out[key] = re.sub(r" +\n", "\n", out[key].replace(slip, right))
         texts[k] = re.sub(r" +\n", "\n", texts[k].replace(slip, right))
-    out["33", "2018-00"] = first_article_33(out["33", "2018-00"])
+    out["33", "2018-00"] = out["33", "2018-01"] = first_article_33(out["33", "2018-00"])
     texts["33"] = first_article_33(texts["33"])
     for k in ("65", "77"):
-        texts[k] = out[k, "2018-00"] = by_the_gazette(k, texts[k])
+        texts[k] = out[k, "2018-00"] = out[k, "2018-01"] = by_the_gazette(k, texts[k])
+    texts["66"] = out["66", "2018-00"] = first_article_66(out["66", "2018-00"])
     out.update({(k, "2017"): text for k, text in texts.items()})  # as first printed in the gazette
     return out
 

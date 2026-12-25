@@ -32,7 +32,7 @@ class TestVatIrVersions(unittest.TestCase):
                 if v["effective_from_gregorian"] <= day <= (v["effective_to_gregorian"] or "9999")}
 
     def test_periods_are_continuous(self):
-        self.assertEqual((len(self.versions), sum(map(len, self.versions.values()))), (82, 157))
+        self.assertEqual((len(self.versions), sum(map(len, self.versions.values()))), (82, 161))
         for key, vs in self.versions.items():
             for old, new in zip(vs, vs[1:]):
                 with self.subTest(key):
@@ -65,6 +65,15 @@ class TestVatIrVersions(unittest.TestCase):
         self.assertIn("لقاء مقابل كجزء من نشاطه", self.as_of("2025-04-17")["15"])
         self.assertIn("توريد العقار، سواء كان سكني", self.as_of("2020-10-04")["30"])
         self.assertNotIn("آلية التسجيل الخاص", "".join(self.as_of("2020-10-04").values()))
+
+    def test_first_days_of_2018(self):
+        """Umm Al-Qura 4706 of 12 January 2018: two resolutions in force from publication."""
+        before, after = self.as_of("2018-01-11"), self.as_of("2018-01-12")
+        self.assertEqual({k for k in before if before[k] != after[k]}, {"8", "53", "63", "66"})
+        self.assertNotIn("\n8-", before["8"])
+        self.assertIn("\n8-", after["8"])
+        self.assertIn("لا يقل صافي قيمته", before["63"])
+        self.assertNotIn("متى كان ذلك ممكن", before["66"])
 
     def test_texts_are_clean(self):
         for name, text in {**read_texts("sa-vat-ir"), **read_texts("sa-vat-ir.earlier")}.items():

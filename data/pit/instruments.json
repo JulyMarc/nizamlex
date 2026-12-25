@@ -1031,26 +1031,26 @@
       ]
     },
     {
-      "instrument_id": "BR-2-4-17-1439",
+      "instrument_id": "BR-9-3-2017-1439",
       "kind": "board_resolution",
-      "decree_number": "2-4-17",
-      "hijri_date": "1439/04/10",
-      "gregorian_date": "2017-12-28",
+      "decree_number": "9-3-2017",
+      "hijri_date": "1439/03/12",
+      "gregorian_date": "2017-11-30",
       "gazette": {
-        "uqn_issue_no": null,
-        "pub_date_hijri": null,
-        "pub_date_gregorian": null
+        "uqn_issue_no": 4706,
+        "pub_date_hijri": "1439/04/25",
+        "pub_date_gregorian": "2018-01-12"
       },
-      "effective_from_hijri": "1439/04/14",
-      "effective_from_gregorian": "2018-01-01",
-      "effective_from_basis": "local_law_commencement",
+      "effective_from_hijri": "1439/04/25",
+      "effective_from_gregorian": "2018-01-12",
+      "effective_from_basis": "publication_date",
       "effective_to": {
         "hijri": null,
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "Adopted four days before the VAT Law took effect; shown as part of the first text.",
-      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "applicability_note": "Clause 2: in force from publication in the gazette.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
       "effects": [
         {
           "act_id": "sa-vat-ir",
@@ -1059,13 +1059,63 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "Publication in Umm Al-Qura not found; the start date is inferred."
-        ],
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "Not in ZATCA's list of amendments; found in the gazette."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4706.pdf",
+          "supports": "Issue 4706, page 6: resolution, clause 2 (in force from publication), new text of Article 66(3)(b); read on the page image"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-2-4-17-1439",
+      "kind": "board_resolution",
+      "decree_number": "2-4-17",
+      "hijri_date": "1439/04/10",
+      "gregorian_date": "2017-12-28",
+      "gazette": {
+        "uqn_issue_no": 4706,
+        "pub_date_hijri": "1439/04/25",
+        "pub_date_gregorian": "2018-01-12"
+      },
+      "effective_from_hijri": "1439/04/25",
+      "effective_from_gregorian": "2018-01-12",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from publication in the gazette.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
         "notes": []
       },
       "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4706.pdf",
+          "supports": "Issue 4706, page 6: resolution, clause 2 (in force from publication), new text of Articles 8(8), 53(9) and 63(3); read on the page image"
+        },
         {
           "publisher": "ZATCA",
           "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",

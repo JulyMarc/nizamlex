@@ -21,8 +21,10 @@ from vat_ir_summaries import SUMMARY  # noqa: E402
 ACT = "sa-vat-ir"
 FIRST_EVENT = 16001
 # Versions made by another resolution than their group, or by two resolutions with one start date.
-MADE_BY = {**{(k, "2018-00"): ("BR-3839-1438", "BR-2-4-17-1439") for k in ("8", "53", "63")},
+MADE_BY = {("66", "2018-01"): ("BR-9-3-2017-1439",),
            ("9", "2020-07"): ("BR-7-2-20-1441", "BR-2-3-20-1441"), ("79", "2020-07"): ("BR-2-3-20-1441",)}
+# Found after the first signing (NZML-111): numbered last, so that the other signed events keep their numbers.
+LATE = {("66", "2018-01")}
 TRANSITIONAL = {("47", "2025-04"): "Paragraph 3 (marketplaces and unregistered resident suppliers) applies from 1 January 2026."}
 
 
@@ -36,7 +38,7 @@ def build() -> dict:
     for name, text in read_texts(f"{ACT}.earlier").items():
         key, group = name.split("@")
         earlier.setdefault(key, []).append((group, text))
-    provisions, events, versions = [], [], []
+    provisions, events, late, versions = [], [], [], []
     for key, current_text in read_texts(ACT).items():
         pid = f"{ACT}:prov-{int(key):03d}" if key.isdigit() else f"{ACT}:prov-{key}"
         provisions.append({"provision_id": pid, "act_id": ACT, "display_number": key, "display_number_history": []})
@@ -49,9 +51,8 @@ def build() -> dict:
                 date.fromisoformat(start[VAT_IR_GROUPS[history[k + 1][0]]][1]) - timedelta(days=1)).isoformat()
             sources = []
             for n, instrument in enumerate(MADE_BY.get((key, group), (VAT_IR_GROUPS[group],))):
-                sources.append(f"ev-{FIRST_EVENT + len(events):05d}")
-                events.append({
-                    "event_id": sources[-1], "instrument_id": instrument, "provision_id": pid,
+                target = late if (key, group) in LATE else events
+                target.append({"event_id": sources, "instrument_id": instrument, "provision_id": pid,
                     "operation": "replace" if k or n else "enact", "amended_scope": "whole",
                     "quoted_amendment_text_ar": f"«{body.strip()}»", "extraction_method": "manual",
                     "verified": False, "verified_by": None, "verified_at": None})
@@ -67,7 +68,10 @@ def build() -> dict:
                 "coverage_status": "gap_unreconstructed",  # the review tool sets "verified" on signing
                 "has_transitional_rules": bool(note), "transitional_note": note,
                 "sha256_signed": None, "signed_at": None, "signed_by": None})
-    return {"instruments": registry, "provisions": provisions, "amendment_events": events, "redactions": versions}
+    for n, event in enumerate(events + late):
+        sources, event["event_id"] = event["event_id"], f"ev-{FIRST_EVENT + n:05d}"
+        sources.append(event["event_id"])
+    return {"instruments": registry, "provisions": provisions, "amendment_events": events + late, "redactions": versions}
 
 
 if __name__ == "__main__":

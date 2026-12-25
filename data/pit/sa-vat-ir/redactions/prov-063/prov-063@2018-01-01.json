@@ -14,11 +14,11 @@
     "ev-16124",
     "ev-16125"
   ],
-  "coverage_status": "verified",
+  "coverage_status": "gap_unreconstructed",
   "has_transitional_rules": false,
   "transitional_note": "",
-  "sha256_signed": "db98ee6f0e3706fbbd040e805aaa35f2c04d8ab658bea9a8e5bd5a2da68b871a",
-  "signed_at": "2026-12-25T01:29:15Z",
-  "signed_by": "owner",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null,
   "sig_recipe": "nizamlex-redaction-v1"
 }

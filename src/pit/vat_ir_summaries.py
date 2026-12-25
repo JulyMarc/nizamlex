@@ -9,7 +9,9 @@ SUMMARY = {
         "(paragraph 5) was added on 1 July 2020.",
     ("6", "2020-07"): "Paragraph 5 ended with a sentence that denied the capital asset exclusion to natural persons registered "
         f"under {NO_SPECIAL} in Article 9. That sentence was deleted with the scheme.",
-    ("8", "2018-00"): "Paragraph 8 required the registration certificate to be displayed at the main place of business and its "
+    ("8", "2018-00"): "The original text of the Regulations. It had no paragraph 8, which requires the registration certificate to "
+        "be displayed.",
+    ("8", "2018-01"): "Paragraph 8 required the registration certificate to be displayed at the main place of business and its "
         "branches. It did not yet mention online stores.",
     ("9", "2018-00"): "Paragraph 7 treated anyone who made or intended to make a real estate supply as carrying on an economic "
         "activity, unless the property was used, or meant to be used, before the supply as the permanent home of that person "
@@ -141,7 +143,9 @@ SUMMARY = {
         "ten persons and also excludes heavy equipment and emergency vehicles.",
     ("51", "2018-00"): "Paragraph 11 lists non-taxable and incidental uses for which input tax can still be deducted in proportion. "
         "The list did not yet include occasional exempt real estate supplies (now item c).",
-    ("53", "2018-00"): "There was no rule on invoices under the special registration scheme for real estate suppliers (then paragraph 10).",
+    ("53", "2018-00"): "The original text of the Regulations. It had no paragraph 9, which requires an invoice with the simplified "
+        "details in every case not covered by the other paragraphs.",
+    ("53", "2018-01"): "There was no rule on invoices under the special registration scheme for real estate suppliers (then paragraph 10).",
     ("53", "2020-07"): "Paragraph 10 let a real estate supplier under the special registration scheme authorise the Authority or an "
         "approved body to issue the invoice. It was deleted on 4 October 2020.",
     ("53", "2020-10a"): "The text before e-invoicing. Paragraph 1 did not yet name sole establishments, exports, supplies between "
@@ -166,7 +170,9 @@ SUMMARY = {
     ("62", "2018-00"): "There were no special return procedures for persons under the special registration scheme (then paragraph 3).",
     ("62", "2020-07"): "Paragraph 3 set special return procedures for persons under the special registration scheme, including returns "
         "filled in beforehand by the Authority. It was deleted on 4 October 2020.",
-    ("63", "2018-00"): "Paragraph 2 let a taxable person that had overstated the tax due correct the tax return at any time. The "
+    ("63", "2018-00"): "Paragraph 3 let a taxable person correct an error in the next return if the net tax difference was not less "
+        "than SAR 5,000. The resolution published on 12 January 2018 changed this to less than SAR 5,000.",
+    ("63", "2018-01"): "Paragraph 2 let a taxable person that had overstated the tax due correct the tax return at any time. The "
         "present text uses a later return. Under paragraph 3 net errors below SAR 5,000 could be corrected in the next return.",
     ("63", "2020-10a"): "Net errors below SAR 5,000 could be corrected in the next return (paragraph 3). The limit rose to SAR 15,000 "
         "in 2023.",
@@ -181,7 +187,9 @@ SUMMARY = {
         "could be kept for one more year. The next text allows a guarantee for tax obligations in general, doubles "
         "the base for non-residents without a tax representative, lets the Authority set limits and other methods of "
         "calculation, and allows repeated renewal.",
-    ("66", "2018-00"): "Any taxable person could appoint a third party to store its records. The next text limits this to residents "
+    ("66", "2018-00"): "Paragraph 3(b) required data entered in the computer system to be in Arabic. The next text says in Arabic "
+        "where possible, without prejudice to other laws.",
+    ("66", "2018-01"): "Any taxable person could appoint a third party to store its records. The next text limits this to residents "
         "and a third party established in the Kingdom, and requires non-residents without a tax representative to "
         "appoint such a third party.",
     ("66", "2019-07"): "Under paragraph 3 a computer system or server holding the records had to be physically in the Kingdom, but a"

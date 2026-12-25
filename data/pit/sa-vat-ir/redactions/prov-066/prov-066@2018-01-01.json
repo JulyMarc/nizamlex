@@ -13,11 +13,11 @@
   "source_amendment_event_ids": [
     "ev-16133"
   ],
-  "coverage_status": "verified",
+  "coverage_status": "gap_unreconstructed",
   "has_transitional_rules": false,
   "transitional_note": "",
-  "sha256_signed": "157cb7ae43b80f2e79f4cd0625fba4fe793289e2f085a976453d0e8642bdf3fb",
-  "signed_at": "2026-12-25T01:29:15Z",
-  "signed_by": "owner",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null,
   "sig_recipe": "nizamlex-redaction-v1"
 }

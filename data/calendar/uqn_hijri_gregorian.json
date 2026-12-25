@@ -196,6 +196,14 @@
         "kind": "official_publication",
         "note": "Counted from 12/10/1446 = 10 April 2025."
       }
+    },
+    {
+      "hijri": "1439/04/25",
+      "gregorian": "2018-01-12",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Header of Umm Al-Qura issue 4706."
+      }
     }
   ]
 }
