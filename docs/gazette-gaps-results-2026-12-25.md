@@ -55,7 +55,7 @@ Checked by opening the pages, except where marked "snippet".
 | Question | Result |
 |---|---|
 | A/638: issue, text | Not found. New: High Order 52746 of 18/9/1441H is cited for the same rise in Ministry of Finance circular 72637 of 25/10/1441H (copy on a law firm's site) |
-| 24/10/1441H | 16 June 2020: the day the press linked the gazette website's PDF with the 15% changes, `uqn.gov.sa/lang/ar/pdf/viewer/1592317096660501700/1592317199000`. Likely the web publication date; the link answered 404 on 2026-12-25 and the Internet Archive was offline |
+| 24/10/1441H | 16 June 2020: the day the press linked the gazette website's PDF with the 15% changes, `uqn.gov.sa/lang/ar/pdf/viewer/1592317096660501700/1592317199000`. Likely the web publication date; the link answered 404 on 2026-12-25; the Internet Archive has the viewer page (21 June 2020) but not the file `/pdfs/1592317096660501700/1592317199000/file.pdf` |
 | 9-3-19: 18 or 26 July 2019 | The gazette's website carried it before print. Al-Watan had the text on 17 July 2019, 18:24. 17 or 18 July stays open; ZATCA's 18 July is kept. Neon's "issue 4788" was not confirmed: the resolution is on p. 16 of issue 4789, and its number was not found in the text layer of 4788 |
 | 7-2-20 published itself; further resolutions | Not found |
 | Correction to issue 4667 | Not found |
