@@ -166,12 +166,16 @@
     },
     "sa-cit-law": {
       "act_name_en": "Income Tax Law",
-      "pdf_source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/IncomeTaxRegulations.aspx",
-      "pdf_local_path": "data/raw/zatca/cit_law_ar.pdf",
-      "pdf_sha256": "",
-      "snapshot_date": "2026-12-22",
-      "last_verified_by": "NZML-051 Phase 2B wave, sa-tax-ref corpus",
-      "amendments": []
+      "pdf_source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/%D9%86%D8%B8%D8%A7%D9%85%20%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AF%D8%AE%D9%84.pdf",
+      "pdf_local_path": "data/raw/zatca/cit_law_zatca_ar.pdf",
+      "pdf_sha256": "792c338a2f359651326626ee5d5f2e6d9cc764a874122d4c1f5a8c52d16a4ff1",
+      "snapshot_date": "2026-12-25",
+      "last_verified_by": "NZML-106: all 69 articles compared with ZATCA's PDF of 13 October 2024",
+      "amendments": [],
+      "status_note": {
+        "en": "Royal Decree M/1 of 15/1/1425H, as amended by M/113 and M/131 (1438H), M/70 (1439H), M/52 and M/153 (1441H). Articles 44–55 (natural gas investment tax) were repealed by M/70 of 11/7/1439H.",
+        "ar": "المرسوم الملكي م/1 وتاريخ 15/1/1425هـ، وتعديلاته بالمراسيم م/113 وم/131 (1438هـ) وم/70 (1439هـ) وم/52 وم/153 (1441هـ). وأُلغيت المواد من 44 إلى 55 (ضريبة استثمار الغاز الطبيعي) بالمرسوم م/70 وتاريخ 11/7/1439هـ."
+      }
     },
     "sa-cit-ir": {
       "act_name_en": "Income Tax Implementing Regulations",

@@ -1,6 +1,6 @@
 # MEMORY — nizamlex.com
 
-**2026-12-25:** NZML-098 and 111 (VAT IR, 161 versions) signed and live, deploy `2ed0c096`. NZML-112: gazette pages of six acts seen, dates confirmed; notes to VAT Law Art 49 and VAT IR Art 10 (180 days for tax groups) changed in code, **not deployed**. Waiting for the owner: re-sign Art 49, RETT wording. Gazette issues are fetched from ncar.gov.sa/um-elqura through the Jeddah VM into `data/raw/uqn_issues/` (gitignored). Next: 106, 100, 096, then 108-110.
+**2026-12-25:** Live deploy `24d23236`: VAT Law Art 49 (old text) corrected and re-signed, notes to Art 49 and VAT IR Art 10. NZML-106 (Income Tax Law) done in code, **not deployed: waits for the owner's word**. Current ZATCA text of that law: `data/raw/zatca/cit_law_zatca_ar.pdf` (October 2024); the GSTC copy of 2019 is out of date. Waiting for the owner: deploy of 106, RETT wording, Google's answer on `docs/google-task-gazette-gaps-2026-12-25.md`. Gazette issues are fetched from ncar.gov.sa/um-elqura through the Jeddah VM into `data/raw/uqn_issues/` (gitignored). Next: 100, 096, then 108-110.
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
 Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as

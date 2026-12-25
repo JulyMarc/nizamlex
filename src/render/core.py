@@ -1322,6 +1322,25 @@ def render_updates(lang: str) -> str:
     entries = [
         (
             "2026-12-25",
+            t(lang, "Income Tax Law: Articles 2 and 66 brought up to date, whole text cleaned",
+              "نظام ضريبة الدخل: تحديث المادتين 2 و66 وتنقيح النص كاملًا"),
+            t(
+                lang,
+                "We compared all 69 articles with ZATCA's edition of October 2024. Two articles showed wording that had been replaced in 2020. Article 2(a) now carries the text of Royal Decree "
+                "M/153, which excepts certain shares in listed resident companies, and Article 66(a) the text of Royal Decree M/52 on "
+                "objections to the Authority's decisions. We also corrected the withholding rates list in Article 68, the formula "
+                "in Article 70 and the date in Article 81, removed headings and footnotes that had slipped into Articles 19, 21, "
+                "43, 67 and 81, and restored missing spaces. The page now states that Articles 44–55 were repealed. The number of the "
+                "Transfer Pricing resolution, 6-1-19, was printed backwards in two acts.",
+                "قارنّا المواد الـ69 جميعها بنسخة الهيئة الصادرة في أكتوبر 2024. وكانت مادتان تعرضان نصًا استُبدل في عام 2020. تعرض الفقرة (أ) من المادة 2 الآن نص المرسوم الملكي م/153 الذي يستثني "
+                "حصصًا معينة في الشركات المقيمة المدرجة، والفقرة (أ) من المادة 66 نص المرسوم الملكي م/52 بشأن الاعتراض على قرارات "
+                "الهيئة. وصححنا قائمة أسعار الاستقطاع في المادة 68 والمعادلة في المادة 70 والتاريخ في المادة 81، وحذفنا عناوين وحواشي "
+                "تسربت إلى المواد 19 و21 و43 و67 و81، وأعدنا المسافات الناقصة. وتوضح الصفحة الآن أن المواد من 44 إلى 55 ملغاة. "
+                "وكان رقم قرار تعليمات تسعير المعاملات (6-1-19) معكوسًا في نصين.",
+            ),
+        ),
+        (
+            "2026-12-25",
             t(lang, "Checked against the official gazette; VAT Law Article 49 corrected",
               "مراجعة على الجريدة الرسمية وتصحيح المادة 49 من نظام ضريبة القيمة المضافة"),
             t(

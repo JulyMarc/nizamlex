@@ -204,6 +204,22 @@
         "kind": "official_publication",
         "note": "Header of Umm Al-Qura issue 4706."
       }
+    },
+    {
+      "hijri": "1441/11/05",
+      "gregorian": "2020-06-26",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "M/153 signing date. Umm Al-Qura issue 4838, page 4, dates 1441/11/12 to 3 July 2020, seven days later in the same month."
+      }
+    },
+    {
+      "hijri": "1441/11/12",
+      "gregorian": "2020-07-03",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Umm Al-Qura issue 4838, page 4: Friday 12 Dhu al-Qa'dah 1441 = 3 July 2020."
+      }
     }
   ]
 }

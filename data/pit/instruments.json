@@ -82,7 +82,8 @@
         "notes": [
           "ZATCA's VAT Law page gives publication as 1438/11/04 and BOE 1440/03/21; the header of the issue says 1438/11/05.",
           "All 53 articles were compared with the gazette by eye on 2026-12-25: the first texts agree, except the old Article 49, where BOE prints «العل به» and the gazette «العلم به».",
-          "The decree has no commencement clause for its Income Tax and Excise amendments."
+          "The decree has no commencement clause for its Income Tax and Excise amendments.",
+          "ZATCA's edition of the Income Tax Law (PDF of 13 October 2024, notes 23, 26 and 27) applies the changes to its Articles 56, 66 and 67 from 2018-01-01."
         ]
       },
       "sources": [
@@ -225,6 +226,78 @@
           "path": "data/raw/uqn_issues/4813.pdf",
           "sha256": "998e9a77dbbb3de06430924311c00ad55ef0c841175c399a19bcec76ac891dfd",
           "supports": "Issue 4813 of 1441/05/15 = 2020-01-10, page 4: Cabinet Decision 287 and the decree; two clauses, no commencement clause; read on the page image"
+        }
+      ]
+    },
+    {
+      "instrument_id": "RD-M153-1441",
+      "kind": "royal_decree",
+      "decree_number": "M/153",
+      "hijri_date": "1441/11/05",
+      "gregorian_date": "2020-06-26",
+      "gazette": {
+        "uqn_issue_no": 4838,
+        "pub_date_hijri": "1441/11/12",
+        "pub_date_gregorian": "2020-07-03"
+      },
+      "effective_from_hijri": "1441/11/12",
+      "effective_from_gregorian": "2020-07-03",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "The decree has two clauses and no commencement clause, so the gazette publication date is used (default rule of Art 71, Basic Law of Governance).",
+      "source_url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/23576008-1ce4-4685-ac3e-a9a700f2cb02/1",
+      "effects": [
+        {
+          "act_id": "sa-cit-law",
+          "kind": "amends",
+          "provision_ids": [
+            "sa-cit-law:prov-002"
+          ]
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "Replaces Article 2(a) as amended by M/131 of 1438/12/29. BOE's note prints the same text.",
+          "ZATCA's edition gives no start date for this change, while it gives one for the changes of M/131 and M/70. EY wrote on 13 July 2020 that the effective date had not been announced."
+        ]
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4838.pdf",
+          "sha256": "bb800f4fdf14cafdab48d48b3af60c5f6f86f71c383ca78088a375733090d618",
+          "supports": "Issue 4838 of 1441/11/12 = 2020-07-03, page 4: Cabinet Decision 687 and the decree with the new Article 2(a); read on the page image"
+        },
+        {
+          "publisher": "BOE",
+          "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/23576008-1ce4-4685-ac3e-a9a700f2cb02/1",
+          "access": "cached",
+          "path": "data/raw/boe/income-tax-law/ar.html",
+          "sha256": "48c36f2637b9633504cc2f5967c647da79eac77f47add50d5362eae375a91ab3",
+          "supports": "Note to Article 2: replaced by M/153 of 1441/11/05"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/%D9%86%D8%B8%D8%A7%D9%85%20%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9%20%D8%A7%D9%84%D8%AF%D8%AE%D9%84.pdf",
+          "access": "cached",
+          "path": "data/raw/zatca/cit_law_zatca_ar.pdf",
+          "sha256": "792c338a2f359651326626ee5d5f2e6d9cc764a874122d4c1f5a8c52d16a4ff1",
+          "supports": "Consolidated Law, PDF of 13 October 2024: cover and note 3 name M/153 of 1441/11/05; Article 2(a) has the same text as the gazette"
+        },
+        {
+          "publisher": "EY",
+          "url": "https://globaltaxnews.ey.com/news/2020-5973-saudi-arabia-exempts-investment-of-oil-and-hydrocarbon-producing-companies-into-saudi-listed-companies",
+          "access": "opened",
+          "supports": "M/153 issued on 26 June 2020; exempts oil and hydrocarbon producers' shares in listed companies and their subsidiaries"
         }
       ]
     },

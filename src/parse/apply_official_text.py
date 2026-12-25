@@ -44,6 +44,26 @@ EXPECTED: dict[str, dict[str, tuple[str, str]]] = {
     "sa-rett-ir": {},
     "sa-zakat-decree-m40": {},
     "sa-excise-law": {},
+    # First import: GSTC's PDF of 2019. Every article was compared with ZATCA's edition of October 2024
+    # (data/raw/zatca/cit_law_zatca_ar.pdf): only spelling differs. Articles 2(a) and 66(a) also match the gazette
+    # (issue 4838, page 4, and issue 4813, page 4).
+    "sa-cit-law": {
+        "2": ("0", "وتستثنى من ذلك الحصص المملوكة بشكل مباشر أو غير مباشر للأشخاص العاملين في إنتاج الزيت والمواد الهيدروكربونية "
+                   "في شركات الأموال المقيمة المدرجة في السوق المالية السعودية، والحصص المملوكة بشكل مباشر أو غير مباشر لهذه "
+                   "الشركات في شركات الأموال"),
+        "13": ("0", ""),  # a zero typed for a full stop, as in Articles 2, 60 and 68
+        "19": ("الموارد الطبيعية", ""),  # second line of the title
+        "21": ("18 الفصل السادس قواعد المحاسبة الضريبية", ""),  # footnote mark and the next chapter heading
+        "43": ("الفصل العاشر ضريبة استثمار الغاز الطبيعي (المواد من الرابعة والأربعون إلى الخامسة والخمسون من الفصل العاشر ألغيت "
+               "بالمرسوم الملكي رقم (م/70) وتاريخ 11/7/1439ه)", ""),
+        "60": ("0", ""),
+        "66": ("أأأيييجولللللللممممممننندررهاااااابببةةةظخخخثثإئغطى", "ففش"),
+        "67": ("الفصل الثالث عشر تحصيل الضرائب", ""),
+        "68": ("0", ""),
+        "70": ("", "ة"),  # «السن» for «السنة» and «فرض» for «تفرض» are slips of the PDF; BOE has the full words
+        "76": ("", "ت"),
+        "81": ("26 نشر بجريدة أم القرى في عددها رقم 3990 وتاريخ 11/3/1425ه", ""),  # footnote of Article 80
+    },
     "sa-vat-ir": {"36bis": ("", "4")},  # paragraph number missing in the consolidated PDF, printed in the table of changes
     "sa-gstc-committee-rules": {},
     "sa-gstc-rules": {  # the raw text was read from a scan: OCR slips, stamps, and one definition left out of Article 1
@@ -61,13 +81,20 @@ TITLES = {"sa-einvoicing-reg": {"3": "المادة 3: الأشخاص الخاض�
     "4": "البند 4: متطلبات وآليات التحقق من مطابقة الحلول التقنية للمواصفات والمتطلبات، وإصدار أختام التشفير، والرمز "
          "التعريفي المُحدد لأختام التشفير (Cryptographic Stamp Identifier)",
     "5": "البند 5: حفظ السجلات والفواتير الإلكترونية والإشعارات الإلكترونية والبيانات المتعلقة بها"}, "gcc-vat-agreement": {
-    "69": "المادة 69: استرداد الضريبة للحكومات الأجنبية والمنظمات الدولية والهيئات والبعثات الدبلوماسية"}}
+    "69": "المادة 69: استرداد الضريبة للحكومات الأجنبية والمنظمات الدولية والهيئات والبعثات الدبلوماسية"}, "sa-cit-law": {
+    "19": "المادة 19: مصاريف المسح الجيولوجي والأعمال التمهيدية لاستخراج الموارد الطبيعية",
+    "41": "المادة 41: نقل ملكية أصول من شركة الأشخاص إلى شريك فيها:", "61": "المادة 61: حق الهيئة في المعلومات:",
+    "67": "المادة 67: تشكيل واختصاصات لجان الاعتراض الابتدائية والاستئنافية", "70": "المادة 70: تسديد الضريبة على دفعات معجلة:",
+    "77": "المادة 77: غرامات التأخير والغش:"}}
 # Saudi Arabia applies the Agreement from the day its own VAT Law took effect (Article 79(3)).
 EFFECTIVE = {"gcc-vat-agreement": "2018-01-01", "sa-rett-law": "2025-04-10", "sa-rett-ir": "2025-04-10",
-             "sa-gstc-committee-rules": "2023-10-27", "sa-gstc-rules": "2024-05-24", "sa-excise-law": "2017-06-11",
+             "sa-gstc-committee-rules": "2023-10-27", "sa-gstc-rules": "2024-05-24", "sa-excise-law": "2017-06-11", "sa-cit-law": "2004-07-30",
              "sa-zakat-decree-m40": "1985-03-23"}  # the day the decree was signed; its gazette date was not found
 # Articles whose current text started later than the act.
-ARTICLE_EFFECTIVE = {"sa-excise-law": {"25": "2017-07-28", "27": "2020-01-10"}}
+ARTICLE_EFFECTIVE = {
+    "sa-excise-law": {"25": "2017-07-28", "27": "2020-01-10"},
+    # M/113, M/131 and M/70: start dates from the notes in ZATCA's edition of October 2024.
+    "sa-cit-law": dict.fromkeys(("1", "6", "7", "8", "9", "10", "17", "20", "21", "43", "56", "61", "67"), "2018-01-01")}
 # Names and sources that were wrong in the first import: both dispute acts carried the names of older documents.
 ACT_FIELDS = {
     "sa-gstc-committee-rules": {
@@ -81,7 +108,8 @@ ACT_FIELDS = {
 }
 # act -> {article: instrument that set its current text}; the dates are read from data/pit/instruments.json.
 SET_BY = {"sa-einvoicing-res": {**dict.fromkeys("2456789", "GD-19821-1442"), "1": "GD-62738-1443", "3": "GD-62738-1443",
-                                "annex1": "GD-62738-1443", "annex2": "GD-63631-1444"}}
+                                "annex1": "GD-62738-1443", "annex2": "GD-63631-1444"},
+          "sa-cit-law": {"2": "RD-M153-1441", "66": "RD-M52-1441"}}
 # Group of changes in data/texts/vat-ir-history -> the resolution that made them.
 VAT_IR_GROUPS = {
     "2018-00": "BR-3839-1438", "2018-01": "BR-2-4-17-1439", "2019-07": "BR-9-3-19-1440", "2020-07": "BR-7-2-20-1441", "2020-10a": "BR-1-5-20-1442",
@@ -114,8 +142,23 @@ ENGLISH = {
     "sa-gstc-rules": [(  # the definition that the raw Arabic text had lost
         r"(is a party\.)\n(?=Work Rules:)",
         r"\1\nThe Rules: the Rules and Procedures of the Zakat, Tax and Customs Settlement Committees.\n")],
+    "sa-cit-law": [
+        (r"(owned directly or indirectly by persons working in oil and hydrocarbon materials production)\.\n", r"\1. Excepted from this are "
+         "shares owned directly or indirectly by persons working in oil and hydrocarbon materials production in resident capital "
+         "companies listed on the Saudi stock market, and shares owned directly or indirectly by those companies in capital companies.\n"),
+        (r"^Natural Resources A\.", "A."),
+        (r"(?s)\n\nChapter Ten Natural Gas Investment Tax.*", ""),
+        (r"(?s)^A\. It is permissible for one against whom a penalty decision.*?(?=\n\nB\.)", "A. A person in respect of whom the Authority has "
+         "issued a decision may object to it in accordance with the working rules of the committees for the resolution of tax "
+         "violations and disputes."),
+        (r"\(a, b, d, and w\)", "(a, b, d, and f)"),
+        (r" \(published in Umm Al-Qura newspaper in its issue number 3990 and dated 11/3/1425 AH\)", "")],
     "gcc-vat-agreement": [(r"(?s)\n\nThis Agreement was drawn up in Arabic on 27/2/1438H.*", "")],
 }
+
+
+# Acts without a file in data/texts: the PDF text layer turned the resolution number around.
+REPLACE = {act: ("(19-1-6)", "(6-1-19)") for act in ("sa-tp-bylaws", "sa-zakat-ir")}
 
 
 def read_texts(act_id: str, lang: str = "ar") -> dict[str, str]:
@@ -135,6 +178,10 @@ def effective_dates(act_id: str) -> dict[str, str]:
 
 def main(act_id: str) -> int:
     path = ROOT / "data" / "extracted" / f"{act_id}.phase2a.json"
+    if act_id in REPLACE:
+        path.write_text(path.read_text(encoding="utf-8").replace(*REPLACE[act_id]), encoding="utf-8")
+        print(f"{act_id}: resolution number checked")
+        return 0
     data, texts = json.loads(path.read_text(encoding="utf-8")), read_texts(act_id)
     english = read_texts(act_id, "en") if (ROOT / "data" / "texts" / f"{act_id}.en.txt").exists() else {}
     dates = effective_dates(act_id)
