@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-007@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-007",
+  "display_number": "7",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- للشخص المقيم في المملكة غير الملزم بالتسجيل وفقًا لأحكام الاتفاقية والنظام، أن يتقدم إلى الهيئة بطلب تسجيل في أي من الحالات الآتية:\nأ) إذا بلغت قيمة توريدات الشخص أو مصاريفه خلال الاثني عشر شهرًا السابقة مبلغًا لا يقل عن حد التسجيل الاختياري.\nب) إذا كان من المتوقع ألا تقل قيمة توريداته أو مصاريفه خلال الاثني عشر شهرًا اللاحقة عن حد التسجيل الاختياري.\n2- لأغراض التسجيل الاختياري، يتم حساب قيمة التوريدات أو المصاريف السنوية للشخص المقيم وفقًا لأحكام الاتفاقية والنظام.\n3- للهيئة بناءً على طلب يقدمه طالب التسجيل، الموافقة على اعتبار التسجيل نافذًا من أي تاريخ سابق أو لاحق، شريطة أن يكون مقدم الطلب مؤهلًا للتسجيل في ذلك التاريخ.\n",
+  "body_en": "1. A person resident in the Kingdom who is not obligated to register in accordance with the provisions of the Agreement and the Law may submit an application for registration to the Authority in any of the following cases:\n\na) If the value of the person's supplies or expenses during the preceding twelve months amounted to not less than the voluntary registration threshold.\n\nb) If the value of the person's supplies or expenses during the following twelve months is expected to be not less than the voluntary registration threshold.\n\n2. For the purposes of voluntary registration, the value of the annual supplies or expenses of the resident person shall be calculated in accordance with the provisions of the Agreement and the Law.\n\n3. The Authority may, upon a request submitted by the applicant for registration, agree to treat the registration as effective from any earlier or later date, provided that the applicant is eligible for registration on that date.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16009"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

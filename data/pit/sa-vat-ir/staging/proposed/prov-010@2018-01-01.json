@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-010@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-010",
+  "display_number": "10",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- يجوز لشخصين اعتباريين أو أكثر تقديم طلب تسجيل كمجموعة ضريبية لأغراض ضريبة القيمة المضافة في المملكة، إذا استوفوا المتطلبات الآتية:\nأ) أن يكون كلا منهم مقيما في المملكة ويمارس نشاطا اقتصاديا.\nب) امتلاك خمسون في المئة (50%) أو أكثر من رأس المال لكل شخص اعتباري، أو السيطرة على خمسين في المائة (50%) أو أكثر من حقوق التصويت أو الملكية لكل الأشخاص الاعتبارية المملوكة من نفس الشخص أو المجموعة، وفي أي من الحالات السابقة، وسواء بشكل مباشر أو غير مباشر.\nج) أن يكون أحدهم على الأقل خاضعا للضريبة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Two or more legal persons could register as a tax group if each was resident and carried on an economic activity, 50% or more of the capital, votes or ownership was held by the same person or group, and at least one of them was a taxable person. The bars on members in customs suspension zones, in another tax group or eligible for refunds were added in 2025.",
+  "source_amendment_event_ids": [
+    "ev-16018"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

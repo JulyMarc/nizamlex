@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-058@2020-10-04",
+  "provision_id": "sa-vat-ir:prov-058",
+  "display_number": "58",
+  "effective_from_hijri": "1442/02/17",
+  "effective_from_gregorian": "2020-10-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- تحدد الفترة الضريبية للأشخاص الخاضعين للضريبة الذين تتجاوز قيمة توريداتهم السنوية الخاضعة للضريبة مبلغ أربعين مليون (40,000,000) ريال، خلال الاثني عشر شهرًا السابقة بمدة شهر.\n2- تحدد الفترة الضريبية للأشخاص الآخرين الخاضعين للضريبة، بمدة ثلاثة أشهر.\n3- للأشخاص الخاضعين للضريبة الذين لا تتجاوز قيمة توريداتهم السنوية الخاضعة للضريبة، القيمة الواردة في الفقرة الأولى، أن يقدموا طلبًا إلى الهيئة لاستخدام الفترة الضريبية الشهرية.\n4- عند الموافقة على طلب الشخص الخاضع للضريبة باستخدام الفترة الضريبية الشهرية تصدر الهيئة إشعارًا يتضمن تاريخ بدء نفاذ التغيير، ويعد تاريخ النفاذ هو بداية الفترة الضريبية التي تلي الفترة التي منحت فيها الموافقة.\n5- للشخص الخاضع للضريبة الذي استخدم الفترة الضريبية الشهرية لمدة سنتين، أن يقدم طلبًا إلى الهيئة لاستخدام فترة ضريبة مدتها ثلاثة أشهر، شريطة ألا تتجاوز قيمة توريداته السنوية الخاضعة للضريبة لآخر اثني عشر شهرًا، القيمة المقررة في الفقرة الأولى من هذه المادة في تاريخ تقديم الطلب.\n6- عند الموافقة على طلب الشخص الخاضع للضريبة باستخدام فترة ضريبية مدتها ثلاثة أشهر، تصدر الهيئة إشعارًا يتضمن تاريخ نفاذ التعديل، ويكون تاريخ بدء النفاذ هو بداية الفترة الضريبية اللاحقة للفترة التي منحت فيها الموافقة.\n7- في الحالات التي توجه فيها الهيئة الشخص الخاضع للضريبة إلى استخدام فترة ضريبية معينة، فعليها إصدار إشعارًا يوضح به تاريخ بداية العمل بتلك الفترة الضريبية.\n",
+  "body_en": "1. The Tax Period for Taxable Persons whose annual taxable supplies exceed the value of forty million (40,000,000) riyals during the preceding twelve months shall be set at a period of one month.\n\n2. The Tax Period for other Taxable Persons shall be set at a period of three months.\n\n3. Taxable Persons whose annual taxable supplies do not exceed in value the amount stated in the first paragraph may submit an application to the Authority to use the monthly Tax Period.\n\n4. Upon approval of the Taxable Person's application to use the monthly Tax Period, the Authority shall issue a notice including the date on which the change takes effect, and the effective date shall be the beginning of the Tax Period following the period in which the approval was granted.\n\n5. A Taxable Person who has used the monthly Tax Period for a period of two years may submit an application to the Authority to use a Tax Period of three months, provided that the value of the Taxable Person's annual taxable supplies for the last twelve months does not exceed the value prescribed in the first paragraph of this Article on the date of submission of the application.\n\n6. Upon approval of the Taxable Person's application to use a Tax Period of three months, the Authority shall issue a notice including the effective date of the amendment, and the date on which it takes effect shall be the beginning of the Tax Period subsequent to the period in which the approval was granted.\n\n7. In cases where the Authority directs the Taxable Person to use a particular Tax Period, it must issue a notice specifying the date on which that Tax Period begins to apply.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16114"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

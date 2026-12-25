@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-030@2020-10-04",
+  "provision_id": "sa-vat-ir:prov-030",
+  "display_number": "30",
+  "effective_from_hijri": "1442/02/17",
+  "effective_from_gregorian": "2020-10-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- مع مراعاة أي أحكام أخرى في هذه اللائحة، تعفى من ضريبة القيمة المضافة التوريدات الآتية:\nأ) توريد العقار، سواء كان سكني أو تجاري أو زراعي أو أرض فضاء مطورة أو غير مطورة، على سبيل نقل ملكيته أو التصرف به كمالك.\nب) توريد العقار السكني على سبيل التأجير أو الترخيص.\n2- لأغراض هذه المادة فإن العقار السكني يقصد به مقر أو مكان إقامة مصمم لأن يشغله البشر بشكل دائم، ويشمل ذلك:\nأ) العقار الثابت غير المنقول المستعمل أو المراد استعماله كمنزل مثل البيوت والشقق والوحدات السكنية.\nب) العقارات الأخرى المراد منها أن يكون المسكن الرئيسي لشخص بما في ذلك المأوى السكني للطلاب وتلاميذ المدارس.\n3- دون إخلال بما ورد في الفقرتين الأولى والثانية من هذه المادة، لا يعد عقارًا سكنيًا لأغراض هذه المادة أي فندق أو نزل أو مساكن للضيوف أو استراحات أو المأوى المخدوم أو أي مبان أخر مصممة لتقديم مأوى مؤقت للزوار أو المسافرين.\n4- تشمل العقارات السكنية ما يقع ضمن الحدود الملحقة نظاميًا بالممتلكات والعقارات بما في ذلك الحدائق والمواقف الخاصة والمساحات أو أي ملحقات أخرى تعد جزءًا دائمًا من العقار.\n",
+  "body_en": "1. Subject to any other provisions in these Regulations, the following supplies shall be exempt from Value Added Tax:\n\na) The supply of real estate, whether residential, commercial, agricultural or vacant land, developed or undeveloped, by way of transfer of its ownership or disposal of it as owner.\n\nb) The supply of residential real estate by way of lease or licence.\n\n2. For the purposes of this Article, residential real estate means a dwelling or place of residence designed to be occupied by people on a permanent basis, and includes:\n\na) Fixed immovable real estate used or intended to be used as a home, such as houses, apartments and residential units.\n\nb) Other real estate intended to be the principal residence of a person, including residential accommodation for students and school pupils.\n\n3. Without prejudice to the provisions of paragraphs one and two of this Article, any hotel, inn, guest house, rest house, serviced accommodation or any other buildings designed to provide temporary accommodation to visitors or travellers shall not be regarded as residential real estate for the purposes of this Article.\n\n4. Residential real estate includes what falls within the boundaries legally appurtenant to the properties and real estate, including gardens, private parking spaces, areas or any other appurtenances that are regarded as a permanent part of the real estate.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16055"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

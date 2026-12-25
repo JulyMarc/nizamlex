@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-030@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-030",
+  "display_number": "30",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-10-03",
+  "body_ar": "1- مع مراعاة أي أحكام أخرى في هذه اللائحة، يعفى من ضريبة القيمة المضافة توريد العقار السكني على سبيل التأجير أو الترخيص.\n2- لأغراض هذه المادة فإن العقار السكني يقصد به مقر أو مكان إقامة مصمم لأن يشغله البشر بشكل دائم، ويشمل ذلك:\nأ) العقار الثابت غير المنقول المستعمل أو المراد استعماله كمنزل مثل البيوت والشقق والوحدات السكنية.\nب) العقارات الأخرى المراد منها أن يكون المسكن الرئيسي لشخص بما في ذلك المأوى السكني للطلاب وتلاميذ المدارس.\n3- دون إخلال بما ورد في الفقرتين الأولى والثانية من هذه المادة، لا يعد عقارًا سكنيًا لأغراض هذه المادة أي فندق أو نزل أو مساكن للضيوف أو استراحات أو المأوى المخدوم أو أي مبان أخر مصممة لتقديم مأوى مؤقت للزوار أو المسافرين.\n4- تشمل العقارات السكنية ما يقع ضمن الحدود الملحقة نظاميًا بالممتلكات والعقارات بما في ذلك الحدائق والمواقف الخاصة والمساحات أو أي ملحقات أخرى تعد جزءًا دائمًا من العقار.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Only the lease or licence of residential real estate was exempt. The article was called \"Leasing or licensing residential real estate\". Transfers of real estate became exempt on 4 October 2020.",
+  "source_amendment_event_ids": [
+    "ev-16054"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

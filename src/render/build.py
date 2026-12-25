@@ -132,7 +132,7 @@ from boe_consolidated import (
 # Acts whose text never changed: one version per article in data/pit (docs/pit-vat-group-plan-2026-12-24.md).
 PIT_SINGLE_VERSION_ACTS = ("sa-einvoicing-reg", "gcc-vat-agreement", "sa-rett-law", "sa-rett-ir",
                            "sa-gstc-committee-rules", "sa-gstc-rules")
-PIT_AMENDED_ACTS = ("sa-einvoicing-res", "sa-excise-law")  # several versions, shown like those of the VAT Law
+PIT_AMENDED_ACTS = ("sa-einvoicing-res", "sa-excise-law", "sa-vat-ir")  # several versions, shown like those of the VAT Law
 
 
 def main() -> None:

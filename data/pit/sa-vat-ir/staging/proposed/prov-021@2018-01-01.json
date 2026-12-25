@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-021@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-021",
+  "display_number": "21",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لأغراض تحديد الدولة التي تم فيها التوريد وفقًا لأحكام الاتفاقية والنظام، يعد المورد بمثابة موردًا خاضعًا للضريبة أو العميل بمثابة عميلًا خاضعًا للضريبة في الحالات التي يكون فيها هذا الشخص مسجلًا لأغراض ضريبة القيمة المضافة في الدولة العضو الواقع فيها مقر إقامته في تاريخ حدوث التوريد. يعد العميل الخاضع للضريبة في المملكة كونه مطالبًا بالتسجيل، عميلًا خاضعًا للضريبة لأغراض تنفيذ الأحكام الواردة في الاتفاقية.\n2- لأغراض النظام وهذه اللائحة، على الشخص الخاضع للضريبة الذي يقوم بعمل توريد لسلع أو خدمات إلى عميل خاضع للضريبة في دولة عضو أخرى، أن يحصل على رقم التعريف الضريبي لذلك العميل الصادر من تلك الدولة العضو على أن يكون الرقم ساري المفعول في تاريخ حدوث التوريد، مع مراعاة الفقرة الثالثة من هذه المادة.\n3- على المورد الذي لا يستطيع الحصول على رقم التعريف الضريبي المطلوب بموجب الفقرة الثانية من هذه المادة، أن يحدد مكان التوريد على أساس أن العميل ليس عميلًا خاضعًا للضريبة، إلى أن يحصل على الرقم الساري لذلك العميل في تاريخ حدوث التوريد.\n4- في الحالات التي يكون فيها المورد أو العميل مؤسسًا في أكثر من دولة عضو، فإن الدولة الأكثر ارتباطًا بأي توريد تعد هي الدولة التي يقيم فيها ذلك الشخص فيما يتعلق بذلك التوريد.\n",
+  "body_en": "1. For the purposes of determining the State in which the supply took place in accordance with the provisions of the Agreement and the Law, the supplier shall be considered a taxable supplier, or the customer a Taxable Customer, in cases where that Person is registered for Value Added Tax purposes in the Member State in which their place of residence is located on the date on which the supply occurs. A customer who is subject to Tax in the Kingdom by reason of being required to register shall be considered a Taxable Customer for the purposes of implementing the provisions contained in the Agreement.\n\n2. For the purposes of the Law and these Regulations, a Taxable Person who makes a supply of goods or services to a Taxable Customer in another Member State must obtain the Tax Identification Number of that customer issued by that Member State, provided that the number is valid on the date on which the supply occurs, subject to paragraph 3 of this Article.\n\n3. A supplier who is unable to obtain the Tax Identification Number required under paragraph 2 of this Article must determine the place of supply on the basis that the customer is not a Taxable Customer, until the supplier obtains the number valid for that customer on the date on which the supply occurs.\n\n4. In cases where the supplier or the customer is established in more than one Member State, the State most closely connected with any supply shall be considered to be the State in which that Person resides in respect of that supply.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16044"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

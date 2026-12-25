@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-060@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-060",
+  "display_number": "60",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يجوز للهيئة أن تسمح للشخص الخاضع للضريبة بسداد الضريبة والغرامات والرسوم المستحقة على أقساط، إذا قدم الشخص الخاضع للضريبة أدلة تثبت أنه غير قادر على سداد الضريبة عند استحقاقها أو تبين أنه سيتعرض لصعوبات في حال سدادها دفعة واحدة.\n2- لسداد الضريبة والغرامات والرسوم المستحقة على أقساط، يجب على الخاضع للضريبة تقديم طلب إلى الهيئة يرفق معه المستندات المؤيدة، ويجب أن يحدد في الطلب المبالغ المستحقة والفترات الضريبية ذات الصلة والأسباب التي تحول دون السداد في الميعاد أو المواعيد المقررة.\n3- على الهيئة إصدار إشعار إلى الشخص الخاضع للضريبة بقبول الطلب أو رفضه خلال عشرين (20) يومًا من تاريخ استلامه.\n4- يحدد الإشعار بالقبول قيمة وتاريخ استحقاق كل قسط والفترة أو الفترات الضريبية ذات الصلة بالقسط. ويجب أن يذكر الشخص الخاضع للضريبة الفترة أو الفترات الضريبية مع كل قسط يسدده. وتخصص المبالغ المحصلة وفقًا لما تم النص عليه بالفقرة السابعة من المادة التاسعة والخمسين من هذه اللائحة.\n5- لا تمتد تواريخ استحقاق جميع الأقساط المستحقة في أي ترتيب سداد معتمد لفترة تزيد عن اثني عشر (12) شهراً، ولمجلس إدارة الهيئة تمديد المدة لأكثر من اثني عشر شهرًا وفق ضوابط معينة تصدر بموجب قرار مستقل.\n6- عند عدم قيام الشخص الخاضع للضريبة بسداد قسطين أو وجدت الهيئة أنه مما يعد لزامًا للحفاظ على الدخل العام للمملكة، فللهيئة إلغاء قرارها بالسداد على أقساط، وإشعار الشخص الخاضع للضريبة بذلك، وفي هذه الحالة يلتزم الشخص الخاضع للضريبة بسداد الرصيد المتبقي عليه فورًا.\n7- لا يؤثر تمديد مدة السداد بموجب هذه المادة على التزام الشخص الخاضع للضريبة بسداد أي غرامة تأخير يفرضها النظام ولائحته التنفيذية عن فترة التمديد التي منحت له.\n",
+  "body_en": "1. The Authority may permit the Taxable Person to pay the Tax, fines and charges due in instalments, if the Taxable Person submits evidence proving that the Taxable Person is unable to pay the Tax when it falls due, or it becomes apparent that the Taxable Person will face difficulties if it is paid in a single payment.\n\n2. In order to pay the Tax, fines and charges due in instalments, the Taxable Person must submit an application to the Authority accompanied by the supporting documents, and the application must specify the amounts due, the relevant Tax Periods and the reasons preventing payment on the prescribed date or dates.\n\n3. The Authority must issue a notice to the Taxable Person accepting or rejecting the application within twenty (20) days from the date of its receipt.\n\n4. The notice of acceptance shall specify the value and due date of each instalment and the Tax Period or Tax Periods to which the instalment relates. The Taxable Person must state the Tax Period or Tax Periods with each instalment paid. The amounts collected shall be allocated in accordance with the provisions of the seventh paragraph of Article 59 of these Regulations.\n\n5. The due dates of all instalments due under any approved payment arrangement shall not extend for a period exceeding twelve (12) months, and the Authority's Board of Directors may extend the period to more than twelve months in accordance with specific rules issued pursuant to a separate decision.\n\n6. Where the Taxable Person fails to pay two instalments, or the Authority finds that it is necessary in order to preserve the public revenue of the Kingdom, the Authority may cancel its decision on payment in instalments and notify the Taxable Person thereof, and in this case the Taxable Person shall be obliged to pay the remaining balance due immediately.\n\n7. The extension of the payment period pursuant to this Article shall not affect the Taxable Person's obligation to pay any late payment fine imposed by the Law and its Implementing Regulations for the extension period granted to the Taxable Person.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16119"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

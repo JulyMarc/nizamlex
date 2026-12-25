@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-075@2023-06-23",
+  "provision_id": "sa-vat-ir:prov-075",
+  "display_number": "75",
+  "effective_from_hijri": "1444/12/05",
+  "effective_from_gregorian": "2023-06-23",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يجوز للأشخاص الخاضعين للضريبة التقدم بطلب إلى الهيئة بإعطاء رأيها أو قرار تفسيري بشأن تفسير النظام أو هذه اللائحة في سياق النشاط الاقتصادي الحالي أو المزمع للشخص الخاضع للضريبة. يجب تقديم الطلب خطيًا وأن يحدد الشخص الخاضع للضريبة ما إذا كان يرغب أن يكون القرار متاحًا للجمهور أم لا.\n2- للهيئة حسب تقديرها أن تقدم رأيًا أو أن تصدر قرارًا تفسيريًا بناءً على طلب مقدم لها، وتنظر الهيئة في الطلب على ضوء ما يلي:\nأ) درجة تعقيد المسألة وتوفر الموارد لدى الشخص الخاضع للضريبة لمقابلة المسألة موضوع الطلب.\nب) ما إذا كان الطلب بإصدار قرار مطلوب إتاحته للجمهور من عدمه، والمنفعة الناتجة لصالح الأشخاص الخاضعين الآخرين عن إصدار رأي أو قرار في موضوع الطلب.\nج) مستوى المعلومات المتوفرة في الطلب فيما يتعلق بالنشاط الاقتصادي الحالي أو المزمع، بحيث تتيح للهيئة إصدار قرار تفسيري يعد دقيقًا بالنسبة إلى تطبيق أحكام النظام أو هذه اللائحة على ذلك النشاط الاقتصادي.\nد) القيمة المتوقعة وانتظامية الوقائع أو المعاملات ذات الصلة.\nه) توفر الموارد لدى الهيئة للاستجابة للطلب.\n3- تقوم الهيئة بإصدار القرار التفسيري، وعند قيامها بذلك لا تكشف الهيئة عن هوية الشخص الخاضع للضريبة ولا التفاصيل التي يمكن من واقعها التعرف على شخصيته أو هويته.\n4- يجوز للهيئة حسب تقديرها أن تقوم بإصدار قرار تفسيري عام، من أجل إعطاء الإرشاد في تطبيق النظام أو هذه اللائحة، دون أن يكون هناك طلب من شخص خاضع معين.\n",
+  "body_en": "1. Taxable Persons may submit an application to the Authority to give its opinion or an interpretive decision regarding the interpretation of the Law or these Regulations in the context of the current or intended Economic Activity of the Taxable Person. The application must be submitted in writing, and the Taxable Person must specify whether or not they wish the decision to be available to the public.\n\n2. The Authority may, at its discretion, provide an opinion or issue an interpretive decision based on an application submitted to it, and the Authority shall consider the application in light of the following:\n\na) The degree of complexity of the matter and the availability of resources to the Taxable Person to address the matter that is the subject of the application.\n\nb) Whether or not the application is for the issuance of a decision required to be made available to the public, and the benefit accruing to other Taxable Persons from the issuance of an opinion or decision on the subject of the application.\n\nc) The level of information available in the application in relation to the current or intended Economic Activity, such that it enables the Authority to issue an interpretive decision that is considered accurate with respect to the application of the provisions of the Law or these Regulations to that Economic Activity.\n\nd) The expected value and regularity of the relevant facts or transactions.\n\ne) The availability of resources to the Authority to respond to the application.\n\n3. The Authority shall issue the interpretive decision, and in doing so the Authority shall not disclose the identity of the Taxable Person or the details from which their personality or identity could be recognised.\n\n4. The Authority may, at its discretion, issue a general interpretive decision, in order to give guidance on the application of the Law or these Regulations, without there being an application from a specific Taxable Person.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16153"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

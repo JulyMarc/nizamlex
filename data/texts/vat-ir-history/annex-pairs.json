@@ -3197,12 +3197,12 @@
    "pages": [
     130
    ],
-   "group": "2020-10a",
+   "group": "2021-12",
    "markers": [
     210
    ],
    "heading_marker": null,
-   "dated_by": "own footnote",
+   "dated_by": "editions 6 and 7 still print the old text; footnote 210 names resolution 1-5-20",
    "before": [
     "2 - إذا تحققت إحدى الحالات الواردة في الفقرة الأولى من",
     "المادة الأربعين من هذه اللائحة بعد إصدار فاتورة ضريبية",
@@ -5459,6 +5459,21 @@
     "الضريبة الأساسية قبل التعديل وذلك عن كافة التوريدات التي",
     "تتم بموجب ذلك العقد حتى تاريخ انقضاء العقد أو تجديده أو",
     "حلول 30 يونيو 2021 م، أيها أسبق."
+   ]
+  },
+  {
+   "i": 176,
+   "article": "15",
+   "pages": [],
+   "group": "2025-04",
+   "markers": [],
+   "heading_marker": null,
+   "dated_by": "not in the annex. The old sentence stands in the gazette of 2017 and in the editions of June 2020, October 2020, October 2021 and November 2021; the lists of changes of 2022 and 2023 do not touch Article 15; ZATCA's guide to Resolution 01-06-24 (section 2.4) says that it rewrote the rule on deemed supplies",
+   "before": [
+    "1 - يعد التوريد المفترض للسلع أو الخدمات التي يقوم بها الشخص الخاضع للضريبة، كتوريد لسلع أو لخدمات يقوم به الشخص الخاضع للضريبة لقاء مقابل كجزء من نشاطه الاقتصادي، ما لم يتم النص على خلاف ذلك في هذه المادة."
+   ],
+   "after": [
+    "1 - يعد الخاضع للضريبة وكأنه قام بمعاملة توريد لسلع أو لخدمات في حالات التوريد المفترض المنصوص عليها في الاتفاقية والنظام واللائحة، ما لم يتم النص على خلاف ذلك في هذه المادة."
    ]
   }
  ]

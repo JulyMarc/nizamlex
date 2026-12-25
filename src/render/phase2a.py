@@ -44,7 +44,6 @@ from core import (
     special_act_banner,
     t,
     translation_badge,
-    edition_history_note,
 )
 from pit_viewer import article_versions_html, earlier_version_html, editions_html, law_date_picker
 
@@ -142,6 +141,8 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
     )
 
     # Body: articles inline
+    pit = enriched.get("pit") or {}
+    act_start = min((v["effective_from_gregorian"] for vs in pit.values() for v in vs), default="")
     body_blocks = []
     translate_attr = ' translate="no"' if lang == "ar" else ""
     dir_attr = "rtl" if lang == "ar" else "ltr"
@@ -164,7 +165,7 @@ def render_phase2a_act_page(enriched: dict, lang: str, all_decisions: dict | Non
             f'<span class="anchor">#</span>'
             f"</h3>"
             f'<div class="body" lang="{lang}" dir="{dir_attr}"{translate_attr}>{esc(body)}</div>'
-            f'{earlier_version_html((enriched.get("pit") or {}).get(a["article_number"], []), lang)}'
+            f'{earlier_version_html(pit.get(a["article_number"], []), lang, act_start)}'
             f'{rel}'
             "</article>"
         )
@@ -309,6 +310,10 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         f'<div class="cite-text">{cite_text}</div></div>'
     )
 
+    versions = (enriched.get("pit") or {}).get(n, [])
+    jump = history_jump_button(lang, "versions") if len(versions) > 1 else \
+        history_jump_button(lang) if art.get("amendments") and not act.get("edition") else ""
+
     schema = {
         "@context": "https://schema.org",
         "@type": "Legislation",
@@ -350,7 +355,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         + "</p>"
         + '<article class="article-page">'
         + f'<p class="title-sup">{esc(act_crumb)}</p>'
-        + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{history_jump_button(lang) if art.get("amendments") else ""}</h1>'
+        + f'<h1>{esc(title_short)} {_boe_status_pill(art.get("status") or "current", lang) if art.get("amendments") else ""}{jump}</h1>'
         + special_act_banner(lang, act["id"], k)
         + consolidation_banner(lang, act["id"])
         + source_meta_line(lang, {"official_source": act["official_source"]}, act["effective_date"], edition=act.get("edition") or art.get("version_label") or act.get("version_label"))
@@ -362,7 +367,7 @@ def render_phase2a_article_page(art: dict, enriched: dict, lang: str, all_decisi
         # royal_decree + decree_date_hijri off the enriched act record; when
         # act ships without them (ZATCA PDF origin), the block renders
         # "Original text" without a decree label.
-        + ((edition_history_note(lang) if art.get("amendments") else "") if act.get("edition") else
+        + ("" if act.get("edition") else  # the versions above replace the history block
            _article_history_html(art, act, lang) + _boe_amendment_timeline_html(art.get("amendments") or [], lang))
         + related_decisions_inline(art.get("related_decisions") or [], all_decisions or {}, lang)
         + cite_html

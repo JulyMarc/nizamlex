@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-042@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-042",
+  "display_number": "42",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يعفى من الضريبة المتعلقات الشخصية والهدايا التي يحملها المسافرون ضمن أمتعتهم الشخصية، وفقًا لنظام الجمارك الموحد ولائحته التنفيذية المطبق في المملكة.\n2- يعفى من الضريبة استيراد المعدات للأشخاص ذوي الاحتياجات الخاصة في الحالات التي تكون فيها هذه المعدات واردة في قرار يصدر من مجلس الإدارة.\n3- في الحالات التي يكون فيها الشخص الخاضع للضريبة مخولًا بسداد الضريبة على الواردات من خلال الإقرار الضريبي، لا يسري الإعفاء الضريبي على السلع المستوردة التي تم إعفاؤها من الرسوم الجمركية وفقًا لنظام الجمارك الموحد، إلا على السلع التي تقرر مصلحة الجمارك أو أي مصلحة مماثلة في دولة عضو أخرى، أن الرسوم الجمركية بالنسبة لها لم تكن واجبة التحصيل عند الاستيراد.\n",
+  "body_en": "1. Personal belongings and gifts carried by travellers in their personal luggage shall be exempt from the tax, in accordance with the Unified Customs Law and its Implementing Regulations applied in the Kingdom.\n\n2. The import of equipment for persons with special needs shall be exempt from the tax in cases where such equipment is listed in a decision issued by the Board of Directors.\n\n3. In cases where the Taxable Person is authorised to pay the tax on imports through the Tax Return, the tax exemption shall not apply to imported goods which have been exempted from customs duties in accordance with the Unified Customs Law, except for goods in respect of which the Customs Department, or any similar department in another Member State, determines that the customs duties were not collectible upon import.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16083"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

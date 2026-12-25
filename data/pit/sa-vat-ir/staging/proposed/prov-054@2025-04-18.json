@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-054@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-054",
+  "display_number": "54",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- إذا تحققت إحدى الحالات الواردة في الفقرة الأولى من المادة الأربعين من هذه اللائحة، بعد إصدار الفاتورة الضريبية، وكان المبلغ المبين كضريبة محملة في تلك الفاتورة الضريبية يتجاوز الضريبة المستحقة عن التوريد، فإنه يجب على الشخص الخاضع للضريبة أن يزود العميل بإشعار دائن.\n2- إذا تحققت إحدى الحالات الواردة في الفقرة الأولى من المادة الأربعين من هذه اللائحة، بعد إصدار الفاتورة الضريبية، وكان المبلغ الموضح كضريبة محملة في تلك الفاتورة الضريبية أقل من الضريبة المستحقة عن التوريد، فإنه يجب على الشخص الخاضع للضريبة أن يزود العميل بإشعار مدين.\n3- بخلاف الحالات الواردة في الفقرة الأولى من المادة الأربعين من هذه اللائحة، للشخص الخاضع للضريبة الذي أصدر فاتورة ضريبية واكتشف وجود خطأ في بياناته أو بيانات العميل المذكورة في الفاتورة، أن يزود العميل بإشعار مدين أو دائن - بحسب الحال - يتم بموجبه تصحيح بيانات تلك الفاتورة، على أن يحتفظ كل من المورد والعميل بالفاتورة الضريبية والإشعار المدين أو الدائن المصدر بموجب هذه الفقرة للوفاء بالتزاماتهم الضريبية المنصوص عليها في النظام وهذه اللائحة.\n4- يجب أن تتضمن الإشعارات الدائنة أو المدينة التي يتم إصدارها وفقًا لهذه المادة كافة التفاصيل المطلوبة بموجب المادة الثالثة والخمسين من هذه اللائحة وبحسب طبيعة الفاتورة الضريبية المتعلقة بتلك الإشعارات، ويجب أن تتضمن تلك الإشعارات الإشارة بشكل واضح - وفقًا لما تحدده الهيئة - إلى الفاتورة أو الفواتير الضريبية السابق إصدارها والمتعلقة بها.\n5- وفيما عدا ذلك يجب أن يضمن أي إشعار دائن أو مدين على المعلومات المطلوبة وفق المادة الثالثة والخمسين من هذه اللائحة وأن يتم إظهار ذلك في الفاتورة الضريبية المقابلة.\n6- يجب على الخاضع للضريبة إصدار الاشعارات الدائنة و / أو المدينة الواجب إصدارها وفق أحكام هذه المادة، في موعد أقصاه خمسة عشر (15) يومًا من الشهر التالي من تاريخ وقوع أي من الحالات التي يجب بموجبها إصدار الاشعار.\n",
+  "body_en": "1. If one of the cases set out in paragraph one of Article 40 of these Regulations occurs after the issue of the Tax Invoice, and the amount shown as Tax charged in that Tax Invoice exceeds the Tax due on the supply, the Taxable Person must provide the customer with a credit note.\n\n2. If one of the cases set out in paragraph one of Article 40 of these Regulations occurs after the issue of the Tax Invoice, and the amount shown as Tax charged in that Tax Invoice is less than the Tax due on the supply, the Taxable Person must provide the customer with a debit note.\n\n3. Other than in the cases set out in paragraph one of Article 40 of these Regulations, a Taxable Person who has issued a Tax Invoice and discovered an error in his details or the customer's details stated in the invoice may provide the customer with a debit or credit note - as the case may be - by which the details of that invoice are corrected, provided that both the supplier and the customer retain the Tax Invoice and the debit or credit note issued pursuant to this paragraph in order to fulfil their Tax obligations stipulated in the Law and these Regulations.\n\n4. Credit or debit notes issued in accordance with this Article must contain all the details required under Article 53 of these Regulations, according to the nature of the Tax Invoice to which those notes relate, and those notes must contain a clear reference - in accordance with what the Authority specifies - to the previously issued Tax Invoice or Tax Invoices to which they relate.\n\n5. Except for the foregoing, any credit or debit note must include the information required in accordance with Article 53 of these Regulations, and this must be shown in the corresponding Tax Invoice.\n\n6. The Taxable Person must issue the credit and/or debit notes required to be issued in accordance with the provisions of this Article no later than the fifteenth (15th) day of the month following the date of occurrence of any of the cases in which the note must be issued.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16108"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

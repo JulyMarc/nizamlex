@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-023@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-023",
+  "display_number": "23",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لأغراض تطبيق الاتفاقية والنظام، يشمل العقار ما يلي:\nأ) أي مساحة أرض محددة يمكن أن ينشأ عليها حقوق ملكية أو حيازة أو غيرها من الحقوق العينية.\nب) أي أبنية أو إنشاءات هندسية أقيمت بصورة دائمة على أرض.\nج) أي تركيبات أو معدات تشكل جزءًا ثابتًا أو ألحقت بشكل دائم بمبنى أو هيكل إنشائي أو عمل هندسي.\n2- لأغراض تطبيق الاتفاقية والنظام، تعد الخدمات ذات الصلة بالعقار هي الخدمات التي تؤثر على مساحة العقار أو ترتبط بمساحة محددة من العقار. تشمل هذه الخدمات على سبيل المثال لا الحصر:\nأ) منح أي حق في العقار أو التنازل عنه أو تركه.\nب) منح أو التنازل عن أو ترك أي حق شخصي في مطالبة أو تلقي منح أي مصلحة أو حق في العقار.\nج) منح أو التنازل عن أو ترك ترخيص بشغل عقار أو أي حق تعاقدي يمكن ممارسته على العقار أو بالنسبة إليه، بما يشمل تقديم أو تأجير واستئجار مأوى للنوم في فندق، أو مؤسسة مشابهة.\nد) أي أعمال تشييد أو هدم أو تحويل أو إعادة تشييد أو تعديل أو توسعة أو إصلاح أو صيانة للعقار.\nه) الخدمات التي يوردها وكلاء العقارات ومنظمو المزادات والمعماريون وفنيو المساحة والمهندسون وغيرهم ممن يقوموا بمهام وأعمال تتعلق بالعقارات.\n3- لأغراض تطبيق الاتفاقية والنظام، لا تعد الخدمات ذات الصلة بالعقارات الواقعة خارج المملكة بمثابة خدمات عقارية داخلها.\n",
+  "body_en": "1. For the purposes of applying the Agreement and the Law, real estate includes the following:\n\na) Any specific area of land over which rights of ownership or possession or other rights in rem may be created.\n\nb) Any buildings or engineering structures permanently erected on land.\n\nc) Any fixtures or equipment which form a fixed part of, or have been permanently attached to, a building, structure or engineering work.\n\n2. For the purposes of applying the Agreement and the Law, services related to real estate are services which affect the area of the real estate or are connected with a specific area of the real estate. These services include, by way of example and not limitation:\n\na) The grant, assignment or surrender of any right in real estate.\n\nb) The grant, assignment or surrender of any personal right to claim or to receive the grant of any interest or right in real estate.\n\nc) The grant, assignment or surrender of a licence to occupy real estate or any contractual right exercisable over or in relation to real estate, including the provision, letting and renting of sleeping accommodation in a hotel or similar establishment.\n\nd) Any works of construction, demolition, conversion, reconstruction, alteration, extension, repair or maintenance of real estate.\n\ne) Services supplied by real estate agents, auctioneers, architects, surveyors, engineers and others who carry out tasks and works relating to real estate.\n\n3. For the purposes of applying the Agreement and the Law, services related to real estate located outside the Kingdom shall not be considered real estate services within it.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16046"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

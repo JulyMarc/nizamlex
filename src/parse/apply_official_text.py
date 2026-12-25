@@ -44,6 +44,7 @@ EXPECTED: dict[str, dict[str, tuple[str, str]]] = {
     "sa-rett-ir": {},
     "sa-zakat-decree-m40": {},
     "sa-excise-law": {},
+    "sa-vat-ir": {},
     "sa-gstc-committee-rules": {},
     "sa-gstc-rules": {  # the raw text was read from a scan: OCR slips, stamps, and one definition left out of Article 1
         "1": ("", "ءإاااااااااااابةةةةتتتجججخددرررزسضعععفققككللللللللممنوووووووييييي"),
@@ -81,6 +82,14 @@ ACT_FIELDS = {
 # act -> {article: instrument that set its current text}; the dates are read from data/pit/instruments.json.
 SET_BY = {"sa-einvoicing-res": {**dict.fromkeys("2456789", "GD-19821-1442"), "1": "GD-62738-1443", "3": "GD-62738-1443",
                                 "annex1": "GD-62738-1443", "annex2": "GD-63631-1444"}}
+# Group of changes in data/texts/vat-ir-history -> the resolution that made them.
+VAT_IR_GROUPS = {
+    "2018-00": "BR-3839-1438", "2019-07": "BR-9-3-19-1440", "2020-07": "BR-7-2-20-1441", "2020-10a": "BR-1-5-20-1442",
+    "2020-10b": "BR-6-5-20-1442", "2021-11": "BR-06-02-21-1443", "2021-12": "BR-7-2-21-1443",
+    "2022-12": "BR-05-09-22-1444", "2023-06": "BR-01-04-23-1444", "2025-04": "BR-01-06-24-1446"}
+SET_BY["sa-vat-ir"] = {key: VAT_IR_GROUPS[group] for key, group in json.loads(
+    (ROOT / "data" / "texts" / "vat-ir-history" / "current-text-starts.json").read_text(encoding="utf-8")).items()}
+SET_BY["sa-vat-ir"]["79"] = "BR-2-3-20-1441"  # paragraph 10
 # Words that the English PDF splits at line ends, and list numbers it breaks.
 ENGLISH = {
     "sa-rett-ir": [  # found by the independent review of 2026-12-24

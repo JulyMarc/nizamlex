@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-043@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-043",
+  "display_number": "43",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-10-03",
+  "body_ar": "1- على الشخص الخاضع للضريبة عند استيراد السلع أن يقدم رقم تعريفه الضريبي إلى مصلحة الجمارك.\n2- تقوم مصلحة الجمارك بإصدار بيان إلى الشخص الخاضع للضريبة عن كل شهر يقوم فيه بعمل استيراد سلع، وتبين فيه قيمة السلع المستوردة وقيمة الضريبة التي تم تحصيلها عنها، ويجوز إتاحة البيان آليًا.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "There was no paragraph 3, which makes tax on imported goods payable on importation and lets the Board postpone payment by up to thirty days in set cases.",
+  "source_amendment_event_ids": [
+    "ev-16084"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

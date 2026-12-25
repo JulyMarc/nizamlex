@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-017@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-017",
+  "display_number": "17",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- لا يعد قيام الشخص الخاضع للضريبة بنقل سلع وخدمات تشكل جزءا من نشاطه الاقتصادي بمثابة توريد لسلع وخدمات من قبل ذلك الشخص، شريطة توافر كلا مما يلي:\nأ) أن تكون السلع والخدمات التي تم نقلها قابلة للتشغيل كنشاط اقتصادي بذاتها، وأن يستعمل المتلقي تلك السلع والخدمات مباشرة بعد الانتقال لمزاولة نفس النشاط الاقتصادي.\nب) أن يكون المتلقي شخص خاضع للضريبة أو سوف يصبح شخصا خاضعا للضريبة نتيجة لعملية النقل.\nج) أن يتفق المورد والمتلقي كتابةً على أنهما يرغبان في أن يعد النقل نقلا لنشاط اقتصادي لأغراض هذه اللائحة.\n2- عند حدوث نقل نشاط اقتصادي حسب التاريخ المتفق عليه في العقد، فإن الشخص الخاضع للضريبة المتلقي يحل محل المورد فيما يتعلق بأي حقوق والتزامات قد تنشأ في المستقبل فيما يتصل بأغراض النظام وهذه اللائحة.\n3- في الحالات التي يؤدي فيها نقل النشاط الاقتصادي إلى نشوء التزام على المورد أو المتلقي بالتسجيل أو إلغاء التسجيل، يجب إشعار الهيئة بذلك خلال ثلاثين (30) يومًا من تاريخ النقل.\n4- على مورد النشاط الاقتصادي تقديم نسخ من جميع السجلات المتعلقة بذلك النشاط التي يلزم حفظها بموجب النظام إلى متلقي النشاط الاقتصادي.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "The transfer of an economic activity was not a supply if the goods and services transferred could operate as an activity by themselves, the recipient continued that activity at once, and the recipient was or became a taxable person. The duty to notify the Authority, and the rule that a transfer missing any condition is a taxable supply, were added in 2025.",
+  "source_amendment_event_ids": [
+    "ev-16035"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

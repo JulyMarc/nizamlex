@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-045@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-045",
+  "display_number": "45",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- ما لم يختار الشخص الخاضع للضريبة احتساب صافي الضريبة المستحقة عن الفترة الضريبية على أساس المحاسبة النقدية وفقًا للمادة السادسة والأربعين من هذه اللائحة، أو ما لم يقدم الشخص الخاضع للضريبة السلع المؤهلة المستعملة وفقًا للمادة الثامنة والأربعين من هذه اللائحة، فإن صافي الضريبة المستحقة على الشخص الخاضع للضريبة فيما يتعلق بالفترة الضريبية تحتسب من خلال طرح إجمالي ضريبة المدخلات، بما في ذلك ضريبة المدخلات على الواردات المسموح بها للشخص الخاضع للضريبة خلال الفترة الضريبية، من إجمالي ضريبة المخرجات المستحقة عن كافة التوريدات الخاضعة للضريبة التي يقدمها الشخص الخاضع للضريبة في المملكة خلال الفترة الضريبية. وتعرف طريقة الحساب هذه بالطريقة المحاسبية وفقًا لأساس الفاتورة.\n2- يجري حساب الضريبة عن قيمة التوريدات التي تشمل ضريبة القيمة المضافة من خلال تطبيق المعادلة الآتية:\nالضريبة = المقابل × [معدل الضريبة ÷ (100% + معدل الضريبة)]\nحيث يعبر عن معدل الضريبة بالنسبة المئوية.\n",
+  "body_en": "1. Unless the Taxable Person elects to calculate the net Tax due for the Tax Period on the cash accounting basis in accordance with Article 46 of these Regulations, or unless the Taxable Person supplies eligible used goods in accordance with Article 48 of these Regulations, the net Tax due from the Taxable Person in respect of the Tax Period shall be calculated by subtracting the total Input Tax, including Input Tax on imports, allowed to the Taxable Person during the Tax Period, from the total Output Tax due on all Taxable Supplies made by the Taxable Person in the Kingdom during the Tax Period. This method of calculation is known as the accounting method on the invoice basis.\n\n2. Tax on the value of supplies that include Value Added Tax shall be calculated by applying the following formula:\n\nTax = Consideration × [Tax rate ÷ (100% + Tax rate)]\n\nWhere the Tax rate is expressed as a percentage.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16088"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

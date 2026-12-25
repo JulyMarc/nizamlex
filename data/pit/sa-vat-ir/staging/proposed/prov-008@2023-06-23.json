@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-008@2023-06-23",
+  "provision_id": "sa-vat-ir:prov-008",
+  "display_number": "8",
+  "effective_from_hijri": "1444/12/05",
+  "effective_from_gregorian": "2023-06-23",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يتم تقديم طلب التسجيل وفقًا للنموذج المعد من قبل الهيئة.\n2- يجب أن يحتوي طلب التسجيل على المعلومات الآتية كحد أدنى:\nأ) الاسم الاعتباري أو الطبيعي لمقدم الطلب والبيانات الشخصية إذا كان مقدم الطلب شخص طبيعي\nب) العنوان الفعلي لمكان الإقامة المعتاد أو مقر العمل.\nج) البريد الإلكتروني.\nد) رقم التعريف الإلكتروني الذي أصدرته الهيئة إن وجد.\nه) رقم السجل التجاري إن وجد.\nو) قيمة التوريدات أو المصروفات السنوية.\nز) تاريخ بدء سريان التسجيل أو أي تاريخ بديل للسريان تم التقدم به.\n3- للهيئة أن تطلب من مقدم الطلب تقديم أية مستندات مؤيدة لصحة المعلومات الواردة في الطلب ولأحقيته في التسجيل، في شكل ورقي أو إلكتروني، ويجب إمهاله مدة عشرين (20) يومًا على الأقل لغرض تمكينه من توفير المستندات.\n4- للهيئة رفض طلب التسجيل في حالة عدم صحة المعلومات الواردة في الطلب أو في حالة عدم أحقية مقدمه في التسجيل بموجب إشعار بالرفض.\n5- في حالة قبول الطلب، تصدر الهيئة شهادة تسجيل تتضمن تاريخ نفاذ التسجيل ورقم التعريف الضريبي وتقوم بإشعار مقدم الطلب بذلك.\n6- تحتفظ الهيئة بسجل يحتوي على كافة التفاصيل المتعلقة بجميع الأشخاص الخاضعين المسجلين في المملكة.\n7- على الشخص المسجل لدى الهيئة إشعارها في حال طرأ أي تغيير على معلومات طلب التسجيل، خلال عشرين (20) يومًا من تاريخ حدوث التغيير.\n8- يلتزم الشخص المقيم الخاضع للضريبة والمسجل لدى الهيئة بعرض شهادة التسجيل في مقر عمله الرئيسي وفروعه ومتاجره الإلكترونية بحيث تكون ظاهرة للعامة.\n",
+  "body_en": "1. The application for registration shall be submitted in accordance with the form prepared by the Authority.\n\n2. The application for registration must contain the following information as a minimum:\n\na) The legal or natural name of the applicant, and the personal data if the applicant is a natural person\n\nb) The physical address of the usual place of residence or place of business.\n\nc) The email address.\n\nd) The electronic identification number issued by the Authority, if any.\n\ne) The commercial register number, if any.\n\nf) The value of annual supplies or expenses.\n\ng) The effective date of registration or any alternative effective date applied for.\n\n3. The Authority may request the applicant to provide any documents supporting the accuracy of the information contained in the application and the applicant's entitlement to registration, in paper or electronic form, and the applicant must be granted a period of at least twenty (20) days for the purpose of enabling it to provide the documents.\n\n4. The Authority may reject the application for registration where the information contained in the application is incorrect or where the applicant is not entitled to registration, by means of a notice of rejection.\n\n5. Where the application is accepted, the Authority shall issue a registration certificate that includes the effective date of registration and the tax identification number, and shall notify the applicant thereof.\n\n6. The Authority shall maintain a register containing all details relating to all Taxable Persons registered in the Kingdom.\n\n7. A person registered with the Authority must notify it of any change to the information in the application for registration, within twenty (20) days from the date on which the change occurred.\n\n8. A resident Taxable Person registered with the Authority shall display the registration certificate at its principal place of business, its branches and its online stores in such a way that it is visible to the public.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16012"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

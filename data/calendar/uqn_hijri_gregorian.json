@@ -132,6 +132,70 @@
         "kind": "official_publication",
         "note": "Header of printed issue 4983 of Umm Al-Qura."
       }
+    },
+    {
+      "hijri": "1440/11/15",
+      "gregorian": "2019-07-18",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Umm Al-Qura calendar, counted back from the header of printed issue 4789 (23/11/1440 = 26 July 2019)."
+      }
+    },
+    {
+      "hijri": "1442/02/17",
+      "gregorian": "2020-10-04",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Resolution 1-5-20 (issue 4851 of 15/2/1442 = 2 October 2020) names Sunday 17/2/1442."
+      }
+    },
+    {
+      "hijri": "1442/03/27",
+      "gregorian": "2020-11-13",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Header of printed issue 4857 of Umm Al-Qura."
+      }
+    },
+    {
+      "hijri": "1443/03/26",
+      "gregorian": "2021-11-01",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Counted from 2/3/1443 = 8 October 2021 on the gazette page of Resolution 06-02-21, which names 1 November 2021."
+      }
+    },
+    {
+      "hijri": "1443/04/29",
+      "gregorian": "2021-12-04",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Counted from 7/4/1443 = 12 November 2021 on the gazette page of Resolution 7-2-21, which names 4 December 2021."
+      }
+    },
+    {
+      "hijri": "1444/05/05",
+      "gregorian": "2022-11-29",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Header of printed issue 4960 (15/5/1444 = 9 December 2022), counted back ten days."
+      }
+    },
+    {
+      "hijri": "1444/12/05",
+      "gregorian": "2023-06-23",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Gazette page of Resolution 01-04-23: 5/12/1444, 23 June 2023."
+      }
+    },
+    {
+      "hijri": "1446/10/20",
+      "gregorian": "2025-04-18",
+      "provenance": {
+        "kind": "official_publication",
+        "note": "Counted from 12/10/1446 = 10 April 2025."
+      }
     }
   ]
 }

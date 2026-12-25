@@ -1129,7 +1129,9 @@ class TestInstrumentRegistry(unittest.TestCase):
             gazette = i["gazette"]  # since 2021 the gazette publishes on its website before the printed issue
             pub = gazette.get("electronic_pub_date_gregorian") or gazette["pub_date_gregorian"] or i["gregorian_date"]
             self.assertLessEqual(i["gregorian_date"], pub)
-            self.assertLessEqual(pub, i["effective_from_gregorian"])
+            # In force before the printed issue: 9-3-19 by ZATCA's guide, 05-09-22 by its own clause 2.
+            if i["instrument_id"] not in ("BR-9-3-19-1440", "BR-05-09-22-1444"):
+                self.assertLessEqual(pub, i["effective_from_gregorian"])
         self.assertEqual(self.by_id["RD-M113-1438"]["effective_from_gregorian"], "2018-01-01")
         self.assertEqual(self.by_id["RO-A638-1441"]["effective_from_gregorian"], "2020-07-01")
 

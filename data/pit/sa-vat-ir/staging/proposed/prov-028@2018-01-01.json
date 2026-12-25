@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-028@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-028",
+  "display_number": "28",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- في الحالات التي يقوم فيها الشخص الخاضع للضريبة بعمل توريدات لسلع بينية من المملكة إلى شخص مقيم في دولة عضو أخرى فإن على الشخص الخاضع للضريبة الاحتفاظ بما يدل على نقل السلع إلى دولة المقصد.\n2- إذا لم يوجد لدى الشخص الخاضع للضريبة ما يدل على أن السلع قد تم نقلها خلال ستين (60) يومًا من حدوث التوريد، فعليه أن يعامل ذلك التوريد على أنه قد تم دون نقل أو إرسال من المملكة وذلك إلى حين الحصول على الدليل.\n3- لأغراض هذه المادة، يعد أي مما يلي دليلًا على النقل إلى دولة المقصد:\nأ) المستندات التجارية التي تبين هوية العميل ومكان تسليم السلع.\nب) مستندات النقل التي تدل على تسليم أو استلام السلع في دولة المقصد.\nج) البيان الجمركي إن وجد.\n4- للهيئة رفض المستندات التي قدمها الشخص الخاضع للضريبة إذا كانت لا تمثل دليلًا كافيًا على نقل السلع إلى دولة المقصد، ويعامل التوريد على أنه توريد تم دون نقل أو إرسال من المملكة وذلك إلى حين تقديم الدليل.\n5- عند تأسيس الخدمات الإلكترونية المنصوص عليها في الاتفاقية، للهيئة أن تطلب من الشخص الخاضع للضريبة إذا قام بتوريد بيني، أن يزود الهيئة بمعلومات تتعلق بعملية التوريد بغرض تسجيلها في النظام، وللهيئة أن تقرر صيغة النماذج الواجب التقيد بها لتقديم تلك المعلومات.\n",
+  "body_en": "1. In cases where the Taxable Person makes intra-Council States supplies of goods from the Kingdom to a person resident in another Member State, the Taxable Person must retain evidence of the transport of the goods to the state of destination.\n\n2. If the Taxable Person does not have evidence that the goods have been transported within sixty (60) days of the supply taking place, the Taxable Person must treat that supply as having been made without transport or dispatch from the Kingdom until such time as the evidence is obtained.\n\n3. For the purposes of this Article, any of the following shall be regarded as evidence of transport to the state of destination:\n\na) Commercial documents showing the identity of the customer and the place of delivery of the goods.\n\nb) Transport documents evidencing the delivery or receipt of the goods in the state of destination.\n\nc) The customs declaration, if any.\n\n4. The Authority may reject the documents provided by the Taxable Person if they do not constitute sufficient evidence of the transport of the goods to the state of destination, and the supply shall be treated as a supply made without transport or dispatch from the Kingdom until such time as the evidence is provided.\n\n5. Upon the establishment of the electronic services provided for in the Agreement, the Authority may require the Taxable Person, if the Taxable Person has made an intra-Council States supply, to provide the Authority with information relating to the supply transaction for the purpose of recording it in the system, and the Authority may determine the format of the forms that must be adhered to for providing that information.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16051"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

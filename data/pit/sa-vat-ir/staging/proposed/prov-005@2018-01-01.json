@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-005@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-005",
+  "display_number": "5",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- على كل شخص غير مقيم في المملكة وغير مسجل لدى الهيئة ويكون ملزمًا بسداد الضريبة عن التوريدات التي يقوم بها أو التي يستلمها في المملكة، أن يتقدم إلى الهيئة بطلب تسجيل خلال ثلاثين (30) يومًا من تاريخ أول توريد يكون فيه ملزمًا بسداد الضريبة عنه.\n2- يبدأ نفاذ التسجيل بموجب الفقرة الأولى من هذه المادة اعتبارًا من تاريخ أول توريد يكون فيه الشخص غير المقيم ملزمًا بسداد الضريبة عن التوريد.\n",
+  "body_en": "1. Every person who is not resident in the Kingdom and not registered with the Authority, and who is obligated to pay Tax in respect of supplies made or received by it in the Kingdom, must submit an application for registration to the Authority within thirty (30) days from the date of the first supply in respect of which it is obligated to pay Tax.\n\n2. Registration under paragraph one of this Article shall take effect from the date of the first supply in respect of which the non-resident person is obligated to pay Tax on the supply.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16005"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

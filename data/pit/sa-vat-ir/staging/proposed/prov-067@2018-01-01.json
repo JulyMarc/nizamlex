@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-067@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-067",
+  "display_number": "67",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- في الحالات التي يكون فيها شخص ما مسؤولًا بالتضامن مع الشخص الخاضع للضريبة عما يستحق عليه من ضرائب وغرامات وغيرها من المبالغ المستحقة وفقًا للاتفاقية والنظام، فإنه يجوز للهيئة أن تجري تقييمًا في حق ذلك الشخص فيما يتعلق بمبالغ الضريبة والغرامات المستحقة عن تلك المخالفة، ويجب أن يتضمن التقييم ما يلي:\nأ) مبلغ الضريبة المستحقة فيما يتعلق بتلك المخالفة.\nب) أي غرامة واجبة السداد.\nج) تاريخ استحقاق السداد.\n",
+  "body_en": "1. In cases where a person is jointly liable with the Taxable Person for the taxes, fines and other amounts due from the latter in accordance with the Agreement and the Law, the Authority may make an assessment against that person in respect of the amounts of tax and fines due for that violation, and the assessment must include the following:\n\na) The amount of tax due in respect of that violation.\n\nb) Any fine payable.\n\nc) The due date for payment.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16136"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

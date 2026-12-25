@@ -986,6 +986,551 @@
           "supports": "ZATCA edition of the same rules"
         }
       ]
+    },
+    {
+      "instrument_id": "BR-3839-1438",
+      "kind": "board_resolution",
+      "decree_number": "3839",
+      "hijri_date": "1438/12/14",
+      "gregorian_date": "2017-09-05",
+      "gazette": {
+        "uqn_issue_no": 4689,
+        "pub_date_hijri": "1439/01/02",
+        "pub_date_gregorian": "2017-09-22"
+      },
+      "effective_from_hijri": "1439/04/14",
+      "effective_from_gregorian": "2018-01-01",
+      "effective_from_basis": "local_law_commencement",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "No commencement clause. The Regulations apply with the VAT Law, from 1 January 2018.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "enacts"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4689.pdf",
+          "supports": "Issue 4689: full text, pages 4-17"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-2-4-17-1439",
+      "kind": "board_resolution",
+      "decree_number": "2-4-17",
+      "hijri_date": "1439/04/10",
+      "gregorian_date": "2017-12-28",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1439/04/14",
+      "effective_from_gregorian": "2018-01-01",
+      "effective_from_basis": "local_law_commencement",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Adopted four days before the VAT Law took effect; shown as part of the first text.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "Publication in Umm Al-Qura not found; the start date is inferred."
+        ],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+          "access": "cached",
+          "supports": "Text before and after the change; resolution number and date"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-9-3-19-1440",
+      "kind": "board_resolution",
+      "decree_number": "9-3-19",
+      "hijri_date": "1440/10/30",
+      "gregorian_date": "2019-07-03",
+      "gazette": {
+        "uqn_issue_no": 4789,
+        "pub_date_hijri": "1440/11/23",
+        "pub_date_gregorian": "2019-07-26"
+      },
+      "effective_from_hijri": "1440/11/15",
+      "effective_from_gregorian": "2019-07-18",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from publication. ZATCA's guide on services to non-GCC residents (section 7) gives 18 July 2019; the resolution was printed on 26 July 2019.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4789.pdf",
+          "supports": "Issue 4789: resolution, page 16; clause 3, in force from publication"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-On-Supplies-of-Services-to-Non-GCC-Residents-under-VAT-Provisions.pdf",
+          "access": "opened",
+          "supports": "Guideline on services to non-GCC residents, section 7: effective 18 July 2019"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-7-2-20-1441",
+      "kind": "board_resolution",
+      "decree_number": "7-2-20",
+      "hijri_date": "1441/08/12",
+      "gregorian_date": "2020-04-05",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": null,
+        "pub_date_gregorian": null
+      },
+      "effective_from_hijri": "1441/11/10",
+      "effective_from_gregorian": "2020-07-01",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from 1 July 2020, with Resolution 2-3-20.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "The commencement clause was seen for Resolution 2-3-20; for 7-2-20 the date rests on press reports."
+        ],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+          "access": "cached",
+          "supports": "Text before and after the change; resolution number and date"
+        },
+        {
+          "publisher": "Argaam",
+          "url": "https://www.argaam.com/ar/article/articledetail/id/1384284",
+          "access": "opened",
+          "supports": "In force from 1 July 2020"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-2-3-20-1441",
+      "kind": "board_resolution",
+      "decree_number": "2-3-20",
+      "hijri_date": "1441/10/17",
+      "gregorian_date": "2020-06-09",
+      "gazette": {
+        "uqn_issue_no": 4836,
+        "pub_date_hijri": "1441/10/27",
+        "pub_date_gregorian": "2020-06-19"
+      },
+      "effective_from_hijri": "1441/11/10",
+      "effective_from_gregorian": "2020-07-01",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from 1 July 2020.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "needs_uqn_confirmation",
+        "open_points": [
+          "The Ministry of Justice lists give 24 and 25 Shawwal 1441 for issue 4836; the printed page was not seen."
+        ],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "National Center for Archives and Records",
+          "url": "https://ncar.gov.sa",
+          "access": "opened",
+          "supports": "Original resolution; clause 2"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-1-5-20-1442",
+      "kind": "board_resolution",
+      "decree_number": "1-5-20",
+      "hijri_date": "1442/02/14",
+      "gregorian_date": "2020-10-01",
+      "gazette": {
+        "uqn_issue_no": 4851,
+        "pub_date_hijri": "1442/02/15",
+        "pub_date_gregorian": "2020-10-02"
+      },
+      "effective_from_hijri": "1442/02/17",
+      "effective_from_gregorian": "2020-10-04",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from Sunday 17/2/1442H.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4851.pdf",
+          "supports": "Issue 4851: resolution and texts, pages 14-16"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-6-5-20-1442",
+      "kind": "board_resolution",
+      "decree_number": "6-5-20",
+      "hijri_date": "1442/03/11",
+      "gregorian_date": "2020-10-28",
+      "gazette": {
+        "uqn_issue_no": 4857,
+        "pub_date_hijri": "1442/03/27",
+        "pub_date_gregorian": "2020-11-13"
+      },
+      "effective_from_hijri": "1442/03/27",
+      "effective_from_gregorian": "2020-11-13",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "The printed resolution has no commencement clause; the date of publication is used.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4857.pdf",
+          "supports": "Issue 4857: resolution, page 5"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-06-02-21-1443",
+      "kind": "board_resolution",
+      "decree_number": "06-02-21",
+      "hijri_date": "1443/02/26",
+      "gregorian_date": "2021-10-03",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": "1443/03/02",
+        "pub_date_gregorian": "2021-10-08"
+      },
+      "effective_from_hijri": "1443/03/26",
+      "effective_from_gregorian": "2021-11-01",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from 1 November 2021.",
+      "source_url": "https://www.uqn.gov.sa/details?p=18406",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=18406",
+          "access": "opened",
+          "supports": "Resolution; clause 2"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-7-2-21-1443",
+      "kind": "board_resolution",
+      "decree_number": "7-2-21",
+      "hijri_date": "1443/04/04",
+      "gregorian_date": "2021-11-09",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": "1443/04/07",
+        "pub_date_gregorian": "2021-11-12"
+      },
+      "effective_from_hijri": "1443/04/29",
+      "effective_from_gregorian": "2021-12-04",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from 4 December 2021.",
+      "source_url": "https://www.uqn.gov.sa/details?p=18580",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=18580",
+          "access": "opened",
+          "supports": "Resolution; clause 2"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=18579",
+          "access": "opened",
+          "supports": "Texts before and after"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-05-09-22-1444",
+      "kind": "board_resolution",
+      "decree_number": "05-09-22",
+      "hijri_date": "1444/05/05",
+      "gregorian_date": "2022-11-29",
+      "gazette": {
+        "uqn_issue_no": 4960,
+        "pub_date_hijri": "1444/05/15",
+        "pub_date_gregorian": "2022-12-09"
+      },
+      "effective_from_hijri": "1444/05/05",
+      "effective_from_gregorian": "2022-11-29",
+      "effective_from_basis": "explicit_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from the date of issue. It was published later, on 9 December 2022.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4960.pdf",
+          "supports": "Issue 4960: resolution, page 11; clause 2, in force upon issue"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-01-04-23-1444",
+      "kind": "board_resolution",
+      "decree_number": "01-04-23",
+      "hijri_date": "1444/11/26",
+      "gregorian_date": "2023-06-15",
+      "gazette": {
+        "uqn_issue_no": 4987,
+        "pub_date_hijri": "1444/12/05",
+        "pub_date_gregorian": "2023-06-23"
+      },
+      "effective_from_hijri": "1444/12/05",
+      "effective_from_gregorian": "2023-06-23",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "Clause 2: in force from publication.",
+      "source_url": "https://www.uqn.gov.sa/details?p=23145",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=23145",
+          "access": "opened",
+          "supports": "Resolution; clause 2"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://www.uqn.gov.sa/details?p=23146",
+          "access": "opened",
+          "supports": "Texts before and after"
+        }
+      ]
+    },
+    {
+      "instrument_id": "BR-01-06-24-1446",
+      "kind": "board_resolution",
+      "decree_number": "01-06-24",
+      "hijri_date": "1446/05/17",
+      "gregorian_date": "2024-11-19",
+      "gazette": {
+        "uqn_issue_no": null,
+        "pub_date_hijri": "1446/10/20",
+        "pub_date_gregorian": "2025-04-18"
+      },
+      "effective_from_hijri": "1446/10/20",
+      "effective_from_gregorian": "2025-04-18",
+      "effective_from_basis": "publication_date",
+      "effective_to": {
+        "hijri": null,
+        "gregorian": null
+      },
+      "is_retroactive": false,
+      "applicability_note": "In force from publication; Article 47(3) from 1 January 2026.",
+      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "effects": [
+        {
+          "act_id": "sa-vat-ir",
+          "kind": "amends"
+        }
+      ],
+      "is_landmark_en": false,
+      "verification": {
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": []
+      },
+      "sources": [
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Amendments-to-the-Implementing-Regulation-of-%28VAT%29.PDF",
+          "access": "opened",
+          "supports": "Guide to the amendments; Article 47(3) from January 2026"
+        },
+        {
+          "publisher": "ZATCA",
+          "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+          "access": "cached",
+          "supports": "Text before and after the change; resolution number and date"
+        }
+      ]
     }
   ]
 }

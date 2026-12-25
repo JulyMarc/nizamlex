@@ -1649,6 +1649,498 @@
       "act_id": "sa-einvoicing-res",
       "display_number": "annex2",
       "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-001",
+      "act_id": "sa-vat-ir",
+      "display_number": "1",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-002",
+      "act_id": "sa-vat-ir",
+      "display_number": "2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-003",
+      "act_id": "sa-vat-ir",
+      "display_number": "3",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-004",
+      "act_id": "sa-vat-ir",
+      "display_number": "4",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-005",
+      "act_id": "sa-vat-ir",
+      "display_number": "5",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-006",
+      "act_id": "sa-vat-ir",
+      "display_number": "6",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-007",
+      "act_id": "sa-vat-ir",
+      "display_number": "7",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-008",
+      "act_id": "sa-vat-ir",
+      "display_number": "8",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-009",
+      "act_id": "sa-vat-ir",
+      "display_number": "9",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-010",
+      "act_id": "sa-vat-ir",
+      "display_number": "10",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-011",
+      "act_id": "sa-vat-ir",
+      "display_number": "11",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-012",
+      "act_id": "sa-vat-ir",
+      "display_number": "12",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-013",
+      "act_id": "sa-vat-ir",
+      "display_number": "13",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-014",
+      "act_id": "sa-vat-ir",
+      "display_number": "14",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-015",
+      "act_id": "sa-vat-ir",
+      "display_number": "15",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-016",
+      "act_id": "sa-vat-ir",
+      "display_number": "16",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-017",
+      "act_id": "sa-vat-ir",
+      "display_number": "17",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-018",
+      "act_id": "sa-vat-ir",
+      "display_number": "18",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-019",
+      "act_id": "sa-vat-ir",
+      "display_number": "19",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-020",
+      "act_id": "sa-vat-ir",
+      "display_number": "20",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-021",
+      "act_id": "sa-vat-ir",
+      "display_number": "21",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-022",
+      "act_id": "sa-vat-ir",
+      "display_number": "22",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-023",
+      "act_id": "sa-vat-ir",
+      "display_number": "23",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-024",
+      "act_id": "sa-vat-ir",
+      "display_number": "24",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-025",
+      "act_id": "sa-vat-ir",
+      "display_number": "25",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-026",
+      "act_id": "sa-vat-ir",
+      "display_number": "26",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-027",
+      "act_id": "sa-vat-ir",
+      "display_number": "27",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-028",
+      "act_id": "sa-vat-ir",
+      "display_number": "28",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-029",
+      "act_id": "sa-vat-ir",
+      "display_number": "29",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-030",
+      "act_id": "sa-vat-ir",
+      "display_number": "30",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-031",
+      "act_id": "sa-vat-ir",
+      "display_number": "31",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-032",
+      "act_id": "sa-vat-ir",
+      "display_number": "32",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-32bis",
+      "act_id": "sa-vat-ir",
+      "display_number": "32bis",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-033",
+      "act_id": "sa-vat-ir",
+      "display_number": "33",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-034",
+      "act_id": "sa-vat-ir",
+      "display_number": "34",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-035",
+      "act_id": "sa-vat-ir",
+      "display_number": "35",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-036",
+      "act_id": "sa-vat-ir",
+      "display_number": "36",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-36bis",
+      "act_id": "sa-vat-ir",
+      "display_number": "36bis",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-36bis2",
+      "act_id": "sa-vat-ir",
+      "display_number": "36bis2",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-037",
+      "act_id": "sa-vat-ir",
+      "display_number": "37",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-038",
+      "act_id": "sa-vat-ir",
+      "display_number": "38",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-039",
+      "act_id": "sa-vat-ir",
+      "display_number": "39",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-040",
+      "act_id": "sa-vat-ir",
+      "display_number": "40",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-041",
+      "act_id": "sa-vat-ir",
+      "display_number": "41",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-042",
+      "act_id": "sa-vat-ir",
+      "display_number": "42",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-043",
+      "act_id": "sa-vat-ir",
+      "display_number": "43",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-044",
+      "act_id": "sa-vat-ir",
+      "display_number": "44",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-045",
+      "act_id": "sa-vat-ir",
+      "display_number": "45",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-046",
+      "act_id": "sa-vat-ir",
+      "display_number": "46",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-047",
+      "act_id": "sa-vat-ir",
+      "display_number": "47",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-048",
+      "act_id": "sa-vat-ir",
+      "display_number": "48",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-049",
+      "act_id": "sa-vat-ir",
+      "display_number": "49",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-050",
+      "act_id": "sa-vat-ir",
+      "display_number": "50",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-051",
+      "act_id": "sa-vat-ir",
+      "display_number": "51",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-052",
+      "act_id": "sa-vat-ir",
+      "display_number": "52",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-053",
+      "act_id": "sa-vat-ir",
+      "display_number": "53",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-054",
+      "act_id": "sa-vat-ir",
+      "display_number": "54",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-055",
+      "act_id": "sa-vat-ir",
+      "display_number": "55",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-056",
+      "act_id": "sa-vat-ir",
+      "display_number": "56",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-057",
+      "act_id": "sa-vat-ir",
+      "display_number": "57",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-058",
+      "act_id": "sa-vat-ir",
+      "display_number": "58",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-059",
+      "act_id": "sa-vat-ir",
+      "display_number": "59",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-060",
+      "act_id": "sa-vat-ir",
+      "display_number": "60",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-061",
+      "act_id": "sa-vat-ir",
+      "display_number": "61",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-062",
+      "act_id": "sa-vat-ir",
+      "display_number": "62",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-063",
+      "act_id": "sa-vat-ir",
+      "display_number": "63",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-064",
+      "act_id": "sa-vat-ir",
+      "display_number": "64",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-065",
+      "act_id": "sa-vat-ir",
+      "display_number": "65",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-066",
+      "act_id": "sa-vat-ir",
+      "display_number": "66",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-067",
+      "act_id": "sa-vat-ir",
+      "display_number": "67",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-068",
+      "act_id": "sa-vat-ir",
+      "display_number": "68",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-069",
+      "act_id": "sa-vat-ir",
+      "display_number": "69",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-070",
+      "act_id": "sa-vat-ir",
+      "display_number": "70",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-071",
+      "act_id": "sa-vat-ir",
+      "display_number": "71",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-072",
+      "act_id": "sa-vat-ir",
+      "display_number": "72",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-073",
+      "act_id": "sa-vat-ir",
+      "display_number": "73",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-074",
+      "act_id": "sa-vat-ir",
+      "display_number": "74",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-075",
+      "act_id": "sa-vat-ir",
+      "display_number": "75",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-076",
+      "act_id": "sa-vat-ir",
+      "display_number": "76",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-077",
+      "act_id": "sa-vat-ir",
+      "display_number": "77",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-078",
+      "act_id": "sa-vat-ir",
+      "display_number": "78",
+      "display_number_history": []
+    },
+    {
+      "provision_id": "sa-vat-ir:prov-079",
+      "act_id": "sa-vat-ir",
+      "display_number": "79",
+      "display_number_history": []
     }
   ]
 }

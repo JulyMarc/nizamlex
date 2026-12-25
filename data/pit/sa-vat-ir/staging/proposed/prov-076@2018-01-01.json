@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-076@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-076",
+  "display_number": "76",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لأغراض تنفيذ الاتفاقية والنظام وهذه اللائحة، للهيئة أن تقرر أي نماذج أو صيغ آلية، يلتزم باستخدامها عند تقديم الطلبات أو الإقرارات أو أي التزامات أخرى مفروضة على الأشخاص الخاضعين للضريبة أو الأشخاص الأخرين.\n2- يجوز للهيئة أن تقرر تقديم أي مستندات أشير إليها في النظام وهذه اللائحة، خطيًا وتقديمها آليًا.\n3- دون الإخلال بما ورد في الفقرة الأولى من هذه المادة، للهيئة السماح بتقديم المعلومات المطلوبة وفقًا لأي نموذج آخر أو صيغة أخرى، وبتسليمها يدويًا أو بالبريد.\n4- يعد النموذج أو المستند قد تم تقديمه في تاريخ استلامه من قبل الهيئة.\n",
+  "body_en": "1. For the purposes of implementing the Agreement, the Law and these Regulations, the Authority may prescribe any forms or electronic formats, which must be used when submitting applications or returns or any other obligations imposed on Taxable Persons or other persons.\n\n2. The Authority may decide that any documents referred to in the Law and these Regulations be submitted in writing and be submitted electronically.\n\n3. Without prejudice to the provisions of the first paragraph of this Article, the Authority may permit the required information to be submitted in accordance with any other form or any other format, and to be delivered by hand or by post.\n\n4. A form or document shall be deemed to have been submitted on the date of its receipt by the Authority.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16154"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

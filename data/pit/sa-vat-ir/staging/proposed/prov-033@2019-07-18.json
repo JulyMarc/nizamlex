@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-033@2019-07-18",
+  "provision_id": "sa-vat-ir:prov-033",
+  "display_number": "33",
+  "effective_from_hijri": "1440/11/15",
+  "effective_from_gregorian": "2019-07-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2022-11-28",
+  "body_ar": "1- باستثناء ما تنص عليه الفقرة الثانية من هذه المادة، يعد توريد الخدمات الذي يقوم به الشخص الخاضع للضريبة إلى عميل غير مقيم في أي دولة عضو على أنه خاضع لنسبة الصفر.\n2- لا تنطبق الفقرة الأولى من هذه المادة في أي من الحالات التالية:\nأ) إذا كان مكان التوريد للخدمة يقع في أي دولة عضو وفقًا للحالات الخاصة المدرجة في المواد من السابعة عشرة حتى الحادية والعشرين من الاتفاقية.\nب) إذا كان العميل مقيم في أي دولة عضو.\nج) إذا استفاد العميل أو أي شخص آخر من الخدمات مباشرة أثناء تواجد أي منهم في دولة عضو وكان الشخص الآخر لا يجوز له استرداد ضريبة المدخلات عنها بالكامل.\nد) إذا تم تأدية الخدمات على سلع ملموسة متواجدة في دولة عضو أثناء التوريد\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "The zero rate was the rule and paragraph 2 listed the exceptions, as now. Item (a) did not yet say that separately supplied services connected to a special-case service are not caught by the exception.",
+  "source_amendment_event_ids": [
+    "ev-16061"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

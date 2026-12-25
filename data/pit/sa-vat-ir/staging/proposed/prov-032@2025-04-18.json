@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-032@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-032",
+  "display_number": "32",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لغرض تطبيق نسبة الصفر على السلع المصدرة من المملكة إلى مكان خارج إقليم دول المجلس، فإنه يجب على مورد تلك السلع أن يملك دليلًا خلال تسعين (90) يومًا من تاريخ حدوث التوريد على أن تلك السلع قد تم نقلها من إقليم دول المجلس.\n2- لا يحق للشخص الخاضع للضريبة الذي لا يوجد لديه دليل أن السلع قد تم نقلها من إقليم دول المجلس، بعد مرور تسعين (90) يومًا من حدوث التوريد، أن يعامل تلك السلع على أنها قد صدرت خارج إقليم دول المجلس.\n3- لأغراض هذه المادة، يجب أن يتضمن الدليل على أن السلع قد تم نقلها من إقليم دول المجلس على الأقل ما يلي:\nأ) مستندات التصدير الصادرة عن مصلحة الجمارك أو إدارة مماثلة في دولة عضو أخرى، بما يثبت أن السلع قد تم تخليصها رسميًا للتصدير نيابة عن المورد أو العميل بالنسبة إلى ذلك التوريد.\nب) مستندات تجارية تبين هوية العميل ومكان تسليم السلع.\nج) مستندات النقل الدالة على أن تسليم أو استلام السلع قد تم خارج إقليم دول المجلس.\n4- للهيئة رفض المستندات التي قدمها الشخص الخاضع للضريبة إذا لم تشكل هذه المستندات دليلًا كافيًا على أن السلع قد تم نقلها من إقليم دول المجلس، وفي هذه الحالة يعامل التوريد على أنه ليس بتصدير من إقليم دول المجلس إلى حين تقديم الدليل المذكور في وقت لاحق.\n5- تعامل معاملات التوريد التي تتم بعد إتمام إجراءات التصدير، تعامل على أنها خاضعة لنسبة الصفر شريطة أن يملك المورد المستندات التجارية ومستندات النقل المقررة في الفقرة الثالثة من هذه المادة وذلك لإثبات نقل السلع إلى خارج إقليم دول المجلس، خلال المدة المشار إليها في الفقرة الأولى من هذه المادة.\n6- جميع عمليات إعادة التصدير للسلع المنقولة التي تم استيرادها مؤقتًا إلى المملكة لأجل التصليح أو التحويل أو التعديل تخضع لنفس المتطلبات الثبوتية الواردة في هذه المادة.\n",
+  "body_en": "1. For the purpose of applying the zero rate to goods exported from the Kingdom to a place outside the territory of the Council States, the supplier of those goods must hold evidence, within ninety (90) days from the date on which the supply took place, that those goods have been transported from the territory of the Council States.\n\n2. A Taxable Person who does not have evidence that the goods have been transported from the territory of the Council States, after the lapse of ninety (90) days from the supply taking place, shall not be entitled to treat those goods as having been exported outside the territory of the Council States.\n\n3. For the purposes of this Article, the evidence that the goods have been transported from the territory of the Council States must include at least the following:\n\na) Export documents issued by the Customs Department or an equivalent department in another Member State, proving that the goods have been formally cleared for export on behalf of the supplier or the customer in respect of that supply.\n\nb) Commercial documents showing the identity of the customer and the place of delivery of the goods.\n\nc) Transport documents evidencing that the delivery or receipt of the goods took place outside the territory of the Council States.\n\n4. The Authority may reject the documents provided by the Taxable Person if these documents do not constitute sufficient evidence that the goods have been transported from the territory of the Council States, and in this case the supply shall be treated as not being an export from the territory of the Council States until such time as the said evidence is provided at a later time.\n\n5. Supply transactions that take place after completion of the export procedures shall be treated as subject to the zero rate, provided that the supplier holds the commercial documents and transport documents prescribed in paragraph three of this Article in order to prove the transport of the goods to outside the territory of the Council States, within the period referred to in paragraph one of this Article.\n\n6. All re-exports of movable goods that were temporarily imported into the Kingdom for repair, conversion or modification shall be subject to the same evidentiary requirements set out in this Article.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16058"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

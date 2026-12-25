@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-041@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-041",
+  "display_number": "41",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- في الحالات التي يقوم فيها شخص اعتباري أو طبيعي مقيم في المملكة وغير مسجل لأغراض ضريبة القيمة المضافة بإدخال سلع تزيد قيمتها عن عشرة آلاف (10,000) ريال إلى المملكة من دولة عضو أخرى ولم يستطع في وقت الإدخال إثبات أن الضريبة قد سددت عنها في تلك الدولة العضو، يتم اعتبار هذا الشخص على أنه قد قام باستيراد لتلك السلع لأغراض النظام، وتكون الضريبة مستحقة عنها.\n2- يكون إثبات سداد الضريبة عن طريق تقديم فاتورة ضريبية أو مستند مماثل صدر بموجب أنظمة الدولة العضو التي تم فيها الشراء أو تقديم دليل آخر يكون مقبولًا لدى مصلحة الجمارك يثبت أن ضريبة القيمة المضافة قد سددت عن تلك السلع أو أنه لم يتم شراؤها في تلك الدولة العضو.\n",
+  "body_en": "1. In cases where a legal or natural person who is resident in the Kingdom and not registered for the purposes of value added tax brings goods with a value exceeding ten thousand (10,000) riyals into the Kingdom from another Member State and is unable, at the time of entry, to prove that the tax on them has been paid in that Member State, that person shall be considered to have made an import of those goods for the purposes of the Law, and the tax shall be due on them.\n\n2. Proof of payment of the tax shall be by way of submitting a tax invoice or similar document issued under the laws of the Member State in which the purchase was made, or submitting other evidence acceptable to the Customs Department proving that value added tax has been paid on those goods or that they were not purchased in that Member State.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16082"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

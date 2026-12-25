@@ -568,8 +568,11 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
           if (hit) old = d;
         });
         var body = art.querySelector('.body');
-        if (body) body.hidden = !!old;
-        if (old) changed.push(art);
+        var added = art.querySelector('.not-yet');
+        var absent = !!added && past && iso < added.dataset.from;
+        if (added) added.hidden = !absent;
+        if (body) body.hidden = !!old || absent;
+        if (old || absent) changed.push(art);
       });
       status.textContent = iso ? asof.dataset.invalid : '';
       if (valid) {
@@ -579,7 +582,8 @@ APP_JS = """// NizamLex — theme toggle + scrollspy. No globals, no deps.
           if (i) status.append(lang === 'ar' ? '، ' : ', ');
           var a = document.createElement('a');
           a.href = '#' + art.id;
-          a.textContent = art.querySelector('h3 a').textContent;
+          var label = art.querySelector('h3 a').textContent;
+          a.textContent = changed.length > 10 ? label.split(':')[0] : label;
           status.append(a);
         });
         if (changed.length) status.append('.');
@@ -817,13 +821,13 @@ def _days_since(date_str: str) -> int | None:
         return None
 
 
-def history_jump_button(lang: str) -> str:
+def history_jump_button(lang: str, target: str = "history") -> str:
     """Compact anchor link to #history for amended articles, emitted right next
     to the status pill so the reader can get to the Point-in-Time timeline
     without scrolling past the whole article body first.
     """
     return (
-        f'<a class="history-jump" href="#history">'
+        f'<a class="history-jump" href="#{target}">'
         f'{t(lang, "View history", "عرض التسلسل")} ↓</a>'
     )
 
@@ -1318,6 +1322,22 @@ def render_updates(lang: str) -> str:
     entries = [
         (
             "2026-12-25",
+            t(lang, "VAT Implementing Regulations: every version since 2018",
+              "اللائحة التنفيذية لضريبة القيمة المضافة: جميع النُّسخ منذ 2018"),
+            t(
+                lang,
+                "You can now read the Regulations as of any date since 1 January 2018. We rebuilt the earlier texts of 46 "
+                "articles from the before-and-after table in ZATCA's tenth edition and compared them with the text printed in Umm "
+                "Al-Qura in 2017 and with the editions of June 2020, October 2020 and October 2021. One change was missing "
+                "from ZATCA's table: Article 15(1), rewritten in 2025. Earlier texts are in Arabic with a short English "
+                "summary.",
+                "يمكنكم الآن قراءة اللائحة كما كانت في أي تاريخ منذ 1 يناير 2018. أعدنا بناء النصوص السابقة لـ46 مادة من جدول "
+                "«النص قبل التعديل وبعده» في النسخة العاشرة الصادرة عن الهيئة، وقارنّاها بالنص المنشور في أم القرى عام 2017 وبنُسخ "
+                "يونيو 2020 وأكتوبر 2020 وأكتوبر 2021. ولم يرد في جدول الهيئة تعديل واحد، هو تعديل الفقرة 1 من المادة 15 في عام 2025.",
+            ),
+        ),
+        (
+            "2026-12-25",
             t(lang, "E-Invoicing Resolution: two start dates corrected",
               "القرار الإداري للفوترة الإلكترونية: تصحيح تاريخي نفاذ"),
             t(
@@ -1711,24 +1731,6 @@ def _boe_popup_history_block(amendments: list[dict], act: dict, lang: str) -> st
         f'<ul class="pit-timeline">{"".join(rows)}</ul>'
         f'<p class="pit-note">{note}</p>'
         f'</section>'
-    )
-
-
-def edition_history_note(lang: str) -> str:
-    """History block for an act published in numbered editions, while its
-    amendment extracts are undated and unverified (NZML-098)."""
-    heading = t(lang, "Amendment history", "سجل التعديلات")
-    note = t(
-        lang,
-        "The text above already includes every amendment listed in the tenth edition. Earlier wording is set out in "
-        "the annex to ZATCA's PDF (link above). We will show it here once each change is matched to its Board "
-        "resolution and date.",
-        "النص المعروض أعلاه يشمل جميع التعديلات الواردة في النسخة العاشرة. أما الصياغات السابقة فترد في ملحق ملف "
-        "الهيئة (الرابط أعلاه)، وسنعرضها هنا بعد ربط كل تعديل بقرار مجلس الإدارة الخاص به وتاريخه.",
-    )
-    return (
-        f'<section class="pit-history" id="history" aria-label="{heading}">'
-        f'<h3>{heading}</h3><p class="pit-note">{note}</p></section>'
     )
 
 

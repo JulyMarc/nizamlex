@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-062@2020-10-04",
+  "provision_id": "sa-vat-ir:prov-062",
+  "display_number": "62",
+  "effective_from_hijri": "1442/02/17",
+  "effective_from_gregorian": "2020-10-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يجب على الشخص الخاضع للضريبة أو من ينوب عنه، أن يقدم إقراره الضريبي إلى الهيئة في موعد أقصاه اليوم الأخير من الشهر الذي يلي نهاية الفترة الضريبية التي يتعلق بها الإقرار الضريبي، ويقوم بإجراء تقييم للضريبة عن تلك الفترة الضريبية ويعد هذا الإقرار الضريبي إقرار تقديري. وفي كل الأحوال للهيئة إصدار تقييم بناء على أفضل تقدير للضريبة المستحقة بشكل صحيح عن الفترة الضريبية ذات الصلة في الحالات التي يكون فيها الشخص الخاضع للضريبة قد تعذر عليه تقديم الإقرار الضريبي. مع بقاء الشخص الخاضع للضريبة ملزمًا بتقديم الإقرار الضريبي الحال.\n2- إضافة إلى المعلومات المطلوبة بموجب المادة الأربعين من هذه اللائحة، للهيئة أن تطلب في النموذج المعتمد من قبلها، الإفصاح عن المعلومات الآتية المتعلقة بالفترة الضريبية ذات الصلة:\nأ) القيمة الإجمالية لجميع توريدات السلع والخدمات الخاضعة للنسبة الأساسية ولنسبة الصفر التي قام بها الشخص الخاضع للضريبة. وإجمالي ضريبة المخرجات للتوريدات.\nب) القيمة الإجمالية لجميع السلع والخدمات التي تم توريدها إلى الشخص الخاضع للضريبة وإجمالي ضريبة المدخلات المخصومة.\nج) القيمة الإجمالية لجميع التوريدات المفترضة من السلع والخدمات.\nد) القيمة الإجمالية لجميع توريدات السلع والخدمات إلى الشخص الخاضع للضريبة متى كانت الضريبة مستحقة على الشخص الخاضع للضريبة وفقًا لآلية الاحتساب العكسي.\nه) القيمة الإجمالية للتوريدات البينية التي قام بها الشخص الخاضع للضريبة.\nو) القيمة الإجمالية للضريبة المستحقة على الواردات التي أقر بها الشخص الخاضع للضريبة في إقراره الضريبي، وإجمالي ضريبة المدخلات المتعلقة بجميع وارداته من السلع التي قام بها.\nز) إجمالي قيمة التوريدات المعفاة التي قام بها الشخص الخاضع للضريبة.\nح) قيمة أي توريدات أخرى قام بها الشخص الخاضع للضريبة.\nط) قيمة أي تعديلات أجريت على ضريبة المدخلات وفقًا للمادتين الحادية والخمسين والثانية والخمسين من هذه اللائحة خلال تلك الفترة الضريبية.\nي) أي تصحيح أجري على الإقرارات الضريبية السابقة عبر هذا الإقرار الضريبي وفقًا للفقرة الثانية من المادة الثالثة والستين من هذه اللائحة.\n",
+  "body_en": "1. The Taxable Person, or whoever acts on the Taxable Person's behalf, must submit the Tax Return to the Authority no later than the last day of the month following the end of the Tax Period to which the Tax Return relates, and shall carry out an assessment of the Tax for that Tax Period, and this Tax Return shall be deemed a self-assessment return. In all cases, the Authority may issue an assessment based on the best estimate of the Tax correctly due for the relevant Tax Period in cases where the Taxable Person has been unable to submit the Tax Return. The Taxable Person shall nevertheless remain obliged to submit the Tax Return that is due.\n\n2. In addition to the information required pursuant to Article 40 of these Regulations, the Authority may require, in the form approved by it, disclosure of the following information relating to the relevant Tax Period:\n\na) The total value of all supplies of goods and services subject to the standard rate and to the zero rate made by the Taxable Person, and the total Output Tax on the supplies.\n\nb) The total value of all goods and services supplied to the Taxable Person and the total Input Tax deducted.\n\nc) The total value of all deemed supplies of goods and services.\n\nd) The total value of all supplies of goods and services to the Taxable Person where the Tax is due from the Taxable Person in accordance with the Reverse Charge Mechanism.\n\ne) The total value of Internal Supplies made by the Taxable Person.\n\nf) The total value of the Tax due on imports declared by the Taxable Person in the Tax Return, and the total Input Tax relating to all imports of goods made by the Taxable Person.\n\ng) The total value of exempt supplies made by the Taxable Person.\n\nh) The value of any other supplies made by the Taxable Person.\n\ni) The value of any adjustments made to Input Tax in accordance with Articles 51 and 52 of these Regulations during that Tax Period.\n\nj) Any correction made to previous Tax Returns through this Tax Return in accordance with the second paragraph of Article 63 of these Regulations.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16123"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

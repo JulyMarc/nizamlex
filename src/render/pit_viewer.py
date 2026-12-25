@@ -40,17 +40,18 @@ from core import BASE_URL, SITE, _ar_body_sha256, bidi_safe, esc, t, version_md_
 PIT_DIR = _REPO / "data" / "pit"
 CHECKED_ON = "2026-12-24"  # last check of the amendment list, see data/pit/instruments.json
 MONTHS_AR = ("يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر").split()
-ARTICLE_ACTS = ("sa-vat-law", "sa-excise-law")  # their parts are articles, not clauses and annexes
+ARTICLE_ACTS = ("sa-vat-law", "sa-excise-law", "sa-vat-ir")  # their parts are articles, not clauses and annexes
 KIND = {"royal_decree": ("Royal Decree", "المرسوم الملكي رقم"), "royal_order": ("Royal Order", "الأمر الملكي رقم"),
         "board_resolution": ("Board Resolution", "قرار مجلس الإدارة رقم"),
         "governor_decision": ("Governor Decision", "قرار محافظ الهيئة رقم")}
 # How the pages name the act and its parts: (the act, parts, this part) in English and Arabic.
 WORDS = {"sa-vat-law": (("the Law", "articles", "this article"), ("النظام", "المواد", "هذه المادة")),
          "sa-einvoicing-res": (("the Resolution", "clauses and annexes", "this text"), ("القرار", "البنود والملاحق", "هذا النص")),
-         "sa-excise-law": (("the Law", "articles", "this article"), ("النظام", "المواد", "هذه المادة"))}
+         "sa-excise-law": (("the Law", "articles", "this article"), ("النظام", "المواد", "هذه المادة")),
+         "sa-vat-ir": (("the Regulations", "articles", "this article"), ("اللائحة", "المواد", "هذه المادة"))}
 ROW_DIFF_FROM = 60  # texts with more lines (the annexes) list only the rows that changed
-# Notes the version records do not carry. Article 2 stated no rate before July 2020.
-NOTES = {("2", "2018-01-01"): (
+# Notes the version records do not carry. Article 2 of the VAT Law stated no rate before July 2020.
+NOTES = {("sa-vat-law", "2", "2018-01-01"): (
     'Until 30 June 2020 the standard rate was 5%, the basic rate in '
     '<a href="/en/sa/vat/gcc/article-25/">Article 25 of the GCC VAT Agreement</a>. '
     'Transitional rules kept the 5% rate until 30 June 2021 at the latest for some supplies under tax invoices issued, '
@@ -61,12 +62,14 @@ NOTES = {("2", "2018-01-01"): (
     'وأجازت الأحكام الانتقالية الاستمرار في تطبيق نسبة 5% حتى 30 يونيو 2021 كحد أقصى على بعض التوريدات التي صدرت لها فواتير '
     'ضريبية أو أُبرمت عقودها قبل 11 مايو 2020: انظر '
     '<a href="/ar/sa/vat/ir/article-79/">الفقرة 10 من المادة 79 من اللائحة التنفيذية</a>.'),
-    ("49", "2018-01-01"): (
+    ("sa-vat-law", "49", "2018-01-01"): (
     'The words <span lang="ar" dir="rtl">«العل به»</span> are printed this way on the Bureau of Experts page. '
     'This looks like a misprint for <span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
     'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، ويبدو أنها خطأ مطبعي والمقصود «العلم به».')}
-# ZATCA's footnote to the current Article 49.
-CURRENT_NOTES = {"49": (
+# Notes to current texts: ZATCA's footnote to Article 49 of the Law, a late start in the Regulations.
+CURRENT_NOTES = {("sa-vat-ir", "47"): (
+    "Paragraph 3 applies from 1 January 2026. The rest of the present text has been in force since 18 April 2025.",
+    "يُعمل بالفقرة 3 اعتبارًا من 1 يناير 2026، أما بقية النص الحالي فنافذة منذ 18 أبريل 2025."), ("sa-vat-law", "49"): (
     "ZATCA notes that the 1441H committee rules (Royal Order 26040 of 21/4/1441H) were replaced by the Working Rules of "
     "the Zakat, Tax and Customs Committees (Royal Order 25711 of 8/4/1445H).",
     "تشير الهيئة إلى أن قواعد عمل اللجان الزكوية والضريبية والجمركية الصادرة بالأمر الملكي رقم 25711 وتاريخ 8/4/1445هـ حلّت "
@@ -84,13 +87,32 @@ def _key(number) -> int | str:
 
 
 def _ordered(versions: dict) -> list[tuple[int | str, list[dict]]]:
-    return sorted(versions.items(), key=lambda kv: (isinstance(kv[0], str), kv[0]))
+    """Articles by number, "32bis" after 32, annexes last."""
+    def place(key: int | str) -> tuple:
+        bis = re.fullmatch(r"(\d+)(bis\d?)", str(key))
+        return (0, int(bis[1]), bis[2]) if bis else (isinstance(key, str), 0, key) if isinstance(key, str) else (0, key, "")
+    return sorted(versions.items(), key=lambda kv: place(kv[0]))
+
+
+def _act_of(v: dict) -> str:
+    return v["provision_id"].split(":")[0]
 
 
 def _unit(key: int | str, lang: str, act_id: str) -> str:
+    if bis := re.fullmatch(r"(\d+)bis(\d?)", str(key)):
+        return t(lang, f"Article {bis[1]} bis", f"المادة {bis[1]} مكرر") + (f" ({bis[2]})" if bis[2] else "")
     if isinstance(key, str):
         return t(lang, f"Annex {key[-1]}", f"الملحق {key[-1]}")
     return t(lang, f"Article {key}", f"المادة {key}") if act_id in ARTICLE_ACTS else t(lang, f"Clause {key}", f"البند {key}")
+
+
+def _articles(keys: list, lang: str, act_id: str, links: bool = False) -> str:
+    """ "Articles 8, 9, 36 bis": one heading word for a long list."""
+    word = t(lang, "Article ", "المادة ")
+    names = [_unit(k, lang, act_id).removeprefix(word) for k in keys]
+    if links:
+        names = [f'<a href="#article-{k}">{name}</a>' for k, name in zip(keys, names)]
+    return t(lang, "Articles ", "المواد ") + t(lang, ", ", "، ").join(names)
 
 
 def _letters(text: str) -> str:
@@ -148,7 +170,7 @@ def _unsigned_note(versions: list[dict], lang: str) -> str:
 
 
 def _earlier_body(v: dict, lang: str) -> str:
-    note = NOTES.get((v["display_number"], v["effective_from_gregorian"]))
+    note = NOTES.get((_act_of(v), v["display_number"], v["effective_from_gregorian"]))
     summary = ""
     if lang == "en":
         summary = (f'<p>{esc(v["en_delta_summary"] or "")}</p>'
@@ -158,9 +180,16 @@ def _earlier_body(v: dict, lang: str) -> str:
             + f'<div class="body body-ar" lang="ar" dir="rtl" translate="no">{esc(bidi_safe(v["body_ar"].strip()))}</div>')
 
 
-def earlier_version_html(versions: list[dict], lang: str) -> str:
-    """Collapsed earlier texts under an article on the full-law page."""
-    return "".join(
+def earlier_version_html(versions: list[dict], lang: str, act_start: str = "") -> str:
+    """Collapsed earlier texts under an article on the full-law page.
+
+    An article added after the act began also gets a note that the date picker shows for earlier dates."""
+    added = versions[-1]["effective_from_gregorian"] if versions else ""
+    note = "" if not act_start or added <= act_start else (
+        f'<p class="pit-note not-yet" data-from="{added}" hidden>'
+        + t(lang, f"This article did not exist on the selected date. It was added on {_day(added, lang)}.",
+            f"لم تكن هذه المادة موجودة في التاريخ المختار، وأضيفت في {_day(added, lang)}.") + "</p>")
+    return note + "".join(
         f'<details class="earlier" data-from="{v["effective_from_gregorian"]}" data-to="{v["effective_to_gregorian"]}" '
         f'data-label="{t(lang, "Text in force on the selected date", "النص النافذ في التاريخ المختار")}: {_period(v, lang)}">'
         f'<summary>{t(lang, "Earlier text", "النص السابق")}: {_period(v, lang)}</summary>{_unsigned_note(versions, lang)}{_earlier_body(v, lang)}</details>'
@@ -175,10 +204,12 @@ def law_date_picker(versions: dict[int | str, list[dict]], lang: str, act_id: st
     listed = t(lang, ", ", "، ").join(
         f'<a href="#article-{n}">{_unit(n, lang, act_id)}</a> '
         f'({_day(v["effective_from_gregorian"], lang)})' for n, v in changed)
+    if len(changed) > 10:  # the dates are in the list of editions below
+        listed = _articles([n for n, _ in changed], lang, act_id, links=True)
     total, count = len(versions), len(changed)
     says = {
-        "same": t(lang, f"On {{d}} {act} read as it does now.", f"كان نص {act} في {{d}} مطابقًا للنص الحالي."),
-        "past": t(lang, f"Showing {act} as it stood on {{d}}. Different from the current text: ",
+        "same": t(lang, f"On {{d}} {act} read as {'they do' if act_id == 'sa-vat-ir' else 'it does'} now.", f"كان نص {act} في {{d}} مطابقًا للنص الحالي."),
+        "past": t(lang, f"Showing {act} as {'they' if act_id == 'sa-vat-ir' else 'it'} stood on {{d}}. Different from the current text: ",
                   f"يُعرض {act} كما كان في {{d}}. {parts} المختلفة عن النص الحالي: "),
         "before": t(lang, f"{act_title} took effect on {{s}}. The current text is shown.",
                     f"بدأ العمل ب{act} في {{s}}. يُعرض النص الحالي."),
@@ -298,22 +329,25 @@ def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str)
     for key, vs in _ordered(versions):
         for v in vs:
             e = editions.setdefault(v["instrument"]["instrument_id"], {"v": v, "units": []})
-            e["units"].append(_unit(key, lang, act_id))
+            e["units"].append(key)
     ordered = sorted(editions.values(), key=lambda e: e["v"]["effective_from_gregorian"], reverse=True)
     rows = []
     for k, e in enumerate(ordered):
         v, gazette = e["v"], e["v"]["instrument"]["gazette"]
         what = (t(lang, "First text", "النص الأول") if k == len(ordered) - 1 else
-                t(lang, "Changed: ", "ما تغيّر: ") + t(lang, ", ", "، ").join(e["units"]))
+                t(lang, "Changed: ", "ما تغيّر: ") + (
+                    _articles(e["units"], lang, act_id) if act_id in ARTICLE_ACTS and len(e["units"]) > 2 else
+                    t(lang, ", ", "، ").join(_unit(u, lang, act_id) for u in e["units"])))
         since = t(lang, f"In force since {_day(v['effective_from_gregorian'], lang)}",
                   f"نافذ منذ {_day(v['effective_from_gregorian'], lang)}")
-        issue, day = gazette["uqn_issue_no"], _day(gazette["pub_date_gregorian"], lang)
-        paper = t(lang, f"Umm Al-Qura{f' issue {issue}' if issue else ''}, printed {day}",
-                  f"أم القرى،{f' العدد {issue}،' if issue else ''} النسخة الورقية بتاريخ {day}")
+        issue, printed = gazette["uqn_issue_no"], gazette["pub_date_gregorian"]
+        paper = "" if not printed else ". " + t(
+            lang, f"Umm Al-Qura{f' issue {issue}' if issue else ''}, {'printed ' if issue else ''}{_day(printed, lang)}",
+            f"أم القرى،{f' العدد {issue}،' if issue else ''} {'النسخة الورقية ' if issue else ''}بتاريخ {_day(printed, lang)}")
         rows.append(
             f'<li class="tl-row{" tl-current" if k == 0 else ""}"><span class="tl-marker" aria-hidden="true">{"●" if k == 0 else "○"}</span>'
             f'<div class="tl-body"><span class="tl-head">{since}. {what}</span>'
-            f'<span class="tl-date"><a href="{esc(v["instrument"]["source_url"])}" rel="noopener">{_instrument(v, lang)}</a>. {paper}</span></div></li>')
+            f'<span class="tl-date"><a href="{esc(v["instrument"]["source_url"])}" rel="noopener">{_instrument(v, lang)}</a>{paper}</span></div></li>')
     moj = [f'<a href="{url}" rel="noopener">{number}</a>' for number, url in MOJ_REPORTS]
     note = t(lang, "Each decision takes effect on publication in the official gazette. The start dates follow the Ministry of "
                    f"Justice monthly reports (nos. {moj[0]}, {moj[1]} and {moj[2]}): the day of electronic publication for "
@@ -327,6 +361,17 @@ def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str)
                  "Article 1 gives the Authority's present name; in 2017 it was the General Authority of Zakat and Tax.",
                  "لم يحدد المرسوم م/113 تاريخًا لسريان تعديلاته على هذا النظام، ولذلك نعتمد تاريخ النشر. "
                  "وتذكر المادة 1 الاسم الحالي للهيئة، وكان اسمها في عام 2017 الهيئة العامة للزكاة والدخل.")
+    if act_id == "sa-vat-ir":
+        note = t(lang, "The Regulations apply with the VAT Law, from 1 January 2018. The first text includes Board Resolution 2-4-17 of "
+                 "10/4/1439H, whose publication we did not find. Resolutions 7-2-20 and 2-3-20 both took effect on 1 July 2020 and both "
+                 "changed Article 9. The start date of 9-3-19 follows a ZATCA guide; the gazette printed it on 26 July 2019. Resolution "
+                 "6-5-20 states no start date, so we use the date of publication. Resolution 05-09-22 took effect on the day it was issued, "
+                 "before it was published. Article 47(3) applies from 1 January 2026.",
+                 "تسري اللائحة مع نظام ضريبة القيمة المضافة منذ 1 يناير 2018. ويشمل النص الأول قرار مجلس الإدارة رقم 2-4-17 وتاريخ "
+                 "10/4/1439هـ، ولم نعثر على تاريخ نشره. وسرى القراران 7-2-20 و2-3-20 معًا في 1 يوليو 2020، وعدّل كلاهما المادة 9. "
+                 "ويستند تاريخ نفاذ القرار 9-3-19 إلى دليل صادر عن الهيئة، وقد نُشر في النسخة الورقية بتاريخ 26 يوليو 2019. ولا يحدد القرار 6-5-20 "
+                 "تاريخ نفاذ، ولذلك نعتمد تاريخ النشر. وسرى القرار 05-09-22 من تاريخ صدوره قبل نشره. ويُعمل بالفقرة 3 من المادة 47 "
+                 "اعتبارًا من 1 يناير 2026.")
     return (f'<section class="pit-history" id="editions"><h3>{t(lang, "Editions", "النُّسخ")}</h3>'
             f'<ul class="pit-timeline">{"".join(rows)}</ul><p class="pit-note">{note}</p></section>')
 
@@ -337,7 +382,7 @@ def version_label(versions: list[dict], lang: str, act_id: str) -> str:
     checked = _day(CHECKED_ON, lang)
     if act_id == "gcc-vat-agreement":  # the notice above the text covers the 2026 amendments
         return t(lang, f"Original text, applied in Saudi Arabia since {start}", f"النص الأصلي، مطبق في المملكة منذ {start}")
-    if act_id in ("sa-einvoicing-res", "sa-excise-law"):
+    if act_id in ("sa-einvoicing-res", "sa-excise-law", "sa-vat-ir"):
         start = _day(versions[0]["effective_from_gregorian"], lang)
         return t(lang, f"Text in force since {start}", f"النص نافذ منذ {start}")
     return t(lang, f"Text in force since {start}; no amendments found as of {checked}",
@@ -356,14 +401,16 @@ def article_versions_html(versions: list[dict], lang: str, act_id: str = "sa-vat
                     f'<span class="tl-date">{by}</span></div></li>')
         if k == 0:
             texts.append(_unsigned_note(versions, lang))
-            if v["display_number"] in CURRENT_NOTES:
-                texts.append(f'<p>{CURRENT_NOTES[v["display_number"]][lang == "ar"]}</p>')
+            if (act_id, v["display_number"]) in CURRENT_NOTES:
+                texts.append(f'<p>{CURRENT_NOTES[act_id, v["display_number"]][lang == "ar"]}</p>')
             continue
         old, new = v["body_ar"], versions[k - 1]["body_ar"]
         by_row = new.count("\n") >= ROW_DIFF_FROM
-        diff = _row_diff(old, new) if by_row else _word_diff(old, new)
+        # The earlier texts of the Regulations are spelled less carefully, so their diff ignores spelling.
+        diff = _row_diff(old, new) if by_row or act_id == "sa-vat-ir" else _word_diff(old, new)
         changes = (f'<h4>{t(lang, "What changed (Arabic text)", "ما الذي تغيّر")}</h4>'
-                   + (f'<p class="pit-note">{t(lang, "Only the rows that changed are listed. Differences in spelling and punctuation are left out.", "تُعرض الصفوف التي تغيّرت فقط، دون فروق الإملاء وعلامات الترقيم.")}</p>' if by_row else "")
+                   + (f'<p class="pit-note">{t(lang, "Only the rows that changed are listed. Differences in spelling and punctuation are left out.", "تُعرض الصفوف التي تغيّرت فقط، دون فروق الإملاء وعلامات الترقيم.")}</p>' if by_row else
+                      f'<p class="pit-note">{t(lang, "Only the paragraphs that changed are listed. Differences in spelling and punctuation are left out.", "تُعرض الفقرات التي تغيّرت فقط، دون فروق الإملاء وعلامات الترقيم.")}</p>' if act_id == "sa-vat-ir" else "")
                    + f'<div class="body body-ar vdiff" lang="ar" dir="rtl" translate="no">{diff}</div>'
                    f'<p class="pit-note">{t(lang, "Underlined: added.", "ما تحته خط: مضاف.")}{t(lang, " Struck through: removed.", " المشطوب: محذوف.") if "<del>" in diff else ""}</p>') if diff else ""
         period = _period(v, lang)[0].lower() + _period(v, lang)[1:]
@@ -382,7 +429,7 @@ def twin_versions(versions: list[dict]) -> list[dict]:
     """Machine-readable version list for the article twins (NZML-089)."""
     out = []
     for v in versions:
-        note = NOTES.get((v["display_number"], v["effective_from_gregorian"]))
+        note = NOTES.get((_act_of(v), v["display_number"], v["effective_from_gregorian"]))
         body = v["body_ar"].strip()
         out.append({
             "in_force_from": v["effective_from_gregorian"],

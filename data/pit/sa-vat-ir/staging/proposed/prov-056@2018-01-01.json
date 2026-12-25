@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-056@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-056",
+  "display_number": "56",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- على جميع الأشخاص أن يقدموا للهيئة أي معلومات تطلبها الهيئة لأغراض إثبات الالتزامات الضريبية الخاصة بهم.\n2- يجوز للهيئة بالإضافة إلى الحقوق الأخرى المنصوص عليها في هذه المادة الوصول بشكل مباشر ومستمر إلى أية معلومات لها صلة مباشرة بالضريبة يتم الاحتفاظ بها لدى طرف ثالث.\n3- يقصد بالأطراف الثالثة في هذه المادة تحديدًا، أي جهات وكيانات حكومية، البنوك، المؤسسات المالية الأخرى في المملكة الخاضعة لرقابة مؤسسة النقد العربي السعودية أو هيئة السوق المالية.\n4- يعد عدم تقديم الطرف الثالث للمعلومات المطلوبة من الهيئة وفقًا لهذه المادة، مخالفًا لمبدأ الالتزام بتقديم المعلومات إلى الهيئة، ولها محاسبته وفقًا للنظام.\n",
+  "body_en": "1. All persons must provide the Authority with any information requested by the Authority for the purposes of establishing their tax obligations.\n\n2. The Authority may, in addition to the other rights stipulated in this Article, have direct and continuous access to any information directly related to the Tax that is held by a third party.\n\n3. Third parties in this Article means, specifically, any government bodies and entities, banks, and other financial institutions in the Kingdom subject to the supervision of the Saudi Arabian Monetary Agency or the Capital Market Authority.\n\n4. Failure by the third party to provide the information requested by the Authority in accordance with this Article shall be deemed contrary to the principle of the obligation to provide information to the Authority, and the Authority may hold the third party accountable in accordance with the Law.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16110"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

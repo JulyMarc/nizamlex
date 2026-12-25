@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-055@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-055",
+  "display_number": "55",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لا يجوز لموظفي الهيئة أن يفصحوا عن المعلومات الضريبية الخاصة بالأشخاص الخاضعين للضريبة التي تسلموها بصفتهم الرسمية إلا في الحالات المبينة في الفقرات الثانية أو الثالثة أو الرابعة من هذه المادة.\n2- يجوز الإفصاح عن المعلومات الضريبية في الحالات التي يكون فيها الإفصاح مطلوبًا بموجب أحكام قضائية أو النظام أو اللائحة التنفيذية أو غيرها من الأنظمة المرعية في المملكة.\n3- يجوز لموظفي الهيئة الإفصاح عن المعلومات الضريبية متى كان ذلك ضروريًا في سبيل ممارسة الواجبات والسلطات الممنوحة للهيئة، وفقًا للمتطلبات الآتية:\nأ) يكون الإفصاح عن المعلومات الضريبية، بصفة رسمية، لموظف بالهيئة أو لمصلحة الجمارك أو لديوان المراقبة العامة أو لجهات قضائية، أو لسلطة ضريبية في دولة أجنبية وفقًا لأي معاهدة اتفاقية تكون المملكة طرفًا فيها.\nب) يقوم موظف الهيئة بأداء تلك الصلاحيات بناءً على تعليمات صادرة عن الهيئة تخوله ذلك.\nج) ألا يتجاوز الإفصاح عن المعلومات الضريبية حدود الغرض المقصود منه، مع الأخذ في الاعتبار ما قد يترتب عن ذلك من أثر شخصي أو تجاري.\nد) ألا يتم الاحتفاظ بالمعلومات الضريبية لمدة تتجاوز تحقيق الغرض المقصود من الإفصاح.\nه) أن يتم الاحتفاظ بالمعلومات السرية التي تم الإفصاح عنها والعناية بها واتخاذ كافة الإجراءات التي تقررها الهيئة لضمان منع التداول غير المشروع لها أو فقدها أو تلفها.\nو) قبل السير في إجراءات الإفصاح، يجب التأكد من أن الشخص الذي سيفصح له على علم تام بسريتها، ومتطلبات السرية المنصوص عليها في النظام.\n4- مع مراعاة عدم الإخلال بمبدأ السرية الواردة في النظام ودون الإخلال بالأحكام الواردة في هذه المادة، يجوز للهيئة الإفصاح لشخص عن المعلومات الضريبية المتعلقة بشخص آخر بناءً على موافقة خطية صادرة من الشخص الخاضع للضريبة.\n",
+  "body_en": "1. Employees of the Authority may not disclose tax information relating to Taxable Persons which they have received in their official capacity, except in the cases set out in the second, third or fourth paragraphs of this Article.\n\n2. Tax information may be disclosed in cases where disclosure is required pursuant to judicial rulings, the Law, the Implementing Regulations or other laws in force in the Kingdom.\n\n3. Employees of the Authority may disclose tax information whenever this is necessary for the exercise of the duties and powers granted to the Authority, in accordance with the following requirements:\n\na) The disclosure of tax information shall be made, in an official capacity, to an employee of the Authority, to the Customs Department, to the General Auditing Bureau, to judicial bodies, or to a tax authority in a foreign country in accordance with any treaty to which the Kingdom is a party.\n\nb) The employee of the Authority shall perform those powers on the basis of instructions issued by the Authority authorising the employee to do so.\n\nc) The disclosure of tax information shall not exceed the limits of its intended purpose, taking into account any personal or commercial impact that may result therefrom.\n\nd) Tax information shall not be retained for a period exceeding the fulfilment of the intended purpose of the disclosure.\n\ne) The confidential information disclosed shall be retained and cared for, and all measures determined by the Authority shall be taken to ensure the prevention of its unlawful circulation, loss or damage.\n\nf) Before proceeding with the disclosure procedures, it must be ascertained that the person to whom disclosure will be made is fully aware of the confidentiality of the information and of the confidentiality requirements stipulated in the Law.\n\n4. Subject to not prejudicing the principle of confidentiality set out in the Law, and without prejudice to the provisions set out in this Article, the Authority may disclose to a person tax information relating to another person on the basis of written consent issued by the Taxable Person.",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16109"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

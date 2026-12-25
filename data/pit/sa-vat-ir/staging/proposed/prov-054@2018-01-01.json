@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-054@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-054",
+  "display_number": "54",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2021-12-03",
+  "body_ar": "1- إذا تحققت إحدى الحالات الواردة في الفقرة الأولى من المادة الأربعين من هذه اللائحة، بعد إصدار فاتورة ضريبية فيما يتعلق بالتوريد والمبلغ المبين كضريبة محملة في تلك الفاتورة الضريبية يتجاوز القيمة الحقيقية للتوريد، فإنه يجب على الشخص الخاضع للضريبة الذي قام بالتوريد أن يزود العميل بإشعار دائن.\n2- إذا تحققت إحدى الحالات الواردة في الفقرة الأولى من المادة الأربعين من هذه اللائحة بعد إصدار فاتورة ضريبية فيما يتعلق بالتوريد، وكان المبلغ الموضح كضريبة محملة في تلك الفاتورة الضريبية أقل من القيمة الحقيقية، فإنه يجب على الشخص الخاضع للضريبة الذي قام بالتوريد أن يزود العميل بإشعار مدين.\n3- أي إشعار دائن أو مدين يتم إصداره وفقا لهذه المادة، يجب أن يتضمن الإشارة إلى رقم الفاتورة التسلسلي الصادرة عن التوريد المبدئي الذي يتعلق به الإشعار الدائن أو المدين. يجب أن يتضمن الإشعار المعلومات المطلوبة بموجب المادة الثالثة والخمسين من هذه اللائحة ويتم بيان ذلك أيضا في الفاتورة الضريبية.\n4- وفيما عدا ذلك يجب أن يضمن أي إشعار دائن أو مدين على المعلومات المطلوبة وفق المادة الثالثة والخمسين من هذه اللائحة وأن يتم إظهار ذلك في الفاتورة الضريبية المقابلة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Credit and debit notes were tied to the difference between the invoiced amount and the \"true value\" of the supply, and had to quote the serial number of the first invoice. There was no rule on correcting the supplier's or customer's details (now paragraph 3).",
+  "source_amendment_event_ids": [
+    "ev-16106"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}

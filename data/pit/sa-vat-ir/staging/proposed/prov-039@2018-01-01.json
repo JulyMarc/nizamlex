@@ -1,0 +1,22 @@
+{
+  "redaction_id": "sa-vat-ir:prov-039@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-039",
+  "display_number": "39",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-06-30",
+  "body_ar": "1- في حال معاملة توريد سلع أو خدمات معاملة التوريد المفترض بسبب القيام به دون مقابل أو لغرض غير الأنشطة الاقتصادية فعندئذٍ تعد قيمتها على أنها سعر الشراء أو تكلفة تلك السلع أو الخدمات. ولا يتم التعامل مع التوريدات المفترض على أنها أنشئت إلا إذا تم خصم ضريبة المدخلات على التوريدات من المورد. وفي الحالات التي لا يتسنى فيها التأكد من سعر الشراء أو التكلفة وقت التوريد، فتعد قيمة تلك التوريدات هي القيمة السوقية العادلة لها.\n2- تعد قيمة التوريد المفترض عند توقف النشاط الاقتصادي هي القيمة السوقية العادلة للسلع التي يحتفظ بها في تاريخ إلغاء التسجيل، وذلك باستثناء السلع التي لم تخصم عنها ضريبة المدخلات من قبل الشخص الخاضع للضريبة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Paragraph 1 valued a deemed supply at purchase price or cost and said that one arises only if input tax was deducted. It did not yet mention changed use of goods or capital assets.",
+  "source_amendment_event_ids": [
+    "ev-16075"
+  ],
+  "coverage_status": "gap_unreconstructed",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": null,
+  "signed_at": null,
+  "signed_by": null
+}
