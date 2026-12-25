@@ -338,8 +338,9 @@
         "open_points": [
           "gregorian_date 2020-06-07 is a conversion of 1441/10/15, not a date quoted by an official source.",
           "Text of the order was not seen. Its number, date, the 15% rate and the 2020-07-01 start are stated in the gazette by Resolution 2-3-20.",
-          "Gazette issue not found: the order is not among the decisions printed in issues 4835-4838 (12 June to 3 July 2020). ZATCA's VAT Law page says the law was amended on 1441/10/24, which may be the publication date.",
-          "ZATCA's About VAT page dates the order 11 May 2020; that is the announcement date. BOE and the ZATCA PDF give 1441/10/15."
+          "Gazette issue not found: the order is not among the decisions printed in issues 4835-4838 (12 June to 3 July 2020). ZATCA's VAT Law page says the law was amended on 1441/10/24, which is 2020-06-16. That day the press (Ajel, Al-Eqtisadiah) linked a PDF on the gazette's website with the changes for the 15% rate; the PDF was not opened.",
+          "ZATCA's About VAT page dates the order 11 May 2020; that is the announcement date. BOE and the ZATCA PDF give 1441/10/15.",
+          "A Ministry of Finance circular, 72637 of 1441/10/25 (copy on manielaw-sa.com), cites High Order 52746 of 1441/09/18 for the rise to 15% from 1 July 2020 and does not mention A/638."
         ]
       },
       "sources": [
@@ -1278,7 +1279,9 @@
       "verification": {
         "status": "gazette_date_confirmed",
         "open_points": [],
-        "notes": []
+        "notes": [
+          "The gazette's website carried the resolution before the printed issue: Innovate Tax cites uqn.gov.sa/articles/1563367850835491700, whose number reads as 17 July 2019, 12:50 UTC, and Al-Watan printed the text on 17 July 2019 at 18:24. ZATCA and EY give 18 July 2019, which is kept."
+        ]
       },
       "sources": [
         {

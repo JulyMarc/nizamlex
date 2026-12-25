@@ -26,7 +26,7 @@ Limits: the machine did not compare punctuation, one-letter words and hamza form
 | Amendments | 78 | 77 |
 | Entry into force | 79 | 78 |
 
-The gazette's Article 77 still refers to "Article (79)" for entry into force, which fits ZATCA's numbering. This points to an omission in the gazette. No correction notice was looked for in later issues.
+The gazette's Article 77 still refers to "Article (79)" for entry into force, which fits ZATCA's numbering. An omission in the gazette is possible, but Oman's gazette text also has 78 articles (see below). No correction notice was found by web search; later issues were not read.
 
 **Wording:**
 
@@ -47,3 +47,24 @@ The gazette's Article 77 still refers to "Article (79)" for entry into force, wh
 | 72, joint audits | الدولة المعنية | الدول المعنية |
 
 All rates, thresholds and article references inside the text agree (5%, 50%, SAR 375,000).
+
+## Fable and Neon (same prompt, independent; `~/reports/nizamlex-gazette-gaps-2026-12-25/`)
+
+Checked by opening the pages, except where marked "snippet".
+
+| Question | Result |
+|---|---|
+| A/638: issue, text | Not found. New: High Order 52746 of 18/9/1441H is cited for the same rise in Ministry of Finance circular 72637 of 25/10/1441H (copy on a law firm's site) |
+| 24/10/1441H | 16 June 2020: the day the press linked the gazette website's PDF with the 15% changes, `uqn.gov.sa/lang/ar/pdf/viewer/1592317096660501700/1592317199000`. Likely the web publication date; the PDF was not opened |
+| 9-3-19: 18 or 26 July 2019 | The gazette's website carried it before print. Al-Watan had the text on 17 July 2019, 18:24. 17 or 18 July stays open; ZATCA's 18 July is kept. Neon's "issue 4788" was not confirmed: the resolution is on p. 16 of issue 4789, and its number was not found in the text layer of 4788 |
+| 7-2-20 published itself; further resolutions | Not found |
+| Correction to issue 4667 | Not found |
+| GCC Agreement elsewhere | Oman (Royal Decree 50/2021, qanoon.om copy of the gazette): 78 articles, no annexes article, Article 77 refers to Article 78. Bahrain, issue 3387: the same (snippet). UAE: the models disagree, 78 in an English copy, 79 in the Arabic text of the tax authority (snippet) |
+
+| Decision | Fable | Neon |
+|---|---|---|
+| Agreement numbering | gazette, 78 | ZATCA, 79, with a note (as on the site now) |
+| RETT Regulations wording | gazette | gazette |
+| M/153 start, 3 July 2020 | right (Basic Law, Article 71) | right; both add that the first tax year was not announced |
+
+Both models took ZATCA's file for the corrected text of the RETT Regulations. It is the other way round: the gazette has the correct grammar.
