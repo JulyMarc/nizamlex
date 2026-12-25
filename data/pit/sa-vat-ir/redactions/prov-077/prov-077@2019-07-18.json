@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-077@2019-07-18",
+  "provision_id": "sa-vat-ir:prov-077",
+  "display_number": "77",
+  "effective_from_hijri": "1440/11/15",
+  "effective_from_gregorian": "2019-07-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يجوز للهيئة، بالتنسيق مع الجهات المعنية بالموافقة على الأشخاص الراغبين في التصرف كممثلين أو وكلاء ضريبيين للأشخاص الخاضعين للضريبة فيما له صلة بالتزاماتهم المتعلقة بضريبة القيمة المضافة في المملكة. وتعلن الهيئة قائمة بأسماء المعتمدين من الممثلين أو الوكلاء الضريبين.\n2- يمكن للشخص الخاضع للضريبة غير المقيم تعيين ممثل ضريبي له مقيم في المملكة لتمثيله في كافة الأمور ذات الصلة بضريبة القيمة المضافة. ويكون الممثل الضريبي مسؤولًا مع الشخص الخاضع للضريبة عن سداد أي التزامات مالية ذات صلة بضريبة القيمة المضافة على ألا تتجاوز مسؤوليته السنوية ضعف متوسط القيمة الربع سنوية لضريبة المخرجات للشخص الخاضع للضريبة. ويظل الممثل الضريبي مسؤولًا حتى تاريخ إصدار الهيئة لقرار يفيد بتوقفه عن تمثيل الشخص الخاضع للضريبة دون إخلال بالتزاماته المحتملة قبل تاريخ القرار.\n3- يجب على جميع الأشخاص الخاضعين للضريبة غير المقيمين توفير ضمان وفقًا للمتطلبات المنصوص عليها في المادة الخامسة والستين من هذه اللائحة كشرط مسبق للتسجيل لأغراض ضريبة القيمة المضافة.\n4- للشخص الخاضع للضريبة المقيم في المملكة أن يعين وكيلًا للتصرف نيابة عنه فيما يتعلق بالتزاماته المتعلقة بضريبة القيمة المضافة في المملكة، وعليه أن يشعر الهيئة بذلك. دون الإخلال بتعيين الوكيل الضريبي، يظل الشخص الخاضع للضريبة مسؤولًا بصفة شخصية عن كافة التزاماته.\n5- للهيئة أن تطلب من الشخص الخاضع للضريبة أن يقدم أي معلومات وفقًا للنظام وهذه اللائحة، ولها أن تطلب ذلك من وكيله أو ممثله الضريبي طيلة مدة تمثيلهما لذلك الشخص.\n6- الشخص المعين، سواء كان إداريًا أو ممثلًا شخصيًا أو منفذًا لوصية أو حارسًا قضائيًا أو مصفيًا تم تعيينه نظاميًا لغرض إدارة أو تدبير أو تصفية أو حل أمور الشخص الخاضع للضريبة بما في ذلك أمور الشخص الطبيعي المتوفي، يجب عليه إشعار الهيئة خطيًا بتعيينه خلال عشرين (20) يومًا من تاريخ التعيين.\n",
+  "body_en": "1. The Authority may, in coordination with the concerned bodies, approve persons wishing to act as tax representatives or tax agents for Taxable Persons in matters connected with their obligations relating to Value Added Tax in the Kingdom. The Authority shall publish a list of the names of the approved tax representatives or tax agents.\n\n2. A non-resident Taxable Person may appoint a tax representative resident in the Kingdom to represent them in all matters related to Value Added Tax. The tax representative shall be liable together with the Taxable Person for the payment of any financial obligations related to Value Added Tax, provided that their annual liability does not exceed twice the average quarterly value of the Output Tax of the Taxable Person. The tax representative shall remain liable until the date on which the Authority issues a decision stating that they have ceased to represent the Taxable Person, without prejudice to their potential obligations prior to the date of the decision.\n\n3. All non-resident Taxable Persons must provide a guarantee in accordance with the requirements stipulated in Article 65 of these Regulations as a precondition for registration for Value Added Tax purposes.\n\n4. A Taxable Person resident in the Kingdom may appoint an agent to act on their behalf in relation to their obligations relating to Value Added Tax in the Kingdom, and must notify the Authority thereof. Without prejudice to the appointment of the tax agent, the Taxable Person shall remain personally liable for all of their obligations.\n\n5. The Authority may require the Taxable Person to provide any information in accordance with the Law and these Regulations, and may require the same from their tax agent or tax representative throughout the period of their representation of that person.\n\n6. An appointed person, whether an administrator, a personal representative, an executor of a will, a judicial custodian or a liquidator legally appointed for the purpose of administering, managing, liquidating or winding up the affairs of the Taxable Person, including the affairs of a deceased natural person, must notify the Authority in writing of their appointment within twenty (20) days from the date of appointment.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16156"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "f0ac5e5001d6c2e514d011de749482a431f53f77d823b05ab4f6d65d4ea9b9f2",
+  "signed_at": "2026-12-25T01:29:17Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

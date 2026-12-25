@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-043@2020-10-04",
+  "provision_id": "sa-vat-ir:prov-043",
+  "display_number": "43",
+  "effective_from_hijri": "1442/02/17",
+  "effective_from_gregorian": "2020-10-04",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- على الشخص الخاضع للضريبة عند استيراد السلع أن يقدم رقم تعريفه الضريبي إلى مصلحة الجمارك.\n2- تقوم مصلحة الجمارك بإصدار بيان إلى الشخص الخاضع للضريبة عن كل شهر يقوم فيه بعمل استيراد سلع، وتبين فيه قيمة السلع المستوردة وقيمة الضريبة التي تم تحصيلها عنها، ويجوز إتاحة البيان آليًا.\n3- تكون الضريبة المستحقة على السلع المستوردة واجبة السداد في تاريخ الاستيراد وتتولى الهيئة العامة للجمارك تحصيلها وفقًا لإجراءاتها، وفي حال عدم تأجيل سداد تلك الضريبة ليكون عبر الإقرار الضريبي للشخص الخاضع للضريبة وفقًا للمادة الرابعة والأربعين من هذه اللائحة فإنه يجوز لمجلس إدارة الهيئة تحديد تاريخ السداد في حالات استثنائية محددة، على ألا يتجاوز ذلك التاريخ ثلاثين يومًا من تاريخ الاستيراد، وللمجلس وضع الشروط والضوابط والإجراءات اللازمة لذلك بالتنسيق مع الهيئة العامة للجمارك.\n",
+  "body_en": "1. The Taxable Person must, upon importing goods, provide its tax identification number to the Customs Department.\n\n2. The Customs Department shall issue a statement to the Taxable Person for each month in which it carries out an import of goods, showing the value of the imported goods and the value of the tax collected on them, and the statement may be made available electronically.\n\n3. The tax due on imported goods shall be payable on the date of import, and the General Authority of Customs shall collect it in accordance with its procedures. Where payment of that tax has not been deferred so as to be made through the Taxable Person's Tax Return in accordance with Article 44 of these Regulations, the Board of Directors of the Authority may set the date of payment in specific exceptional cases, provided that such date does not exceed thirty days from the date of import, and the Board may lay down the conditions, controls and procedures necessary for this in coordination with the General Authority of Customs.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16085"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "8e00a9be13b3a1dd4f286d5e8c95399736171ce3b25e05d29f0fae0d7f897f80",
+  "signed_at": "2026-12-25T01:29:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

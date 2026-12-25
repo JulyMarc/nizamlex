@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-003@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-003",
+  "display_number": "3",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- على كل شخص مقيم بالمملكة وغير مسجل لدى الهيئة، أن يقوم في نهاية كل شهر بحساب قيمة توريداته خلال الاثني عشر شهرًا السابقة وفقًا للمتطلبات المنصوص عليها في الاتفاقية، وفي حال تجاوزت هذه القيمة حد التسجيل الإلزامي المنصوص عليه في الاتفاقية، فعليه أن يتقدم إلى الهيئة بطلب تسجيل خلال ثلاثين (30) يومًا من نهاية ذلك الشهر وفقًا للمادة الثامنة من هذه اللائحة.\n2- يبدأ نفاذ التسجيل بموجب الفقرة الأولى من هذه المادة اعتبارًا من بداية الشهر التالي للشهر الذي تم فيه تقديم طلب التسجيل.\n",
+  "body_en": "1. Every person who is resident in the Kingdom and not registered with the Authority must, at the end of each month, calculate the value of its supplies during the preceding twelve months in accordance with the requirements stipulated in the Agreement, and where such value exceeds the mandatory registration threshold stipulated in the Agreement, it must submit an application for registration to the Authority within thirty (30) days from the end of that month in accordance with Article 8 of these Regulations.\n\n2. Registration under paragraph one of this Article shall take effect from the beginning of the month following the month in which the application for registration was submitted.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16003"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "0a997c78f5fb6b9e5f00b2d24a2a5c1447c056c7802a436a5429fe3e4cf6e1d7",
+  "signed_at": "2026-12-25T01:29:10Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

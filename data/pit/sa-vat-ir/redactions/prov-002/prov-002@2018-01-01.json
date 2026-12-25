@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-002@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-002",
+  "display_number": "2",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لأغراض تطبيق النظام وهذه اللائحة، يعد الشخص الخاضع للضريبة في المملكة هو الشخص الذي يمارس نشاط اقتصادي مستقلًا بقصد تحقيق الدخل، وتم تسجيله لأغراض ضريبة القيمة المضافة في المملكة أو اعتبر ملزمًا بالتسجيل لأغراض ضريبة القيمة المضافة فيها وفقًا للنظام وهذه اللائحة.\n",
+  "body_en": "For the purposes of applying the Law and these Regulations, a Taxable Person in the Kingdom is a person who carries on an economic activity independently for the purpose of generating income, and who has been registered for Value Added Tax purposes in the Kingdom or is deemed obligated to register for Value Added Tax purposes therein in accordance with the Law and these Regulations.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16002"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "903040e5372d109da16cfb4538a87173a1f5ab51ef78f99e9ebc75fabf11ad70",
+  "signed_at": "2026-12-25T01:29:10Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

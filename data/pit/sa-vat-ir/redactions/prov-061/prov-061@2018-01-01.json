@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-061@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-061",
+  "display_number": "61",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "إذا تم استخدام أي عملة بخلاف الريال بما يرتبط بتطبيق هذه اللائحة، فيجب تحويل المبلغ إلى الريال باستخدام سعر التحويل اليومي المقرر من قبل مؤسسة النقد العربي السعودي في تاريخ استحقاق الضريبة المرتبطة وفقًا لأحكام الاتفاقية والنظام.\n",
+  "body_en": "If any currency other than the riyal is used in connection with the application of these Regulations, the amount must be converted into riyals using the daily exchange rate prescribed by the Saudi Arabian Monetary Agency on the date on which the related Tax becomes due in accordance with the provisions of the Agreement and the Law.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16120"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "34683d5187e0a6d115626aedfb69052fe281fdccac458f53839ee3dc56643a41",
+  "signed_at": "2026-12-25T01:29:15Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

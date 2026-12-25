@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-078@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-078",
+  "display_number": "78",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- جميع الإشعارات التي تصدرها الهيئة إلى الشخص الخاضع للضريبة ستعد على أنها قد استلمت منه في تاريخ إرسالها، ما لم يكن هناك دليل على تأخر استلام الإشعار في ظروف خارجة عن إرادة الشخص الخاضع للضريبة.\n2- أي مراسلات محددة في هذه اللائحة على أنها تستوجب إشعارًا من قبل الهيئة إلى الشخص الخاضع للضريبة، يجب أن ترسل في مستند رسمي يحتوي على علامة تعريف مميزة، ويجب إصدار هذا المستند آليًا بوسيلة آمنة أو وسيط آمن.\n3- يجب أن ترسل نسخة إلكترونية من الإشعارات التي تصدر وفقًا للمادتين الخامسة والستين أو السادسة والستين من هذه اللائحة، إلى العناوين المعتمدة لدى الهيئة للشخص الخاضع للضريبة.\n4- في الحالات التي يعين فيها الشخص الخاضع للضريبة ممثلًا أو وكيلًا ضريبيًا أو قام بتعيين شخص معين للتصرف نيابة عنه، ترسل إليه نسخة من الإشعارات والمراسلات بنفس الشكل أو الصيغة.\n",
+  "body_en": "1. All notices issued by the Authority to the Taxable Person shall be deemed to have been received by them on the date they are sent, unless there is evidence of a delay in receipt of the notice in circumstances beyond the control of the Taxable Person.\n\n2. Any correspondence specified in these Regulations as requiring a notice from the Authority to the Taxable Person must be sent in an official document containing a unique identification mark, and this document must be issued electronically by a secure means or a secure medium.\n\n3. An electronic copy of the notices issued in accordance with Articles 65 or 66 of these Regulations must be sent to the addresses of the Taxable Person approved by the Authority.\n\n4. In cases where the Taxable Person appoints a tax representative or tax agent or has appointed an appointed person to act on their behalf, a copy of the notices and correspondence shall be sent to the latter in the same form or format.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16158"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "226c634680f772bc159fedc460b73c0da4a9a35c4fccb3cd4ef3fe6dd495d627",
+  "signed_at": "2026-12-25T01:29:17Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

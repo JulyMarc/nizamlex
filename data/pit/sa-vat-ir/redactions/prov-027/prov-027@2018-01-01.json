@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-027@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-027",
+  "display_number": "27",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- مع مراعاة الفقرة الثانية من هذه المادة، يعد من قبيل توريد السلع مع النقل أو الإرسال، الحالات التي يتفق فيها المورد مع العميل على أن نقل السلع إلى العميل نتيجة لذلك التوريد.\n2- في حالات نقل السلع مباشرة من دولة إلى أخرى وكان النقل يتعلق بتوريدات عدة على ذات السلع المشار إليها لعملاء مختلفين، فإن تلك التوريدات تعد بمثابة توريد واحد تم مع النقل أو الإرسال، ولأغراض هذه المادة يعد التوريد مع النقل أو الإرسال هو التوريد الأول الذي يكون فيه المورد أو العميل مسؤولًا عن ترتيب النقل.\n3- في الحالات التي يكون فيها نقل السلع إلى المملكة قد بدأ من خارج إقليم دول المجلس، فإنه يعد بمثابة توريد لسلع في المملكة إذا تم استيراد السلع إلى المملكة وفقًا لنظام الجمارك الموحد قبل حدوث التوريد. ويعد أي توريد لتلك السلع قبل استيرادها وفقًا لنظام الجمارك الموحد، على أنه قد تم خارج المملكة.\n",
+  "body_en": "1. Subject to paragraph two of this Article, cases in which the supplier agrees with the customer that the goods are to be transported to the customer as a result of that supply shall be regarded as a supply of goods with transport or dispatch.\n\n2. In cases where goods are transported directly from one state to another and the transport relates to several supplies of the same said goods to different customers, those supplies shall be regarded as a single supply made with transport or dispatch, and for the purposes of this Article the supply with transport or dispatch shall be the first supply in which the supplier or the customer is responsible for arranging the transport.\n\n3. In cases where the transport of goods to the Kingdom began from outside the territory of the Council States, it shall be regarded as a supply of goods in the Kingdom if the goods were imported into the Kingdom in accordance with the Unified Customs Law before the supply took place. Any supply of those goods before their importation in accordance with the Unified Customs Law shall be regarded as having been made outside the Kingdom.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16050"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "af73f8cfde4ac53c7241d15b9b8ff41cfe9653a51df29ece13cc482b0676eed3",
+  "signed_at": "2026-12-25T01:29:12Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

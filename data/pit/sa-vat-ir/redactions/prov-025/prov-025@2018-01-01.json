@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-025@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-025",
+  "display_number": "25",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يعد مكان توريد الخدمات الثقافية والفنية والرياضية والتعليمية والترفيهية بما فيها الدخول إلى الفعاليات التي تقام في موقع محدد، أو تقديم الخدمات التعليمية في مكان محدد، هو الموقع الفعلي الذي تقدم فيه تلك الخدمات.\n2- يشمل توريد الخدمات المتعلقة بنقل السلع أو الركاب الخدمات الاتية:\nأ) رسوم الميناء وتشمل رسوم الوصول إلى الرصيف والربط والرسو والمواقف.\nب) الرسوم الجمركية ورسوم التخليص الجمركي والهجرة المتعلقة بالنقل.\nج) خدمات الملاحة الجوية.\nد) خدمات الإرشاد.\nه) توريد أفراد الطاقم.\nو) الشحن والتفريغ أو إعادة الشحن.\nز) تستيف البضائع.\nح) الفتح من أجل التفتيش.\nط) خدمات أمن الحمولة.\nي) إعداد أو تعديل وثائق وشهادات الشحن وسندات الشحن الجوي أو البحري.\nك) التعبئة والتغليف اللازم للنقل.\nل) خدمات التخزين.\n3- عند تحديد مكان توريد الخدمات وفق أماكن تقديمها المنصوص عليها في الاتفاقية، فإنه إذا تم أداء جزء من خدمة ما في المملكة وجزء آخر من نفس الخدمة خارج المملكة، فيتم تجزئة قيمة هذه الخدمة وفقًا للجزء الذي وقع في المملكة والجزء الذي وقع خارجها.\n4- لأغراض تطبيق الاتفاقية والنظام وهذه المادة، لا تعد الخدمات المقدمة خارج المملكة ضمن الخدمات المقدمة داخل المملكة.\n",
+  "body_en": "1. The place of supply of cultural, artistic, sporting, educational and entertainment services, including admission to events held at a specific location, or the provision of educational services at a specific place, shall be the actual location at which those services are provided.\n\n2. The supply of services related to the transport of goods or passengers includes the following services:\n\na) Port fees, including fees for berth access, mooring, anchorage and parking.\n\nb) Customs fees and customs clearance and immigration fees related to transport.\n\nc) Air navigation services.\n\nd) Pilotage services.\n\ne) The supply of crew members.\n\nf) Loading and unloading or reloading.\n\ng) Stowage of goods.\n\nh) Opening for inspection.\n\ni) Cargo security services.\n\nj) The preparation or amendment of shipping documents and certificates and air or sea waybills.\n\nk) Packing and packaging necessary for transport.\n\nl) Storage services.\n\n3. When determining the place of supply of services according to the places of their performance provided for in the Agreement, if part of a service is performed in the Kingdom and another part of the same service is performed outside the Kingdom, the value of that service shall be apportioned according to the part which took place in the Kingdom and the part which took place outside it.\n\n4. For the purposes of applying the Agreement, the Law and this Article, services provided outside the Kingdom shall not be considered to be among the services provided within the Kingdom.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16048"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "375e9992a6a18d3205045c33d220a50950f2d78d8fbf9a74a955dde7b1cc7ad4",
+  "signed_at": "2026-12-25T01:29:12Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

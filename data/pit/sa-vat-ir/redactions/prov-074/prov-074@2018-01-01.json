@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-074@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-074",
+  "display_number": "74",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-10-03",
+  "body_ar": "1- يجب إيداع الإقرارات الضريبية وسداد الضرائب المستحقة، في أو قبل التاريخ المنصوص عليه في هذه اللائحة، سواء وافق ذلك التاريخ يوم عمل أو خارج أيام العمل.\n2- إذا وقع أي التزام مقرر بموجب النظام وهذه اللائحة وكان قد وافق تاريخ أدائه من الشخص أو الهيئة غير أيام العمل، فسيعد أنه تم تنفيذه في التاريخ المطلوب، إذا تم تنفيذه فعلا في يوم العمل التالي.\n3- يقصد بيوم العمل أي يوم عدا يومي الجمعة والسبت وعدا أيام العطلة الرسمية للدولة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Paragraph 1 already required tax returns and payments on the due date, working day or not. Paragraph 2 moved other acts due on a non-working day to the next working day, but did not say expressly that paragraph 1 comes first. Those words were added on 4 October 2020.",
+  "source_amendment_event_ids": [
+    "ev-16150"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "36311456c423db5d698ac0d417f8dacdce8eb02acfdd663f9c74e92e2f6fc18b",
+  "signed_at": "2026-12-25T01:29:16Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

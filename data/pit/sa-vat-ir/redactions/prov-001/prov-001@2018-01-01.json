@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-001@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-001",
+  "display_number": "1",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تكون للألفاظ والعبارات الواردة في هذه اللائحة المعاني المحددة لها في الاتفاقية والنظام ما لم يقتض السياق خلاف ذلك.\n",
+  "body_en": "The words and expressions used in these Regulations shall have the meanings assigned to them in the Agreement and the Law, unless the context requires otherwise.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16001"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "4d0d2d777107393759a49bc0a92d4a74bdeff85e6eece1beed1931333d7297b6",
+  "signed_at": "2026-12-25T01:29:10Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

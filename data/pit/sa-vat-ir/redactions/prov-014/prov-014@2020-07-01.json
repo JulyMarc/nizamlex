@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-014@2020-07-01",
+  "provision_id": "sa-vat-ir:prov-014",
+  "display_number": "14",
+  "effective_from_hijri": "1441/11/10",
+  "effective_from_gregorian": "2020-07-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- دون الإخلال بأحكام المادة الثانية من النظام ولأغراض تطبيق الاتفاقية والنظام في المملكة، تفرض الضريبة على كافة التوريدات الخاضعة للضريبة من السلع والخدمات التي يقوم بها أي شخص خاضع للضريبة في المملكة في سياق ممارسة النشاط الاقتصادي، أو على تلك التي يتلقاها أي شخص خاضع للضريبة في المملكة في سياق ممارسة النشاط الاقتصادي في الحالات التي تطبق فيها آلية الاحتساب (التكليف) العكسي، وعلى استيراد السلع إلى المملكة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "One paragraph on the scope of tax. The list of transactions that count as supplies of services (paragraph 2) was added in 2025.",
+  "source_amendment_event_ids": [
+    "ev-16029"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "f63fe8524ff13cffb019cf4e2f662749d9c7e85ba45bcf5dc26274ca5900feeb",
+  "signed_at": "2026-12-25T01:29:11Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-057@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-057",
+  "display_number": "57",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجب على الشخص الخاضع للضريبة أن يبين رقم التعريف الضريبي في الفواتير الضريبية وأي مراسلات يجريها مع الهيئة بخصوص ضريبة القيمة المضافة.\n",
+  "body_en": "The Taxable Person must state the Tax Identification Number on Tax Invoices and in any correspondence the Taxable Person conducts with the Authority concerning Value Added Tax.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16111"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c85814c5fc94afa639650192913b29d6354785750228b62a2dd57c0f9b1412d8",
+  "signed_at": "2026-12-25T01:29:14Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

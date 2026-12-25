@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-063@2023-06-23",
+  "provision_id": "sa-vat-ir:prov-063",
+  "display_number": "63",
+  "effective_from_hijri": "1444/12/05",
+  "effective_from_gregorian": "2023-06-23",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- في حال تبين للشخص الخاضع للضريبة وجود خطأ أو عدم صحة في إقراره الضريبي المقدم أو كان من الممكن إدراك هذه الأخطاء، نتج عنه نقص في مبلغ الضريبة المستحقة، السابق الإقرار عنها للهيئة، فيجب عليه إشعار الهيئة خلال عشرين (20) يوما من تاريخ علمه ويتم ذلك عن طريق تصحيح الإقرار الضريبي. واستثناء من ذلك ما ورد في الفقرة الثالثة من هذه المادة.\n2- في حال تبين للشخص الخاضع للضريبة وجود خطأ أو عدم صحة في إقراره الضريبي ينتج عنه زيادة في مبلغ الضريبة المستحقة، السابق الإقرار عنها للهيئة، فإنه يجوز له أن يقوم في أي وقت بتصحيح هذا الخطأ في أي إقرار ضريبي لاحق لتاريخ اكتشاف الخطأ، وذلك مع مراعاة ما ورد في الفقرة الرابعة من هذه المادة.\n3- استثناء مما ورد في الفقرة (1) من هذه المادة، يجوز للخاضع للضريبة تصحيح الخطأ الذي ينتج عنه فرق ضريبي تقل صافي قيمته عن خمسة عشر (15,000) ألف ريال عبر تعديل صافي الضريبة في الإقرار الضريبي التالي.\n4- لا يجوز إجراء تصحيح مرتبط بأي مطالبة استرداد على أي إقرار ضريبي متعلق بفترة ضريبية بعد مضي خمس (5) سنوات من نهاية السنة التقويمية التي تقع فيها تلك الفترة الضريبية.\n5- أي تصحيح يقدم إلى الهيئة يجب أن يتضمن على الأقل المعلومات الآتية:\nأ) الفترة أو الفترات الضريبية التي تتعلق بها الإقرارات الضريبية المطلوب تصحيحها.\nب) قيمة ضريبة المخرجات وضريبة المدخلات المطلوب تصحيحها فيما يتعلق بكل فترة ضريبية.\nج) معلومات توضح سبب الخطأ أو سبب عدم صحة المعلومات في الإقرار الضريبي.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "The rules were the same in outline: 20 days to report tax understated, correction of overstated tax in a later return, SAR 15,000 for small errors. Small errors went into the next return; the present text says the return for the period in which the error was found. The five-year limit in paragraph 4 applied only to corrections linked to a refund claim, now to any correction of overstated tax.",
+  "source_amendment_event_ids": [
+    "ev-16127"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "01926a9ea6ee228857cb3a00111904d7d98dd18f5ca2f5eb014d3c5fe66d19f8",
+  "signed_at": "2026-12-25T01:29:15Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

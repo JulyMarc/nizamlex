@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-038@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-038",
+  "display_number": "38",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- تكون قيمة التوريد هي القيمة السوقية العادلة له بدلًا من قيمة التوريد المتفق عليها، بين أطراف المعاملة عند تحقق جميع الشروط التالية:\nأ) أن يكون التوريد قد تم بين شخصين مرتبطين أو تابعين لهم كما هو معرف في الاتفاقية، أو هذه اللائحة.\nب) أن تكون قيمة التوريد أقل من القيمة السوقية العادلة.\nج) أن لا يكون للعميل الأحقية في خصم أو استرداد كامل ضريبة المدخلات المتعلقة بالتوريد.\n2- لأغراض الفقرة الأولى من هذه المادة، يقصد بعبارة القيمة السوقية العادلة فيما يتعلق بتوريد السلع والخدمات، المقابل المستحق نظير توريدات سلع وخدمات مماثلة ومتزامنة تقدم بمرونة بين أشخاص ليسوا أشخاصًا مرتبطين.\n3- التوريد المماثل والمتزامن يعني توريدًا آخر لسلع أو خدمات إما من نفس نوع السلع والخدمات التي تم توريدها أو تكون مطابقة أو مشابهة لها إلى حد كبير. ويجب التأكد من ذلك استنادًا إلى عوامل تشمل الخصائص والجودة والكمية للسلع والخدمات، ومكان وتاريخ التوريد وسمعة المورد.\n4- في الحالات التي لا يمكن فيها التأكد من حدوث توريد متزامن ومشابه، يجوز للشخص الخاضع للضريبة أو الهيئة أن تقرر قيمة بديلة للقيمة السوقية العادلة استنادًا إلى معاملات أخرى مشابهة لتوريد السلع والخدمات أو استنادًا إلى التكلفة التي تحملها المورد الذي قام بالتوريد؛ أيهما أكبر. ويرجح قرار الهيئة عند الاختلاف.\n",
+  "body_en": "1. The value of a supply shall be its Fair Market Value instead of the value of the supply agreed between the parties to the transaction, where all of the following conditions are met:\n\na) The supply has been made between two Related Persons or persons affiliated to them, as defined in the Agreement or these Regulations.\n\nb) The value of the supply is less than the Fair Market Value.\n\nc) The customer is not entitled to deduct or recover the full Input Tax relating to the supply.\n\n2. For the purposes of paragraph one of this Article, the expression Fair Market Value, in relation to a supply of goods and services, means the Consideration due for similar and contemporaneous supplies of goods and services freely offered between persons who are not Related Persons.\n\n3. A similar and contemporaneous supply means another supply of goods or services which are either of the same type as the goods and services supplied or are identical or substantially similar to them. This must be ascertained on the basis of factors including the characteristics, quality and quantity of the goods and services, the place and date of the supply and the reputation of the supplier.\n\n4. In cases where the occurrence of a contemporaneous and similar supply cannot be ascertained, the Taxable Person or the Authority may determine an alternative value for the Fair Market Value on the basis of other transactions similar to the supply of the goods and services or on the basis of the cost incurred by the supplier who made the supply, whichever is greater. The Authority's decision shall prevail in the event of disagreement.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16074"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "9eb9ae3570c8d46f369b2a556648bf5e49b1eac0cb63f7e2c907dc91aa9bd642",
+  "signed_at": "2026-12-25T01:29:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

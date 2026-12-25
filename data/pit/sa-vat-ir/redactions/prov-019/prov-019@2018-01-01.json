@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-019@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-019",
+  "display_number": "19",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- مع مراعاة ما ورد في الفقرة الثانية من هذه المادة، في حال قيام شخص بإصدار أو توريد قسيمة، فلا يعد ذلك توريدًا لأغراض النظام.\n2- يعد توريد القسيمة ذات القيمة الاسمية توريدًا للخدمات بقدر ما يكون المقابل المقدم لقاء إصدار أو توريد القسيمة يتجاوز قيمتها الاسمية النقدية.\n3- لأغراض هذه المادة، تعد القسيمة بمثابة صك إذا كان هناك التزام بقبولها كمقابل أو جزء من المقابل عن توريد السلع أو الخدمات، وكانت طبيعة السلع أو الخدمات المراد توريدها أو هوية المورد محددة في القسيمة أو في المستندات ذات الصلة.\n4- يقصد بالقسيمة ذات القيمة الاسمية القسيمة المصدرة مع قيمة نقدية معينة قابلة للاسترداد مبينة في القسيمة أو في أي مستند ذي صلة.\n",
+  "body_en": "1. Subject to the provisions of paragraph 2 of this Article, where a Person issues or supplies a voucher, this shall not be considered a supply for the purposes of the Law.\n\n2. The supply of a face value voucher shall be considered a supply of services to the extent that the Consideration provided for the issue or supply of the voucher exceeds its monetary face value.\n\n3. For the purposes of this Article, a voucher shall be considered to be an instrument where there is an obligation to accept it as Consideration or part Consideration for a supply of goods or services, and where the nature of the goods or services to be supplied or the identity of the supplier is specified in the voucher or in the related documents.\n\n4. A face value voucher means a voucher issued with a certain redeemable monetary value stated in the voucher or in any related document.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16038"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "97ef8e799fab5a3b6e92fa45f9ec3f6bf7d2f18cd3ec4e05c4e8098245e732cf",
+  "signed_at": "2026-12-25T01:29:11Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

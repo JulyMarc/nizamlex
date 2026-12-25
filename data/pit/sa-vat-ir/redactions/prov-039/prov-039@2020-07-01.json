@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-039@2020-07-01",
+  "provision_id": "sa-vat-ir:prov-039",
+  "display_number": "39",
+  "effective_from_hijri": "1441/11/10",
+  "effective_from_gregorian": "2020-07-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- في حال معاملة توريد سلع أو خدمات معاملة التوريد المفترض بسبب القيام به دون مقابل أو لغرض لا يتعلق بالأنشطة الاقتصادية، أو في حال تغيير استخدام السلع للقيام بتوريدات غير خاضعة للضريبة، فعندئذ تعد قيمتها على أنها سعر الشراء أو تكلفة تلك السلع أو الخدمات. وفي الحالات التي لا يتسنى فيها التأكد من سعر الشراء أو التكلفة وقت التوريد، أو في حالة توريد أصل رأسمالي تم استخدامه في النشاط الاقتصادي، فتعد قيمة تلك التوريدات هي القيمة السوقية العادلة لها.\n2- تعد قيمة التوريد المفترض عند توقف النشاط الاقتصادي هي القيمة السوقية العادلة للسلع التي يحتفظ بها في تاريخ إلغاء التسجيل، وذلك باستثناء السلع التي لم تخصم عنها ضريبة المدخلات من قبل الشخص الخاضع للضريبة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Paragraph 1 valued a deemed supply at purchase price or cost, or at fair market value if these could not be established or the supply was of a used capital asset. Paragraph 2 valued goods held at deregistration at fair market value. The present paragraph 2, on payments by government bodies, replaced it.",
+  "source_amendment_event_ids": [
+    "ev-16076"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "364fb2cf1856934e20249fb796463897f4cffc9af819a616c871b66a588ac1c8",
+  "signed_at": "2026-12-25T01:29:13Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

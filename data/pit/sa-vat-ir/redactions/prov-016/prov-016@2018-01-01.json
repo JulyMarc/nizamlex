@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-016@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-016",
+  "display_number": "16",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- لا يعد من قبيل التوريد قيام الشخص الخاضع للضريبة بنقل سلعة تشكل جزءًا من أصوله في المملكة إلى أي دولة عضو أخرى شريطة أن يقدم خلال ستين (60) يومًا من تاريخ نقلها إلى تلك الدولة العضو ما يثبت أنه يستخدم أو سيستخدم تلك السلعة بنفسه بشكل مؤقت أو للقيام بتوريدها لغيره.\n2- يعد أمر أو عقد البيع مع شخص في تلك الدولة العضو دليلًا على أن التوريد يأخذ حكم التوريد للغير، وللهيئة أن تقبل أي مستند آخر كدليل على هذه الواقعة. في حين أن الدليل الذي يثبت الإدخال المؤقت للسلع هو المستندات التي تبين الأصناف المقررة وطرق استخدامها حسبما هو مبين في نظام الجمارك الموحد.\n3- الشخص الذي لا يستطيع تقديم دليل على أنه يستخدم أو سيستخدم تلك السلعة بنفسه بشكل مؤقت أو للقيام بتوريدها لغيره خلال الفترة الزمنية المحددة في الفقرة الأولى، يمكنه تعديل الضريبة المحتسبة عن توريد السلع في الوقت الذي يتوفر له ذلك الدليل مع مراعاة المواعيد الزمنية المبينة في النظام.\n4- بغرض تطبيق الاتفاقية والنظام، يعد توريد السلع في المملكة من قبل شخص خاضع للضريبة لأجل نقلها لنفسه في دولة عضو أخرى بمثابة توريد لمصلحته لغرض تحديد الجهة المخولة بخصم ضريبة المدخلات على السلع الموردة.\n",
+  "body_en": "1. The transfer by a Taxable Person of a good forming part of its assets in the Kingdom to any other Member State is not deemed a supply, provided that it submits, within sixty (60) days from the date of its transfer to that Member State, proof that it is using or will use that good itself on a temporary basis or for the purpose of supplying it to others.\n\n2. A sales order or contract with a person in that Member State is deemed evidence that the supply takes the treatment of a supply to others, and the Authority may accept any other document as evidence of this fact. Whereas the evidence proving the temporary entry of the goods is the documents showing the prescribed items and the methods of their use, as set out in the Unified Customs Law.\n\n3. A person who is unable to submit evidence that it is using or will use that good itself on a temporary basis or for the purpose of supplying it to others within the time period specified in paragraph 1 may adjust the Tax calculated on the supply of the goods at the time when that evidence becomes available to it, subject to the time limits set out in the Law.\n\n4. For the purpose of applying the Agreement and the Law, the supply of goods in the Kingdom by a Taxable Person for the purpose of transferring them to itself in another Member State is deemed to be a supply for its own benefit for the purpose of determining the party entitled to deduct Input Tax on the goods supplied.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16034"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "d99b31ea83c2a3260a6754f13233709a43d569b9d5049e27e079c61bd79c6438",
+  "signed_at": "2026-12-25T01:29:11Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

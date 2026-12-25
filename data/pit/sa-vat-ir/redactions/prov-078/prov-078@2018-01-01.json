@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-078@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-078",
+  "display_number": "78",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2025-04-17",
+  "body_ar": "1- جميع الإشعارات التي تصدرها الهيئة إلى الشخص الخاضع للضريبة ستعد على أنها قد استلمت منه في تاريخ إرسالها، ما لم يكن هناك دليل على تأخر استلام الإشعار في ظروف خارجة عن إرادة الشخص الخاضع للضريبة.\n2- أي مراسلات محددة في هذه اللائحة على أنها تستوجب إشعارًا من قبل الهيئة إلى الشخص الخاضع للضريبة، يجب أن ترسل في مستند رسمي يحتوي على علامة تعريف مميزة، ويجب إصدار هذا المستند آليًا بوسيلة آمنة أو وسيط آمن.\n3- يجب أن ترسل نسخة ورقية من الإشعارات التي تصدر وفقا للمادتين الخامسة والستين أو السادسة والستين من هذه اللائحة، إلى عنوان الشخص الخاضع للضريبة.\n4- في الحالات التي يعين فيها الشخص الخاضع للضريبة ممثلًا أو وكيلًا ضريبيًا أو قام بتعيين شخص معين للتصرف نيابة عنه، ترسل إليه نسخة من الإشعارات والمراسلات بنفس الشكل أو الصيغة.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "Paragraph 3 required a paper copy of notices under Articles 65 and 66 to be sent to the taxable person's address. The present text requires an electronic copy.",
+  "source_amendment_event_ids": [
+    "ev-16157"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "5e32cac12c90cf95fe52a8f71a7612232cbc1b34dc47fd00baa321ecf006f2a8",
+  "signed_at": "2026-12-25T01:29:17Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

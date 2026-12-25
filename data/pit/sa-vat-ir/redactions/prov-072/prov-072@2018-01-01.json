@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-072@2018-01-01",
+  "provision_id": "sa-vat-ir:prov-072",
+  "display_number": "72",
+  "effective_from_hijri": "1439/04/14",
+  "effective_from_gregorian": "2018-01-01",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- يجوز للأشخاص الذين يمارسون نشاطًا اقتصاديًا خارج دول المجلس التقدم بطلب باعتبارهم أشخاصًا مؤهلين بالمطالبة برد الضريبة التي تحملوها عن السلع أو الخدمات الموردة إليهم من قبل شخص في المملكة، ويكون الشخص شخصًا مؤهلًا وفقًا لهذه الفقرة في الحالات الآتية:\nأ) إذا كان الشخص مؤسسًا في دولة تطبق نظام ضريبة على المعاملات مشابهًا لضريبة القيمة المضافة، وكان ذلك الشخص مسجلًا لتلك الضريبة.\nب) إذا كان الشخص مؤسسًا في دولة تطبق نظام ضريبة على المعاملات مشابهًا لضريبة القيمة المضافة، وكان يسمح في تلك الدولة بآلية مماثلة لرد الضريبة إلى المقيمين بالمملكة الذين يكلفون بضريبة في تلك الدولة.\n2- يجب على الشخص الذي يرغب في تقديم طلب لرد الضريبة أن يقدم أولًا طلبًا إلى الهيئة باعتباره شخصًا مؤهلًا، وفقًا للإجراءات المبينة في المادة السبعين من هذه اللائحة.\n3- يجوز للشخص المؤهل الذي نشأت أحقيته وفقًا لهذه المادة أن يقدم طلبات الاسترداد على أساس السنة التقويمية فقط. وفي الحالات الأخرى، يقدم الشخص المؤهل طلبات الاسترداد، وسوف تنظر الهيئة في هذه الطلبات باتباع الإجراءات المبينة في المادة السبعين من هذه اللائحة.\n",
+  "body_en": "1. Persons carrying on an Economic Activity outside the Council States may submit an application to be considered eligible persons to claim a refund of Tax incurred by them on Goods or Services supplied to them by a person in the Kingdom, and a person shall be an eligible person in accordance with this paragraph in the following cases:\n\na) If the person is established in a country that applies a transaction tax system similar to Value Added Tax, and that person was registered for that tax.\n\nb) If the person is established in a country that applies a transaction tax system similar to Value Added Tax, and that country permits a similar mechanism for refunding tax to residents of the Kingdom who are charged tax in that country.\n\n2. A person who wishes to submit an application for a refund of Tax must first submit an application to the Authority as an eligible person, in accordance with the procedures set out in Article 70 of these Regulations.\n\n3. An eligible person whose entitlement has arisen in accordance with this Article may submit refund applications on a calendar year basis only. In other cases, the eligible person shall submit refund applications, and the Authority will consider these applications by following the procedures set out in Article 70 of these Regulations.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16147"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a407b97781e7ea0375f4483012aa5f5743ca587ecacdb1aca849f2e03806d6aa",
+  "signed_at": "2026-12-25T01:29:16Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

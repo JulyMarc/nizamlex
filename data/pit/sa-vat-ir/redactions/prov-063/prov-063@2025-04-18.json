@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-vat-ir:prov-063@2025-04-18",
+  "provision_id": "sa-vat-ir:prov-063",
+  "display_number": "63",
+  "effective_from_hijri": "1446/10/20",
+  "effective_from_gregorian": "2025-04-18",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- في حال قام الخاضع للضريبة بتقديم إقرار ضريبي للهيئة وتبين له لاحقًا وجود خطأ نتج عنه قيامه بالإقرار عن مبلغ يقل عن صافي الضريبة المستحقة التي كان يتوجب عليه الإقرار عنها، فيجب عليه إشعار الهيئة خلال عشرين (20) يومًا من تاريخ علمه ويتم ذلك من خلال تصحيح الإقرار الضريبي المقدم سابقًا للهيئة.\n2- في حال قام الخاضع للضريبة بتقديم إقرار ضريبي للهيئة وتبين له لاحقًا وجود خطأ نتج عنه قيامه بالإقرار عن مبلغ يزيد عن صافي الضريبة المستحقة التي كان يتوجب عليه الإقرار عنها، فيجوز له أن يقوم بتصحيح الخطأ من خلال إدراج ذلك المبلغ – بالخصم - من صافي الضريبة المستحقة ضمن أي إقرار ضريبي لاحق لتاريخ اكتشاف الخطأ، وذلك مع مراعاة ما ورد في الفقرة (4) من هذه المادة.\n3- استثناء مما ورد في الفقرة (1) من هذه المادة، يجوز للخاضع للضريبة تصحيح الخطأ الذي ينتج عنه نقص في مبلغ صافي الضريبة المستحقة التي تم الإقرار عنها يقل صافي قيمته عن خمسة عشر (15,000) ألف ريال من خلال إدراج ذلك المبلغ – بالزيادة – إلى صافي الضريبة المستحقة التي يتوجب الإقرار عنها في الإقرار الضريبي الذي يقدم للهيئة عن الفترة الضريبية التي تم خلالها اكتشاف الخطأ.\n4- لا يجوز إجراء تصحيح مرتبط بخطأ نتج عنه الإقرار عن صافي ضريبة مستحقة تزيد عن الضريبة التي كان يتوجب الإقرار عنها فيما يتعلق بأي فترة ضريبية بعد مضي خمس (5) سنوات من نهاية السنة التقويمية التي تقع فيها تلك الفترة الضريبية.\n5- أي تصحيح يقدم إلى الهيئة يجب أن يتضمن على الأقل المعلومات الآتية:\nأ) الفترة أو الفترات الضريبية التي تتعلق بها الإقرارات الضريبية المطلوب تصحيحها.\nب) قيمة ضريبة المخرجات وضريبة المدخلات المطلوب تصحيحها فيما يتعلق بكل فترة ضريبية.\nج) معلومات توضح سبب الخطأ أو سبب عدم صحة المعلومات في الإقرار الضريبي.\n",
+  "body_en": "1. Where a Taxable Person has submitted a Tax Return to the Authority and it subsequently becomes apparent to him that there is an error which resulted in his declaring an amount less than the Net Tax due which he was required to declare, he must notify the Authority within twenty (20) days from the date of his becoming aware, and this shall be done by correcting the Tax Return previously submitted to the Authority.\n\n2. Where a Taxable Person has submitted a Tax Return to the Authority and it subsequently becomes apparent to him that there is an error which resulted in his declaring an amount greater than the Net Tax due which he was required to declare, he may correct the error by including that amount – as a deduction – from the Net Tax due in any Tax Return subsequent to the date of discovery of the error, subject to the provisions of paragraph (4) of this Article.\n\n3. As an exception to the provisions of paragraph (1) of this Article, a Taxable Person may correct an error which results in a shortfall in the amount of Net Tax due that was declared, the net value of which is less than fifteen thousand (15,000) Riyals, by including that amount – as an addition – to the Net Tax due which must be declared in the Tax Return submitted to the Authority for the Tax Period during which the error was discovered.\n\n4. No correction may be made in connection with an error which resulted in the declaration of Net Tax due in excess of the tax which was required to be declared in respect of any Tax Period after the lapse of five (5) years from the end of the calendar year in which that Tax Period falls.\n\n5. Any correction submitted to the Authority must include at least the following information:\n\na) The Tax Period or Tax Periods to which the Tax Returns required to be corrected relate.\n\nb) The value of the Output Tax and Input Tax required to be corrected in respect of each Tax Period.\n\nc) Information explaining the reason for the error or the reason for the incorrectness of the information in the Tax Return.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-16128"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "315f6fc8e891e38b467ebbbc4886338dfce902f5e500d4d2d7b46f9888979d72",
+  "signed_at": "2026-12-25T01:29:15Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}
