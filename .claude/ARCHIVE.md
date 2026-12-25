@@ -6,6 +6,7 @@ Completed tasks and research results. Append-only. BACKLOG.md holds only open wo
 
 | ID | Task | Done |
 |---|---|---|
+| NZML-107 | E-Invoicing Resolution: 2022 and 2023 editions moved to the in-force dates of the Ministry of Justice monthly reports nos. 39 and 50 (2022-07-01, 2023-05-26; the 2021 date is confirmed by no. 25); 9 versions revoked and re-signed on the owner's instruction, live in deploy `56a6f5e8`. The RETT Regulations gazette issue (5080 of 1446/10/11, report no. 73) recorded. Report files: `data/raw/moj/`, opened through the Jeddah VM | 2026-12-25 |
 | NZML-102 | E-Invoicing Resolution: editions of 2021, 2022, 2023, 16 versions signed on the owner's instruction, live in deploy `c8af7627`. Dates follow the gazette website, printed dates shown beside them; basis: Cabinet Decision 682 (uqn p=27085), later than the editions, no earlier rule found | 2026-12-25 |
 | NZML-105 | RETT Law 20, RETT Regulations 15, Excise Law 33, committee rules 51, settlement committee rules 9: texts, names, dates corrected, 128 versions signed, live in deploy `c8af7627` together with Income Tax Art 77 and the Zakat M/40 date. First Excise texts match the signed original from ncar.gov.sa. Not found: gazette issue with the RETT Regulations (does not affect the start date) | 2026-12-25 |
 | NZML-090 | VAT Law page with a date field, version lists on Arts 2 and 49, word diff; texts in static HTML, no R2; build stops on a bad signature. Live, deploy `59e0b223` | 2026-12-24 |
