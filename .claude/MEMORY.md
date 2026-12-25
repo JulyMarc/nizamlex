@@ -1,6 +1,6 @@
 # MEMORY — nizamlex.com
 
-**2026-12-25:** NZML-098 and 111 (VAT IR, 161 versions) signed and live, deploy `2ed0c096`. Next: NZML-112 (gazette pages not seen yet), 106, 100, 096, then 108-110.
+**2026-12-25:** NZML-098 and 111 (VAT IR, 161 versions) signed and live, deploy `2ed0c096`. NZML-112: gazette pages of six acts seen, dates confirmed; notes to VAT Law Art 49 and VAT IR Art 10 (180 days for tax groups) changed in code, **not deployed**. Waiting for the owner: re-sign Art 49, RETT wording. Gazette issues are fetched from ncar.gov.sa/um-elqura through the Jeddah VM into `data/raw/uqn_issues/` (gitignored). Next: 106, 100, 096, then 108-110.
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
 Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as

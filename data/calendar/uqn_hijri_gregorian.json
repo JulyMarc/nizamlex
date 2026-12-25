@@ -17,16 +17,16 @@
       "hijri": "1438/11/02",
       "gregorian": "2017-07-25",
       "provenance": {
-        "kind": "needs_uqn_confirmation",
-        "note": "Royal Decree M/113 signing date (not its effective date). BOE VAT Law page: '1438/11/02 الموافق 25/07/2017'; also EY alert 2018-6091. Corrected 2026-12-24 from an unsourced 2017-07-29."
+        "kind": "official_publication",
+        "note": "M/113 signing date. Umm Al-Qura issue 4681, page 1, dates Monday 1438/11/01 to 24 July 2017; BOE: '1438/11/02 الموافق 25/07/2017'."
       }
     },
     {
       "hijri": "1438/11/05",
       "gregorian": "2017-07-28",
       "provenance": {
-        "kind": "needs_uqn_confirmation",
-        "note": "M/113 gazette publication, UQN issue 4681: PwC 2017 alert, EastLaws. ZATCA's VAT Law page says 1438/11/04. Replaced 2026-12-24 an unsourced row 1438/11/09 = 2017-08-04 (issue 4694)."
+        "kind": "official_publication",
+        "note": "Header of Umm Al-Qura issue 4681 (M/113). ZATCA's VAT Law page says 1438/11/04."
       }
     },
     {
@@ -58,7 +58,7 @@
       "gregorian": "2020-01-10",
       "provenance": {
         "kind": "official_publication",
-        "note": "M/52 gazette publication, UQN issue 4813, https://www.uqn.gov.sa/details?p=20338 (read by the owner, 2026-12-24)."
+        "note": "Header of Umm Al-Qura issue 4813 (M/52)."
       }
     },
     {
@@ -194,7 +194,7 @@
       "gregorian": "2025-04-18",
       "provenance": {
         "kind": "official_publication",
-        "note": "Counted from 12/10/1446 = 10 April 2025."
+        "note": "Header of Umm Al-Qura issue 5082."
       }
     },
     {

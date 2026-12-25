@@ -77,11 +77,12 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "Gazette issue and date are reported by PwC (2017) and EastLaws, both seen in search results only.",
-          "ZATCA's VAT Law page gives publication as 1438/11/04, not 1438/11/05.",
-          "BOE shows 1440/03/21 (2018-11-29) as publication date; inconsistent with 2018-01-01 commencement, not used."
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "ZATCA's VAT Law page gives publication as 1438/11/04 and BOE 1440/03/21; the header of the issue says 1438/11/05.",
+          "All 53 articles were compared with the gazette by eye on 2026-12-25: the first texts agree, except the old Article 49, where BOE prints «العل به» and the gazette «العلم به».",
+          "The decree has no commencement clause for its Income Tax and Excise amendments."
         ]
       },
       "sources": [
@@ -118,6 +119,14 @@
           "url": "https://www.eastlaws.com/legislation-full-text/ar/ksa/royal-decree/05-11-1438/no-113?type=1&id=1880794",
           "access": "search_snippet",
           "supports": "UQN issue 4681, published 1438/11/05"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4681.pdf",
+          "sha256": "7c9cee795597745135d8e8aec9e12ceac5c293ebcce15c65f1de5643041acbe9",
+          "supports": "Issue 4681 of 1438/11/05 = 2017-07-28, pages 8-11: Cabinet Decision 654, the decree and the whole Law; Article 53; read on the page images"
         }
       ]
     },
@@ -208,6 +217,14 @@
           "url": "https://www.uqn.gov.sa/details?p=20338",
           "access": "opened_by_owner",
           "supports": "Issue 4813 published 2020-01-10 = 1441/05/15. Reported by the owner on 2026-12-24; not opened by the agent, because the site's terms forbid automated access. Replaces Ajel's 2020-01-06."
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4813.pdf",
+          "sha256": "998e9a77dbbb3de06430924311c00ad55ef0c841175c399a19bcec76ac891dfd",
+          "supports": "Issue 4813 of 1441/05/15 = 2020-01-10, page 4: Cabinet Decision 287 and the decree; two clauses, no commencement clause; read on the page image"
         }
       ]
     },
@@ -247,8 +264,8 @@
         "status": "needs_uqn_confirmation",
         "open_points": [
           "gregorian_date 2020-06-07 is a conversion of 1441/10/15, not a date quoted by an official source.",
-          "Text of the order was not seen: the 2020-07-01 date is confirmed by ZATCA, EY and Deloitte, not by the order's own wording.",
-          "Gazette issue and date not found. ZATCA's VAT Law page says the law was amended on 1441/10/24, which may be the publication date.",
+          "Text of the order was not seen. Its number, date, the 15% rate and the 2020-07-01 start are stated in the gazette by Resolution 2-3-20.",
+          "Gazette issue not found: the order is not among the decisions printed in issues 4835-4838 (12 June to 3 July 2020). ZATCA's VAT Law page says the law was amended on 1441/10/24, which may be the publication date.",
           "ZATCA's About VAT page dates the order 11 May 2020; that is the announcement date. BOE and the ZATCA PDF give 1441/10/15."
         ]
       },
@@ -286,6 +303,14 @@
           "url": "https://www.deloitte.com/middle-east/en/services/tax/perspectives/ksa-vat-rate-increase-15percent-1-july-2020.html",
           "access": "opened",
           "supports": "15% effective 1 July 2020"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4836.pdf",
+          "sha256": "bc80881db41d242a6e53bf9745fce414dd162cfeb596c4bccffa90b3a13dc407",
+          "supports": "Issue 4836, page 24, preamble of Resolution 2-3-20: names Royal Order A/638 of 1441/10/15, which amends the VAT Law to raise the standard rate to 15% from 1 July 2020; read on the page image"
         }
       ]
     },
@@ -432,6 +457,14 @@
           "url": "https://www.lexismiddleeast.com/law/SaudiArabia/CabinetDecision_257_1438/ar",
           "access": "search_snippet",
           "supports": "Cabinet Decision 257 of 1438H, Umm Al-Qura issue 4667, 21 April 2017, page 10"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4667.pdf",
+          "sha256": "127ab1e85f899e046b9df799eb34b71e768a74965b5344e88ae8d8e28531301f",
+          "supports": "Issue 4667 of 1438/07/24 = 2017-04-21, pages 10-17: Cabinet Decision 257, the decree and the VAT Agreement; decree page read on the image, the text of the Agreement was not compared"
         }
       ]
     },
@@ -717,7 +750,7 @@
         "status": "gazette_date_confirmed",
         "open_points": [],
         "notes": [
-          "Issue 4672 of 1438/08/30 is stated by the National Center for Archives and Records; the gazette page itself was not seen.",
+          "Issue 4672 of 1438/08/30 is stated by the National Center for Archives and Records and confirmed by the gazette page.",
           "The start date 11 June 2017 follows from Article 30 and the publication date, and agrees with Jones Day.",
           "First texts of Articles 25 and 27 match the signed original word for word. In the other articles ZATCA's current text differs from the original only in the name of the Authority (Article 1) and one word each in Articles 10(2), 13(1)(c) and 23(1)."
         ]
@@ -748,6 +781,14 @@
           "url": "https://www.jonesday.com/de/insights/2017/06/tax-law-changes-in-saudi-arabia",
           "access": "search_snippet",
           "supports": "Excise Tax in force on 11 June 2017"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4672.pdf",
+          "sha256": "ae90a1436c77281c9c18ebdd89dc9b7aac0307cfb79e2062427001ef3229bc95",
+          "supports": "Issue 4672 of 1438/08/30 = 2017-05-26, pages 8-9: Cabinet Decision 495, the decree and the Law; Article 30; read on the page images"
         }
       ]
     },
@@ -839,7 +880,8 @@
         "status": "gazette_date_confirmed",
         "open_points": [],
         "notes": [
-          "Issue 5080 of 1446/10/11, page 1, is stated by the Ministry of Justice monthly report no. 73, page 16; the gazette page itself was not seen."
+          "Issue 5080 of 1446/10/11, page 1, is stated by the Ministry of Justice monthly report no. 73, page 16, and confirmed by the gazette page.",
+          "ZATCA's file, which our text follows, differs from the gazette in a few words of grammar (Articles 1-5, 10 and 11, for example «اللوائح» for «واللوائح»). No difference of substance was found by an automatic word check."
         ]
       },
       "sources": [
@@ -863,6 +905,14 @@
           "path": "data/raw/moj/monthly-report-73.pdf",
           "supports": "Umm Al-Qura issue 5080 of 1446/10/11, page 1",
           "sha256": "1de4aadcec87f9a1298012745cbeedf5968b5bd3d1d58a9ee467cba31782a92a"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/5080.pdf",
+          "sha256": "b300ce2ab56b707b83db8c682d1e08a89cf0617b415f2b578b5e20ca8a4d97c0",
+          "supports": "Issue 5080 (electronic) of 1446/10/11 = 2025-04-09, pages 1-8: the resolution and the Regulations"
         }
       ]
     },
@@ -1557,7 +1607,7 @@
       "hijri_date": "1446/05/17",
       "gregorian_date": "2024-11-19",
       "gazette": {
-        "uqn_issue_no": null,
+        "uqn_issue_no": 5082,
         "pub_date_hijri": "1446/10/20",
         "pub_date_gregorian": "2025-04-18"
       },
@@ -1569,7 +1619,7 @@
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "In force from publication; Article 47(3) from 1 January 2026.",
+      "applicability_note": "In force from publication; Article 47(3) from 1 January 2026. Clause 2: representatives of tax groups registered before the resolution have up to 180 days from its publication to bring the group into line with the amended Article 10.",
       "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
       "effects": [
         {
@@ -1595,6 +1645,14 @@
           "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
           "access": "cached",
           "supports": "Text before and after the change; resolution number and date"
+        },
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/5082.pdf",
+          "sha256": "944442cc5abde0004fcd1782cbe51e02229943c917b417c0e8d137ffe929b083",
+          "supports": "Issue 5082 (electronic) of 1446/10/20 = 2025-04-18, page 1: clauses 1-4 of the resolution; read on the page image"
         }
       ]
     }

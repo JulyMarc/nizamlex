@@ -64,10 +64,15 @@ NOTES = {("sa-vat-law", "2", "2018-01-01"): (
     '<a href="/ar/sa/vat/ir/article-79/">الفقرة 10 من المادة 79 من اللائحة التنفيذية</a>.'),
     ("sa-vat-law", "49", "2018-01-01"): (
     'The words <span lang="ar" dir="rtl">«العل به»</span> are printed this way on the Bureau of Experts page. '
-    'This looks like a misprint for <span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
-    'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، ويبدو أنها خطأ مطبعي والمقصود «العلم به».')}
+    'This is a misprint: the official gazette (Umm Al-Qura, issue 4681, page 11) has '
+    '<span lang="ar" dir="rtl">«العلم به»</span> (learning of it).',
+    'وردت عبارة «العل به» هكذا في صفحة هيئة الخبراء، وهي خطأ مطبعي، والنص المنشور في الجريدة الرسمية (أم القرى، العدد 4681، الصفحة 11) هو «العلم به».')}
 # Notes to current texts: ZATCA's footnote to Article 49 of the Law, a late start in the Regulations.
-CURRENT_NOTES = {("sa-vat-ir", "47"): (
+CURRENT_NOTES = {("sa-vat-ir", "10"): (
+    "Resolution 01-06-24, clause 2: the representative of a tax group registered before the resolution had up to 180 days "
+    "from its publication (18 April 2025) to bring the group into line with the present text.",
+    "البند ثانيًا من القرار رقم 01-06-24: يُمنح ممثل المجموعة الضريبية المسجلة لدى الهيئة قبل صدور القرار مهلة لا تتجاوز 180 يومًا "
+    "من تاريخ نشره (18 أبريل 2025) لتوفيق أوضاع المجموعة وفقًا للنص الحالي."), ("sa-vat-ir", "47"): (
     "Paragraph 3 applies from 1 January 2026. The rest of the present text has been in force since 18 April 2025.",
     "يُعمل بالفقرة 3 اعتبارًا من 1 يناير 2026، أما بقية النص الحالي فنافذة منذ 18 أبريل 2025."), ("sa-vat-law", "49"): (
     "ZATCA notes that the 1441H committee rules (Royal Order 26040 of 21/4/1441H) were replaced by the Working Rules of "
