@@ -1,5 +1,7 @@
 # MEMORY — nizamlex.com
 
+**2026-12-25:** NZML-098 (VAT IR, 157 versions) built and reviewed, waits for the owner's word to sign and deploy; live site is still `56a6f5e8`. Next: NZML-106, 100, 096, then 108-110.
+
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
 Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as
 `2ad9cc40.nizamlex.pages.dev` on 2026-12-24.

@@ -44,7 +44,7 @@ EXPECTED: dict[str, dict[str, tuple[str, str]]] = {
     "sa-rett-ir": {},
     "sa-zakat-decree-m40": {},
     "sa-excise-law": {},
-    "sa-vat-ir": {},
+    "sa-vat-ir": {"36bis": ("", "4")},  # paragraph number missing in the consolidated PDF, printed in the table of changes
     "sa-gstc-committee-rules": {},
     "sa-gstc-rules": {  # the raw text was read from a scan: OCR slips, stamps, and one definition left out of Article 1
         "1": ("", "ءإاااااااااااابةةةةتتتجججخددرررزسضعععفققككللللللللممنوووووووييييي"),
