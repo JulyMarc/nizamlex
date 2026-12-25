@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-027@2020-01-10",
+  "provision_id": "sa-excise-law:prov-027",
+  "display_number": "27",
+  "effective_from_hijri": "1441/05/15",
+  "effective_from_gregorian": "2020-01-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجوز لمن صدر في شأنه قرار من الهيئة الاعتراض عليه وفقاً لما تقضي به قواعد عمل لجان الفصل في المخالفات والمنازعات الضريبية.\n",
+  "body_en": "Any person in respect of whom the Authority has issued a decision may object to it in accordance with the rules of work of the committees for resolution of tax violations and disputes.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13030"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "e1a723f7f2be3355b988c658d33dcfc5118e67141e4787dbc8a7ee8ee811045f",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-007@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-007",
+  "display_number": "7",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nلا يؤثر الاعتراض المقدم من المكلف في الدعاوى الزكوية والضريبية في التزامه بسداد المبلغ المستحق نظاماً، غير المتظلم منه.\n2.\nلا يوقف تنفيذ قرارات تحصيل الرسوم الجمركية والرسوم الأخرى والغرامات الجمركية الثابتة المتظلم منها إلا إذا أديت عن المبالغ المطالب بها تأميناً بموجب كفالة بنكية أو نقدية.\n",
+  "body_en": "1. An objection filed by a taxpayer in zakat and tax lawsuits shall not affect his obligation to pay the uncontested legally due amount.\n2. The enforcement of decisions related to the collection of contested customs duties, other charges, and established customs fines shall not be stayed unless a bank guarantee or cash security is furnished to fully cover the claimed amounts.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15007"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "93d6cca768abe2f650c8d2005a8a32a6430063cb8cb0216597cc263828f1f2c8",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

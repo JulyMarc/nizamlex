@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-004@2017-06-11",
+  "provision_id": "sa-excise-law:prov-004",
+  "display_number": "4",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يكون نقل السلع الانتقائية في وضع معلق للضريبة داخل المملكة وفقاً للإجراءات التي تحددها اللائحة.\n",
+  "body_en": "The movement of excise goods under suspension of the Tax within the Kingdom shall be in accordance with the procedures specified by the Regulations.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13004"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "6cccbfb0e25f9c73fe52b63beaf29b2a077b4bdb43bcf9ef361dba74ed172a0e",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

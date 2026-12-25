@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-004@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-004",
+  "display_number": "4",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجوز أن تنظر الدعوى في أي دائرة مختصة نوعيًّا بنظرها دون أن تتقيد بالاختصاص المكاني لها، ويستثنى من ذلك دعاوى جرائم التهريب الجمركي وما في حكمه، والشروع في أي منها، بحيث ينعقد الاختصاص المكاني للدوائر الداخل ضمن اختصاصها المكاني مكان ارتكاب الجريمة.\n",
+  "body_en": "A lawsuit may be heard by any circuit with subject-matter jurisdiction to consider such lawsuit irrespective of its territorial jurisdiction, excluding lawsuits relating to committing or attempting to commit customs smuggling offences and the like. In such lawsuits, the circuits under whose territorial jurisdiction the place where the offense was committed is located shall have jurisdiction.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15004"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "111425d128b5122450547e8b80943e015897403492386d0e3d1e88b5bf7380b0",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

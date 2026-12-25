@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-019@2017-06-11",
+  "provision_id": "sa-excise-law:prov-019",
+  "display_number": "19",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "إضافة إلى حالات التهرب الضريبي التي حددتها الاتفاقية، تُعد ممارسة أي من الأنشطة المنصوص عليها في المادة (السادسة) من النظام دون تسجيل؛ تهرباً ضريبياً.\n",
+  "body_en": "In addition to the cases of tax evasion specified by the Agreement, carrying out any of the activities provided for in Article 6 of the Law without registration is tax evasion.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13019"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "e2df9b2ff8b4b0988df30d573ef892d5482f8cb24b4313e99b51733a2583cf52",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

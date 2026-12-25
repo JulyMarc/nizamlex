@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-038@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-038",
+  "display_number": "38",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجوز للمستأنف ضده -قبل انتهاء جلسة المرافعة الأولى- أن يتقدم باستئناف فرعي يتبع الاستئناف الأصلي، ويزول بزواله، وذلك بالإجراءات المعتادة أو بمذكرة مشتملة على أسباب استئنافه.\n",
+  "body_en": "An appellee may, prior to the end of the first session, file a secondary appeal which shall follow the original appeal and terminate upon its termination;\nsaid appeal shall be filed in accordance with applicable procedures or by a memorandum stating the grounds therefor.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15038"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "052fb5029466fc44bb74024a7ec0c839a2397d1b16b58fde69511d2f9cc4f2f5",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

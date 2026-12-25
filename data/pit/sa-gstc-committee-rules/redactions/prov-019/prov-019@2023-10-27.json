@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-019@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-019",
+  "display_number": "19",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nإذا لم يحضر المدعي في أي جلسة ثبت تبلغه بها في الموعد المحدد لنظرها ولم يتقدم بعذر تقبله الدائرة، وجب عليها الفصل في الدعوى إن كانت مهيأة للفصل فيها.\n2.\nإذا لم تكن الدعوى مهيأة للفصل فيها فتشطبها الدائرة، فإذا انقضت (ثلاثون) يومًا من تاريخ الشطب ولم يطلب المدعي السير فيها بعد شطبها أو لم يحضر بعد إعادة السير فيها في أي جلسة أخرى، فتصدر الدائرة قراراً باعتبار الدعوى كأن لم تكن، ويعد القرار نهائيّاً غير قابل للاستئناف. ويجوز للمدعي -دون إخلال بالمدة المحددة لسماع الدعوى- إقامة دعوى جديدة تقيد بقيد جديد.\n",
+  "body_en": "1. If the claimant fails to attend any session after being notified of the date set for consideration of the lawsuit without an excuse acceptable to the circuit, the circuit shall decide the lawsuit if it is ripe for judgment.\n2. The circuit shall dismiss the lawsuit without prejudice if it is not ripe for judgment. If the claimant fails to request resumption of the lawsuit within 30 days from the date of its dismissal, or if he fails to attend any session after the resumption of the lawsuit, the circuit shall decide that the lawsuit be deemed null and void, and such decision shall be final and unappealable. The claimant may, without prejudice to the time limit specified for hearing the lawsuit, file a new lawsuit with a new filing number.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15019"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "f5f0c0817fa75bf8ce1f1430dc0f49b38a25a92422a3b72ff0be6e194206683e",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-016@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-016",
+  "display_number": "16",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يُناط برئيس الجلسة ضبط الجلسة وإدارتها والحفاظ على النظام خلال انعقادها، وله في سبيل ذلك أن يأمر بإخراج من يخل بنظامها من قاعة الجلسة، وأن يأمر بمحو العبارات الجارحة أو المخالفة للآداب أو النظام العام من أي مذكرة أو ورقة يقدمها أي من أطراف الدعوى، وأن يأمر بتحرير محضر عن كل مخالفة أو جريمة تقع خلال انعقاد الجلسة.\n",
+  "body_en": "The member presiding over the session shall be in charge of managing the session and maintaining order, and he may, for such purpose, remove from the session any person who disrupts order. He may also order that offensive or indecent words be stricken from any memorandum or document submitted by any of the parties to the lawsuit and may order that a report be prepared for each violation or offense that occurs during the session.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15016"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a300d4cc63357b20a8f57ec15a9e762a4a0df93141fc776abf9c24d52be6f7e0",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

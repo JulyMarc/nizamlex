@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-026@2017-06-11",
+  "provision_id": "sa-excise-law:prov-026",
+  "display_number": "26",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تتولى الهيئة إيقاع العقوبات المنصوص عليها في النظام وفقاً لتصنيف للمخالفات وتحديد للعقوبات يضعه مجلس الإدارة ويراعى فيه التناسب بين المخالفة والعقوبة.\n2. يكون إيقاع العقوبة بقرار من محافظ الهيئة، أو من يفوضه مجلس الإدارة بذلك.\n3. يجوز تضمين القرار الصادر بالعقوبة النص على نشر منطوقه على نفقة المخالف في صحيفة محلية تصدر في مقر إقامته، فإن لم تكن في مقره صحيفة ففي أقرب منطقة إليه، أو نشره في أي وسيلة أخرى مناسبة، وذلك بحسب نوع المخالفة المرتكبة وجسامتها وآثارها، وبعد اكتساب القرار الصفة القطعية.\n",
+  "body_en": "1. The Authority shall impose the penalties provided for in the Law in accordance with a classification of violations and determination of penalties set by the Board of Directors, which shall observe proportionality between the violation and the penalty.\n2. A penalty shall be imposed by a decision of the Governor of the Authority, or of whomever the Board of Directors authorises to do so.\n3. The decision imposing the penalty may include a provision for publishing its operative part, at the expense of the violator, in a local newspaper published in his place of residence, or, if there is no newspaper in his place of residence, in the nearest region to it, or in any other suitable medium, according to the type, gravity and effects of the violation committed, and after the decision has become final.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13027"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "9df4dc222e61ae047693ecdd66141cfebe4c137cc0cc965cab2344ca2863ce7f",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

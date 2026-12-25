@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-051@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-051",
+  "display_number": "51",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nتحل القواعد محل قواعد عمل لجان الفصل في المخالفات والمنازعات الضريبية -الصادرة بالأمر الملكي رقم (26040) وتاريخ 1441/4/21ه- وتلغي ما يتعارض معها من أحكام.\n2.\nتُنشر القواعد في الجريدة الرسمية، ويُعمل بها من تاريخ نشرها.\n",
+  "body_en": "1. These Procedures shall supersede the Tax Dispute and Violation Committee Procedures, issued by Royal Order No. 26040, dated\n21/4/1441H, and shall repeal any provisions conflicting therewith.\n2. These Procedures shall be published in the Official Gazette and shall enter into force as of the date of publication thereof.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15051"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ea4e70014f68dc8690247b60c10ed5d11fe243a701bd83ccbef18f081ee330ef",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

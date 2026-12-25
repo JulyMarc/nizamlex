@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-010@2017-06-11",
+  "provision_id": "sa-excise-law:prov-010",
+  "display_number": "10",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يشترط للحصول على الترخيص للمستودع الضريبي أن يكون طالب الترخيص مسجلاً، وأن يستوفي الشروط والإجراءات والمتطلبات التي تحددها اللائحة.\n2. تحدد اللائحة الشروط الواجب توفرها في إدارة المستودع الضريبي التي تمارس أياً من الأنشطة محل الترخيص.\n",
+  "body_en": "1. To obtain a licence for a tax warehouse, the applicant must be a Registrant and must meet the conditions, procedures and requirements specified by the Regulations.\n2. The Regulations shall specify the conditions that must be met in the management of the tax warehouse that carries out any of the activities subject to the licence.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13010"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "d243e026e7396984f68b4d54ebedd793887903a50c93f522a8052370321ae71d",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

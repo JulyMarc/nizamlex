@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-res:prov-009@2021-05-28",
+  "provision_id": "sa-einvoicing-res:prov-009",
+  "display_number": "9",
+  "effective_from_hijri": "1442/10/16",
+  "effective_from_gregorian": "2021-05-28",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1- على الأشخاص الخاضعين للائحة الفوترة الإلكترونية الامتثال للمواصفات والمتطلبات الواردة بهذا القرار ابتداءً من اليوم التالي لتاريخ انتهاء المهلة المحددة في الفقرة (ب) من المادة (السابعة) من لائحة الفوترة الإلكترونية، مع مراعاة المدد المحددة للتنفيذ والامتثال لكلاً من المواصفات والمتطلبات كما هو محدد في الملحقين (1) و(2) من هذا القرار.\n2- يدخل هذا القرار حيز النفاذ ويتم العمل بموجبه من تاريخ نشره في الجريدة الرسمية.\n",
+  "body_en": "1. Persons subject to the E-Invoicing Regulation must comply with the specifications and requirements set out in this Resolution starting from the day following the date of expiry of the period specified in Paragraph (b) of Article (Seven) of the E-Invoicing Regulation, taking into account the periods specified for implementing and complying with each of the specifications and requirements as specified in Annexes (1) and (2) of this Resolution.\n2. This Resolution shall enter into force and be applied from the date of its publication in the Official Gazette.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-12011"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c5ae41f21777de0188a0eb68807f2ec2f393c598b8d6dc3b5cc8fae3d3f304de",
+  "signed_at": "2026-12-25T00:03:24Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

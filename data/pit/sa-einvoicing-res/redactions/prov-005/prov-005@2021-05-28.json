@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-res:prov-005@2021-05-28",
+  "provision_id": "sa-einvoicing-res:prov-005",
+  "display_number": "5",
+  "effective_from_hijri": "1442/10/16",
+  "effective_from_gregorian": "2021-05-28",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "على الأشخاص الخاضعين للائحة الفوترة الإلكترونية حفظ السجلات والفواتير الإلكترونية والإشعارات الإلكترونية والبيانات المتعلقة بها وفق الصيغة المحددة والجداول الزمنية المحددة في الملحقين (1) و(2) من هذا القرار، ووفقاً لمتطلبات الحفظ المنصوص عليها في المادة (السادسة والستون) من اللائحة التنفيذية لنظام ضريبة القيمة المضافة، على أن يلتزم الأشخاص الخاضعين لأحكام لائحة الفوترة الإلكترونية بتزويد الهيئة بأية سجلات أو فواتير إلكترونية أو إشعارات إلكترونية أو بيانات تطلبها لأغراض التحقق من صحة الفواتير الإلكترونية والإشعارات الإلكترونية المصدرة منهم والتحقق من التزامهم بأحكام الاتفاقية الموحدة لضريبة القيمة المضافة ونظام ضريبة القيمة المضافة ولائحته التنفيذية ولائحة الفوترة الإلكترونية.\n",
+  "body_en": "Persons subject to the E-Invoicing Regulation must retain records, electronic invoices, electronic notes and related data in the format and according to the timetables specified in Annexes (1) and (2) of this Resolution, and in accordance with the retention requirements set out in Article (Sixty-six) of the Implementing Regulations of the Value Added Tax Law; and persons subject to the provisions of the E-Invoicing Regulation must provide the Authority with any records, electronic invoices, electronic notes or data that it requests for the purposes of verifying the validity of the electronic invoices and electronic notes issued by them and verifying their compliance with the provisions of the Unified Agreement for Value Added Tax, the Value Added Tax Law and its Implementing Regulations, and the E-Invoicing Regulation.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-12007"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "6529c8f589217e8f1daeee6399587c88bb2166a6fd9495913f85b8a16502b075",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

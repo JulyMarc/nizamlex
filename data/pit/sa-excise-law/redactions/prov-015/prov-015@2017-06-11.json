@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-015@2017-06-11",
+  "provision_id": "sa-excise-law:prov-015",
+  "display_number": "15",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة إجراءات تحصيل الضريبة.\n",
+  "body_en": "The Regulations shall specify the procedures for collecting the Tax.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13015"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "e31bc0a7f85729afa632acc0aa5b89bebde4bc354880931dc3e8d254cab051b9",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

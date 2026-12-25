@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-006@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-006",
+  "display_number": "6",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "مع عدم الإخلال بما تضمنته المادة (الخامسة) من القواعد، يصبح قرار الهيئة غير قابل للتظلم منه أمام أي جهة أخرى في أي من الحالات الآتية:\nأ. إذا لم يتظلم المكلف لدى الهيئة على القرار خلال (ستين) يومًا من اليوم التالي لتاريخ تبليغه به.\nب. إذا لم يُقِم المكلف دعوى أمام دوائر الفصل، أو لم يطلب إحالة تظلمه إلى اللجنة الداخلية لغرض التسوية خلال (ثلاثين) يومًا من اليوم التالي لتاريخ تبليغه بالقرار الصادر من الهيئة بتعديل القرار المتظلم منه أو برفض تظلمه، أو من مُضي (تسعين) يومًا من تاريخ تقديم تظلمه لديها على القرار دون البت فيه.\nج. إذا لم يعترض المكلف أمام دوائر الفصل خلال (ثلاثين) يومًا من اليوم التالي لتاريخ تبليغه بالقرار الصادر من اللجنة الداخلية في شأن التسوية، أو من مضي المدة المحددة في قواعد التسوية، دون الوصول إلى تسوية.\nولا يكون قرار الهيئة محصناً في حال ثبت للدائرة المختصة عدم استيفاء قرار الهيئة للمتطلبات النظامية المنصوص عليها في الأنظمة واللوائح الزكوية والضريبية والجمركية.\n",
+  "body_en": "Without prejudice to the provisions of Article 5 of these Procedures, Authority decisions may not be appealed before any other body in any of the following cases:\na) If the taxpayer fails to file an objection to the decision with the Authority within 60 days from the day following the date of notification thereof.\nb) If the taxpayer fails to file a lawsuit with the dispute circuits or to request the referral of his objection to the internal committee for settlement within 30 days from the day following the date of notification of the Authority's decision which amends the contested decision or rejects the objection or upon the lapse of 90 days from the date of filing his objection without a decision being made thereon.\nc) If the taxpayer fails to file a lawsuit with the dispute circuits within 30 days from the day following the date of notification of the internal committee’s decision relating to the settlement or from the lapse of the period specified in the Settlement Procedures without a settlement being reached.\nAuthority decisions shall not be unappealable if the competent circuit finds that such decisions do not meet the legal requirements stipulated in the zakat, tax, and customs laws and regulations.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15006"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "8d1d66935c4128188362439ac5dc6081bd64b06a3c2fd9292648a2ad820c4445",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

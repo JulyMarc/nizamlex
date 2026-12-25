@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-027@2017-07-28",
+  "provision_id": "sa-excise-law:prov-027",
+  "display_number": "27",
+  "effective_from_hijri": "1438/11/05",
+  "effective_from_gregorian": "2017-07-28",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2020-01-09",
+  "body_ar": "يجوز لمن صدر ضده قرار بالعقوبة التظلم منه أمام الجهة القضائية المختصة خلال ثلاثين يوماً من تاريخ العلم به، وإلا عُدّ نهائياً غير قابل للطعن أمام أي جهة قضائية أخرى.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "A person fined or otherwise penalised could appeal to the competent judicial authority within thirty days of learning of the decision; after that the decision became final and could not be challenged before any other judicial body. The current text covers any decision of the Authority and refers to the rules of the tax committees.",
+  "source_amendment_event_ids": [
+    "ev-13029"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c14735a6621deb0fdfe42f704e3d5cb82adae90c2d68cfdd95130082fd2b1d39",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

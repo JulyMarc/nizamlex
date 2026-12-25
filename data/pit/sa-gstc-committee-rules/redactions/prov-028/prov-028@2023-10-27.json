@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-028@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-028",
+  "display_number": "28",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يجب أن يتضمن القرار اسم الدائرة التي أصدرته، وأسماء أعضائها الذين شاركوا في نظر الدعوى، وتاريخ إصداره، ورقمه، وأسماء الخصوم ووكلائهم وبيان حضورهم أو غيابهم، وعرضًا مجملاً لوقائع الدعوى، وخلاصة موجزة لطلبات الخصوم ودفوعهم، وأسباب القرار ومنطوقه.\n",
+  "body_en": "The decision shall include the name of the issuing circuit; the names of the circuit members who participated in considering the lawsuit; the date and number of the decision; the names of the litigants and their agents and an account of their attendance; a summary of the facts of the lawsuit; a brief account of the petitions and defenses of the litigants; and the reasoning for and text of the decision.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15028"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "e9b9b89c2727a9f0c5673241700d1d2f6a31369ae2766539115518c2be245965",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

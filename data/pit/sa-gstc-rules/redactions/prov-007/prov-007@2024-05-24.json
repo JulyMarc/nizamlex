@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-rules:prov-007@2024-05-24",
+  "provision_id": "sa-gstc-rules:prov-007",
+  "display_number": "7",
+  "effective_from_hijri": "1445/11/16",
+  "effective_from_gregorian": "2024-05-24",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تبلغ اللجنة المكلف بما تتوصل إليه من قرار بشأن طلب التسوية وتحدد في القرار المدة الزمنية اللازمة للموافقة عليه وذلك وفقا للأحكام والإجراءات التالية:\n1.\nفي حال رفض المكلف قرار التسوية أو انقضت المدة المحددة في التبليغ دون أن يرد للجنة رد من المكلف أو من يمثله فيعد الخلاف مستمرا بين الهيئة والمكلف ويكون قرار الهيئة قبل البدء بإجراءات التسوية قائما ويعد طلب التسوية كأن لم يكن وتستكمل إجراءات الفصل في الخلاف والنظر فيه وفقا لقواعد العمل.\n2.\nتوثق موافقة المكلف على قرار التسوية كتابة أو ما يقوم مقام الكتابة من خلال وسائل التوثيق الإلكتروني.\n3.\nمع مراعاة ما نصت عليه الفقرة (الثانية) من المادة الثامنة من قواعد العمل يرفع محضر التسوية النهائي للمحافظ لاعتماده، وباعتماد المحضر والقرار الصادر من اللجنة وإجراء التوثيق اللازم بشأنه على محررات الهيئة تكتسب تلك المحررات صفة السند التنفيذي، ويطبق بشأنها إجراءات التحصيل والحجز الإلزامية على المستحقات محل التسوية وفقا لما تنص عليه الأنظمة واللوائح.\n4.\nيراعى في التنفيذ وتحصيل المستحقات محل التسوية ما تم الاتفاق عليه في حال كانت المبالغ مستحقة الأداء في تاريخ محدد، وما إذا كانت ستحل بشكل دوري فيعتد حينئذٍ بحلول أول قسط منها دون الإخلال بما تنص عليه الأنظمة واللوائح بشأن أحكام وإجراءات التقسيط.\n",
+  "body_en": "The Committee shall notify the taxpayer of the decision it reaches regarding the settlement Request, and shall specify in the decision the time period required for its approval, in accordance with the following provisions and procedures:\n1. If the taxpayer rejects the settlement decision, or the period specified in the notification passes without a response to the Committee from the taxpayer or their representative, the Dispute shall be deemed to continue between the Authority and the taxpayer, the Authority's decision prior to the start of the settlement procedures shall remain in force, the settlement Request shall be deemed never to have been made, and the procedures for adjudicating and considering the Dispute shall be completed in accordance with the Work Rules.\n2. The taxpayer's approval of the settlement decision shall be documented in writing or by what takes the place of writing through electronic documentation means.\n3. Subject to paragraph 2 of Article 8 of the Work Rules, the final settlement minutes shall be submitted to the Governor for approval. Upon approval of the minutes and of the decision issued by the Committee, and completion of the necessary documentation in the Authority's records, those records shall acquire the status of an enforceable instrument, and the mandatory collection and seizure procedures shall apply to the dues subject to the settlement in accordance with the Laws and Regulations.\n4. In the enforcement and collection of the dues subject to the settlement, what has been agreed shall be observed where the amounts are due on a specified date, and where they fall due periodically, the falling due of the first instalment shall be taken into account, without prejudice to the provisions of the Laws and Regulations on the rules and procedures for payment by instalments.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15107"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "c9bb4610e9525453c3a9ba6a6d03f8b6e8689d63bc74b0052ec4b3989c10bcd0",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

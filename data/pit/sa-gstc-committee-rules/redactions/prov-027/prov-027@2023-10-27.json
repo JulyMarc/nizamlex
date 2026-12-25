@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-027@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-027",
+  "display_number": "27",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nيصدر قرار الدائرة بالأغلبية، ويوقّع عليه جميع أعضاء الدائرة الذين شاركوا في نظر الدعوى، ويدون في محضر ضبط الجلسة رأي العضو المخالف مسببًا وجواب الأغلبية عليه، ويُلحق بملف الدعوى، ويجب أن يتضمن القرار ما يُفيد بصدوره بالإجماع أو الأغلبية.\n2.\nيُبلغ الأطراف بالقرار من خلال الوسائل التي توفرها الأمانة العامة.\n",
+  "body_en": "1. The circuit’s decision shall be passed by the majority of its members and shall be signed by all the members who participated in considering the lawsuit. The opinion of a dissenting member and the reasons for his objection shall be entered into the hearing minutes along with the majority’s response thereto, and shall be attached to the lawsuit file. The decision must indicate that it was issued unanimously or by majority.\n2. The parties shall be notified of the decision through the methods adopted by the General Secretariat.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15027"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "2cbf2774b4d65ba1987ada87f2cab869a896f0b3a4a2eeb92b7f6fd59eb323ee",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

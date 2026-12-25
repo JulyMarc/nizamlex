@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-030@2017-06-11",
+  "provision_id": "sa-excise-law:prov-030",
+  "display_number": "30",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يعمل بالنظام اعتباراً من اليوم التالي لمضي خمسة عشر يوماً من تاريخ نشره في الجريدة الرسمية.\n",
+  "body_en": "The Law shall take effect from the day following the lapse of fifteen days from the date of its publication in the Official Gazette.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13033"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "9e981e04384650add2b4f3baea4112ab40d3fb3c2a361593ffda94fff386e8ec",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

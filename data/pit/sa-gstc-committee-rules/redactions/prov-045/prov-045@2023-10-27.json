@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-045@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-045",
+  "display_number": "45",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تكون اللغة المعتمدة في إجراءات نظر الدعوى هي اللغة العربية، ولا يجوز تقديم أي مذكرة أو مستند بغيرها ما لم يكن مصحوبًا بترجمة عربية معتمدة له من مكتب مرخص، ولا تثبت أي أقوال أمام الدائرة بغيرها، وعلى الطرف الذي لا يستطيع التحدث باللغة العربية اصطحاب مترجم يوقع معه في محضر الجلسة.\n",
+  "body_en": "Arabic shall be the official language to be used in lawsuit proceedings. No memorandum or document may be submitted in another language, unless accompanied by an Arabic translation certified by a licensed translation office. No statement in a language other than Arabic may be recorded by the circuit. A non-Arabic speaking party shall be accompanied by an interpreter, and they shall both sign the hearing minutes.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15045"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ef93cdf592238d68797f283a333d615df9d92d77f55dfaea31e2cc6f86a3344d",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

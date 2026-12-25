@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-013@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-013",
+  "display_number": "13",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nإذا لم يُعرف مكان إقامة المدعى عليه أو عنوانه، وتعذر بناءً على ذلك تبليغه بالدعوى أو بموعد الجلسة، واستنفدت كافة الوسائل المذكورة في المادة (الثانية عشرة) من القواعد، فللأمانة العامة أن تطلب تبليغه عن طريق الجهات المختصة؛ فإن لم يتحقق التبليغ، فيُنشر إعلان بذلك في الجريدة الرسمية أو أي من الصحف المحلية. ويُعد القرار الصادر في حقه غيابيًّا.\n2.\nيخضع التبليغ في دعوى الحق العام للإجراءات المنصوص عليها في نظام الإجراءات الجزائية بما لا يُخالِف طبيعة الدعوى.\n",
+  "body_en": "1. If the defendant’s place of residence or address is unknown and it is not possible to notify him of the lawsuit or the hearing date, and if all the methods stated in Article 12 of these Procedures are exhausted, the General Secretariat may request that such process be served by the competent authorities. If the process cannot be served, an announcement to that effect shall be published in the Official Gazette or in any local newspaper. In such case, the decision issued against the defendant shall be deemed in absentia.\n2. The service of process in a public action shall be made in accordance with the procedures stipulated in the Law of Criminal Procedure, without prejudice to the nature of the action.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15013"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "1f4f1fd4a3de1f71a734ca5cb38e09fbf1da44433e9d0027639f9ed3bff9bc2d",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

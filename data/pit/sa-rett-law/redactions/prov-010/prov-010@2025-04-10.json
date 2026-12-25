@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-rett-law:prov-010@2025-04-10",
+  "provision_id": "sa-rett-law:prov-010",
+  "display_number": "10",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. دون إخلال بالنصوص النظامية ذات الصلة، للهيئة - لأغراض تطبيق أحكام النظام واللائحة - طلب أي معلومة متاحة لدى أي شخص. وعلى كل من تُطلب منه المعلومة تقديمها إلى الهيئة في المواعيد التي تحددها.\n2. على كل شخص يُخوَّل صلاحية توثيق التصرفات العقارية - وفقاً للأنظمة السارية في المملكة - الالتزام بالأحكام ذات الصلة المنصوص عليها في النظام واللائحة؛ بما يكفل احتساب الضريبة المستحقة وتحصيلها بكفاية عالية.\n",
+  "body_en": "1. Without prejudice to the relevant legal provisions, the Authority may, for the purposes of applying the provisions of the Law and the Regulations, request any information available to any person. Everyone from whom information is requested shall provide it to the Authority within the times it specifies.\n2. Every person authorised to document real estate transactions, in accordance with the laws in force in the Kingdom, shall comply with the relevant provisions set out in the Law and the Regulations, so as to ensure that the due Tax is calculated and collected with high efficiency.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14010"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a8854d1cb8edaf8408bf04cabb4928445f54662015de602939b6279db91c9dd3",
+  "signed_at": "2026-12-25T00:03:21Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

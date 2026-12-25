@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-025@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-025",
+  "display_number": "25",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nللدائرة -عند الاقتضاء- ندب خبير أو أكثر، ولا يجوز أن يتواصل معه أي من أطراف الدعوى أو أن يتواصل هو مع أي منهم إلا من خلال الأمانة العامة.\n2.\nتُحدّد الدائرة -في قرار ندبها- مهمة الخبير، وأجل إيداع تقريره أو إبداء رأيه، وتُحدّد كذلك الطرف أو الأطراف المعنيّين بتحمّل الأتعاب، وتُدفَع الأتعاب -بحسب ما تراه الأمانة العامة إما بالإيداع في حسابها البنكي أو بتقديم شيك مصرفي باسم الأمانة العامة- خلال الأجل الذي تُحدده الدائرة لذلك، فإن تخلف الطرف المكلف عن إيداع الأتعاب أو تقديم الشيك المصرفي في الأجل المحدد، جاز للطرف الآخر دفع تلك الأتعاب مع حقه -إذا صدر قرار الدائرة لصالحه- في الرجوع على خصمه بما تُقدره الدائرة من قيمة لها.\n3.\nإذا لم يودع أي من أطراف الدعوى أتعاب الخبير المنتدب أو يقدم الشيك المصرفي، وكان الفصل في الدعوى يتوقف على تقريره، فللدائرة وقف السير في نظر الدعوى حتى يتم إيداع الأتعاب.\n",
+  "body_en": "1. A circuit may, if necessary, assign one expert or more; neither the expert nor the parties to the lawsuit may communicate with each other except through the General Secretariat.\n2. The circuit shall, in the assignment decision, specify the expert’s task and the deadline for submitting his report or providing his opinion, and shall also determine the party or parties to bear the expert fees. The fees shall be paid within the period set by the circuit either by making a deposit into the bank account of the General Secretariat or by providing a check payable thereto, as determined by the General Secretariat. If the party bearing the expert fees fails to pay such fees or to provide the check within the set period, the other party may pay such fees; in such case, the party paying the fees shall, if the judgment is rendered in his favor, have the right of recourse against the other party for the expert fees as determined by the circuit.\n3. If none of the parties to the lawsuit deposit the expert fees or provide the check and if deciding the lawsuit depends on the expert’s report, the circuit may suspend the lawsuit until the fees are deposited.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15025"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "d3683c2f63c2d7b4a4e2ee92bbbc641f0381ed68f81e2c420276340d0adf0602",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

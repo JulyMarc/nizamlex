@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-012@2017-06-11",
+  "provision_id": "sa-excise-law:prov-012",
+  "display_number": "12",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة مدة الترخيص، وشروط تجديده وإجراءاته.\n",
+  "body_en": "The Regulations shall specify the term of the licence and the conditions and procedures for its renewal.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13012"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "1e3d6167b102a7c679bea76e7b4d7a2370c694104a4065dc7525a2a64a4003c8",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-039@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-039",
+  "display_number": "39",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nإذا تعذر تبليغ من صدر ضده قرار غيابي خلال (ثلاثين) يومًا من تاريخ صدوره، يُنشر إعلان في الصحيفة الرسمية أو أي من الصحف المحلية، ويتضمن الإعلان ما يفيد بصدور القرار وأن له حق المعارضة على القرار لدى الدائرة التي أصدرته، خلال (ثلاثين) يومًا من تاريخ الإعلان.\n2.\nيكون لمن صدر ضده قرار غيابي المعارضة على القرار لدى الدائرة التي أصدرته خلال (ثلاثين) يومًا من تاريخ تبليغه بالقرار، ويُقدم طلب المعارضة بمذكرة وفقًا للإجراءات المقررة لرفع الدعوى، على أن تتضمن المذكرة رقم القرار المعارض عليه، وتاريخه، وأسباب المعارضة.\n3.\nإذا لم يتقدم من صدر ضده قرار غيابي، بالمعارضة على القرار -خلال المدة المنصوص عليها في الفقرة (2) من هذه المادة- عُد القرار نافذًا. فإن حضر خلال هذه المدة وطلب وقف تنفيذ القرار، فعلى الدائرة مُصدرة القرار أن تُصدر قرارًا بوقف التنفيذ، وتمنحه مدة لا تزيد على (ثلاثين) يومًا لإعداد دفوعه وردوده. وإذا لم يتقدم بذلك خلال هذه المدة؛ فتصدر الدائرة قرارًا بإنفاذ قرارها السابق.\nوإن تقدم بدفوعه وردوده خلال المدة المحددة له، نظرت الدائرة فيما قدمه، فإن رأت ما يستدعي إعادة النظر في قرارها فعلت ذلك، وإلا أصدرت قراراً بإنفاذ قرارها السابق.\nوفي جميع الأحوال، يكون لمن صدر ضده قرار غيابي طلبُ استئناف القرار وفقًا للأحكام المنظمة لذلك.\n",
+  "body_en": "1. If it is not possible to notify a person against whom a decision is issued in absentia within 30 days from the issuing date of the decision, an announcement shall be published in the Official Gazette or in a local newspaper. Said announcement shall indicate the issuance of the decision and that the person against whom the decision is issued may object thereto before the issuing circuit within 30 days from the date of the announcement.\n2. The person against whom a decision is issued in absentia may object to such decision before the issuing circuit within 30 days from the date of notification thereof. The objection shall be filed by a memorandum in accordance with the applicable procedures for filing lawsuits. The memorandum shall include the number and date of the contested decision and the grounds for objection.\n3. If the person against whom a decision is issued in absentia does not file an objection within the period specified in paragraph (2) of this Article, the decision shall be deemed enforceable. If said person appears within such period and files a petition to stay enforcement of the decision, the circuit issuing the decision shall issue a stay of enforcement decision and shall grant said person a period not exceeding 30 days to prepare his defenses and responses. If he fails to file such defenses and responses within such period, the circuit shall issue a decision enforcing its previous decision.\nIf the person files his defenses and responses within the specified period, the circuit shall review such defenses and responses. If the defenses and responses merit reconsideration of the decision, the circuit shall do so;\notherwise, it shall issue a decision enforcing its previous decision.\nIn all cases, the person against whom a decision is issued in absentia may file an appeal in accordance with the governing provisions.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15039"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "7302f2a957ca9114574cb81a280529e9bf90da03dff128b15c958356d2536ba6",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

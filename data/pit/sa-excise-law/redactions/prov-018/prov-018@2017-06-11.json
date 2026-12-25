@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-018@2017-06-11",
+  "provision_id": "sa-excise-law:prov-018",
+  "display_number": "18",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يتولى موظفون - يصدر بتسميتهم قرار من مجلس الإدارة - الرقابة والتفتيش وضبط مخالفات أحكام النظام، ولهم دخول المستودعات الضريبية أو المتاجر أو غيرها من الصلاحيات اللازمة لأداء مهماتهم، ويكونون تحت مسؤولية الهيئة وإشرافها. وتحدد اللائحة إجراءات قيامهم بأعمالهم.\n",
+  "body_en": "Employees designated by a decision of the Board of Directors shall carry out supervision, inspection and the detection of violations of the provisions of the Law. They may enter tax warehouses, shops and other premises, and have the other powers necessary to perform their duties, and they shall be under the responsibility and supervision of the Authority. The Regulations shall specify the procedures for carrying out their work.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13018"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "884af1683e62235c203f2bd567f32efa89c68b719e9824a3e9a48ab3a7de9a13",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

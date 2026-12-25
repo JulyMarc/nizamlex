@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-008@2017-06-11",
+  "provision_id": "sa-excise-law:prov-008",
+  "display_number": "8",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تلغي الهيئة التسجيل في أي من الحالتين الآتيتين:\nأ. بناءً على طلب كتابي من المسجل.\nب. إذا لم يزاول المسجل النشاط محل التسجيل خلال المدة التي تحددها اللائحة.\n2. على الهيئة إبلاغ المسجل - كتابياً - عند إلغاء التسجيل.\n",
+  "body_en": "1. The Authority shall cancel the registration in either of the following cases:\na) At the written request of the Registrant.\nb) If the Registrant has not carried out the activity for which it is registered within the period specified by the Regulations.\n2. The Authority shall notify the Registrant in writing when the registration is cancelled.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13008"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a9fcdf043aab4fe3ed736f35475b4682c7232bbf5ad7b581807db2b10c35e108",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

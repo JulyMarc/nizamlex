@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-rett-law:prov-012@2025-04-10",
+  "provision_id": "sa-rett-law:prov-012",
+  "display_number": "12",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "دون إخلال باختصاصات الجهات الأخرى وبما تقضي به أحكام النظام وغيره من الأنظمة الأخرى ذات العلاقة، تحدد اللائحة الضوابط والإجراءات والنماذج والمستندات اللازمة لتنفيذ أحكام النظام، ومنها:\n1. ضوابط وإجراءات تسجيل التصرف العقاري لدى الهيئة.\n2. ضوابط وإجراءات تصحيح بيانات التصرف العقاري المسجل لدى الهيئة.\n3. ضوابط وإجراءات فحص التصرف العقاري وتقدير قيمته.\n4. إجراءات الإشعار بالقرارات الصادرة عن الهيئة، المتعلقة بتنفيذ أحكام النظام واللائحة.\n5. النماذج والإشعارات والوسائل الإلكترونية اللازمة لتطبيق أي التزام أو إجراء يتعلق بأحكام النظام واللائحة.\n6. المستندات والسجلات الواجب مسكها لأغراض الضريبة، والمدد النظامية اللازمة لحفظها، والوسائل المستخدمة في ذلك، والضوابط اللازمة للحفظ.\n",
+  "body_en": "Without prejudice to the jurisdiction of other bodies and to what the provisions of the Law and other relevant laws require, the Regulations shall specify the controls, procedures, forms and documents necessary to implement the provisions of the Law, including:\n1. Controls and procedures for registering the real estate transaction with the Authority.\n2. Controls and procedures for correcting the data of the real estate transaction registered with the Authority.\n3. Controls and procedures for examining the real estate transaction and estimating its value.\n4. Procedures for notifying decisions issued by the Authority relating to the implementation of the provisions of the Law and the Regulations.\n5. The forms, notices and electronic means necessary to apply any obligation or procedure relating to the provisions of the Law and the Regulations.\n6. The documents and records that must be kept for the purposes of the Tax, the statutory periods required to retain them, the means used for that, and the controls necessary for retention.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14012"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "6a056f60b4920de33ac8598b7ca3b240618aa9381e1e898ba7df08963e3a1dd7",
+  "signed_at": "2026-12-25T00:03:21Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-rules:prov-003@2024-05-24",
+  "provision_id": "sa-gstc-rules:prov-003",
+  "display_number": "3",
+  "effective_from_hijri": "1445/11/16",
+  "effective_from_gregorian": "2024-05-24",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يراعى في تشكيل اللجنة وانعقاد جلساتها ما يلي:\n1.\nتشكل - بقرار من وزير المالية - لجنة أو أكثر من رئيس وأعضاء من ذوي الخبرة والتأهيل القانوني والمحاسبي والفني في مجال الزكاة والضريبة والجمارك، ويحدد في قرار التشكيل النطاق النوعي للخلافات التي تختص اللجنة بتسويتها، ويجوز أن يتضمن قرار التشكيل تحديدا لسقف الخلاف الذي تختص به إحدى اللجان وصلاحيتها في مراجعة القرارات الصادرة عن لجنة أخرى.\n2.\nتنعقد جلسات اللجنة بحضور أغلبية الأعضاء على أن يكون من بينهم الرئيس أو من ينيبه وتصدر قرارات اللجنة بالأغلبية وفي حال تساوي الأصوات يرجح الجانب الذي صوت معه رئيس الجلسة.\n3.\nللجنة أن تصدر قراراتها بعرضها على الأعضاء بالتمرير ويلزم في هذه الحالة أن يتم تمرير المحضر على جميع الأعضاء.\n4.\nيجوز عقد جلسات الاستماع ونظر الخلافات وتوثيق الأعمال وإصدار القرارات واعتمادها والتصويت عليها باستخدام الوسائل الإلكترونية.\n5.\nيكون للجنة أمانة سر تتولى التحضير لاجتماعات اللجنة وإثبات المداولات وتنظيم سجل الطلبات وإعداد المحاضر والمراسلات والتبليغات وتنظيم جدول أعمالها وجلساتها وإعداد التقارير والقيام بالمهام التي توكل إليها من رئيس اللجنة.\n",
+  "body_en": "The following shall be observed in the formation of the Committee and the holding of its sessions:\n1. One or more committees shall be formed by decision of the Minister of Finance, each consisting of a chairman and members who have experience and qualifications in law, accounting and technical matters in the field of zakat, tax and customs. The formation decision shall specify the subject-matter scope of the disputes that the Committee has jurisdiction to settle, and may specify the ceiling of disputes within the jurisdiction of one of the committees and its authority to review decisions issued by another committee.\n2. The Committee's sessions shall be held in the presence of a majority of its members, including the chairman or his delegate. The Committee's decisions shall be issued by majority vote; in the event of a tie, the side with which the chairman of the session voted shall prevail.\n3. The Committee may issue its decisions by circulating them to the members, in which case the minutes must be circulated to all members.\n4. Hearing sessions and the consideration of disputes, the documentation of proceedings, and the issuance, approval and voting on decisions may be conducted by electronic means.\n5. The Committee shall have a secretariat that handles preparation for the Committee's meetings, recording of deliberations, organizing the register of requests, preparing minutes, correspondence and notifications, organizing the agenda and sessions, preparing reports, and carrying out the tasks assigned to it by the chairman of the Committee.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15103"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "d19e9caa9b890d5a9929d3f6bdeff03ef58a89d6efefb8ef09ccd40115327c17",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

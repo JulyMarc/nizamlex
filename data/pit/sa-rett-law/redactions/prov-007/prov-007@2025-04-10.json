@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-rett-law:prov-007@2025-04-10",
+  "provision_id": "sa-rett-law:prov-007",
+  "display_number": "7",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. يكون المتصرِّف مسؤولاً عن الضريبة المستحقة، وعليه سدادها للهيئة؛ وفقاً للإجراءات وفي المواعيد التي تحددها اللائحة، وذلك دون إخلال بحكم المادة (الخامسة) من النظام.\n2. يكون المتصرَّف له مسؤولاً - بالتضامن مع المتصرف - عن سداد الضريبة المستحقة، وذلك في الحالات التي يثبت فيها للهيئة أنه كان سبباً في عدم سداد الضريبة المستحقة.\n3. لأغراض تطبيق أحكام هذه المادة، يُقصد بالمتصرّف من يتم التصرف العقاري لمصلحته.\n",
+  "body_en": "1. The Disposer is responsible for the due Tax and shall pay it to the Authority in accordance with the procedures and at the times specified by the Regulations, without prejudice to the provision of Article 5 of the Law.\n2. The Transferee is jointly liable with the Disposer for paying the due Tax, in cases where it is established to the Authority that he was the cause of the due Tax not being paid.\n3. For the purposes of applying the provisions of this Article, the Disposer means the person for whose benefit the real estate transaction is carried out.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14007"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "b58f3f11dfa6283fc2ad0bd54061af69f6a32b5b36263d93434231cca0d77819",
+  "signed_at": "2026-12-25T00:03:21Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

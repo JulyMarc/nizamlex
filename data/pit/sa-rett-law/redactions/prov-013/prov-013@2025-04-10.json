@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-rett-law:prov-013@2025-04-10",
+  "provision_id": "sa-rett-law:prov-013",
+  "display_number": "13",
+  "effective_from_hijri": "1446/10/12",
+  "effective_from_gregorian": "2025-04-10",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1. تُصدر الهيئة ما يلزم من أدلة إرشادية ونشرات ضريبية؛ لمساعدة أطراف التصرفات العقارية على الوفاء بواجباتهم، وتقوية درجة التزامهم الطوعي.\n2. للهيئة أن تصدر قراراً توضيحياً لبيان المعالجة الضريبية لأي معاملة ضريبية وفقاً لأحكام النظام واللائحة، ويكون إصدارها لهذا القرار إما بناءً على طلب يقدم إليها، أو بناءً على ما يظهر لها من حاجة إلى إصدار هذا القرار. وللهيئة نشر القرار للعموم عبر موقعها الإلكتروني.\nويكون إصدار القرار - المشار إليه في هذه الفقرة - وفقاً للأحكام والإجراءات التي تحددها اللائحة.\n3. تلتزم الهيئة بأحكام النظام واللائحة عند إصدار الأدلة والنشرات والقرارات - المشار إليها في هذه المادة - أو تعديلها.\n",
+  "body_en": "1. The Authority shall issue the necessary guidance manuals and tax bulletins to help the parties to real estate transactions fulfil their duties and strengthen their level of voluntary compliance.\n2. The Authority may issue a clarifying decision to set out the tax treatment of any tax transaction in accordance with the provisions of the Law and the Regulations, whether on the basis of a request submitted to it or on the basis of a need it identifies to issue such a decision. The Authority may publish the decision to the public on its website.\nThe decision referred to in this Paragraph shall be issued in accordance with the provisions and procedures specified by the Regulations.\n3. The Authority shall comply with the provisions of the Law and the Regulations when issuing or amending the manuals, bulletins and decisions referred to in this Article.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-14013"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "ec5cd6535a54b62dd0dfa05f7ca24200e0036c477ae7d4ad78f1089114950474",
+  "signed_at": "2026-12-25T00:03:21Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-011@2017-06-11",
+  "provision_id": "sa-excise-law:prov-011",
+  "display_number": "11",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "للهيئة تعديل الترخيص بناءً على طلب كتابي من المرخص له.\n",
+  "body_en": "The Authority may amend the licence at the written request of the licensee.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13011"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "a0ca23ba7d349edd83cbe272bd949c9b18440f04801ce2c29bf4d413156826bc",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

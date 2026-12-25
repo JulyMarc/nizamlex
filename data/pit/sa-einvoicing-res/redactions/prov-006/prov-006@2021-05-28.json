@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-einvoicing-res:prov-006@2021-05-28",
+  "provision_id": "sa-einvoicing-res:prov-006",
+  "display_number": "6",
+  "effective_from_hijri": "1442/10/16",
+  "effective_from_gregorian": "2021-05-28",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يتم البدء في تطبيق مراحل ربط أنظمة الفوترة الإلكترونية وإرسال الفواتير الإلكترونية والإشعارات الإلكترونية ومشاركة بياناتها مع الهيئة بداية من تاريخ الأول من يناير 2023م، ووفقاً لما يلي:\n1. تقوم الهيئة بتحديد الفئات المستهدفة ومراحل تطبيق ربط أنظمة الفوترة الإلكترونية للأشخاص الخاضعين لأحكام لائحة الفوترة الإلكترونية مع أنظمة الهيئة وتقوم بإبلاغ الفئات المستهدفة بتطبيق إجراءات الربط مع أنظمة الهيئة قبل التاريخ المحدد للربط لتلك الفئة أو الفئات بستة (6) أشهر على الأقل.\n2- على الأشخاص الخاضعين للائحة الفوترة الإلكترونية ربط أنظمة الفوترة الإلكترونية الخاصة بهم مع أنظمة الهيئة باستخدام واجهة برمجة التطبيقات (Application Programming Interface - API) بحسب المدد الزمنية للربط مع كل فئة من الفئات المستهدفة ومراحل تطبيق إجراءات الربط مع أنظمة الهيئة.\nبالإضافة إلى متطلبات ربط أنظمة الفوترة الإلكترونية المحددة في الفقرة (2/د) من البند (ثالثاً)، تُحدد جميع التفاصيل الإضافية المتعلقة بربط أنظمة الفوترة الإلكترونية ومراحل تطبيقها والمدد الزمنية للربط بموجب قرار أو قرارات لاحقة تصدر من قبل محافظ الهيئة استناداً إلى الصلاحيات الواردة بالفقرة (ب) من المادة (السادسة) من لائحة الفوترة الإلكترونية.\n",
+  "body_en": "The phases of applying the integration of e-invoicing systems, the sending of electronic invoices and electronic notes, and the sharing of their data with the Authority shall begin from 1 January 2023G, as follows:\n1. The Authority shall determine the target groups and the phases of applying the integration of e-invoicing systems for persons subject to the provisions of the E-Invoicing Regulation with the Authority's systems, and shall notify the target groups of the application of the integration procedures with the Authority's systems at least six (6) months before the date determined for the integration of that group or those groups.\n2. Persons subject to the E-Invoicing Regulation must integrate their e-invoicing systems with the Authority's systems using the Application Programming Interface (API), according to the integration time periods for each of the target groups and the phases of applying the integration procedures with the Authority's systems.\nIn addition to the requirements for integrating e-invoicing systems specified in Paragraph (2/d) of Item (Third), all additional details relating to the integration of e-invoicing systems, the phases of its application and the integration time periods shall be specified by a decision or decisions issued later by the Governor of the Authority, based on the powers set out in Paragraph (b) of Article (Six) of the E-Invoicing Regulation.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-12008"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "328707b8c8a75f6f5ab1189ce7a590261e957f7181d0340db550bf9b2e06c327",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

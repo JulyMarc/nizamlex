@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-025@2017-06-11",
+  "provision_id": "sa-excise-law:prov-025",
+  "display_number": "25",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": "2017-07-27",
+  "body_ar": "في حال تكرار المخالفة نفسها خلال ثلاث سنوات من تاريخ صدور قرار الهيئة بثبوت المخالفة، تجوز مضاعفة الغرامة المقررة في حق المخالف بموجب ذلك القرار، أو تعليق الترخيص لمدة لا تزيد على ستة أشهر.\n",
+  "body_en": null,
+  "body_en_source": null,
+  "en_delta_summary": "First version. The three years for a repeated violation ran from the date of the Authority's decision establishing the violation. Under the current text they run from the date the earlier penalty decision became final.",
+  "source_amendment_event_ids": [
+    "ev-13025"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "3dcac1ba434046a09b474a756c8d2f595ac910a78f8d47d3a9386475008e79b7",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-035@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-035",
+  "display_number": "35",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "1.\nتبلغ الأمانة العامة المستأنف ضده بالاستئناف، للرد عليه خلال مدة لا تزيد على (ثلاثين) يومًا من تاريخ تبليغه، وللدائرة بناءً على طلب مسبب من المستأنف ضده تمديد هذه المدة بما لا يزيد على (ثلاثين) يومًا أخرى، وإذا لم يودِع المستأنف ضده الرد خلال المدة المقررة، يتم دراسة الاستئناف.\n2.\nللمستأنف الاطلاع على رد المستأنف ضده والرد عليه خلال (عشرة) أيام من تاريخ التبليغ برد المستأنف ضده. وإذا لم يودِع ردّه خلال المدة المقررة، يتم دراسة الاستئناف وإحالته إلى دائرة الاستئناف المختصة.\n",
+  "body_en": "1. The General Secretariat shall notify the appellee of the appeal in order for him to respond thereto within a period not exceeding 30 days from the date of notification. The circuit may, upon a reasoned request from the appellee, extend such deadline for a period not exceeding 30 days. If the appellee fails to file his response within such period, the process of reviewing the appeal shall commence.\n2. An appellant shall have access to the appellee’s response and he may file a response thereto within 10 days from the date of his notification of the appellee’s response. If he fails to file his response within the prescribed period, the appeal shall be considered and referred to the competent appellate circuit.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15035"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "fe5c884e5de53d9cfd41a6198fb9ad6830219c4d1f5e22bc9adb7990f7d45c47",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-050@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-050",
+  "display_number": "50",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "للمجلس إصدار القرارات اللازمة لتطبيق أحكام القواعد.\n",
+  "body_en": "The Board shall issue the decisions necessary for implementing the provisions of these Procedures.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15050"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "6107b1a9a49fa6603b1fcc4d03148865ecd1f1e0564d48ff6d83e93fe17eb473",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

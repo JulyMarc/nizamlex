@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-032@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-032",
+  "display_number": "32",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "للدائرة أن تُضمّن قرارها شموله بالنفاذ المعجل -بكفالة أو بدونها بحسب تقديرها- عندما تقدر الدائرة وقوع ضررٍ لا يُمكن تداركه.\n",
+  "body_en": "A circuit may provide in its decision that it be enforced expeditiously, with or without surety, at its discretion, if the circuit determines that delay of enforcement of the decision may result in unavoidable damage.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15032"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "707de8dccd1dbc00f629d0ca4da4cb4cc1f8869272010c119a90bcfe48c077dc",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-012@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-012",
+  "display_number": "12",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "يُعد التبليغ منتجًا لآثاره النظامية وتبليغًا لشخص المرسل إليه وفقاً لبيانات التواصل المدخلة من مقدم الدعوى، إذا كان عبر إحدى الوسائل الآتية:\n1.\nالرسائل النصية أو البريد الإلكتروني المرسلة -بوساطة النظام الإلكتروني للأمانة العامة- إلى الجوال الموثق أو المختار، أو البريد الإلكتروني المختار.\n2.\nالاتصالات الهاتفية المسجلة على الهاتف الموثق أو المختار.\n3. العنوان الوطني.\n4.\nالعنوان المدون في السجل التجاري.\n5.\nأي من الحسابات المسجلة في أحد الأنظمة الإلكترونية الحكومية.\nويجوز إجراء التبليغ في أي وقت، وللأمانة العامة الاستعانة بالقطاع الخاص في تبليغ أطراف الدعوى.\n",
+  "body_en": "A service of process shall be deemed valid and the relevant recipient shall be deemed served as per the contact information entered by the claimant if such process is served by any of the following methods:\n1. Text messages or e-mails sent via the General Secretariat’s electronic system to the registered or preferred mobile phone number or the preferred e-mail address.\n2. Pre-recorded phone messages delivered to the registered or preferred phone number.\n3. The national address.\n4. The address recorded in the commercial register.\n5. Any account registered with any e-government system.\nProcess may be served at any time, and the General Secretariat may outsource such task to the private sector.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15012"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "42cc11fcbbafd485d467dbf4ae24d9a5d1e962d47c65fb883f4ad58fd17e3a91",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

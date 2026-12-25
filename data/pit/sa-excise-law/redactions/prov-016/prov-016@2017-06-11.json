@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-excise-law:prov-016@2017-06-11",
+  "provision_id": "sa-excise-law:prov-016",
+  "display_number": "16",
+  "effective_from_hijri": "1438/09/16",
+  "effective_from_gregorian": "2017-06-11",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تحدد اللائحة شروط استرداد الضريبة وإجراءاته، ومن يكون له الاسترداد عند استحقاقه.\n",
+  "body_en": "The Regulations shall specify the conditions and procedures for refunding the Tax, and who is entitled to the refund when it falls due.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-13016"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "555c2eef6d29aa86924cb931e029193fe16733a4fc9f1a415c3b93d878da0dc4",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-024@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-024",
+  "display_number": "24",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لا يجوز التعويل على أوراق أحد أطراف الدعوى أو مذكراته دون تمكين الطرف الآخر من الاطلاع عليها.\n",
+  "body_en": "A document or memorandum submitted by a party to the lawsuit may not be admitted unless made available to the other party.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15024"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "459f51b66f7f392345667eb5050d5ed4a8a1533b072ec7b084403f0538975a4a",
+  "signed_at": "2026-12-25T00:03:22Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

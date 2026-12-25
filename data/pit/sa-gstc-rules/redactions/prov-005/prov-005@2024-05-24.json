@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-rules:prov-005@2024-05-24",
+  "provision_id": "sa-gstc-rules:prov-005",
+  "display_number": "5",
+  "effective_from_hijri": "1445/11/16",
+  "effective_from_gregorian": "2024-05-24",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "لا يجوز لأي عضو من أعضاء اللجنة النظر أو إبداء الرأي واتخاذ أي قرار في التسوية المعروضة عليه إذا كان هناك تعارض مصالح قائم أو محتمل أو مصلحة خاصة مباشرة أو غير مباشرة مادية كانت أو معنوية في الشخص أو المنشأة مقدمة الطلب أو إذا كانت له صلة قرابة أو مصاهرة حتى الدرجة الرابعة بالمكلف أو أي شخص له مصلحة فيه؛ وبحيث تؤثر حالة التعارض هذه أو المصلحة في قدرة العضو المعني على ممارسة مهامه وإبداء رأيه والتصويت على القرارات باستقلالية، وموضوعية، وحياد، وعلى العضو أن يتخذ - فور علمه - بذلك ما يلي:\n1.\nالإفصاح لرئيس اللجنة عن حالة التعارض ليحل العضو الاحتياط محله - إن وجد - أو تتم تسمية عضو بديل إذا دعت الحاجة لذلك.\n2.\nإذا نشأت حالة التعارض لدى رئيس اللجنة فعليه تكليف من ينوب عنه بشأن الخلاف المتصل بحالة التعارض، وإجراء ما يلزم بشأن استكمال نصاب اللجنة إذا تطلب الأمر ذلك.\n",
+  "body_en": "No member of the Committee may consider, express an opinion on, or take any decision regarding a settlement submitted to them if there is an existing or potential conflict of interest, or a direct or indirect private interest, whether material or moral, in the person or entity submitting the Request, or if the member is related by blood or marriage up to the fourth degree to the taxpayer or to any person with an interest in the matter, where this conflict or interest affects the ability of the member concerned to perform their duties, express their opinion and vote on decisions with independence, objectivity and impartiality. The member shall, immediately upon becoming aware of this, do the following:\n1. Disclose the conflict to the chairman of the Committee, so that the alternate member replaces them, if there is one, or a substitute member is appointed if necessary.\n2. If the conflict arises with the chairman of the Committee, the chairman shall assign a deputy in respect of the Dispute connected with the conflict, and take whatever is necessary to complete the Committee's quorum if required.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15105"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "3a3698d9ba7f9ca59e5c1c3db0da7efff8886d6aac0d63e0dcd171d744fa6189",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}

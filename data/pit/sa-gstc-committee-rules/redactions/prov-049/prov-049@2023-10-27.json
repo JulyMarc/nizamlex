@@ -1,0 +1,23 @@
+{
+  "redaction_id": "sa-gstc-committee-rules:prov-049@2023-10-27",
+  "provision_id": "sa-gstc-committee-rules:prov-049",
+  "display_number": "49",
+  "effective_from_hijri": "1445/04/12",
+  "effective_from_gregorian": "2023-10-27",
+  "effective_to_hijri": null,
+  "effective_to_gregorian": null,
+  "body_ar": "تتولى الأمانة العامة تحت إشراف الأمين العام المهمات الآتية:\n1.\nالإشراف على إجراءات معالجة الدعاوى وتبادل مذكراتها وتجهيزها.\n2.\nدراسة الدعاوى وتحليلها من النواحي النظامية والمحاسبية والفنية، وإعداد التقارير لعرضها على الدوائر.\n3.\nتقديم الدعم النظامي والفني والإداري للدوائر، قبل عقد الجلسات وأثناءها وبعدها.\n4.\nإبداء الرأي والمشاركة في الدراسات المتعلقة بالأنظمة واللوائح ذات الصلة.\n5.\nإجراء البحوث والدراسات والاستشارات النظامية والفنية والمحاسبية.\n6.\nاستخراج المبادئ القضائية من قرارات دوائر الاستئناف.\n7.\nتصنيف القرارات التي تصدرها الدوائر، وتبويبها، ونشرها.\n8.\nمتابعة مؤشرات قياس أداء الدوائر المعتمدة والمستهدفات الموضوعة.\n9.\nإعداد إحصائية سنوية عن أعمال الدوائر وقراراتها ومدد التقاضي.\n10.\nالمشاركة مع الإدارات المعنية في الهيئة من أجل تطوير وتحسين الإجراءات والأنظمة ذات الصلة بأعمال الدوائر.\n11.\nأي مهمة أخرى يحددها المجلس.\n",
+  "body_en": "The General Secretariat shall, under the supervision of the Secretary General, assume the following duties:\n1. Supervising lawsuit proceedings as well as preparing and exchanging memoranda.\n2. Examining and analyzing the legal, accounting, and technical aspects of lawsuits, and preparing reports thereon to be presented to the circuits.\n3. Providing legal, technical, and administrative support to circuits prior to, during, and after hearings.\n4. Providing opinion on and participating in studies of relevant laws and regulations.\n5. Conducting research and studies as well as legal, technical, and accounting consultations.\n6. Deducing judicial principles from appellate circuit decisions.\n7. Categorizing, classifying, and publishing circuit decisions.\n8. Monitoring the approved key performance indicators of circuits and the targets thereof.\n9. Preparing annual statistics on circuit activities and decisions as well as the durations of litigation.\n10. Participating with relevant Authority departments in improving procedures and laws related to circuit activities.\n11. Any other duty assigned thereto by the Board.\n",
+  "body_en_source": "site",
+  "en_delta_summary": null,
+  "source_amendment_event_ids": [
+    "ev-15049"
+  ],
+  "coverage_status": "verified",
+  "has_transitional_rules": false,
+  "transitional_note": "",
+  "sha256_signed": "cc0eb47f130c574931cde81d8ee70af0f4a63150b3ea5e32af4f6b64a1b986b9",
+  "signed_at": "2026-12-25T00:03:23Z",
+  "signed_by": "owner",
+  "sig_recipe": "nizamlex-redaction-v1"
+}
