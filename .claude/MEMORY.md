@@ -1,6 +1,6 @@
 # MEMORY — nizamlex.com
 
-**2026-12-25:** NZML-098 (VAT IR, 157 versions) signed and live, deploy `4669797e`. Next: NZML-111 (four articles, 1-11 Jan 2018), 106, 100, 096, then 108-110.
+**2026-12-25:** NZML-098 and 111 (VAT IR, 161 versions) signed and live, deploy `2ed0c096`. Next: NZML-112 (gazette pages not seen yet), 106, 100, 096, then 108-110.
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
 Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as
