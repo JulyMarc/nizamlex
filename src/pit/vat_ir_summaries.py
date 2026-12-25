@@ -28,9 +28,9 @@ SUMMARY = {
     ("10", "2018-00"): "Two or more legal persons could register as a tax group if each was resident and carried on an economic "
         "activity, 50% or more of the capital, votes or ownership was held by the same person or group, and at least "
         "one of them was a taxable person. Since 2025 every member must itself be entitled to register, the common "
-        "owner must be a legal person, control by a legal person is an alternative test, and the conditions must be "
-        "met for as long as the group is registered (paragraph 2). The bars on members in customs suspension zones, "
-        "in another tax group or eligible for refunds also date from 2025.",
+        "owner must be the same legal person or persons, control by a legal person is an alternative test, and the "
+        "conditions must be met for as long as the group is registered (paragraph 2). The bars on members in customs "
+        "suspension zones, in another tax group or eligible for refunds also date from 2025.",
     ("11", "2018-00"): "One taxable person applied to form the group and became its representative, and the new tax identification "
         "number was issued to the representative on behalf of the group. The present text treats the group as a "
         "taxable person separate from its members, with its own number. The earlier text did not require an agreement"
@@ -65,29 +65,30 @@ SUMMARY = {
         " an activity by themselves, the recipient continued that activity at once, the recipient was or became a "
         "taxable person, and both parties agreed in writing. Under paragraph 2 the recipient took over the supplier's"
         " future rights and obligations in general terms. Added in 2025: the transfer must include all assets needed "
-        "for the activity, the Authority must be notified, a transfer missing any condition is a taxable supply, the "
-        "recipient does not answer for the supplier's earlier violations, and the supplier's tax number does not pass"
-        " to the recipient.",
+        "for the activity, the Authority must be notified of every transfer (before, only if it led to registration "
+        "or deregistration), a transfer missing any condition is a taxable supply, the recipient does not answer for "
+        "the supplier's earlier violations, and the supplier's tax number does not pass to the recipient.",
     ("20", "2018-00"): "The date of supply of real estate under the special registration scheme (then paragraph 6) was not yet regulated.",
     ("20", "2020-07"): "Paragraph 6 set the date of supply for real estate under the special registration scheme: the day the "
         "transfer of title was completed. It was deleted on 4 October 2020.",
     ("20", "2020-10a"): "For goods or services paid in instalments, paragraph 1 treated each instalment as a separate supply on its "
-        "due date or the date of payment, whichever was earlier. The next text covers only services supplied on a "
-        "continuing basis. The invoice date and the twelve-month minimum were not mentioned, and there was no rule "
-        "for government procurement contracts (now paragraph 5).",
+        "due date or the date of payment, whichever was earlier. The next text covers only services supplied in "
+        "succession and paid in instalments on set dates. Paragraph 1 did not mention the invoice date or the rule "
+        "that a supply arises at least once in every twelve months, and there was no rule for government procurement "
+        "contracts (now paragraph 5).",
     ("20", "2021-11"): "Paragraph 6 dated a deemed supply on ceasing economic activity to the day of deregistration. The present "
         "text takes the earlier of the end of the activity and deregistration, and also covers a person no longer "
         "eligible for registration.",
-    ("29", "2018-00"): "Paragraph 7 exempted life insurance and reinsurance. It did not yet say that the exemption also covers a "
-        "service paid for by an explicit fee, commission or commercial discount.",
+    ("29", "2018-00"): "Paragraph 7 exempted life insurance and life reinsurance contracts. It did not yet say that the exemption "
+        "also covers a service paid for by an explicit fee, commission or commercial discount.",
     ("30", "2018-00"): "Only the lease or licence of residential real estate was exempt. The article was called \"Leasing or licensing "
         "residential real estate\". Transfers of real estate became exempt on 4 October 2020.",
     ("32", "2018-00"): "Paragraph 7 applied the zero rate to goods in the Kingdom under customs duty suspension if the supplier kept "
         "evidence of where the goods were at the time of supply. Article 32 bis now covers this.",
     ("33", "2018-00"): "The zero rate for services to customers without a place of residence in a member state depended on six "
-        "conditions (a to f), including evidence that the customer lived outside the Council States, no benefit from "
-        "the service to the customer or anyone else while in a member state, no work on goods or real estate there, "
-        "and the supplier's intention that the service be used outside the Council States.",
+        "conditions (a to f), including evidence that the customer was resident outside the Council States, no "
+        "benefit from the service to the customer or anyone else while in a member state, no work on goods or real "
+        "estate there, and the supplier's intention that the service be used outside the Council States.",
     ("33", "2019-07"): "The zero rate was the rule and paragraph 2 listed the exceptions, as now. Item (a) did not yet say that separately "
         "supplied services connected to a special-case service are not caught by the exception.",
     ("33", "2022-12"): "Item (c) of paragraph 2 looked at whether the customer or any other person benefited from the service in a "
@@ -95,8 +96,8 @@ SUMMARY = {
         "performed on goods in a member state; the present text says physically performed. There was no paragraph 3 "
         "on tourist refund operators.",
     ("34", "2018-00"): "Paragraph 2 applied the zero rate to international passenger transport only by qualifying means of transport, or by scheduled "
-        "passenger services or cruises with a published timetable. Paragraph 8 required every vehicle, ship or aircraft to carry at least "
-        "ten persons or goods commercially and to serve mainly international transport.",
+        "passenger services or cruises with a published timetable. Paragraph 8 required every such vehicle, ship or aircraft to be built for at least "
+        "ten persons or for commercial goods and to serve mainly international transport.",
     ("34", "2022-12"): "Paragraph 4 applied the zero rate to qualifying means of transport, and to ships and aircraft built mainly for "
         "international transport, without a certificate from the customer. Paragraphs 9 and 10 (checks before issuing the "
         "certificate and the 75% test) did not exist.",
@@ -113,7 +114,8 @@ SUMMARY = {
     ("40", "2018-00"): "Paragraph 2 spoke of adjusting the earlier tax return, not the tax already declared.",
     ("40", "2020-10a"): "To reduce its output tax for an unpaid supply, the taxable person had to hold a certificate from a licensed "
         "auditor that the debt had been written off. The next text requires the certificate to be submitted, from an "
-        "auditor licensed in the Kingdom, and lets the Authority accept other evidence.",
+        "auditor licensed in the Kingdom, and lets the Authority accept other evidence from a person with no duty to "
+        "appoint an auditor.",
     ("40", "2023-06"): "Under paragraph 10 a customer that had not paid within twelve months of the supply date had to reduce its "
         "input tax. The present text counts from the month after the supply, names the return to use and excepts "
         "finance contracts such as finance leases and murabaha. Paragraph 3 spoke of output tax already declared, now"
@@ -134,20 +136,20 @@ SUMMARY = {
         "then became exempt in October 2020.",
     ("50", "2018-00"): "The list of purchases without input tax deduction was shorter. Staff health care and insurance, and "
         "insurance of restricted vehicles, were not listed, and catering was limited to hotels, restaurants and "
-        "similar places. A restricted vehicle was any road vehicle not used only for work, or meant mainly for resale"
-        " or for an activity that supplies the vehicle; the present text covers vehicles for up to ten persons and "
-        "excludes heavy equipment and emergency vehicles.",
+        "similar places. A restricted vehicle was any road vehicle, unless it was used only for work, or was meant "
+        "mainly for resale or for an activity that supplies the vehicle. The present text covers vehicles for up to "
+        "ten persons and also excludes heavy equipment and emergency vehicles.",
     ("51", "2018-00"): "Paragraph 11 lists non-taxable and incidental uses for which input tax can still be deducted in proportion. "
         "The list did not yet include occasional exempt real estate supplies (now item c).",
     ("53", "2018-00"): "There was no rule on invoices under the special registration scheme for real estate suppliers (then paragraph 10).",
     ("53", "2020-07"): "Paragraph 10 let a real estate supplier under the special registration scheme authorise the Authority or an "
         "approved body to issue the invoice. It was deleted on 4 October 2020.",
     ("53", "2020-10a"): "The text before e-invoicing. Paragraph 1 did not yet name sole establishments, exports, supplies between "
-        "member states or zero-rated services to non-residents. A simplified invoice was optional and limited to "
-        "supplies below SAR 1,000; the next text requires one for supplies to other customers. A summary invoice "
-        "could cover a whole tax period, now one calendar month. Customers and third parties could issue invoices "
-        "without the Authority's approval. Paragraphs 10 and 11 did not exist, and paragraph 9 covered cases not "
-        "mentioned elsewhere in the article.",
+        "member states or zero-rated services to non-residents. A simplified invoice could be used for supplies below"
+        " SAR 1,000. Paragraph 9 already required an invoice with the simplified details in every case not covered by"
+        " the other paragraphs; the next text makes this an express duty to issue a simplified invoice to other "
+        "customers. A summary invoice could cover a whole tax period, now one calendar month. Customers and third "
+        "parties could issue invoices without the Authority's approval. Paragraphs 10 and 11 did not exist.",
     ("54", "2018-00"): "Credit and debit notes were tied to the difference between the tax shown on the invoice and the \"true value\""
         " of the supply; the next text says the tax due on the supply. They had to quote the serial number of the "
         "first invoice. There was no rule on correcting the supplier's or customer's details (now paragraph 3).",
@@ -194,8 +196,8 @@ SUMMARY = {
         "persons under paragraph 2. Paragraph 11 gave a fixed 20 days to supply information.",
     ("70", "2019-07"): "There was no paragraph 14, which lets licensed real estate developers register for refunds.",
     ("70", "2020-10a"): "Under paragraph 1 the Authority, not the Minister of Finance, could let designated persons claim refunds, "
-        "and the Minister of Finance issued the list of those persons. The next text gives the lists under paragraphs"
-        " 1 and 2 to the Board or its delegate.",
+        "and the Minister of Finance issued the list of those persons. The Board already issued the list under "
+        "paragraph 2. In the next text the Board or its delegate issues both lists.",
     ("70", "2023-06"): "Paragraphs 1 to 14 had a different layout. A claim could be made for a quarter or a calendar year within six"
         " months of the end of the calendar year, for at least SAR 1,000, and was paid within 60 days. The article "
         "was rewritten in 2025: claims can be monthly in some cases, the six months run from the end of the refund "
@@ -205,8 +207,9 @@ SUMMARY = {
         "refund from the Authority and paid the tourist, less a commission. Paragraph 7 said that the Authority had "
         "no duty to refund individual tourists. The article was rewritten in 2025: it defines tourist and eligible "
         "goods, requires purchase from an approved supplier and makes the operator jointly liable for wrong refunds.",
-    ("74", "2018-00"): "Paragraph 2 moved acts due on a non-working day to the next working day. The reservation for tax returns and "
-        "payments (paragraph 1) was added on 4 October 2020.",
+    ("74", "2018-00"): "Paragraph 1 already required tax returns and payments on the due date, working day or not. Paragraph 2 moved"
+        " other acts due on a non-working day to the next working day, but did not say expressly that paragraph 1 "
+        "comes first. Those words were added on 4 October 2020.",
     ("75", "2018-00"): "Paragraph 5 said that an interpretive opinion or decision binds neither the Authority nor any taxable person. "
         "It was deleted in 2023.",
     ("77", "2018-00"): "A non-resident taxable person had to appoint a tax representative, who was jointly liable for its tax. Since "

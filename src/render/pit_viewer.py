@@ -363,12 +363,14 @@ def editions_html(versions: dict[int | str, list[dict]], lang: str, act_id: str)
                  "وتذكر المادة 1 الاسم الحالي للهيئة، وكان اسمها في عام 2017 الهيئة العامة للزكاة والدخل.")
     if act_id == "sa-vat-ir":
         note = t(lang, "The Regulations apply with the VAT Law, from 1 January 2018. The first text includes Board Resolution 2-4-17 of "
-                 "10/4/1439H, whose publication we did not find. Resolutions 7-2-20 and 2-3-20 both took effect on 1 July 2020 and both "
-                 "changed Article 9. The start date of 9-3-19 follows a ZATCA guide; the gazette printed it on 26 July 2019. Resolution "
+                 "10/4/1439H, whose publication we did not find. ZATCA credits most changes of 1 July 2020 to Resolution 7-2-20; the "
+                 "gazette printed all of them with Resolution 2-3-20, which sets that date. The start "
+                 "date of 9-3-19 follows a ZATCA guide; the gazette printed it on 26 July 2019. Resolution "
                  "6-5-20 states no start date, so we use the date of publication. Resolution 05-09-22 took effect on the day it was issued, "
                  "before it was published. Article 47(3) applies from 1 January 2026.",
                  "تسري اللائحة مع نظام ضريبة القيمة المضافة منذ 1 يناير 2018. ويشمل النص الأول قرار مجلس الإدارة رقم 2-4-17 وتاريخ "
-                 "10/4/1439هـ، ولم نعثر على تاريخ نشره. وسرى القراران 7-2-20 و2-3-20 معًا في 1 يوليو 2020، وعدّل كلاهما المادة 9. "
+                 "10/4/1439هـ، ولم نعثر على تاريخ نشره. وتنسب الهيئة معظم تعديلات 1 يوليو 2020 إلى القرار 7-2-20، "
+                 "وقد نشرتها الجريدة الرسمية كلها مع القرار 2-3-20 الذي حدد هذا التاريخ. "
                  "ويستند تاريخ نفاذ القرار 9-3-19 إلى دليل صادر عن الهيئة، وقد نُشر في النسخة الورقية بتاريخ 26 يوليو 2019. ولا يحدد القرار 6-5-20 "
                  "تاريخ نفاذ، ولذلك نعتمد تاريخ النشر. وسرى القرار 05-09-22 من تاريخ صدوره قبل نشره. ويُعمل بالفقرة 3 من المادة 47 "
                  "اعتبارًا من 1 يناير 2026.")

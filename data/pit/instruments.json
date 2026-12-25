@@ -1142,8 +1142,8 @@
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "In force from 1 July 2020, with Resolution 2-3-20.",
-      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "applicability_note": "ZATCA credits these changes to Resolution 7-2-20; the gazette printed them in the annex to Resolution 2-3-20, which sets the start date, 1 July 2020.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
       "effects": [
         {
           "act_id": "sa-vat-ir",
@@ -1154,11 +1154,20 @@
       "verification": {
         "status": "needs_uqn_confirmation",
         "open_points": [
-          "The commencement clause was seen for Resolution 2-3-20; for 7-2-20 the date rests on press reports."
+          "Resolution 7-2-20 itself was not found in the gazette."
         ],
-        "notes": []
+        "notes": [
+          "The start date follows from clause 2 of Resolution 2-3-20 (issue 4836), whose annex contains the same changes."
+        ]
       },
       "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4836.pdf",
+          "supports": "Issue 4836, pages 24-26: the changed texts and their start date, 1 July 2020"
+        },
         {
           "publisher": "ZATCA",
           "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
@@ -1192,8 +1201,8 @@
         "gregorian": null
       },
       "is_retroactive": false,
-      "applicability_note": "Clause 2: in force from 1 July 2020.",
-      "source_url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+      "applicability_note": "Clause 2: in force from 1 July 2020. Its annex prints every change to the Regulations of that date.",
+      "source_url": "https://ncar.gov.sa/um-elqura",
       "effects": [
         {
           "act_id": "sa-vat-ir",
@@ -1202,13 +1211,20 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "The Ministry of Justice lists give 24 and 25 Shawwal 1441 for issue 4836; the printed page was not seen."
-        ],
-        "notes": []
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "Read on the printed page, 27 Shawwal 1441; the Ministry of Justice lists give 24 and 25 Shawwal."
+        ]
       },
       "sources": [
+        {
+          "publisher": "Umm Al-Qura",
+          "url": "https://ncar.gov.sa/um-elqura",
+          "access": "cached",
+          "path": "data/raw/uqn_issues/4836.pdf",
+          "supports": "Issue 4836, pages 24-26: resolution, clause 2 (in force from 1 July 2020) and annex with the old and new text of Articles 6, 9, 13, 14, 15, 20, 39, 53, 58, 59, 62 and 79"
+        },
         {
           "publisher": "National Center for Archives and Records",
           "url": "https://ncar.gov.sa",

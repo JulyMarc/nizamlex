@@ -9,7 +9,7 @@
   "body_ar": "1- يجب إيداع الإقرارات الضريبية وسداد الضرائب المستحقة، في أو قبل التاريخ المنصوص عليه في هذه اللائحة، سواء وافق ذلك التاريخ يوم عمل أو خارج أيام العمل.\n2- إذا وقع أي التزام مقرر بموجب النظام وهذه اللائحة وكان قد وافق تاريخ أدائه من الشخص أو الهيئة غير أيام العمل، فسيعد أنه تم تنفيذه في التاريخ المطلوب، إذا تم تنفيذه فعلا في يوم العمل التالي.\n3- يقصد بيوم العمل أي يوم عدا يومي الجمعة والسبت وعدا أيام العطلة الرسمية للدولة.\n",
   "body_en": null,
   "body_en_source": null,
-  "en_delta_summary": "Paragraph 2 moved acts due on a non-working day to the next working day. The reservation for tax returns and payments (paragraph 1) was added on 4 October 2020.",
+  "en_delta_summary": "Paragraph 1 already required tax returns and payments on the due date, working day or not. Paragraph 2 moved other acts due on a non-working day to the next working day, but did not say expressly that paragraph 1 comes first. Those words were added on 4 October 2020.",
   "source_amendment_event_ids": [
     "ev-16150"
   ],
