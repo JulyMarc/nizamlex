@@ -789,9 +789,9 @@
       "hijri_date": "1446/09/24",
       "gregorian_date": "2025-03-24",
       "gazette": {
-        "uqn_issue_no": null,
-        "pub_date_hijri": null,
-        "pub_date_gregorian": null
+        "uqn_issue_no": 5080,
+        "pub_date_hijri": "1446/10/11",
+        "pub_date_gregorian": "2025-04-09"
       },
       "effective_from_hijri": "1446/10/12",
       "effective_from_gregorian": "2025-04-10",
@@ -811,11 +811,11 @@
       ],
       "is_landmark_en": false,
       "verification": {
-        "status": "needs_uqn_confirmation",
-        "open_points": [
-          "The gazette issue with the Regulations was not found; the start date does not depend on it."
-        ],
-        "notes": []
+        "status": "gazette_date_confirmed",
+        "open_points": [],
+        "notes": [
+          "Issue 5080 of 1446/10/11, page 1, is stated by the Ministry of Justice monthly report no. 73, page 16; the gazette page itself was not seen."
+        ]
       },
       "sources": [
         {
@@ -830,6 +830,13 @@
           "url": "https://www.argaam.com/ar/article/articledetail/id/1803713",
           "access": "opened",
           "supports": "Fifteen articles, in force from 10 April 2025"
+        },
+        {
+          "publisher": "Ministry of Justice",
+          "url": "https://sjp.moj.gov.sa/RegisterationFIles/Documents/monthlyreports/MonReportForSysCirAndRegV73.pdf",
+          "access": "cached",
+          "path": "data/raw/moj/monthly-report-73.pdf",
+          "supports": "Umm Al-Qura issue 5080 of 1446/10/11, page 1"
         }
       ]
     },
