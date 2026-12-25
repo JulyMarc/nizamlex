@@ -1,6 +1,6 @@
 # MEMORY — nizamlex.com
 
-**2026-12-25:** Live deploy `01aaab8e`: Income Tax Law (NZML-106), numbering note on GCC Agreement Arts 76-79; before it `24d23236`: VAT Law Art 49 re-signed. Current ZATCA text of that law: `data/raw/zatca/cit_law_zatca_ar.pdf` (October 2024); the GSTC copy of 2019 is out of date. Waiting for the owner: RETT wording (Fable and Neon: gazette); opening the gazette PDF of 16 June 2020 (link in `docs/gazette-gaps-results-2026-12-25.md`); a tax-year note for M/153. Gazette issues are fetched from ncar.gov.sa/um-elqura through the Jeddah VM into `data/raw/uqn_issues/` (gitignored). Next: 100, 096, then 108-110.
+**2026-12-25:** Live deploy `fb0c2d06`: start-date note on Income Tax Law Art 2; before it `01aaab8e`: Income Tax Law (NZML-106), numbering note on GCC Agreement Arts 76-79; before it `24d23236`: VAT Law Art 49 re-signed. Current ZATCA text of that law: `data/raw/zatca/cit_law_zatca_ar.pdf` (October 2024); the GSTC copy of 2019 is out of date. Waiting for the owner: approval of the RETT word list (11 articles, `docs/rett-gazette-wording-2026-12-25.md`; Fable and Neon: gazette). Gazette issues are fetched from ncar.gov.sa/um-elqura through the Jeddah VM into `data/raw/uqn_issues/` (gitignored). Next: 100, 096, then 108-110.
 
 **Status (2026-12-24 night, NZML-081 code-complete after post-impl review):**
 Code HEAD = `bd524cf` on main (pushed). Prod = `0588ac5`, deployed as
